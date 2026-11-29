@@ -288,6 +288,17 @@ class ManifestTest(unittest.TestCase):
         with self.assertRaises(skilllib.ManifestError):
             skilllib.validate_manifest(data)
 
+    def test_page_redirect_for_pageless_entry(self):
+        data = self.manifest()
+        s = data["skills"][0]
+        s.update(page="none", pageRedirect="/elsewhere/")
+        data["skills"][0] = {k: v for k, v in s.items() if k != "pageSource"}
+        skilllib.validate_manifest(data)
+        self.assertIn(f"/{s['name']}/ /elsewhere/ 301", skilllib.redirects(data))
+        data["skills"][0]["page"] = "bespoke"
+        with self.assertRaises(skilllib.ManifestError):
+            skilllib.validate_manifest(data)
+
     def test_workflow_aliases_redirect_old_slugs(self):
         data = self.manifest()
         data["workflows"] = [{"id": "demo-flow", "number": 1, "name": "demo-flow", "title": "Demo",

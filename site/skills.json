@@ -905,6 +905,7 @@
       "tag": "publishing",
       "title": "Publish Release Gate",
       "page": "none",
+      "pageRedirect": "https://github.com/arm-pz/publish-release-gate",
       "order": 306,
       "legacy": {
         "archive": "publish-release-gate.tar.gz",
@@ -1457,6 +1458,7 @@
       "tag": "release",
       "title": "Release Gate",
       "page": "none",
+      "pageRedirect": "/release-gate-chair/",
       "order": 410,
       "legacy": {
         "archive": "release-gate.tar.gz",
