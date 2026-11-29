@@ -1,3 +1,7 @@
+/publish-release-gate/ /skills/ 301
+/publish-release-gate /skills/ 301
+/release-gate/ /release-gate-chair/ 301
+/release-gate /release-gate-chair/ 301
 /caffeinity-routing/ /workflow-router/ 301
 /caffeinity-routing /workflow-router/ 301
 /agent-skills/caffeinity-routing.tar.gz /agent-skills/workflow-router.tar.gz 301

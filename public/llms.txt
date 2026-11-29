@@ -2,7 +2,7 @@
 
 > Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 71 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
 
-Not affiliated with skillsmith.app or the @skillsmith npm packages. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
+Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
 Every section and skill in detail: https://skillsmith.tech/llms-full.txt
 
@@ -52,8 +52,11 @@ A: The skills install as files your agent reads directly. There is no server to 
 Q: How do I know a skill works?
 A: 59 of them have a public graded test run at https://skillsmith.tech/runs/ showing the task, the verdict, what the skill missed and the cost.
 
+Q: Is anything for sale?
+A: No. Nothing on Skillsmith by Caffeinity is sold: no paid tier, course or API.
+
 Q: Who makes it?
-A: Caffeinity (https://caffeinity.com/), which also builds custom skills for teams.
+A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds custom skills for teams: hello@caffeinity.com, https://skillsmith.tech/work/
 
 ## Start Here
 
