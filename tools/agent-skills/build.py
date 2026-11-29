@@ -44,6 +44,10 @@ def build(manifest, out_dir, tarball_fetch, about_fetch, legacy_dir):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     entries = []
+    # A repo that holds several skills has an About for the whole repo, not for any one skill;
+    # those entries are described by their own SKILL.md instead.
+    shared = {s["repo"] for s in skilllib.archived(manifest) if s["repo"]}
+    shared = {r for r in shared if sum(s["repo"] == r for s in skilllib.archived(manifest)) > 1}
     for skill in skilllib.archived(manifest):
         name = skill["name"]
         if skill["repo"] is None:
@@ -69,7 +73,8 @@ def build(manifest, out_dir, tarball_fetch, about_fetch, legacy_dir):
                 raise SystemExit(f"{name}: SKILL.md description is empty")
             blob = skilllib.pack(files)
             digest = skilllib.sha256_hex(blob)
-            description = check_about(skill["repo"], about_fetch(skill["repo"]))
+            about = fm["description"] if skill["repo"] in shared else about_fetch(skill["repo"])
+            description = check_about(skill["repo"], about)
         with open(out_dir / f"{name}.tar.gz", "wb") as fh:
             fh.write(blob)
         entries.append({

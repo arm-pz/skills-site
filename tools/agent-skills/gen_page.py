@@ -272,7 +272,12 @@ def render_page(entry, manifest=None, health=None):
                     else f"{repo_url}/blob/{commit}/LICENSE"),
         "publisher": {"@type": "Organization", "name": "Caffeinity",
                       "url": "https://caffeinity.com/"},
+        "author": {"@type": "Person", "name": "Abdul Rahman P Z", "url": "https://github.com/arm-pz"},
+        "sameAs": [repo_url],
     }
+    version = (entry.get("quality") or {}).get("version")
+    if version:  # only a version the repo actually declares
+        ld["softwareVersion"] = version
     if osi:
         ld["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
     json_ld = json.dumps(ld, indent=2, ensure_ascii=False).replace("</", "<\\/")

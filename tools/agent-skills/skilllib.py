@@ -137,6 +137,10 @@ def validate_manifest(data):
         if kind == "mod":
             _req(s.get("repo") is not None, f"{name}: a mod needs a repo")
             _req(page in ("bespoke", "generated"), f"{name}: a mod page must be bespoke or generated")
+        if "pageRedirect" in s:
+            _req(page == "none", f"{name}: pageRedirect is only for entries without a page")
+            _req(isinstance(s["pageRedirect"], str) and s["pageRedirect"].startswith("/"),
+                 f"{name}: pageRedirect must be a site path")  # check_dist verifies the page exists
         if page != "none":
             _req(isinstance(s.get("blurb"), str) and s["blurb"].strip(),
                  f"{name}: blurb required when page is not none")
@@ -473,6 +477,9 @@ def redirects(manifest):
     """Cloudflare Pages _redirects lines sending a renamed skill's or workflow's old URLs to the new ones."""
     lines = []
     for s in sorted(manifest["skills"], key=lambda s: s["name"]):
+        if s.get("pageRedirect"):  # a page-less archive whose URL people still visit
+            lines.append(f"/{s['name']}/ {s['pageRedirect']} 301")
+            lines.append(f"/{s['name']} {s['pageRedirect']} 301")
         for old in s.get("aliases", []):
             if s["page"] != "none":
                 lines.append(f"/{old}/ /{s['name']}/ 301")
@@ -530,7 +537,9 @@ def _llms_header(manifest, pages, full=False):
            f"{count_label(pages)} mapped into {len(flows)} workflows "
            "(build a skill, get found, gate a release, grow search traffic, land a job, decide, "
            "learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.", "",
-           "Not affiliated with skillsmith.app or the @skillsmith npm packages. Skillsmith by Caffeinity "
+           "Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, "
+           "github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named "
+           "SkillSmith. Skillsmith by Caffeinity "
            "lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> "
            "for one skill.", ""]
     out += [f"Every section and skill in detail: {SITE}/llms-full.txt" if not full
@@ -571,8 +580,11 @@ def _llms_header(manifest, pages, full=False):
             "Q: How do I know a skill works?",
             f"A: {runs} of them have a public graded test run at {SITE}/runs/ showing the task, the verdict, "
             "what the skill missed and the cost.", "",
+            "Q: Is anything for sale?",
+            "A: No. Nothing on Skillsmith by Caffeinity is sold: no paid tier, course or API.", "",
             "Q: Who makes it?",
-            "A: Caffeinity (https://caffeinity.com/), which also builds custom skills for teams.", ""]
+            "A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds custom skills "
+            f"for teams: hello@caffeinity.com, {SITE}/work/", ""]
     return out
 
 
