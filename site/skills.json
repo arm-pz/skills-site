@@ -905,7 +905,7 @@
       "tag": "publishing",
       "title": "Publish Release Gate",
       "page": "none",
-      "pageRedirect": "https://github.com/arm-pz/publish-release-gate",
+      "pageRedirect": "/skills/",
       "order": 306,
       "legacy": {
         "archive": "publish-release-gate.tar.gz",

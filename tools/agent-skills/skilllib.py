@@ -139,8 +139,8 @@ def validate_manifest(data):
             _req(page in ("bespoke", "generated"), f"{name}: a mod page must be bespoke or generated")
         if "pageRedirect" in s:
             _req(page == "none", f"{name}: pageRedirect is only for entries without a page")
-            _req(isinstance(s["pageRedirect"], str) and s["pageRedirect"].startswith(("/", "https://")),
-                 f"{name}: pageRedirect must be a site path or https URL")
+            _req(isinstance(s["pageRedirect"], str) and s["pageRedirect"].startswith("/"),
+                 f"{name}: pageRedirect must be a site path")  # check_dist verifies the page exists
         if page != "none":
             _req(isinstance(s.get("blurb"), str) and s["blurb"].strip(),
                  f"{name}: blurb required when page is not none")
