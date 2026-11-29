@@ -1,6 +1,10 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 71 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Plain markdown, no API keys.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 71 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
+
+Not affiliated with skillsmith.app or the @skillsmith npm packages. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
+
+Every section and skill in detail: https://skillsmith.tech/llms-full.txt
 
 ## Install
 
@@ -9,7 +13,47 @@
 - Any agent, one skill: `npx skills add arm-pz/<skill>`
 - Discovery index: https://skillsmith.tech/.well-known/agent-skills/index.json
 
-Sections: [skills](https://skillsmith.tech/skills/), [workflows](https://skillsmith.tech/workflows/), [mods](https://skillsmith.tech/mods/), [custom work](https://skillsmith.tech/work/). Skillsmith by Caffeinity is made by Caffeinity (https://caffeinity.com/).
+## Key Pages
+
+- [Home](https://skillsmith.tech/): what the skills do, grouped by outcome
+- [Skills](https://skillsmith.tech/skills/): every skill by job, each with a one-line install
+- [Workflows](https://skillsmith.tech/workflows/): 12 workflows that chain skills for one outcome, step by step
+- [Mods](https://skillsmith.tech/mods/): Claude Code plugins with hooks that hold a git push or release until checks pass
+- [Test runs](https://skillsmith.tech/runs/): each skill given a real task in Claude Code and graded against a rubric: verdict, what it missed and what it cost
+- [Workflow Map](https://skillsmith.tech/map/): describe a goal and see the matching workflow as a graph with install commands
+- [Free checks](https://skillsmith.tech/checks/): validate a SKILL.md, page HTML, prose, a resume or a lead list in the browser, no sign-up
+- [Custom work](https://skillsmith.tech/work/): custom agent skills for teams, built by Caffeinity
+
+## Common Tasks
+
+- Find the skills for a goal. Ask your assistant: "Use workflow-router: I want to <outcome>." It picks a workflow and names the skills in order. Or describe the goal at https://skillsmith.tech/map/
+- Install everything in Claude Code: `/plugin marketplace add arm-pz/caffeinity-skills` then `/plugin install caffeinity@caffeinity-skills`
+- Install one skill in any agent: `npx skills add arm-pz/<skill>`, for example `npx skills add arm-pz/tune-skill`
+- Check a SKILL.md before you publish it. Ask your assistant: "Run tune-skill on this skill." Or paste it at https://skillsmith.tech/check/
+- See how a skill did on a real task: https://skillsmith.tech/runs/<skill>/
+
+## FAQ
+
+Q: Is Skillsmith by Caffeinity free?
+A: Yes. Every skill is MIT licensed and free, with no account, no API keys and no usage quota.
+
+Q: Which agents does it work with?
+A: Claude Code and Codex through their plugin systems, and Cursor or any other agent that reads a SKILL.md through `npx skills add`.
+
+Q: What is an agent skill?
+A: A folder with a SKILL.md: markdown instructions with a YAML frontmatter name and description that tell the agent when to load it, plus any scripts or references it needs.
+
+Q: How do I install one skill?
+A: Run `npx skills add arm-pz/<skill>`, or install the caffeinity plugin to get all of them.
+
+Q: How is this different from an MCP skill registry?
+A: The skills install as files your agent reads directly. There is no server to run, no sign-in and no call limit.
+
+Q: How do I know a skill works?
+A: 59 of them have a public graded test run at https://skillsmith.tech/runs/ showing the task, the verdict, what the skill missed and the cost.
+
+Q: Who makes it?
+A: Caffeinity (https://caffeinity.com/), which also builds custom skills for teams.
 
 ## Start Here
 
