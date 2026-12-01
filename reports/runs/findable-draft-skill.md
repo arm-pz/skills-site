@@ -105,3 +105,30 @@ Next fixes, in order: (1) owner runs `repo_metadata.py --apply --about` (now als
 skills.caffeinity.com); (2) Search Console: verify skillsmith.tech, submit its sitemap, use Change of
 Address from the old property, request indexing of /draft-skill/; (3) submit to agentskill.sh,
 skillsdirectory and claudepluginhub (DIRECTORIES.md); (4) re-check on 2026-12-01.
+
+## Re-check, 2026-12-01
+
+Same eight queries plus `skillsmith.tech draft-skill`, through Claude's web search (not Google).
+
+| Query | Found? | Change since 2026-11-10 |
+| --- | --- | --- |
+| draft ai skill | no | none; TypingMind, CoCounsel, skills.sh and other directories |
+| draft an AI skill | no | none; Appian and Creatio docs |
+| create a SKILL.md from an idea | no | none; skills.sh, skillsmp, skillsdirectory, claudepluginhub, tessl |
+| write a new Claude Code skill | no | none; skills.sh, skillsmp, tessl, smithery, claudepluginhub |
+| AI agent skill generator | no | none; arXiv papers, tessl, apify, a Product Hunt launch |
+| how to write a skill description that triggers | no | none; blog guides, agentskills.io |
+| scaffold a Codex skill | no | none; OpenAI docs, skills.sh, skillsmp |
+| make a Cursor agent skill | no | none; Cursor docs, skills.sh |
+| skillsmith.tech draft-skill | no | none; the other Skillsmith (MCP Market, Skywork) still ranks for the name |
+
+Repo: `repo_metadata.py --apply` ran (13 topics, homepage https://skillsmith.tech/draft-skill/), but
+not `--about`: About still opens "Agent skill that creates…". 0 stars on draft-skill and on the
+caffeinity-skills marketplace. Live page 200 with the new title; the old domain 301s to it.
+
+Reading: three weeks after the domain move the site is still not in this engine's index, and the
+directories that own these queries have not picked up any arm-pz repo. Next fixes, in order:
+(1) `python tools/agent-skills/repo_metadata.py --apply --about`; (2) Search Console on skillsmith.tech
+(verify, submit sitemap, Change of Address, request indexing of /draft-skill/), if not done;
+(3) agentskill.sh and skillsdirectory submissions (DIRECTORIES.md), which these results show ranking
+for every query; (4) a first handful of real stars and installs, which skills.sh ranks by.
