@@ -9,6 +9,13 @@
       "digest": "sha256:aefe7b17b0e1e01bb5de4856ce2378cd78eb2fe9ca5467fbbc322a12e8926bc1"
     },
     {
+      "name": "agent-attack-preflight",
+      "description": "Agent skill that audits code, packages and cloud config you own for what autonomous AI attack agents hunt: AWS and Bedrock keys in git history and npm builds, SSRF validators beaten by encoded IPs or DNS rebinding, unscoped model keys, and rate limits that account rotation defeats. Audit only, no attacks.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/agent-attack-preflight.tar.gz",
+      "digest": "sha256:cc4b46403b50ad1a4aa45ca1c29efc48674b0962930a2dea9c7ea43299fa11a3"
+    },
+    {
       "name": "ai-team-blueprint",
       "description": "Agent skill that plans your first AI team: asks 5 questions, picks one use case, then writes 3-5 agent roles with paste-ready prompts, handoffs, a lean tool stack, QA plan and 7-day launch plan. Human approval gates built in. For Claude Code and Claude.ai.",
       "type": "archive",

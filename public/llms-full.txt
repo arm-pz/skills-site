@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 71 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 72 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -535,6 +535,14 @@ Fixes the CRITICAL and HIGH findings in a consistent-code-review report for one 
 
 - Install: `npx skills add arm-pz/address-findings`
 - Not for: writing a review (use consistent-code-review); adding features, rebasing for conflicts, or merging (merge_gate.py decides that)
+
+### agent-attack-preflight
+
+Skill page: https://skillsmith.tech/agent-attack-preflight/
+
+Authorized pre-launch audit of your own code and public footprint against how autonomous AI attack agents hunt cloud and model-API credentials.
+
+- Install: `npx skills add arm-pz/agent-attack-preflight`
 
 ## SEO & Search
 
