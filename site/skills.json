@@ -4626,6 +4626,66 @@
           "adding features, rebasing for conflicts, or merging (merge_gate.py decides that)"
         ]
       }
+    },
+    {
+      "name": "agent-attack-preflight",
+      "repo": "arm-pz/agent-attack-preflight",
+      "path": ".",
+      "group": "ship-checks",
+      "tag": "build",
+      "title": "Agent Attack Preflight",
+      "pageTitle": "Agent Attack Preflight — AI Agent Skill for Claude Code",
+      "blurb": "Authorized pre-launch audit of your own code and public footprint against how autonomous AI attack agents hunt cloud and model-API credentials.",
+      "stats": "7 files · 455 lines · 11 KB",
+      "install": "npx skills add arm-pz/agent-attack-preflight",
+      "page": "generated",
+      "order": 935,
+      "pageSource": {
+        "description": "Authorized pre-launch audit of your own code and public footprint against how autonomous AI attack agents hunt cloud and model-API credentials. Four lanes: secrets in full git history, published packages, mobile builds, frontend bundles and owned buckets; whether the SSRF validator pins the IP at connection time and rejects encoded IPs, redirects and DNS rebinding; exposed demo, staging and management APIs and what a stolen key could invoke; and whether logs would link a campaign spread over throwaway accounts and proxies. Emits per-lane verdicts and AGENTATTACK findings. Use when someone asks \"could an AI agent steal our AWS or Bedrock keys\", \"are we exposed to that Perplexity attack\", \"check our URL fetcher for SSRF bypasses\", \"did we leak keys in git history or npm\". Not for probing a live URL (use web-preflight), executing attacks on a local app (use pre-ship-security-red-team), or any target you do not own.",
+        "files": [
+          {
+            "path": ".gitignore",
+            "lines": 5,
+            "bytes": 51
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 100,
+            "bytes": 8339
+          },
+          {
+            "path": "assets/report-template.md",
+            "lines": 43,
+            "bytes": 1194
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 14,
+            "bytes": 1051
+          },
+          {
+            "path": "references/checks.md",
+            "lines": 135,
+            "bytes": 8522
+          },
+          {
+            "path": "scripts/ssrf_cases.py",
+            "lines": 128,
+            "bytes": 5097
+          },
+          {
+            "path": "tests.md",
+            "lines": 30,
+            "bytes": 3414
+          }
+        ],
+        "fileCount": 7,
+        "lines": 455,
+        "bytes": 11177,
+        "license": "MIT",
+        "commit": "5f734a06de67010501388a7680b14e236388d17d",
+        "sha256": "cc4b46403b50ad1a4aa45ca1c29efc48674b0962930a2dea9c7ea43299fa11a3"
+      }
     }
   ],
   "workflows": [
