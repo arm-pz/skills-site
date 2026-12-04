@@ -543,6 +543,7 @@ Skill page: https://skillsmith.tech/agent-attack-preflight/
 Authorized pre-launch audit of your own code and public footprint against how autonomous AI attack agents hunt cloud and model-API credentials.
 
 - Install: `npx skills add arm-pz/agent-attack-preflight`
+- Not for: probing a live URL (use web-preflight); executing attacks on a local app (use pre-ship-security-red-team); any target you do not own
 
 ## SEO & Search
 
