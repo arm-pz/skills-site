@@ -4760,6 +4760,17 @@
         "license": "MIT",
         "commit": "40cac65e9be374f868902bf131a759eb8b5ae4c4",
         "sha256": "2ae9980fc8e55afa75094e41e78f2d91f5e9a29f99c99030b2c4416e877d52dc"
+      },
+      "quality": {
+        "version": null,
+        "commit": "40cac65",
+        "updated": "2026-11-23",
+        "notFor": [
+          "being taught one AI concept in depth (use topic-primer)",
+          "designing a course for a class or team you teach (use course-builder)",
+          "a study routine for a skill already underway (use study-system)",
+          "planning a business's agent team (use ai-team-blueprint)"
+        ]
       }
     },
     {
@@ -4805,6 +4816,16 @@
         "license": "MIT",
         "commit": "3e060dc0e9e6bdfb711af573fc615ba8e403ea3c",
         "sha256": "0948ab487828b859aabc9784b06d327d857200456abd36327e2a56aef4127a7e"
+      },
+      "quality": {
+        "version": "1.0.0",
+        "commit": "3e060dc",
+        "updated": "2026-12-05",
+        "notFor": [
+          "general git push quiz gating (use proof-before-push)",
+          "CI typecheck harnesses (use portable-harness)",
+          "single-variant bioinformatics analysis"
+        ]
       }
     },
     {
@@ -4850,6 +4871,17 @@
         "license": "MIT",
         "commit": "691770ebeda2809fec6066c1f38000577f801133",
         "sha256": "5a02231c1c8d2919de37438e0f22c697c4c543ab13c7c25b97a61f21396bdb4f"
+      },
+      "quality": {
+        "version": null,
+        "commit": "691770e",
+        "updated": "2026-12-05",
+        "notFor": [
+          "writing or polishing the wording (use wordsmith)",
+          "resumes and application material (use applicant-kit)",
+          "tracking applications (use application-pilot)",
+          "bulk and cold campaigns (use cold-email-ops and cold-email-list-gate)"
+        ]
       }
     },
     {
@@ -4890,6 +4922,14 @@
         "license": "MIT",
         "commit": "2572bbc0a5211e8939a37c3eab1bb2b60ed0c5c8",
         "sha256": "51ea1f3c469de6f00257a0fb4445a4a51973bfaa7ccc7035ea5cd16b9daa3c0f"
+      },
+      "quality": {
+        "version": null,
+        "commit": "2572bbc",
+        "updated": "2026-12-05",
+        "notFor": [
+          "writing a single new email or cold outreach, email marketing campaigns, or calendar scheduling"
+        ]
       }
     },
     {
@@ -4970,6 +5010,16 @@
         "license": "MIT",
         "commit": "88c4a3ef74324cb27ed89c728d320acfd87148e5",
         "sha256": "ba1e1ed7921040ac804144d764844c906c324815993d96bf6af0bfa2b8f5d92d"
+      },
+      "quality": {
+        "version": "0.1.1",
+        "commit": "88c4a3e",
+        "updated": "2026-12-05",
+        "notFor": [
+          "editing footage the user already shot (use their video editor)",
+          "for a storyboard of an existing reel (use reel-cutaway-storyboard)",
+          "for AI-generated video or images, or for general stock-photo sourcing with no video"
+        ]
       }
     },
     {
@@ -5010,6 +5060,14 @@
         "license": "MIT",
         "commit": "b78ee4092d07877fee5da1a3eaed45846b5ba933",
         "sha256": "e6d3a75dd8d4baf6f8482c1ce0aa0c255ac7910ecc970396fe0af777d3944381"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "b78ee40",
+        "updated": "2026-12-05",
+        "notFor": [
+          "a new story from a topic alone"
+        ]
       }
     },
     {
@@ -5040,6 +5098,14 @@
         "license": "MIT",
         "commit": "59bd2f1567bdabe9c2465dd95572afbb7b0fee70",
         "sha256": "a46a05af94bcc65d33af2ba544c8be1d3bbc6038165276b8e423b8d9b20b9b09"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "59bd2f1",
+        "updated": "2026-12-05",
+        "notFor": [
+          "caption-only work (use embedded-captions) or recreating another video frame by frame (use reverse-any-video)"
+        ]
       }
     },
     {
@@ -5100,6 +5166,17 @@
         "license": "MIT",
         "commit": "96e7f5686c3f7f17b95887a9ca9570605dcbac13",
         "sha256": "08d0633c952a5a632cd3f800373604183fb6a697a46eec70eea1055d033000fb"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "96e7f56",
+        "updated": "2026-11-27",
+        "notFor": [
+          "picking which skills a goal needs (use workflow-router)",
+          "turning pasted prompts into skills (use prompts-to-workflow)",
+          "running a skill on an event like git push (use skill-to-mod)",
+          "a one-off workflow with no skills behind it (use ultracode)"
+        ]
       }
     },
     {
@@ -5140,6 +5217,14 @@
         "license": "MIT",
         "commit": "fbb2c3698dcd51e4bf0bea30839e49672c3b41f9",
         "sha256": "a7e38ff304212fd72ba684cf7b24379e4af2a23433c6782e49a5bc8f63102b94"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "fbb2c36",
+        "updated": "2026-12-05",
+        "notFor": [
+          "single travel posters or product journey maps"
+        ]
       }
     }
   ],
