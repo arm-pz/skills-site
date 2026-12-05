@@ -606,6 +606,7 @@ Skill page: https://skillsmith.tech/aeo-loss-diagnosis/
 Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list.
 
 - Install: `npx skills add arm-pz/aeo-loss-diagnosis`
+- Not for: the first audit that builds the question set (use OpenAEO); Google ranking or indexing (use diagnose-search-visibility); a site crawl (use seo-crawl); writing the fixed pages
 
 ## SEO & Search
 
@@ -733,6 +734,7 @@ Skill page: https://skillsmith.tech/x-growth-post/
 Use when someone asks to draft an X (Twitter) post or tweet to get GitHub stars or forks for an open-source tool: one package with a link-free main post plus a first reply that carries the repo URL, even if they never say "growth", and…
 
 - Install: `npx skills add arm-pz/x-growth-post`
+- Not for: multi-platform packs, calendars or full threads (use platform-content); sales pages and ads (use sales-copy); rewriting a post they already wrote (use wordsmith); GitHub README and listing setup (use findable)
 
 ## Outbound
 
