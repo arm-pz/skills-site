@@ -9,6 +9,13 @@
       "digest": "sha256:aefe7b17b0e1e01bb5de4856ce2378cd78eb2fe9ca5467fbbc322a12e8926bc1"
     },
     {
+      "name": "aeo-loss-diagnosis",
+      "description": "Agent skill that explains why ChatGPT, Claude and Gemini recommend your competitors instead of you. Opens every cited URL, classifies each lost buying question into one of six causes, and writes a ranked, evidence-backed AEO fix list. Works with Claude Code, Cursor and other agents.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/aeo-loss-diagnosis.tar.gz",
+      "digest": "sha256:5755e3638ab63aadb5995308084aa0f02af012e5037dfb8ee8b0ed311cb7fabd"
+    },
+    {
       "name": "agent-attack-preflight",
       "description": "Agent skill that audits code, packages and cloud config you own for what autonomous AI attack agents hunt: AWS and Bedrock keys in git history and npm builds, SSRF validators beaten by encoded IPs or DNS rebinding, unscoped model keys, and rate limits that account rotation defeats. Audit only, no attacks.",
       "type": "archive",
@@ -581,6 +588,13 @@
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/workflow-router.tar.gz",
       "digest": "sha256:a7f2b3e6e00a0f7cb2fbf5f7f47ceeeaea64084d62a6a121edee856c28e74f41"
+    },
+    {
+      "name": "x-growth-post",
+      "description": "Agent skill that drafts X (Twitter) launch posts for open-source dev tools: a link-free hook post plus a first reply with the repo link, written to earn stars and forks. Plain technical voice, no hype. Drafts only, you press Post.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/x-growth-post.tar.gz",
+      "digest": "sha256:41eb2b3b769a6ad45be2f7b100fe5fc73b7a35e98c1c5fb05c9ddf2a5c1b2e4d"
     }
   ]
 }

@@ -5226,6 +5226,161 @@
           "single travel posters or product journey maps"
         ]
       }
+    },
+    {
+      "name": "aeo-loss-diagnosis",
+      "repo": "arm-pz/aeo-loss-diagnosis",
+      "path": ".",
+      "group": "ship-checks",
+      "tag": "build",
+      "title": "Aeo Loss Diagnosis",
+      "pageTitle": "Aeo Loss Diagnosis — AI Agent Skill for Claude Code",
+      "blurb": "Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list.",
+      "stats": "11 files · 721 lines · 14 KB",
+      "install": "npx skills add arm-pz/aeo-loss-diagnosis",
+      "page": "generated",
+      "order": 945,
+      "pageSource": {
+        "description": "Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list. For each lost question it opens every cited URL, records who owns the page, classifies the loss as one of six causes (missing information, weak positioning, missing third-party coverage, wrong facts, technical access, not a fit), and proposes one fix naming the exact page, source or fact. A script validates the evidence ledger, renders aeo/losses.md, and for Claude Code captures the searches Claude runs before it recommends anyone. Use when someone says \"why does ChatGPT recommend my competitor\", \"why am I not recommended by AI\", \"diagnose my AEO losses\", \"what does Claude search before recommending us\", or hands over saved AI answers. Not for the first audit that builds the question set (use OpenAEO), Google ranking or indexing (use diagnose-search-visibility), a site crawl (use seo-crawl), or writing the fixed pages.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 284
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 55,
+            "bytes": 6164
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 12,
+            "bytes": 1875
+          },
+          {
+            "path": "evals/trigger-cases.md",
+            "lines": 21,
+            "bytes": 2630
+          },
+          {
+            "path": "examples/ledger.example.json",
+            "lines": 48,
+            "bytes": 2546
+          },
+          {
+            "path": "references/ledger.md",
+            "lines": 42,
+            "bytes": 2082
+          },
+          {
+            "path": "references/loss-classes.md",
+            "lines": 28,
+            "bytes": 2410
+          },
+          {
+            "path": "references/search-capture.md",
+            "lines": 23,
+            "bytes": 2497
+          },
+          {
+            "path": "scripts/loss_ledger.py",
+            "lines": 345,
+            "bytes": 15534
+          },
+          {
+            "path": "scripts/test_loss_ledger.py",
+            "lines": 143,
+            "bytes": 6874
+          }
+        ],
+        "fileCount": 11,
+        "lines": 721,
+        "bytes": 14146,
+        "license": "MIT",
+        "commit": "8a214bf8d8ddffa21a982aa1513b543833461932",
+        "sha256": "5755e3638ab63aadb5995308084aa0f02af012e5037dfb8ee8b0ed311cb7fabd"
+      }
+    },
+    {
+      "name": "x-growth-post",
+      "repo": "arm-pz/x-growth-post",
+      "path": ".",
+      "group": "writing-growth",
+      "tag": "content",
+      "title": "X Growth Post",
+      "pageTitle": "X Growth Post — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Use when someone asks to draft an X (Twitter) post or tweet to get GitHub stars or forks for an open-source tool: one package with a link-free main post plus a first reply that carries the repo URL, even if they never say \"growth\", and…",
+      "stats": "10 files · 714 lines · 10 KB",
+      "install": "npx skills add arm-pz/x-growth-post",
+      "page": "generated",
+      "order": 946,
+      "pageSource": {
+        "description": "Use when someone asks to draft an X (Twitter) post or tweet to get GitHub stars or forks for an open-source tool: one package with a link-free main post plus a first reply that carries the repo URL, even if they never say \"growth\", and they will press Post themselves. Not for multi-platform packs, calendars or full threads (use platform-content), sales pages and ads (use sales-copy), rewriting a post they already wrote (use wordsmith), or GitHub README and listing setup (use findable). Only drafts: it never posts, replies, likes, follows or mass-replies.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 231
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 666
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 73,
+            "bytes": 5672
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 11,
+            "bytes": 1727
+          },
+          {
+            "path": "evals/trigger-cases.md",
+            "lines": 43,
+            "bytes": 3736
+          },
+          {
+            "path": "references/examples.md",
+            "lines": 115,
+            "bytes": 3802
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 43,
+            "bytes": 3736
+          },
+          {
+            "path": "scripts/check_package.py",
+            "lines": 280,
+            "bytes": 9033
+          },
+          {
+            "path": "scripts/test_check_package.py",
+            "lines": 132,
+            "bytes": 5242
+          }
+        ],
+        "fileCount": 10,
+        "lines": 714,
+        "bytes": 9907,
+        "license": "MIT",
+        "commit": "0afce5cb718032f183a3df093b18682c4aa13901",
+        "sha256": "41eb2b3b769a6ad45be2f7b100fe5fc73b7a35e98c1c5fb05c9ddf2a5c1b2e4d"
+      }
     }
   ],
   "workflows": [

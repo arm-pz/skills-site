@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 81 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 83 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -599,6 +599,14 @@ Apply Anthropic's 5 internal Claude Code workflows and team operating patterns t
 - Install: `npx skills add arm-pz/anthropic-claude-code-playbook`
 - Not for: general git push quiz gating (use proof-before-push); CI typecheck harnesses (use portable-harness); single-variant bioinformatics analysis
 
+### aeo-loss-diagnosis
+
+Skill page: https://skillsmith.tech/aeo-loss-diagnosis/
+
+Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list.
+
+- Install: `npx skills add arm-pz/aeo-loss-diagnosis`
+
 ## SEO & Search
 
 ### seo-crawl
@@ -717,6 +725,14 @@ Guide a solo operator or small business from "I want an AI team" to a ready-to-r
 - Install: `npx skills add arm-pz/ai-team-blueprint`
 - Not for: writing agent code against the Claude API or Agent SDK (use claude-api); building a single skill (use draft-skill); running agents on a task right now, or picking one AI tool for a one-off task
 - Latest graded run (PARTIAL, 2026-11-13): a 2-person accounting practice that wants an AI team. The run asked five questions first, recommended the receipt/statement chase, and wrote a 3-agent blueprint with prompts, approval gates, a QA plan and a 7-day plan, but its price figures are unsupported estimates and it did not… https://skillsmith.tech/runs/ai-team-blueprint/#run-2026-11-13
+
+### x-growth-post
+
+Skill page: https://skillsmith.tech/x-growth-post/
+
+Use when someone asks to draft an X (Twitter) post or tweet to get GitHub stars or forks for an open-source tool: one package with a link-free main post plus a first reply that carries the repo URL, even if they never say "growth", and…
+
+- Install: `npx skills add arm-pz/x-growth-post`
 
 ## Outbound
 
