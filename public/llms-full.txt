@@ -221,6 +221,7 @@ Skill page: https://skillsmith.tech/ai-starter-course/
 Runs a fun, self-paced weekly course on AI for one non-technical learner: how AI and LLMs work in plain words (tokens, parameters, weights, GPUs), today's tools for images, video, voiceovers and slides, using Claude or ChatGPT in daily…
 
 - Install: `npx skills add arm-pz/ai-starter-course`
+- Not for: being taught one AI concept in depth (use topic-primer); designing a course for a class or team you teach (use course-builder); a study routine for a skill already underway (use study-system); planning a business's agent team (use ai-team-blueprint)
 
 ### public-domain-match-cut
 
@@ -229,6 +230,7 @@ Skill page: https://skillsmith.tech/public-domain-match-cut/
 Make a short match-cut video (a 3-10 second loop of fast cuts where one shape, like a circle, stays in the same spot while the picture changes) using only public-domain or CC0 images pulled from museum and archive libraries, then render it…
 
 - Install: `npx skills add arm-pz/public-domain-match-cut`
+- Not for: editing footage the user already shot (use their video editor); for a storyboard of an existing reel (use reel-cutaway-storyboard); for AI-generated video or images, or for general stock-photo sourcing with no video
 
 ### reel-cutaway-storyboard
 
@@ -237,6 +239,7 @@ Skill page: https://skillsmith.tech/reel-cutaway-storyboard/
 Turn an uploaded reel, video file, or playable link into a visual editing storyboard with timed B-roll cutaways.
 
 - Install: `npx skills add arm-pz/reel-cutaway-storyboard`
+- Not for: a new story from a topic alone
 
 ### refine-talking-reels
 
@@ -245,6 +248,7 @@ Skill page: https://skillsmith.tech/refine-talking-reels/
 Refine an existing talking-head video into a short vertical reel with translated or animated captions, story-led cutaways, and optional reaction inserts.
 
 - Install: `npx skills add arm-pz/refine-talking-reels`
+- Not for: caption-only work (use embedded-captions) or recreating another video frame by frame (use reverse-any-video)
 
 ### travel-poster-storyboard
 
@@ -253,6 +257,7 @@ Skill page: https://skillsmith.tech/travel-poster-storyboard/
 Paint one wordless six-panel storyboard sheet in a mid-century Indian travel-poster style.
 
 - Install: `npx skills add arm-pz/travel-poster-storyboard`
+- Not for: single travel posters or product journey maps
 
 ## Publish & Discover
 
@@ -592,6 +597,7 @@ Skill page: https://skillsmith.tech/anthropic-claude-code-playbook/
 Apply Anthropic's 5 internal Claude Code workflows and team operating patterns to any codebase or task.
 
 - Install: `npx skills add arm-pz/anthropic-claude-code-playbook`
+- Not for: general git push quiz gating (use proof-before-push); CI typecheck harnesses (use portable-harness); single-variant bioinformatics analysis
 
 ## SEO & Search
 
@@ -741,6 +747,7 @@ Skill page: https://skillsmith.tech/email-preflight/
 Checks one email before an agent sends it under the user's name and returns a send-ready payload (HTML body with a plain alternative, subject, attachments, confirmed sending account) plus a short preflight report, then holds the send until…
 
 - Install: `npx skills add arm-pz/email-preflight`
+- Not for: writing or polishing the wording (use wordsmith); resumes and application material (use applicant-kit); tracking applications (use application-pilot); bulk and cold campaigns (use cold-email-ops and cold-email-list-gate)
 
 ### inbox-sweep
 
@@ -749,6 +756,7 @@ Skill page: https://skillsmith.tech/inbox-sweep/
 Takes an overloaded Gmail or Outlook inbox down to zero and keeps it there, in seven passes - triage rules, bulk purge search strings, a reply-today/this-week/never shortlist with drafts, reply templates, refill-stopping filters…
 
 - Install: `npx skills add arm-pz/inbox-sweep`
+- Not for: writing a single new email or cold outreach, email marketing campaigns, or calendar scheduling
 
 ## Career
 
@@ -818,6 +826,7 @@ Skill page: https://skillsmith.tech/skills-to-dynamic-workflow/
 Turns a workflow, an ordered set of agent skills, or an existing orchestrator (a chain skill, a workflow agent, a folder of subagent prompts) into a Claude Code dynamic workflow script that runs those skills as subagents.
 
 - Install: `npx skills add arm-pz/skills-to-dynamic-workflow`
+- Not for: picking which skills a goal needs (use workflow-router); turning pasted prompts into skills (use prompts-to-workflow); running a skill on an event like git push (use skill-to-mod); a one-off workflow with no skills behind it (use ultracode)
 
 ## Thinking & Learning
 
