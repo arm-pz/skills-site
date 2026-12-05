@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 72 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 81 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -79,6 +79,11 @@ A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds c
 - [replace-dead-tools](https://skillsmith.tech/replace-dead-tools/): Checks every tool named on best-of and alternatives lists for shutdowns, parked domains, acquisitions and abandonment, confirms each verdict with evidence a person can open, and drafts a "replace the dead entry with us" pitch per affected…
 - [plugin-directory-gate](https://skillsmith.tech/plugin-directory-gate/): Checks a Claude Code plugin folder against the Claude plugin directory's submission rules and returns GO or HOLD, with each blocking issue, policy hold and warning as rule, file:line and fix (scripts, install lines even in docs…
 - [skill-eval-suite](https://skillsmith.tech/skill-eval-suite/): Builds and runs the eval suite for a recurring agent loop or skill - about 5% golden, 80% real prompts graded on trajectory, 15% author-judged, with must-do, must-not and keep-working cases.
+- [ai-starter-course](https://skillsmith.tech/ai-starter-course/): Runs a fun, self-paced weekly course on AI for one non-technical learner: how AI and LLMs work in plain words (tokens, parameters, weights, GPUs), today's tools for images, video, voiceovers and slides, using Claude or ChatGPT in daily…
+- [public-domain-match-cut](https://skillsmith.tech/public-domain-match-cut/): Make a short match-cut video (a 3-10 second loop of fast cuts where one shape, like a circle, stays in the same spot while the picture changes) using only public-domain or CC0 images pulled from museum and archive libraries, then render it…
+- [reel-cutaway-storyboard](https://skillsmith.tech/reel-cutaway-storyboard/): Turn an uploaded reel, video file, or playable link into a visual editing storyboard with timed B-roll cutaways.
+- [refine-talking-reels](https://skillsmith.tech/refine-talking-reels/): Refine an existing talking-head video into a short vertical reel with translated or animated captions, story-led cutaways, and optional reaction inserts.
+- [travel-poster-storyboard](https://skillsmith.tech/travel-poster-storyboard/): Paint one wordless six-panel storyboard sheet in a mid-century Indian travel-poster style.
 
 ## Publish & Discover
 
@@ -119,6 +124,7 @@ A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds c
 - [ship-second-brain](https://skillsmith.tech/ship-second-brain/): Builds and maintains a team second brain in one markdown folder: raw issues, PRs, specs and call notes saved first, cut into one-idea notes with a source and confidence (seen, verified, opinion), linked, verified against the source, summed…
 - [address-findings](https://skillsmith.tech/address-findings/): Fixes the CRITICAL and HIGH findings in a consistent-code-review report for one pull request, staying inside the files that PR already changes, then reports each finding as fixed, won't fix (with evidence) or escalate.
 - [agent-attack-preflight](https://skillsmith.tech/agent-attack-preflight/): Authorized pre-launch audit of your own code and public footprint against how autonomous AI attack agents hunt cloud and model-API credentials.
+- [anthropic-claude-code-playbook](https://skillsmith.tech/anthropic-claude-code-playbook/): Apply Anthropic's 5 internal Claude Code workflows and team operating patterns to any codebase or task.
 
 ## SEO & Search
 
@@ -142,6 +148,8 @@ A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds c
 
 - [cold-email-list-gate](https://skillsmith.tech/cold-email-list-gate/): Gate a cold-email lead list before it loads: sample ten rows, check company, title, size, and mailbox against the ICP, compare data providers on the same criteria, and return a GO or HOLD decision with the fail pattern and the re-run…
 - [cold-email-ops](https://skillsmith.tech/cold-email-ops/): Plan and audit a cold-email program at volume and keep it from degrading: computes inbox and domain capacity from a monthly send target, sets per-domain reply-rate floors, burn-replacement cadence, shadow-ban tests, and automation error…
+- [email-preflight](https://skillsmith.tech/email-preflight/): Checks one email before an agent sends it under the user's name and returns a send-ready payload (HTML body with a plain alternative, subject, attachments, confirmed sending account) plus a short preflight report, then holds the send until…
+- [inbox-sweep](https://skillsmith.tech/inbox-sweep/): Takes an overloaded Gmail or Outlook inbox down to zero and keeps it there, in seven passes - triage rules, bulk purge search strings, a reply-today/this-week/never shortlist with drafts, reply templates, refill-stopping filters…
 
 ## Career
 
@@ -151,6 +159,7 @@ A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds c
 - [career-track](https://skillsmith.tech/career-track/): For the moves around a career: a positioning line you can repeat, the case for the next level, review and promotion narratives, salary negotiation scripts and a ninety-day plan.
 - [prompts-to-workflow](https://skillsmith.tech/prompts-to-workflow/): Turns a pasted batch of prompts that together do one multi-step job into a workflow, then decides how to split it into skills.
 - [opus-playbook](https://skillsmith.tech/opus-playbook/): Playbook for a lead model (Fable) that deputes a task to Opus, or to any subagent or worker session.
+- [skills-to-dynamic-workflow](https://skillsmith.tech/skills-to-dynamic-workflow/): Turns a workflow, an ordered set of agent skills, or an existing orchestrator (a chain skill, a workflow agent, a folder of subagent prompts) into a Claude Code dynamic workflow script that runs those skills as subagents.
 
 ## Thinking & Learning
 

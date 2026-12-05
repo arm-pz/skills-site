@@ -16,11 +16,25 @@
       "digest": "sha256:cc4b46403b50ad1a4aa45ca1c29efc48674b0962930a2dea9c7ea43299fa11a3"
     },
     {
+      "name": "ai-starter-course",
+      "description": "AI agent skill that runs a fun, self-paced weekly AI course for a non-technical learner: how LLMs work in plain words, everyday AI tools, building nine simple agents, then vibe coding a site and putting it online. Open source, for Claude Code, Codex, Cursor and Qoder.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/ai-starter-course.tar.gz",
+      "digest": "sha256:2ae9980fc8e55afa75094e41e78f2d91f5e9a29f99c99030b2c4416e877d52dc"
+    },
+    {
       "name": "ai-team-blueprint",
       "description": "Agent skill that plans your first AI team: asks 5 questions, picks one use case, then writes 3-5 agent roles with paste-ready prompts, handoffs, a lean tool stack, QA plan and 7-day launch plan. Human approval gates built in. For Claude Code and Claude.ai.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/ai-team-blueprint.tar.gz",
       "digest": "sha256:99197678c19687fe7a75ee18c884a11983cbc26e264122bf3b790bb9ffeee850"
+    },
+    {
+      "name": "anthropic-claude-code-playbook",
+      "description": "Agent skill codifying the 5 internal Claude Code workflows and team operating patterns: onboarding mapping, visual incident debugging, plain-text automation, autonomous loops, and continuous CLAUDE.md updates.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/anthropic-claude-code-playbook.tar.gz",
+      "digest": "sha256:0948ab487828b859aabc9784b06d327d857200456abd36327e2a56aef4127a7e"
     },
     {
       "name": "applicant-kit",
@@ -128,6 +142,13 @@
       "digest": "sha256:ae6a68d973d7250c840b6fe5abb31723af613f9fb01584908b4b010b568849cb"
     },
     {
+      "name": "email-preflight",
+      "description": "AI agent skill that checks an email before an agent sends it in your name: catches mangled links, the wrong mailbox, leftover placeholders and stale attachments, then holds the send until you approve that exact message. Open source, for Claude Code, Codex, Cursor and Qoder.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/email-preflight.tar.gz",
+      "digest": "sha256:5a02231c1c8d2919de37438e0f22c697c4c543ab13c7c25b97a61f21396bdb4f"
+    },
+    {
       "name": "find-partners",
       "description": "Find partners, not link swaps: an agent skill that finds newsletters, publishers and complementary tools your buyers already read, drops pay-to-post sites, and drafts one collaboration ask each, from guest posts to co-made data.",
       "type": "archive",
@@ -175,6 +196,13 @@
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/harness-audit.tar.gz",
       "digest": "sha256:e0e734fa450c6ccfbb05312a21b5edb3375987cb434ad0da435fbac62d80031f"
+    },
+    {
+      "name": "inbox-sweep",
+      "description": "Clear a 4,000+ email Gmail or Outlook inbox to zero in seven passes: triage rules, safe bulk-purge searches, reply shortlist with drafts, templates, filters, thread summaries, Friday reset. Never deletes or sends.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/inbox-sweep.tar.gz",
+      "digest": "sha256:51ea1f3c469de6f00257a0fb4445a4a51973bfaa7ccc7035ea5cd16b9daa3c0f"
     },
     {
       "name": "insights-to-prompts",
@@ -275,6 +303,13 @@
       "digest": "sha256:61aea39bf7ac54c409acdff08f2a933dec058890cdb6c5917d39591c99f71529"
     },
     {
+      "name": "public-domain-match-cut",
+      "description": "Agent skill that builds a short match-cut video from public-domain and CC0 museum and archive images. One shape stays in the same spot while the picture changes. It checks each licence, aligns the shots, and renders an mp4 plus credits. Works with Claude Code, Cursor and similar agents.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/public-domain-match-cut.tar.gz",
+      "digest": "sha256:ba1e1ed7921040ac804144d764844c906c324815993d96bf6af0bfa2b8f5d92d"
+    },
+    {
       "name": "publish-pipeline",
       "description": "Agent skill that sets up and repairs a manifest-driven CI/CD pipeline for a skills site: GitHub Actions checks each PR, discovery proposes eligible new skill repos, and merging deploys to Cloudflare Pages with a generated page per skill. Nothing publishes without review. Works with Qoder and Claude Code.",
       "type": "archive",
@@ -294,6 +329,20 @@
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/recruiter-lens.tar.gz",
       "digest": "sha256:2eb38ab4886ba730497b5c81e73e12adb75d761ac62a3a52a8c98a88e203ba4d"
+    },
+    {
+      "name": "reel-cutaway-storyboard",
+      "description": "Turn a reel or playable video link into a visual editing storyboard with timed B-roll cutaways.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/reel-cutaway-storyboard.tar.gz",
+      "digest": "sha256:e6d3a75dd8d4baf6f8482c1ce0aa0c255ac7910ecc970396fe0af777d3944381"
+    },
+    {
+      "name": "refine-talking-reels",
+      "description": "Agent skill for refining talking-head footage into vertical reels with animated subtitles and story-led visuals.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/refine-talking-reels.tar.gz",
+      "digest": "sha256:a46a05af94bcc65d33af2ba544c8be1d3bbc6038165276b8e423b8d9b20b9b09"
     },
     {
       "name": "release-gate",
@@ -422,6 +471,13 @@
       "digest": "sha256:9c71c827d7945c333e58a5f7d155ac7c53edd419ed14a21ade19a5e998eaf5f1"
     },
     {
+      "name": "skills-to-dynamic-workflow",
+      "description": "AI agent skill that turns a chain of agent skills into a Claude Code dynamic workflow script: maps each step's input, output and gate, turns approvals into resume points, picks a model per step and proves it with a dry run. Open source, for Claude Code.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/skills-to-dynamic-workflow.tar.gz",
+      "digest": "sha256:08d0633c952a5a632cd3f800373604183fb6a697a46eec70eea1055d033000fb"
+    },
+    {
       "name": "solo-income-blueprint",
       "description": "Agent skill for a one-person business or side business: turns \"make money online\" into one offer, one business model, a demand check and a 7-day launch plan. Interviews first, recommends one model, never promises earnings. Claude Code, Qoder. Not job hunting or SEO.",
       "type": "archive",
@@ -455,6 +511,13 @@
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/topic-primer.tar.gz",
       "digest": "sha256:51bf1e573fb7c69cfc45bf716c8ffe9ab91fa9bc39670ce1e7816c678f00c66f"
+    },
+    {
+      "name": "travel-poster-storyboard",
+      "description": "Paint a small event in six wordless landscape panels in a mid-century Indian travel-poster style.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/travel-poster-storyboard.tar.gz",
+      "digest": "sha256:a7e38ff304212fd72ba684cf7b24379e4af2a23433c6782e49a5bc8f63102b94"
     },
     {
       "name": "tune-and-polish",

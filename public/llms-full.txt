@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 72 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 81 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -213,6 +213,46 @@ Builds and runs the eval suite for a recurring agent loop or skill - about 5% go
 
 - Install: `npx skills add arm-pz/skill-eval-suite`
 - Not for: scheduling a skill (use loop-schedule); whether a description triggers (use tune-skill); filing friction mid-task (use log-papercut); rules mined from past sessions (use harness-audit)
+
+### ai-starter-course
+
+Skill page: https://skillsmith.tech/ai-starter-course/
+
+Runs a fun, self-paced weekly course on AI for one non-technical learner: how AI and LLMs work in plain words (tokens, parameters, weights, GPUs), today's tools for images, video, voiceovers and slides, using Claude or ChatGPT in daily…
+
+- Install: `npx skills add arm-pz/ai-starter-course`
+
+### public-domain-match-cut
+
+Skill page: https://skillsmith.tech/public-domain-match-cut/
+
+Make a short match-cut video (a 3-10 second loop of fast cuts where one shape, like a circle, stays in the same spot while the picture changes) using only public-domain or CC0 images pulled from museum and archive libraries, then render it…
+
+- Install: `npx skills add arm-pz/public-domain-match-cut`
+
+### reel-cutaway-storyboard
+
+Skill page: https://skillsmith.tech/reel-cutaway-storyboard/
+
+Turn an uploaded reel, video file, or playable link into a visual editing storyboard with timed B-roll cutaways.
+
+- Install: `npx skills add arm-pz/reel-cutaway-storyboard`
+
+### refine-talking-reels
+
+Skill page: https://skillsmith.tech/refine-talking-reels/
+
+Refine an existing talking-head video into a short vertical reel with translated or animated captions, story-led cutaways, and optional reaction inserts.
+
+- Install: `npx skills add arm-pz/refine-talking-reels`
+
+### travel-poster-storyboard
+
+Skill page: https://skillsmith.tech/travel-poster-storyboard/
+
+Paint one wordless six-panel storyboard sheet in a mid-century Indian travel-poster style.
+
+- Install: `npx skills add arm-pz/travel-poster-storyboard`
 
 ## Publish & Discover
 
@@ -545,6 +585,14 @@ Authorized pre-launch audit of your own code and public footprint against how au
 - Install: `npx skills add arm-pz/agent-attack-preflight`
 - Not for: probing a live URL (use web-preflight); executing attacks on a local app (use pre-ship-security-red-team); any target you do not own
 
+### anthropic-claude-code-playbook
+
+Skill page: https://skillsmith.tech/anthropic-claude-code-playbook/
+
+Apply Anthropic's 5 internal Claude Code workflows and team operating patterns to any codebase or task.
+
+- Install: `npx skills add arm-pz/anthropic-claude-code-playbook`
+
 ## SEO & Search
 
 ### seo-crawl
@@ -686,6 +734,22 @@ Plan and audit a cold-email program at volume and keep it from degrading: comput
 - Not for: pre-load list QA (cold-email-list-gate); writing or polishing the emails themselves (wordsmith); inbound SEO (seo-audit, programmatic-seo); WhatsApp/RCS messaging (integrate-whatsapp, sent-two-way-messaging); finding the market/ICP
 - Latest graded run (PARTIAL, 2026-11-13): a 60,000-sends-a-month cold-email plan across 4 clients. The run hand-computed 275 inboxes and 93 domains for 60k sends (vs 120 inboxes and about 35 healthy domains on hand) with per-client splits and a 1% domain floor, but it gave no explicit warm-spare count for the 6 burns and no… https://skillsmith.tech/runs/cold-email-ops/#run-2026-11-13
 
+### email-preflight
+
+Skill page: https://skillsmith.tech/email-preflight/
+
+Checks one email before an agent sends it under the user's name and returns a send-ready payload (HTML body with a plain alternative, subject, attachments, confirmed sending account) plus a short preflight report, then holds the send until…
+
+- Install: `npx skills add arm-pz/email-preflight`
+
+### inbox-sweep
+
+Skill page: https://skillsmith.tech/inbox-sweep/
+
+Takes an overloaded Gmail or Outlook inbox down to zero and keeps it there, in seven passes - triage rules, bulk purge search strings, a reply-today/this-week/never shortlist with drafts, reply templates, refill-stopping filters…
+
+- Install: `npx skills add arm-pz/inbox-sweep`
+
 ## Career
 
 ### recruiter-lens
@@ -746,6 +810,14 @@ Playbook for a lead model (Fable) that deputes a task to Opus, or to any subagen
 
 - Install: `npx skills add arm-pz/opus-playbook`
 - Not for: a defect review of code with no brief to check against (use consistent-code-review); an effort level or how far to fan out (use choose-effort); which model takes which role (use setup-claude-advisor); pressure-testing a decision (use crash-test)
+
+### skills-to-dynamic-workflow
+
+Skill page: https://skillsmith.tech/skills-to-dynamic-workflow/
+
+Turns a workflow, an ordered set of agent skills, or an existing orchestrator (a chain skill, a workflow agent, a folder of subagent prompts) into a Claude Code dynamic workflow script that runs those skills as subagents.
+
+- Install: `npx skills add arm-pz/skills-to-dynamic-workflow`
 
 ## Thinking & Learning
 
