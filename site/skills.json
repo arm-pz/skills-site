@@ -4696,6 +4696,451 @@
           "any target you do not own"
         ]
       }
+    },
+    {
+      "name": "ai-starter-course",
+      "repo": "arm-pz/ai-starter-course",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Ai Starter Course",
+      "pageTitle": "Ai Starter Course — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Runs a fun, self-paced weekly course on AI for one non-technical learner: how AI and LLMs work in plain words (tokens, parameters, weights, GPUs), today's tools for images, video, voiceovers and slides, using Claude or ChatGPT in daily…",
+      "stats": "8 files · 357 lines · 11 KB",
+      "install": "npx skills add arm-pz/ai-starter-course",
+      "page": "generated",
+      "order": 936,
+      "pageSource": {
+        "description": "Runs a fun, self-paced weekly course on AI for one non-technical learner: how AI and LLMs work in plain words (tokens, parameters, weights, GPUs), today's tools for images, video, voiceovers and slides, using Claude or ChatGPT in daily life and at work, what agents are and a hands-on lab building nine everyday agents, then vibe coding a site and putting it online. Delivers a fixed weekly schedule up front and Week 1 in full, then each next week with exercises and a quiz when the learner is ready. Use when someone says they are not technical and wants to learn AI basics, asks for an AI course or weekly AI plan instead of buying an influencer course, or wants to go from \"what is ChatGPT\" to building agents, even if they never say \"course\". Not for being taught one AI concept in depth (use topic-primer), designing a course for a class or team you teach (use course-builder), a study routine for a skill already underway (use study-system), or planning a business's agent team (use ai-team-blueprint).",
+        "files": [
+          {
+            "path": "RELEASE-NOTES.md",
+            "lines": 8,
+            "bytes": 742
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 74,
+            "bytes": 6558
+          },
+          {
+            "path": "TEST-REPORT.md",
+            "lines": 5,
+            "bytes": 499
+          },
+          {
+            "path": "evals/trigger-cases.md",
+            "lines": 32,
+            "bytes": 3205
+          },
+          {
+            "path": "references/agent-lab.md",
+            "lines": 40,
+            "bytes": 2700
+          },
+          {
+            "path": "references/lesson-format.md",
+            "lines": 41,
+            "bytes": 1586
+          },
+          {
+            "path": "references/syllabus.md",
+            "lines": 99,
+            "bytes": 9568
+          },
+          {
+            "path": "site/ai-starter-course.md",
+            "lines": 58,
+            "bytes": 3128
+          }
+        ],
+        "fileCount": 8,
+        "lines": 357,
+        "bytes": 11587,
+        "license": "MIT",
+        "commit": "40cac65e9be374f868902bf131a759eb8b5ae4c4",
+        "sha256": "2ae9980fc8e55afa75094e41e78f2d91f5e9a29f99c99030b2c4416e877d52dc"
+      }
+    },
+    {
+      "name": "anthropic-claude-code-playbook",
+      "repo": "arm-pz/anthropic-claude-code-playbook",
+      "path": ".",
+      "group": "ship-checks",
+      "tag": "build",
+      "title": "Anthropic Claude Code Playbook",
+      "pageTitle": "Anthropic Claude Code Playbook — Agent Skill for Claude Code",
+      "blurb": "Apply Anthropic's 5 internal Claude Code workflows and team operating patterns to any codebase or task.",
+      "stats": "4 files · 221 lines · 5 KB",
+      "install": "npx skills add arm-pz/anthropic-claude-code-playbook",
+      "page": "generated",
+      "order": 937,
+      "pageSource": {
+        "description": "Apply Anthropic's 5 internal Claude Code workflows and team operating patterns to any codebase or task. Includes codebase onboarding & architecture mapping via CLAUDE.md, visual/stacktrace incident debugging with cloud console walkthroughs, cross-functional plain-text automation for finance/marketing/ops, autonomous prototyping with the 33% one-shot/auto-accept loop, and session wrap-up continuous CLAUDE.md updates. Use when the user asks to adopt Anthropic's internal Claude Code workflows, map an unfamiliar codebase like Anthropic teams do, debug incidents using dashboard screenshots or terminal logs, run plain-text non-engineering task pipelines, or set up self-updating repository documentation. Not for general git push quiz gating (use proof-before-push), CI typecheck harnesses (use portable-harness), or single-variant bioinformatics analysis.",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 83,
+            "bytes": 5516
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 11,
+            "bytes": 606
+          },
+          {
+            "path": "references/anthropic-internal-practices.md",
+            "lines": 74,
+            "bytes": 4255
+          },
+          {
+            "path": "scripts/update-claude-md.js",
+            "lines": 53,
+            "bytes": 1984
+          }
+        ],
+        "fileCount": 4,
+        "lines": 221,
+        "bytes": 5565,
+        "license": "MIT",
+        "commit": "3e060dc0e9e6bdfb711af573fc615ba8e403ea3c",
+        "sha256": "0948ab487828b859aabc9784b06d327d857200456abd36327e2a56aef4127a7e"
+      }
+    },
+    {
+      "name": "email-preflight",
+      "repo": "arm-pz/email-preflight",
+      "path": ".",
+      "group": "outbound",
+      "tag": "outbound",
+      "title": "Email Preflight",
+      "pageTitle": "Email Preflight — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Checks one email before an agent sends it under the user's name and returns a send-ready payload (HTML body with a plain alternative, subject, attachments, confirmed sending account) plus a short preflight report, then holds the send until…",
+      "stats": "4 files · 336 lines · 8 KB",
+      "install": "npx skills add arm-pz/email-preflight",
+      "page": "generated",
+      "order": 938,
+      "pageSource": {
+        "description": "Checks one email before an agent sends it under the user's name and returns a send-ready payload (HTML body with a plain alternative, subject, attachments, confirmed sending account) plus a short preflight report, then holds the send until the user approves that exact message. Catches bare text such as ASP.NET or linkedin.com/in/name that mail clients turn into mangled links, the wrong connected mailbox, leftover placeholders or Markdown, and a missing or stale attachment. Use when the user says \"send this to the recruiter\", \"email my CV to\", \"apply by email\", \"reply to them for me\", \"follow up with\", or asks why a sent email looked broken, even if they never say \"check\". Not for writing or polishing the wording (use wordsmith), resumes and application material (use applicant-kit), tracking applications (use application-pilot), or bulk and cold campaigns (use cold-email-ops and cold-email-list-gate).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 77,
+            "bytes": 5894
+          },
+          {
+            "path": "evals/test-cases.md",
+            "lines": 37,
+            "bytes": 3036
+          },
+          {
+            "path": "references/html-email.md",
+            "lines": 43,
+            "bytes": 2654
+          },
+          {
+            "path": "scripts/lint_email.py",
+            "lines": 179,
+            "bytes": 7858
+          }
+        ],
+        "fileCount": 4,
+        "lines": 336,
+        "bytes": 7983,
+        "license": "MIT",
+        "commit": "691770ebeda2809fec6066c1f38000577f801133",
+        "sha256": "5a02231c1c8d2919de37438e0f22c697c4c543ab13c7c25b97a61f21396bdb4f"
+      }
+    },
+    {
+      "name": "inbox-sweep",
+      "repo": "arm-pz/inbox-sweep",
+      "path": ".",
+      "group": "outbound",
+      "tag": "outbound",
+      "title": "Inbox Sweep",
+      "pageTitle": "Inbox Sweep — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Takes an overloaded Gmail or Outlook inbox down to zero and keeps it there, in seven passes - triage rules, bulk purge search strings, a reply-today/this-week/never shortlist with drafts, reply templates, refill-stopping filters…",
+      "stats": "3 files · 220 lines · 6 KB",
+      "install": "npx skills add arm-pz/inbox-sweep",
+      "page": "generated",
+      "order": 939,
+      "pageSource": {
+        "description": "Takes an overloaded Gmail or Outlook inbox down to zero and keeps it there, in seven passes - triage rules, bulk purge search strings, a reply-today/this-week/never shortlist with drafts, reply templates, refill-stopping filters, long-thread summaries, and a 15-minute Friday reset. Reads mail through a connected Gmail account or from pasted messages, and never deletes, archives or sends on its own. Use when someone says their inbox is out of control, has thousands of unread emails, wants to declare email bankruptcy, asks which emails actually need a reply, wants Gmail or Outlook searches to bulk-clear newsletters and notifications, wants a long email thread summarized into who owes what, or wants a weekly routine so the inbox stays clean. Not for writing a single new email or cold outreach, email marketing campaigns, or calendar scheduling.",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 65,
+            "bytes": 6366
+          },
+          {
+            "path": "references/passes.md",
+            "lines": 103,
+            "bytes": 4214
+          },
+          {
+            "path": "references/search-syntax.md",
+            "lines": 52,
+            "bytes": 3043
+          }
+        ],
+        "fileCount": 3,
+        "lines": 220,
+        "bytes": 5871,
+        "license": "MIT",
+        "commit": "2572bbc0a5211e8939a37c3eab1bb2b60ed0c5c8",
+        "sha256": "51ea1f3c469de6f00257a0fb4445a4a51973bfaa7ccc7035ea5cd16b9daa3c0f"
+      }
+    },
+    {
+      "name": "public-domain-match-cut",
+      "repo": "arm-pz/public-domain-match-cut",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Public Domain Match Cut",
+      "pageTitle": "Public Domain Match Cut — AI Agent Skill for Claude Code",
+      "blurb": "Make a short match-cut video (a 3-10 second loop of fast cuts where one shape, like a circle, stays in the same spot while the picture changes) using only public-domain or CC0 images pulled from museum and archive libraries, then render it…",
+      "stats": "11 files · 894 lines · 18 KB",
+      "install": "npx skills add arm-pz/public-domain-match-cut",
+      "page": "generated",
+      "order": 940,
+      "pageSource": {
+        "description": "Make a short match-cut video (a 3-10 second loop of fast cuts where one shape, like a circle, stays in the same spot while the picture changes) using only public-domain or CC0 images pulled from museum and archive libraries, then render it to mp4 with a credits file. Use when someone asks for a match cut, a shape-morph or \"everything is a circle\" montage, a rapid-cut video from free or copyright-safe images, or says \"make me a video of round things from Wikimedia, the Met and NASA\" with no stock fees or editing skills. Not for editing footage the user already shot (use their video editor), for a storyboard of an existing reel (use reel-cutaway-storyboard), for AI-generated video or images, or for general stock-photo sourcing with no video.",
+        "files": [
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 719
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 47,
+            "bytes": 6757
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 10,
+            "bytes": 1031
+          },
+          {
+            "path": "evals/trigger-cases.md",
+            "lines": 14,
+            "bytes": 1608
+          },
+          {
+            "path": "references/alignment.md",
+            "lines": 22,
+            "bytes": 2316
+          },
+          {
+            "path": "references/sources.md",
+            "lines": 61,
+            "bytes": 8020
+          },
+          {
+            "path": "scripts/build_match_cut.py",
+            "lines": 351,
+            "bytes": 14739
+          },
+          {
+            "path": "scripts/preview_anchor.py",
+            "lines": 107,
+            "bytes": 3881
+          },
+          {
+            "path": "scripts/test_build_match_cut.py",
+            "lines": 218,
+            "bytes": 10809
+          },
+          {
+            "path": "site-page.md",
+            "lines": 48,
+            "bytes": 2661
+          }
+        ],
+        "fileCount": 11,
+        "lines": 894,
+        "bytes": 18159,
+        "license": "MIT",
+        "commit": "88c4a3ef74324cb27ed89c728d320acfd87148e5",
+        "sha256": "ba1e1ed7921040ac804144d764844c906c324815993d96bf6af0bfa2b8f5d92d"
+      }
+    },
+    {
+      "name": "reel-cutaway-storyboard",
+      "repo": "arm-pz/reel-cutaway-storyboard",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Reel Cutaway Storyboard",
+      "pageTitle": "Reel Cutaway Storyboard — AI Agent Skill for Claude Code",
+      "blurb": "Turn an uploaded reel, video file, or playable link into a visual editing storyboard with timed B-roll cutaways.",
+      "stats": "3 files · 128 lines · 4 KB",
+      "install": "npx skills add arm-pz/reel-cutaway-storyboard",
+      "page": "generated",
+      "order": 941,
+      "pageSource": {
+        "description": "Turn an uploaded reel, video file, or playable link into a visual editing storyboard with timed B-roll cutaways. Use when the user asks where to cut away, what insert to show, or how to storyboard an existing short video. Not for a new story from a topic alone.",
+        "files": [
+          {
+            "path": "CHECKS.md",
+            "lines": 26,
+            "bytes": 1363
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 30,
+            "bytes": 3877
+          },
+          {
+            "path": "scripts/render_board.py",
+            "lines": 72,
+            "bytes": 3454
+          }
+        ],
+        "fileCount": 3,
+        "lines": 128,
+        "bytes": 4159,
+        "license": "MIT",
+        "commit": "b78ee4092d07877fee5da1a3eaed45846b5ba933",
+        "sha256": "e6d3a75dd8d4baf6f8482c1ce0aa0c255ac7910ecc970396fe0af777d3944381"
+      }
+    },
+    {
+      "name": "refine-talking-reels",
+      "repo": "arm-pz/refine-talking-reels",
+      "path": "skills/refine-talking-reels",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Refine Talking Reels",
+      "pageTitle": "Refine Talking Reels — AI Agent Skill for Claude Code",
+      "blurb": "Refine an existing talking-head video into a short vertical reel with translated or animated captions, story-led cutaways, and optional reaction inserts.",
+      "stats": "1 file · 31 lines · 3 KB",
+      "install": "npx skills add arm-pz/refine-talking-reels",
+      "page": "generated",
+      "order": 942,
+      "pageSource": {
+        "description": "Refine an existing talking-head video into a short vertical reel with translated or animated captions, story-led cutaways, and optional reaction inserts. Use when someone asks to improve, recut, or modernize their spoken reel across several of those elements. Not for caption-only work (use embedded-captions) or recreating another video frame by frame (use reverse-any-video).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 31,
+            "bytes": 5379
+          }
+        ],
+        "fileCount": 1,
+        "lines": 31,
+        "bytes": 2567,
+        "license": "MIT",
+        "commit": "59bd2f1567bdabe9c2465dd95572afbb7b0fee70",
+        "sha256": "a46a05af94bcc65d33af2ba544c8be1d3bbc6038165276b8e423b8d9b20b9b09"
+      }
+    },
+    {
+      "name": "skills-to-dynamic-workflow",
+      "repo": "arm-pz/skills-to-dynamic-workflow",
+      "path": "skills/skills-to-dynamic-workflow",
+      "group": "career",
+      "tag": "career",
+      "title": "Skills To Dynamic Workflow",
+      "pageTitle": "Skills To Dynamic Workflow — AI Agent Skill for Claude Code",
+      "blurb": "Turns a workflow, an ordered set of agent skills, or an existing orchestrator (a chain skill, a workflow agent, a folder of subagent prompts) into a Claude Code dynamic workflow script that runs those skills as subagents.",
+      "stats": "7 files · 964 lines · 17 KB",
+      "install": "npx skills add arm-pz/skills-to-dynamic-workflow",
+      "page": "generated",
+      "order": 943,
+      "pageSource": {
+        "description": "Turns a workflow, an ordered set of agent skills, or an existing orchestrator (a chain skill, a workflow agent, a folder of subagent prompts) into a Claude Code dynamic workflow script that runs those skills as subagents. Maps each step's input, output and gate, turns approvals, pushes and deploys into resume points because a workflow cannot ask mid-run, picks Sonnet or Opus per step, writes the script from a tested preamble, and proves it with a no-token dry run. Use whenever someone wants a workflow, brew or set of skills to run as a /command, a Claude Code workflow, an ultracode script or a .claude/workflows file, or asks to automate a chain of skills, even if they never say \"dynamic workflow\". Not for picking which skills a goal needs (use workflow-router), turning pasted prompts into skills (use prompts-to-workflow), running a skill on an event like git push (use skill-to-mod), or a one-off workflow with no skills behind it (use ultracode).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 127,
+            "bytes": 7592
+          },
+          {
+            "path": "assets/workflow-template.js",
+            "lines": 140,
+            "bytes": 6762
+          },
+          {
+            "path": "references/examples/review-a-pull-request.js",
+            "lines": 164,
+            "bytes": 9480
+          },
+          {
+            "path": "references/rules.md",
+            "lines": 76,
+            "bytes": 4624
+          },
+          {
+            "path": "references/shapes.md",
+            "lines": 79,
+            "bytes": 4865
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 28,
+            "bytes": 2354
+          },
+          {
+            "path": "scripts/check_workflow.mjs",
+            "lines": 350,
+            "bytes": 16730
+          }
+        ],
+        "fileCount": 7,
+        "lines": 964,
+        "bytes": 17007,
+        "license": "MIT",
+        "commit": "96e7f5686c3f7f17b95887a9ca9570605dcbac13",
+        "sha256": "08d0633c952a5a632cd3f800373604183fb6a697a46eec70eea1055d033000fb"
+      }
+    },
+    {
+      "name": "travel-poster-storyboard",
+      "repo": "arm-pz/travel-poster-storyboard",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Travel Poster Storyboard",
+      "pageTitle": "Travel Poster Storyboard — AI Agent Skill for Claude Code",
+      "blurb": "Paint one wordless six-panel storyboard sheet in a mid-century Indian travel-poster style.",
+      "stats": "3 files · 5,244 lines · 3214 KB",
+      "install": "npx skills add arm-pz/travel-poster-storyboard",
+      "page": "generated",
+      "order": 944,
+      "pageSource": {
+        "description": "Paint one wordless six-panel storyboard sheet in a mid-century Indian travel-poster style. Use when someone wants a small event, ritual, or process in a particular place told through six connected landscape illustrations. Not for single travel posters or product journey maps.",
+        "files": [
+          {
+            "path": "CHECKS.md",
+            "lines": 22,
+            "bytes": 1913
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 32,
+            "bytes": 3398
+          },
+          {
+            "path": "examples/amsterdam-lock.png",
+            "lines": 5190,
+            "bytes": 3331629
+          }
+        ],
+        "fileCount": 3,
+        "lines": 5244,
+        "bytes": 3290671,
+        "license": "MIT",
+        "commit": "fbb2c3698dcd51e4bf0bea30839e49672c3b41f9",
+        "sha256": "a7e38ff304212fd72ba684cf7b24379e4af2a23433c6782e49a5bc8f63102b94"
+      }
     }
   ],
   "workflows": [
