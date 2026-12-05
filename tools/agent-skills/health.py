@@ -26,6 +26,7 @@ EXTERNAL = [
     "product-self-knowledge",                 # built into the agents; choose-effort and diagnose-usage hand off to it
     "claude-api",                             # built into the agents; ai-team-blueprint hands off to it
     "job-application-agent",                  # third-party, denied in site/deny.json
+    "caffeinity-routing",                     # a plugin in arm-pz/caffeinity-skills; prompts-to-workflow hands off to it
 ]
 
 # Family skills that a published skill already hands off to but that are not published yet.
@@ -34,6 +35,9 @@ EXTERNAL = [
 PENDING = {
     "log-papercut": "drafted in staging/log-papercut; publish it as arm-pz/log-papercut",
     "loop-schedule": "agent ladder level 2, not written yet",
+    "proof-before-push": "arm-pz/proof-before-push is held by sync: its SKILL.md is not where the build looks",
+    "embedded-captions": "refine-talking-reels hands off to it; not published yet",
+    "reverse-any-video": "refine-talking-reels hands off to it; not published yet",
 }
 
 
