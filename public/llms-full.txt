@@ -266,6 +266,7 @@ Skill page: https://skillsmith.tech/ai-consulting-proposal/
 Use when an AI or automation consultant wants to turn discovery notes or client interviews into an ROI-led proposal and close: pains sorted into make money, improve quality or save time with a dollar value backed by a client quote, a…
 
 - Install: `npx skills add arm-pz/ai-consulting-proposal`
+- Not for: running the discovery itself, strategy decks (use strategy-memo); sales pages or ads (use sales-copy); editing a finished proposal (use wordsmith); contract wording
 
 ## Publish & Discover
 
@@ -861,6 +862,7 @@ Skill page: https://skillsmith.tech/remote-job-boards/
 Use when someone hunting for remote work asks where to look: which remote job boards fit their role, region and pay model (full-time, contract, freelance, crypto or web3), a short ranked list instead of 40 open tabs, a weekly scan routine…
 
 - Install: `npx skills add arm-pz/remote-job-boards`
+- Not for: rewriting a resume or cover letter (use applicant-kit); judging a resume (use recruiter-lens); an application tracker or follow-ups (use application-pilot); career planning or salary talks (use career-track)
 
 ## Thinking & Learning
 
