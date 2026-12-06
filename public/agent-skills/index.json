@@ -23,6 +23,13 @@
       "digest": "sha256:cc4b46403b50ad1a4aa45ca1c29efc48674b0962930a2dea9c7ea43299fa11a3"
     },
     {
+      "name": "ai-consulting-proposal",
+      "description": "Agent skill for AI consultants: turns discovery notes into an ROI-led proposal. Sorts pains into make money, quality and time with client quotes, prices off year-1 return, adds done-when tests, then drafts a one-click invoice and same-day e-sign close. Drafts only.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/ai-consulting-proposal.tar.gz",
+      "digest": "sha256:6c8f686d7063752fc13620b967ee6d0e7622c3ee25f68681c7412ee40bc17e0b"
+    },
+    {
       "name": "ai-starter-course",
       "description": "AI agent skill that runs a fun, self-paced weekly AI course for a non-technical learner: how LLMs work in plain words, everyday AI tools, building nine simple agents, then vibe coding a site and putting it online. Open source, for Claude Code, Codex, Cursor and Qoder.",
       "type": "archive",
@@ -378,6 +385,13 @@
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/release-gate-validator.tar.gz",
       "digest": "sha256:33f91264d733601a3be595a3aca6ed831ada4876012a35881c1cddc22f40f849"
+    },
+    {
+      "name": "remote-job-boards",
+      "description": "Agent skill for remote job hunters: turns your role, region and pay model into a short list of the right job boards from a tagged 40-site directory, a small weekly routine, and a scam check on any listing, recruiter message or apply link before you apply. Shortlists and checks only; never applies for you.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/remote-job-boards.tar.gz",
+      "digest": "sha256:35e0a33f5accbd84b967d1151315fab5cb7c0b3e418bf2b41d5b8b75dfa09aff"
     },
     {
       "name": "replace-dead-tools",

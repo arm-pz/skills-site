@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 83 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 85 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -258,6 +258,14 @@ Paint one wordless six-panel storyboard sheet in a mid-century Indian travel-pos
 
 - Install: `npx skills add arm-pz/travel-poster-storyboard`
 - Not for: single travel posters or product journey maps
+
+### ai-consulting-proposal
+
+Skill page: https://skillsmith.tech/ai-consulting-proposal/
+
+Use when an AI or automation consultant wants to turn discovery notes or client interviews into an ROI-led proposal and close: pains sorted into make money, improve quality or save time with a dollar value backed by a client quote, a…
+
+- Install: `npx skills add arm-pz/ai-consulting-proposal`
 
 ## Publish & Discover
 
@@ -845,6 +853,14 @@ Turns a workflow, an ordered set of agent skills, or an existing orchestrator (a
 
 - Install: `npx skills add arm-pz/skills-to-dynamic-workflow`
 - Not for: picking which skills a goal needs (use workflow-router); turning pasted prompts into skills (use prompts-to-workflow); running a skill on an event like git push (use skill-to-mod); a one-off workflow with no skills behind it (use ultracode)
+
+### remote-job-boards
+
+Skill page: https://skillsmith.tech/remote-job-boards/
+
+Use when someone hunting for remote work asks where to look: which remote job boards fit their role, region and pay model (full-time, contract, freelance, crypto or web3), a short ranked list instead of 40 open tabs, a weekly scan routine…
+
+- Install: `npx skills add arm-pz/remote-job-boards`
 
 ## Thinking & Learning
 
