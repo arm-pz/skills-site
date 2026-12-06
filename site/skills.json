@@ -5403,6 +5403,161 @@
           "GitHub README and listing setup (use findable)"
         ]
       }
+    },
+    {
+      "name": "ai-consulting-proposal",
+      "repo": "arm-pz/ai-consulting-proposal",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Ai Consulting Proposal",
+      "pageTitle": "Ai Consulting Proposal — AI Agent Skill for Claude Code",
+      "blurb": "Use when an AI or automation consultant wants to turn discovery notes or client interviews into an ROI-led proposal and close: pains sorted into make money, improve quality or save time with a dollar value backed by a client quote, a…",
+      "stats": "10 files · 693 lines · 11 KB",
+      "install": "npx skills add arm-pz/ai-consulting-proposal",
+      "page": "generated",
+      "order": 947,
+      "pageSource": {
+        "description": "Use when an AI or automation consultant wants to turn discovery notes or client interviews into an ROI-led proposal and close: pains sorted into make money, improve quality or save time with a dollar value backed by a client quote, a conservative headline ROI, a price set off the year-1 return, \"done when\" tests, and a same-day invoice and e-sign close, even if they never say \"ROI\". Also for structuring a paid assessment before the proposal. Not for running the discovery itself, strategy decks (use strategy-memo), sales pages or ads (use sales-copy), editing a finished proposal (use wordsmith), or contract wording. Drafts only; it never sends an invoice or contract.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 266
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 733
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 99,
+            "bytes": 5655
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 13,
+            "bytes": 2193
+          },
+          {
+            "path": "references/example-ledger.json",
+            "lines": 83,
+            "bytes": 2968
+          },
+          {
+            "path": "references/proposal-outline.md",
+            "lines": 85,
+            "bytes": 4132
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 36,
+            "bytes": 2521
+          },
+          {
+            "path": "scripts/roi_pack.py",
+            "lines": 195,
+            "bytes": 8040
+          },
+          {
+            "path": "scripts/test_roi_pack.py",
+            "lines": 165,
+            "bytes": 6053
+          }
+        ],
+        "fileCount": 10,
+        "lines": 693,
+        "bytes": 11041,
+        "license": "MIT",
+        "commit": "a393ec72a3e913a30291b88c20c8d6ca2ce00d91",
+        "sha256": "6c8f686d7063752fc13620b967ee6d0e7622c3ee25f68681c7412ee40bc17e0b"
+      }
+    },
+    {
+      "name": "remote-job-boards",
+      "repo": "arm-pz/remote-job-boards",
+      "path": ".",
+      "group": "career",
+      "tag": "career",
+      "title": "Remote Job Boards",
+      "pageTitle": "Remote Job Boards — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Use when someone hunting for remote work asks where to look: which remote job boards fit their role, region and pay model (full-time, contract, freelance, crypto or web3), a short ranked list instead of 40 open tabs, a weekly scan routine…",
+      "stats": "11 files · 1,664 lines · 16 KB",
+      "install": "npx skills add arm-pz/remote-job-boards",
+      "page": "generated",
+      "order": 948,
+      "pageSource": {
+        "description": "Use when someone hunting for remote work asks where to look: which remote job boards fit their role, region and pay model (full-time, contract, freelance, crypto or web3), a short ranked list instead of 40 open tabs, a weekly scan routine, and a scam check on a listing, recruiter message or apply link before they apply, even if they never say \"board\" or \"scam\". Picks from a bundled, tagged directory of 40 boards and flags pay-to-hire, fake-cheque, chat-app-only, lookalike-domain and wallet-or-script traps. Not for rewriting a resume or cover letter (use applicant-kit), judging a resume (use recruiter-lens), an application tracker or follow-ups (use application-pilot), career planning or salary talks (use career-track). Shortlists and checks only; it never applies, messages anyone or submits a form.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 307
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 763
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 96,
+            "bytes": 5289
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 44,
+            "bytes": 2212
+          },
+          {
+            "path": "references/boards.json",
+            "lines": 814,
+            "bytes": 16019
+          },
+          {
+            "path": "references/playbook.md",
+            "lines": 95,
+            "bytes": 3620
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 37,
+            "bytes": 2335
+          },
+          {
+            "path": "scripts/listing_check.py",
+            "lines": 206,
+            "bytes": 10287
+          },
+          {
+            "path": "scripts/pick_boards.py",
+            "lines": 154,
+            "bytes": 5288
+          },
+          {
+            "path": "scripts/test_remote_job_boards.py",
+            "lines": 201,
+            "bytes": 8606
+          }
+        ],
+        "fileCount": 11,
+        "lines": 1664,
+        "bytes": 16449,
+        "license": "MIT",
+        "commit": "32876903a6e034b6a921546227dca0c5c9479ddf",
+        "sha256": "35e0a33f5accbd84b967d1151315fab5cb7c0b3e418bf2b41d5b8b75dfa09aff"
+      }
     }
   ],
   "workflows": [
