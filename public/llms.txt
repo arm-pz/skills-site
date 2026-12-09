@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 85 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 86 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -85,6 +85,7 @@ A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds c
 - [refine-talking-reels](https://skillsmith.tech/refine-talking-reels/): Refine an existing talking-head video into a short vertical reel with translated or animated captions, story-led cutaways, and optional reaction inserts.
 - [travel-poster-storyboard](https://skillsmith.tech/travel-poster-storyboard/): Paint one wordless six-panel storyboard sheet in a mid-century Indian travel-poster style.
 - [ai-consulting-proposal](https://skillsmith.tech/ai-consulting-proposal/): Use when an AI or automation consultant wants to turn discovery notes or client interviews into an ROI-led proposal and close: pains sorted into make money, improve quality or save time with a dollar value backed by a client quote, a…
+- [economize-swarm](https://skillsmith.tech/economize-swarm/): Cuts token and quota burn in EGM (multi-lens Goldfish) reviews and multi-agent Swarm runs before and during execution.
 
 ## Publish & Discover
 

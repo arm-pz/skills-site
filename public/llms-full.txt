@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 85 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 86 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -267,6 +267,14 @@ Use when an AI or automation consultant wants to turn discovery notes or client 
 
 - Install: `npx skills add arm-pz/ai-consulting-proposal`
 - Not for: running the discovery itself, strategy decks (use strategy-memo); sales pages or ads (use sales-copy); editing a finished proposal (use wordsmith); contract wording
+
+### economize-swarm
+
+Skill page: https://skillsmith.tech/economize-swarm/
+
+Cuts token and quota burn in EGM (multi-lens Goldfish) reviews and multi-agent Swarm runs before and during execution.
+
+- Install: `npx skills add arm-pz/economize-swarm`
 
 ## Publish & Discover
 

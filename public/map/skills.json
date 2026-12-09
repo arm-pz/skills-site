@@ -5580,6 +5580,56 @@
           "career planning or salary talks (use career-track)"
         ]
       }
+    },
+    {
+      "name": "economize-swarm",
+      "repo": "arm-pz/economize-swarm",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Economize Swarm",
+      "pageTitle": "Economize Swarm — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Cuts token and quota burn in EGM (multi-lens Goldfish) reviews and multi-agent Swarm runs before and during execution.",
+      "stats": "5 files · 283 lines · 7 KB",
+      "install": "npx skills add arm-pz/economize-swarm",
+      "page": "generated",
+      "order": 949,
+      "pageSource": {
+        "description": "Cuts token and quota burn in EGM (multi-lens Goldfish) reviews and multi-agent Swarm runs before and during execution. Gates whether to fan out at all, pins lighter models and effort per worker or lens instead of inheriting the lead model, replaces repeated repo reads with one shared context packet and capped bullet returns, and runs fail-fast Wave-1 checkpoints. Use whenever the user asks to run EGM or a Swarm on a tight quota, stop subagents or Goldfish reviewers from eating credits or inheriting xhigh effort, or optimize multi-agent token usage. Not for single-agent tool batching (use economize-calls), 1-to-1 delegation and diff checks (use opus-playbook), single-task effort levels (use choose-effort), persistent config file edits (use setup-claude-advisor), post-run usage drain audits (use diagnose-usage), or running a 4-seat debate (use crash-test).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 118,
+            "bytes": 6640
+          },
+          {
+            "path": "TEST-CASES.md",
+            "lines": 37,
+            "bytes": 4406
+          },
+          {
+            "path": "references/egm-lens-tiers.md",
+            "lines": 35,
+            "bytes": 1799
+          },
+          {
+            "path": "references/model-tiers.md",
+            "lines": 36,
+            "bytes": 2016
+          },
+          {
+            "path": "site-page.md",
+            "lines": 57,
+            "bytes": 3245
+          }
+        ],
+        "fileCount": 5,
+        "lines": 283,
+        "bytes": 7409,
+        "license": "MIT",
+        "commit": "c1d994916c014b909e2472545201f142ec6c4f2e",
+        "sha256": "166c8a761e83f0f4221815932adab3b6f5dec3a0999a1b6cbe8f16764325d80a"
+      }
     }
   ],
   "workflows": [
