@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Economize Swarm — AI Agent Skill for Claude Code and Codex</title>
-<meta name="description" content="Cuts token and quota burn in EGM (multi-lens Goldfish) reviews and multi-agent Swarm runs before and during execution. Gates whether to fan out at all…">
+<meta name="description" content="Conductor for EGM (Elephant Goldfish Model) reviews and agent Swarms that stops every spawned goldfish, reviewer or worker from inheriting the lead&#x27;s…">
 <link rel="canonical" href="https://skillsmith.tech/economize-swarm/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skillsmith by Caffeinity">
 <meta property="og:title" content="Economize Swarm — AI Agent Skill for Claude Code and Codex">
-<meta property="og:description" content="Cuts token and quota burn in EGM (multi-lens Goldfish) reviews and multi-agent Swarm runs before and during execution. Gates whether to fan out at all, pins lighter models and effort per worker or lens instead of inheriting the lead model, replaces repeated repo reads with one shared context packet and capped bullet returns, and runs fail-fast Wave-1 checkpoints. Use whenever the user asks to run EGM or a Swarm on a tight quota, stop subagents or Goldfish reviewers from eating credits or inheriting xhigh effort, or optimize multi-agent token usage. Not for single-agent tool batching (use economize-calls), 1-to-1 delegation and diff checks (use opus-playbook), single-task effort levels (use choose-effort), persistent config file edits (use setup-claude-advisor), post-run usage drain audits (use diagnose-usage), or running a 4-seat debate (use crash-test).">
+<meta property="og:description" content="Conductor for EGM (Elephant Goldfish Model) reviews and agent Swarms that stops every spawned goldfish, reviewer or worker from inheriting the lead&#x27;s frontier model and effort. Pins a lighter model and effort on each spawn, checks which model actually served it, shares one context packet instead of repeated repo reads, caps returns to short bullets, stops on the first blocker, and reports usage before and after. Use whenever the user runs or plans an EGM, Goldfish review, Swarm, multi-agent review or parallel subagents in Claude Code, Codex or Antigravity, says spawned agents run on Opus or burn quota, or asks to make a multi-agent run cheaper. Not for a single agent working alone with no subagents.">
 <meta property="og:url" content="https://skillsmith.tech/economize-swarm/">
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light dark">
@@ -27,7 +27,7 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
   "url": "https://skillsmith.tech/economize-swarm/",
-  "description": "Cuts token and quota burn in EGM (multi-lens Goldfish) reviews and multi-agent Swarm runs before and during execution. Gates whether to fan out at all, pins lighter models and effort per worker or lens instead of inheriting the lead model, replaces repeated repo reads with one shared context packet and capped bullet returns, and runs fail-fast Wave-1 checkpoints. Use whenever the user asks to run EGM or a Swarm on a tight quota, stop subagents or Goldfish reviewers from eating credits or inheriting xhigh effort, or optimize multi-agent token usage. Not for single-agent tool batching (use economize-calls), 1-to-1 delegation and diff checks (use opus-playbook), single-task effort levels (use choose-effort), persistent config file edits (use setup-claude-advisor), post-run usage drain audits (use diagnose-usage), or running a 4-seat debate (use crash-test).",
+  "description": "Conductor for EGM (Elephant Goldfish Model) reviews and agent Swarms that stops every spawned goldfish, reviewer or worker from inheriting the lead's frontier model and effort. Pins a lighter model and effort on each spawn, checks which model actually served it, shares one context packet instead of repeated repo reads, caps returns to short bullets, stops on the first blocker, and reports usage before and after. Use whenever the user runs or plans an EGM, Goldfish review, Swarm, multi-agent review or parallel subagents in Claude Code, Codex or Antigravity, says spawned agents run on Opus or burn quota, or asks to make a multi-agent run cheaper. Not for a single agent working alone with no subagents.",
   "codeRepository": "https://github.com/arm-pz/economize-swarm",
   "license": "https://spdx.org/licenses/MIT.html",
   "publisher": {
@@ -43,6 +43,7 @@
   "sameAs": [
     "https://github.com/arm-pz/economize-swarm"
   ],
+  "softwareVersion": "0.2.0",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -98,18 +99,18 @@
     <div class="install-line">
       <button class="cmd" type="button" data-copy="npx skills add arm-pz/economize-swarm" aria-label="Copy the install command"><span id="cmd">npx skills add arm-pz/economize-swarm</span><span class="copy" aria-hidden="true">Copy</span></button>
     </div>
-    <p class="facts">5 files and 283 lines, free under MIT. Built from <a href="https://github.com/arm-pz/economize-swarm" target="_blank" rel="noopener">arm-pz/economize-swarm</a> at <code>c1d9949</code>.</p>
+    <p class="facts">7 files and 438 lines, free under MIT. Built from <a href="https://github.com/arm-pz/economize-swarm" target="_blank" rel="noopener">arm-pz/economize-swarm</a> at <code>5db106e</code>.</p>
   </div>
 </header>
 
 <section class="purpose tone" aria-labelledby="for-h">
   <div class="wrap">
     <h2 id="for-h">What it is for</h2>
-    <p class="body">Cuts token and quota burn in EGM (multi-lens Goldfish) reviews and multi-agent Swarm runs before and during execution. Gates whether to fan out at all, pins lighter models and effort per worker or lens instead of inheriting the lead model, replaces repeated repo reads with one shared context packet and capped bullet returns, and runs fail-fast Wave-1 checkpoints. Use whenever the user asks to run EGM or a Swarm on a tight quota, stop subagents or Goldfish reviewers from eating credits or inheriting xhigh effort, or optimize multi-agent token usage.</p>
+    <p class="body">Conductor for EGM (Elephant Goldfish Model) reviews and agent Swarms that stops every spawned goldfish, reviewer or worker from inheriting the lead&#x27;s frontier model and effort. Pins a lighter model and effort on each spawn, checks which model actually served it, shares one context packet instead of repeated repo reads, caps returns to short bullets, stops on the first blocker, and reports usage before and after. Use whenever the user runs or plans an EGM, Goldfish review, Swarm, multi-agent review or parallel subagents in Claude Code, Codex or Antigravity, says spawned agents run on Opus or burn quota, or asks to make a multi-agent run cheaper.</p>
     <div class="uses">
     <div class="uses-col not">
       <h3>Not for</h3>
-      <ul><li>Single-agent tool batching (use economize-calls)</li><li>1-to-1 delegation and diff checks (use opus-playbook)</li><li>Single-task effort levels (use choose-effort)</li><li>Persistent config file edits (use setup-claude-advisor)</li><li>Post-run usage drain audits (use diagnose-usage)</li><li>Running a 4-seat debate (use crash-test)</li></ul>
+      <ul><li>A single agent working alone with no subagents</li></ul>
     </div>
     </div>
   </div>
@@ -121,12 +122,12 @@
     <h2 id="qb-h">Know what you are installing.</h2>
     <p class="qb-lead">Version, date and limits are read from the repo on every sync, and the check runs every night. Real-world runs are listed only with their evidence.</p>
     <dl class="qb-grid">
-      <div><dt>Version</dt><dd>Unversioned<small>commit c1d9949</small></dd></div>
-      <div><dt>Updated</dt><dd>Not recorded yet</dd></div>
+      <div><dt>Version</dt><dd>0.2.0<small>commit 5db106e</small></dd></div>
+      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/economize-swarm/commits" target="_blank" rel="noopener">10 Dec 2026</a><small>last commit to the repo</small></dd></div>
       <div><dt>Works in</dt><dd>Claude Code, Codex, Cursor, Qoder and any agent that loads a SKILL.md<small>plain text; no API keys</small></dd></div>
       <div><dt>Nightly check</dt><dd>Not checked yet<small>It joins the nightly check after its first run. <a href="https://github.com/arm-pz/skills-site/blob/main/.github/workflows/health.yml" target="_blank" rel="noopener">How it is checked</a></small></dd></div>
       <div><dt>Last real-world run</dt><dd>No public run yet<small>Runs are published only with their evidence.</small></dd></div>
-      <div class="qb-wide"><dt>Known limits</dt><dd>Not built for:<ul><li>Single-agent tool batching (use economize-calls)</li><li>1-to-1 delegation and diff checks (use opus-playbook)</li><li>Single-task effort levels (use choose-effort)</li><li>Persistent config file edits (use setup-claude-advisor)</li><li>Post-run usage drain audits (use diagnose-usage)</li><li>Running a 4-seat debate (use crash-test)</li></ul></dd></div>
+      <div class="qb-wide"><dt>Known limits</dt><dd>Not built for:<ul><li>A single agent working alone with no subagents</li></ul></dd></div>
     </dl>
   </div>
 </section>
@@ -135,17 +136,19 @@
 <section class="ships" aria-labelledby="ships-h">
   <div class="wrap">
     <h2 id="ships-h">Every file it installs</h2>
-    <p class="sub">Measured from the packed archive at commit <code>c1d9949</code>. A skill is plain text your agent reads, so this list is all of it.</p>
+    <p class="sub">Measured from the packed archive at commit <code>5db106e</code>. A skill is plain text your agent reads, so this list is all of it.</p>
     <table class="files">
       <thead class="sr-only"><tr><th>File</th><th>Lines</th><th>Bytes</th></tr></thead>
       <tbody>
-        <tr><td>SKILL.md</td><td class="n">118</td><td class="n bytes">6,640 B</td></tr>
-        <tr><td>TEST-CASES.md</td><td class="n">37</td><td class="n bytes">4,406 B</td></tr>
-        <tr><td>references/egm-lens-tiers.md</td><td class="n">35</td><td class="n bytes">1,799 B</td></tr>
-        <tr><td>references/model-tiers.md</td><td class="n">36</td><td class="n bytes">2,016 B</td></tr>
-        <tr><td>site-page.md</td><td class="n">57</td><td class="n bytes">3,245 B</td></tr>
+        <tr><td>SKILL.md</td><td class="n">115</td><td class="n bytes">6,149 B</td></tr>
+        <tr><td>TEST-CASES.md</td><td class="n">47</td><td class="n bytes">5,109 B</td></tr>
+        <tr><td>evidence/2026-12-09-live-run-2-pinned-egm.md</td><td class="n">58</td><td class="n bytes">3,568 B</td></tr>
+        <tr><td>evidence/2026-12-09-live-run-docs-pr.md</td><td class="n">52</td><td class="n bytes">2,426 B</td></tr>
+        <tr><td>references/egm-lens-tiers.md</td><td class="n">36</td><td class="n bytes">1,940 B</td></tr>
+        <tr><td>references/model-tiers.md</td><td class="n">66</td><td class="n bytes">3,411 B</td></tr>
+        <tr><td>site-page.md</td><td class="n">64</td><td class="n bytes">2,975 B</td></tr>
       </tbody>
-      <tfoot><tr><td>5 files</td><td class="n">283</td><td class="n bytes">7 KB</td></tr></tfoot>
+      <tfoot><tr><td>7 files</td><td class="n">438</td><td class="n bytes">10 KB</td></tr></tfoot>
     </table>
   </div>
 </section>

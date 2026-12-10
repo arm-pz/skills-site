@@ -275,6 +275,7 @@ Skill page: https://skillsmith.tech/economize-swarm/
 Cuts token and quota burn in EGM (multi-lens Goldfish) reviews and multi-agent Swarm runs before and during execution.
 
 - Install: `npx skills add arm-pz/economize-swarm`
+- Not for: a single agent working alone with no subagents
 
 ## Publish & Discover
 

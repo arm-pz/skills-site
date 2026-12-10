@@ -157,10 +157,10 @@
     },
     {
       "name": "economize-swarm",
-      "description": "Agent skill that cuts token burn in multi-agent swarms and multi-lens EGM reviews. Gates fan-out before spawning, pins lighter models and effort per seat, shares one context packet, and halts Wave 2 on blockers. Works in Claude Code, Codex, and Antigravity.",
+      "description": "Standalone agent skill that stops EGM goldfish and Swarm workers inheriting the lead's frontier model. Pins haiku/flash per spawn, checks what served, shares one context packet, stops on blockers, and reports usage before and after. Claude Code, Codex, Antigravity.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/economize-swarm.tar.gz",
-      "digest": "sha256:166c8a761e83f0f4221815932adab3b6f5dec3a0999a1b6cbe8f16764325d80a"
+      "digest": "sha256:cbcb36d08b0734b5c3a8b1b6bff19e63b2e8ca2959329ce4d6e58b5707d13bd2"
     },
     {
       "name": "email-preflight",
