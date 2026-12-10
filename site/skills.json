@@ -101,14 +101,14 @@
         "lines": 430,
         "bytes": 11152,
         "license": "MIT",
-        "commit": "7905a0568951874f83a77f390aa0eb201d101ff9",
+        "commit": "118d71808d311e788007c50380720e41f0139704",
         "sha256": "a7f2b3e6e00a0f7cb2fbf5f7f47ceeeaea64084d62a6a121edee856c28e74f41"
       },
       "order": 101,
       "quality": {
         "version": "1.1.0",
-        "commit": "7905a05",
-        "updated": "2026-12-06",
+        "commit": "118d718",
+        "updated": "2026-12-09",
         "notFor": [
           "a request one skill already owns (load that skill directly)",
           "not for doing a step's work itself: the named skill does it"
@@ -456,14 +456,14 @@
         "lines": 1288,
         "bytes": 20897,
         "license": "MIT",
-        "commit": "7905a0568951874f83a77f390aa0eb201d101ff9",
+        "commit": "118d71808d311e788007c50380720e41f0139704",
         "sha256": "e79c3f9cbd44fd97b950ca333c4a51b40f644416361a221b0754d0fa31e31a28"
       },
       "order": 208,
       "quality": {
         "version": "0.1.0",
-        "commit": "7905a05",
-        "updated": "2026-12-06",
+        "commit": "118d718",
+        "updated": "2026-12-09",
         "notFor": []
       },
       "latestRun": {
@@ -555,14 +555,14 @@
         "lines": 627,
         "bytes": 10387,
         "license": "MIT",
-        "commit": "7905a0568951874f83a77f390aa0eb201d101ff9",
+        "commit": "118d71808d311e788007c50380720e41f0139704",
         "sha256": "0261e8afac9fd1c1a6bc03685149f45eae4a09c0c0b6f48f1e61b1ca60093aa9"
       },
       "order": 209,
       "quality": {
         "version": "0.1.0",
-        "commit": "7905a05",
-        "updated": "2026-12-06",
+        "commit": "118d718",
+        "updated": "2026-12-09",
         "notFor": []
       },
       "tested": {
@@ -629,14 +629,14 @@
         "lines": 416,
         "bytes": 8798,
         "license": "MIT",
-        "commit": "7905a0568951874f83a77f390aa0eb201d101ff9",
+        "commit": "118d71808d311e788007c50380720e41f0139704",
         "sha256": "e251bd35aaa98277f1890c428168174b5a4b51b8a5cb046e19e9e42f648dacf7"
       },
       "order": 210,
       "quality": {
         "version": "0.1.0",
-        "commit": "7905a05",
-        "updated": "2026-12-06",
+        "commit": "118d718",
+        "updated": "2026-12-09",
         "notFor": [
           "a tune with no release (use tune-skill)",
           "drafts with nothing pushed (use tune-and-polish)",
@@ -953,14 +953,14 @@
         "lines": 176,
         "bytes": 5502,
         "license": "MIT",
-        "commit": "7905a0568951874f83a77f390aa0eb201d101ff9",
+        "commit": "118d71808d311e788007c50380720e41f0139704",
         "sha256": "abfbc87173233388ad673f65e9f5f93398ee4be7467e9fde41a19f4f8eaea93c"
       },
       "order": 307,
       "quality": {
         "version": "1.0.0",
-        "commit": "7905a05",
-        "updated": "2026-12-06",
+        "commit": "118d718",
+        "updated": "2026-12-09",
         "notFor": [
           "one skill (use tune-skill)",
           "one listing (use findable)",
@@ -1516,14 +1516,14 @@
         "lines": 382,
         "bytes": 8599,
         "license": "MIT",
-        "commit": "7905a0568951874f83a77f390aa0eb201d101ff9",
+        "commit": "118d71808d311e788007c50380720e41f0139704",
         "sha256": "aa899229f4acf3958153101b486761c1a158737941d2a0cbfb143ff18ebb0572"
       },
       "order": 411,
       "quality": {
         "version": "1.0.0",
-        "commit": "7905a05",
-        "updated": "2026-12-06",
+        "commit": "118d718",
+        "updated": "2026-12-09",
         "notFor": []
       },
       "latestRun": {
@@ -1620,14 +1620,14 @@
         "lines": 950,
         "bytes": 15781,
         "license": "MIT",
-        "commit": "7905a0568951874f83a77f390aa0eb201d101ff9",
+        "commit": "118d71808d311e788007c50380720e41f0139704",
         "sha256": "483f9eaa604c13a11140d9ee8ba44deaf5ae46289fd23c277f366014f623312e"
       },
       "order": 412,
       "quality": {
         "version": "0.1.0",
-        "commit": "7905a05",
-        "updated": "2026-12-06",
+        "commit": "118d718",
+        "updated": "2026-12-09",
         "notFor": []
       },
       "tested": {
@@ -1720,14 +1720,14 @@
         "lines": 872,
         "bytes": 15078,
         "license": "MIT",
-        "commit": "7905a0568951874f83a77f390aa0eb201d101ff9",
+        "commit": "118d71808d311e788007c50380720e41f0139704",
         "sha256": "adba47438bba3c1f43fd30aa8492bdc79bc2a956b812292dc9ab09277f7c1667"
       },
       "order": 413,
       "quality": {
         "version": "0.1.0",
-        "commit": "7905a05",
-        "updated": "2026-12-06",
+        "commit": "118d718",
+        "updated": "2026-12-09",
         "notFor": []
       },
       "tested": {
@@ -1850,14 +1850,14 @@
         "lines": 1588,
         "bytes": 30959,
         "license": "MIT",
-        "commit": "7905a0568951874f83a77f390aa0eb201d101ff9",
+        "commit": "118d71808d311e788007c50380720e41f0139704",
         "sha256": "9fa3a48b71b2026a6d834903d0a2322ebf5dcc7cf065e441ef8041cf4184a711"
       },
       "order": 414,
       "quality": {
         "version": "0.1.0",
-        "commit": "7905a05",
-        "updated": "2026-12-06",
+        "commit": "118d718",
+        "updated": "2026-12-09",
         "notFor": []
       },
       "tested": {
@@ -1940,14 +1940,14 @@
         "lines": 597,
         "bytes": 11489,
         "license": "MIT",
-        "commit": "7905a0568951874f83a77f390aa0eb201d101ff9",
+        "commit": "118d71808d311e788007c50380720e41f0139704",
         "sha256": "c7c6f2ea1d16245d3a4c154d259877fbe004ea186bc701eac3027c58972e6ed0"
       },
       "order": 415,
       "quality": {
         "version": "0.1.0",
-        "commit": "7905a05",
-        "updated": "2026-12-06",
+        "commit": "118d718",
+        "updated": "2026-12-09",
         "notFor": []
       },
       "tested": {
@@ -3047,14 +3047,14 @@
         "lines": 302,
         "bytes": 6084,
         "license": "MIT",
-        "commit": "7905a0568951874f83a77f390aa0eb201d101ff9",
+        "commit": "118d71808d311e788007c50380720e41f0139704",
         "sha256": "1e8dfe3ceb472fd5ceab966ed884b027cd7e84f669755fb5a85695facc6efe87"
       },
       "order": 909,
       "quality": {
         "version": "1.0.0",
-        "commit": "7905a05",
-        "updated": "2026-12-06",
+        "commit": "118d718",
+        "updated": "2026-12-09",
         "notFor": [
           "one person's own learning plan (use study-system)",
           "for being taught the topic (use topic-primer)",
@@ -5590,45 +5590,63 @@
       "title": "Economize Swarm",
       "pageTitle": "Economize Swarm — AI Agent Skill for Claude Code and Codex",
       "blurb": "Cuts token and quota burn in EGM (multi-lens Goldfish) reviews and multi-agent Swarm runs before and during execution.",
-      "stats": "5 files · 283 lines · 7 KB",
+      "stats": "7 files · 438 lines · 10 KB",
       "install": "npx skills add arm-pz/economize-swarm",
       "page": "generated",
       "order": 949,
       "pageSource": {
-        "description": "Cuts token and quota burn in EGM (multi-lens Goldfish) reviews and multi-agent Swarm runs before and during execution. Gates whether to fan out at all, pins lighter models and effort per worker or lens instead of inheriting the lead model, replaces repeated repo reads with one shared context packet and capped bullet returns, and runs fail-fast Wave-1 checkpoints. Use whenever the user asks to run EGM or a Swarm on a tight quota, stop subagents or Goldfish reviewers from eating credits or inheriting xhigh effort, or optimize multi-agent token usage. Not for single-agent tool batching (use economize-calls), 1-to-1 delegation and diff checks (use opus-playbook), single-task effort levels (use choose-effort), persistent config file edits (use setup-claude-advisor), post-run usage drain audits (use diagnose-usage), or running a 4-seat debate (use crash-test).",
+        "description": "Conductor for EGM (Elephant Goldfish Model) reviews and agent Swarms that stops every spawned goldfish, reviewer or worker from inheriting the lead's frontier model and effort. Pins a lighter model and effort on each spawn, checks which model actually served it, shares one context packet instead of repeated repo reads, caps returns to short bullets, stops on the first blocker, and reports usage before and after. Use whenever the user runs or plans an EGM, Goldfish review, Swarm, multi-agent review or parallel subagents in Claude Code, Codex or Antigravity, says spawned agents run on Opus or burn quota, or asks to make a multi-agent run cheaper. Not for a single agent working alone with no subagents.",
         "files": [
           {
             "path": "SKILL.md",
-            "lines": 118,
-            "bytes": 6640
+            "lines": 115,
+            "bytes": 6149
           },
           {
             "path": "TEST-CASES.md",
-            "lines": 37,
-            "bytes": 4406
+            "lines": 47,
+            "bytes": 5109
+          },
+          {
+            "path": "evidence/2026-12-09-live-run-2-pinned-egm.md",
+            "lines": 58,
+            "bytes": 3568
+          },
+          {
+            "path": "evidence/2026-12-09-live-run-docs-pr.md",
+            "lines": 52,
+            "bytes": 2426
           },
           {
             "path": "references/egm-lens-tiers.md",
-            "lines": 35,
-            "bytes": 1799
+            "lines": 36,
+            "bytes": 1940
           },
           {
             "path": "references/model-tiers.md",
-            "lines": 36,
-            "bytes": 2016
+            "lines": 66,
+            "bytes": 3411
           },
           {
             "path": "site-page.md",
-            "lines": 57,
-            "bytes": 3245
+            "lines": 64,
+            "bytes": 2975
           }
         ],
-        "fileCount": 5,
-        "lines": 283,
-        "bytes": 7409,
+        "fileCount": 7,
+        "lines": 438,
+        "bytes": 10136,
         "license": "MIT",
-        "commit": "c1d994916c014b909e2472545201f142ec6c4f2e",
-        "sha256": "166c8a761e83f0f4221815932adab3b6f5dec3a0999a1b6cbe8f16764325d80a"
+        "commit": "5db106edda12ae2d8be5d3d70c59b8daac06c0c3",
+        "sha256": "cbcb36d08b0734b5c3a8b1b6bff19e63b2e8ca2959329ce4d6e58b5707d13bd2"
+      },
+      "quality": {
+        "version": "0.2.0",
+        "commit": "5db106e",
+        "updated": "2026-12-10",
+        "notFor": [
+          "a single agent working alone with no subagents"
+        ]
       }
     }
   ],
