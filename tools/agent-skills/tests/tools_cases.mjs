@@ -62,5 +62,36 @@ ok("list: fewer than ten rows is inconclusive",few.verdict==="INCONCLUSIVE"&&few
 ok("list: semicolons and no header",list.gate(Array.from({length:12},(_,i)=>`u${i}@f${i}.com;U${i}`).join("\n"),{}).verdict==="GO");
 ok("list: no email column",list.gate("name,city\nA,B\nC,D",{}).verdict==="NO_EMAIL_COLUMN");
 
+// Resume roaster: findings come from Resume Check, rupees come only from pay-bands.json.
+const roastMod=require("../../../roast/roast-core.js");
+const bands=require("../../../roast/pay-bands.json");
+for(const row of [...bands.bands,...bands.totalComp,...bands.us,...bands.cities]){
+  ok("cited "+row.id,!!(row.source&&/^https:/.test(row.url)&&/^\d{4}-\d{2}-\d{2}$/.test(row.sourceDate)&&row.role&&row.region&&row.measure&&row.sample),row.id);
+}
+const demo=roastMod.roast(roastMod.DEMO,{role:"software-engineer",years:"3-6",location:"bengaluru"},bands);
+const demoIds=demo.findings.map(f=>f.id);
+ok("roast: demo reuses resume findings",demoIds.includes("few-numbers")&&demoIds.includes("duties")&&demoIds.includes("stock"));
+ok("roast: spirit animal follows the top finding",/calculator|ruler/.test(demo.animal.name),demo.animal.name);
+ok("roast: demo band is the cited 3–6 year row",demo.pay.headline&&demo.pay.headline.lowLakh===9.3&&demo.pay.headline.highLakh===10.3);
+ok("roast: bengaluru is a separate cited cut",demo.pay.city&&demo.pay.city.id==="bengaluru"&&demo.pay.city.lowLakh===9.5);
+ok("roast: weak demo is a trombone at the low end",demo.mood==="trombone"&&demo.marker==="low");
+ok("roast: share text leaves the resume out",!demo.shareText.includes("a.example@")&&!demo.shareText.includes("Example Systems"));
+ok("roast: at most three fixes, each with a fix line",demo.fixes.length>=1&&demo.fixes.length<=3&&demo.fixes.every(f=>f.fix&&f.filter));
+ok("roast: same resume, same line",roastMod.roast(roastMod.DEMO,{role:"software-engineer",years:"3-6",location:"bengaluru"},bands).line===demo.line);
+const strong=roastMod.roast(roastMod.STRONG,{role:"software-engineer",years:"9-12",location:"remote-us"},bands);
+ok("roast: a numbered resume gets the party",strong.mood==="party"&&strong.marker==="high"&&strong.key==="clean",strong.key+" "+strong.mood);
+ok("roast: senior India band",strong.pay.headline.lowLakh===24.4&&strong.pay.headline.highLakh===26.9);
+ok("roast: levels total comp stays beside the band",strong.pay.totalComp.medianLakh===49.3&&strong.pay.totalComp.p25Lakh===32.6);
+ok("roast: 25th percentile uses the page's own median pair",Math.round(34700*4931880/52424/1e5*10)/10===32.6);
+ok("roast: US comparison is the cited senior median",strong.pay.us.medianUsd===258000&&strong.pay.us.medianLabel==="$258,000");
+ok("roast: shown figures are dataset rows",roastMod.figuresIn(strong).every(row=>bands.bands.includes(row)||bands.totalComp.includes(row)||bands.us.includes(row)||bands.cities.includes(row)));
+const thin=roastMod.roast(roastMod.DEMO,{role:"dotnet",years:"1-3",location:"in"},bands);
+ok("roast: thin .NET years invent nothing",!thin.pay.headline&&thin.pay.neighbour.lowLakh===14.8&&!thin.shareText.includes("14.8"));
+const dot=roastMod.roast(roastMod.STRONG,{role:"dotnet",years:"9-12",location:"remote-us"},bands);
+ok("roast: senior .NET band is the cited one",dot.pay.headline.lowLakh===14.8&&dot.pay.headline.highLakh===16.4&&dot.pay.headline.sample==="637 salaries");
+ok("roast: US senior software pay is not borrowed for .NET",!dot.pay.us&&dot.pay.thin.some(t=>/US comparison/.test(t)));
+ok("roast: role-family words are a relevance finding",dot.findings.some(f=>f.id==="role-words"&&f.fix));
+ok("roast: vibe stays a gag on a 6–96 scale",demo.vibe>=6&&demo.vibe<=96&&strong.vibe>demo.vibe);
+
 console.log(`${total-failed} of ${total} passed`);
 process.exit(failed?1:0);

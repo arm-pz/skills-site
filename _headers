@@ -8,6 +8,15 @@
 /assets/*
   Cache-Control: public, max-age=0, must-revalidate
 
+/roast/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/roast/*.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/roast/*.json
+  Cache-Control: public, max-age=0, must-revalidate
+
 /fonts/files/*
   Cache-Control: public, max-age=31536000, immutable
 
