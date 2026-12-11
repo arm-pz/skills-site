@@ -18,85 +18,82 @@
     "role-words":"Relevance"
   };
 
+  /* Short meme lines. Each one is built from the counts Resume Check actually made. */
   var LINES={
     "no-email":[
-      "A recruiter who likes this has nowhere to send the reply. The resume is a message in a bottle, and the cork is still in.",
-      "The first scan looks for a way to reach you. This one offers a personality and no inbox.",
-      "Contact details are the least romantic line on a resume and the one that gets you a conversation. Yours went out for tea.",
-      "Somewhere an interested recruiter is holding this page and a phone with nobody's number in it."
+      function(){return "Great story. No inbox. The reply is doing laps.";},
+      function(){return "A recruiter liked this and had nowhere to send the high-five.";}
     ],
     "few-numbers":[
-      "A recruiter just sprinted past every bullet that did not carry a number. Several of yours waved.",
-      "These bullets name the chores. They do not say what changed. The spreadsheet is unimpressed, kindly.",
-      "A number would have been a plot twist. Right now this is a list of duties with good posture.",
-      "How many, how fast, compared with what? The bullets heard the question and changed the subject."
+      function(c){return c.bullets?(c.numbered+" of "+c.bullets+" bullets brought a number. The rest brought a mood."):"The bullets brought a mood, not a count.";},
+      function(c){return (c.bullets-c.numbered)+" bullets with no scoreboard. Recruiters love a scoreboard.";}
     ],
     "duties":[
-      "\"Responsible for\" is the resume equivalent of \"I was in the room.\" The room is not the achievement.",
-      "A duty says what the job was. A screener is looking for what you did with it, and this draft keeps introducing the job.",
-      "These lines describe a seat. The person who sat in it is implied, like a narrator who never appears.",
-      "Helped, worked on, responsible for: a chorus of almost. Start the line with the verb you actually did."
+      function(c){
+        if(c.responsible>=1)return "Your resume says \"responsible for\" "+c.responsible+" time"+(c.responsible===1?"":"s")+". Recruiters said \"next.\"";
+        return c.duties+" duty phrases. Zero plot twists. Next tab.";
+      },
+      function(c){return c.duties+" duty lines. The job description did the talking.";}
     ],
     "stock":[
-      "\"Results-driven\" could be on anyone's resume, including the printer's. It spent a line the first scan might have used.",
-      "A stock phrase is a motivational poster that applied for the job. The poster did not get the interview.",
-      "These phrases tell a reader nothing that is only true of you. They are very confident about it.",
-      "Proven track record, team player, passion for: the greatest hits of resumes that all sound like each other."
+      function(c){return c.stock+" poster phrase"+(c.stock===1?"":"s")+". The break room wants them back.";},
+      function(){return "\"Results-driven\" applied. It did not bring a result.";}
     ],
     "sections":[
-      "Applicant tracking systems sort a resume by its headings. This one hid the chapters and hoped for the best.",
-      "Experience, Education, Skills: three plain words, each on its own line. Without them a parser files your work under miscellaneous.",
-      "The story may be good. The headings that would let a machine find it went out for a walk.",
-      "A novel with the chapter titles torn out is still a novel. It is also a hard thing to screen in six seconds."
+      function(){return "Experience, Education, Skills went out for chai.";},
+      function(){return "A parser looked for the chapter titles and found a novel.";}
     ],
     "role-words":[
-      "The role you picked barely appears in the text. A first scan is looking for that title, and it is currently on a scavenger hunt.",
-      "Relevance, in recruiter-lens's words: fit should be obvious, not buried. The words for this role family are buried or absent.",
-      "You asked what this resume deserves for that job. The resume has not yet mentioned the job.",
-      "Put the real title you hold in the first lines, where a six-second scan looks. Do not borrow a title you have not held."
+      function(){return "The job you picked is not in the first lines. Scavenger hunt.";}
     ],
     "first-person":[
-      "\"I\" and \"my\" are eating the start of the lines, which is where the verb wanted to sit.",
-      "A resume is not a diary, even a charming one. Start the bullet with what you did.",
-      "First person makes the line about the subject. A screener already knows the subject is you.",
-      "Cut, built, led: the verb can go first. \"I\" can wait in the interview, where it belongs."
+      function(c){return "\"I\" and \"my\" show up "+c.me+" times. The verb is still in the queue.";}
     ],
     "long":[
-      "Past two pages, the second half is rarely read on a first pass. This one brought the director's cut.",
-      "Length is a speed problem. A first scan will not reach the good part if the good part is on page three.",
-      "Older roles can be a line each. This draft gave them a full chapter and a footnote.",
-      "The words are many. The seconds in a first scan are not."
+      function(c){return c.words+" words. The first scan left at the intermission.";}
     ],
     "no-phone":[
-      "There is an email, which is a start. A lot of recruiters call before they write, and the phone line is empty.",
-      "You can be reached in writing. The \"may I call you\" crowd is still looking for a number.",
-      "Email present, phone absent. A polite ghost: contactable, but only by letter."
+      function(){return "Email: yes. Phone: the ghost left it at home.";}
     ],
     "clean":[
-      "This one has a way to reach you, and the bullets say what changed. The spreadsheet actually sat up.",
-      "Verbs, numbers, plain headings. Rude of this resume to be so reasonable. The roast came out warm.",
-      "A first scan can find the role, the contact line and a result. That is the whole trick, and you did it.",
-      "The pay band does not jump because the bullets are shiny. Employer type moves it more than adjectives do. The adjectives, though, are behaving."
+      function(c){return c.numbered+" of "+c.bullets+" bullets brought receipts. The spreadsheet sat up.";},
+      function(){return "Verbs, numbers, a way to reach you. Rude of this to be so hireable.";}
     ],
     "thin-text":[
-      "There is not enough resume here to roast. Paste the whole thing. A haiku cannot carry a CTC.",
-      "Too few words to judge. The spirit animal is withholding comment until the experience section arrives.",
-      "This looks like a snippet, not a resume. The band below is still a real cited band. The roast is waiting for the rest."
+      function(){return "This is a snack, not a resume. Paste the meal.";}
     ]
   };
 
   var ANIMALS={
-    "no-email":[["a message in a bottle with the cork still in","It has a story and no address."],["a carrier pigeon that forgot the street","Keen. Directionally challenged."]],
-    "few-numbers":[["a calculator with stage fright","It knows the work happened. It will not say by how much."],["a ruler that refuses to measure","Very supportive. Useless at scale."]],
-    "duties":[["a job description in a fake moustache","It is wearing your name. It is still the job description."],["a name badge that learned to type","Present, accountable, and oddly free of outcomes."]],
-    "stock":[["a motivational poster that applied","Inspiring. Interchangeable. Already on the break-room wall."],["a greeting card with a work history","Warm wishes. No metrics."]],
-    "sections":[["a novel with the chapter titles torn out","The plot may be fine. The index is a rumour."],["a filing cabinet that ate its labels","Everything is in there. Good luck."]],
-    "role-words":[["a tourist in this job family","Lovely visit. The postcard never says where."],["a transfer passenger between titles","The role you picked is still at the other gate."]],
-    "first-person":[["a diary that wants benefits","Dear recruiter, today I felt responsible."],["a memoir wearing a suit","First person, full benefits, verb still in the queue."]],
-    "long":[["a director's cut of a resume","The theatrical version was two pages. This one has a commentary track."],["an encyclopedia that missed its stop","Thorough. The first scan got off at page one."]],
-    "no-phone":[["a very polite ghost","You may write. You may not call."],["an email with no doorbell","The letter arrives. The knock does not."]],
-    "clean":[["a golden retriever with a spreadsheet","Friendly, specific, and weirdly employable."],["a well-fed spreadsheet","It brought numbers to dinner and used a coaster."]],
-    "thin-text":[["a haiku that wants a sign-on bonus","Short. Atmospheric. Under-evidenced."],["a sticky note in business casual","The intention is clear. The career is not on the note."]]
+    "no-email":[{emoji:"🍾",name:"The Corked Bottle",gag:"Great story. Nobody can write back."}],
+    "few-numbers":[{emoji:"🦫",name:"The Beaver",gag:"Builds dams. Forgets to count them."}],
+    "duties":[{emoji:"🥸",name:"The Moustache",gag:"Wearing the job description as a costume."}],
+    "stock":[{emoji:"🪧",name:"The Poster",gag:"Motivational. Interchangeable. Already on the wall."}],
+    "sections":[{emoji:"📚",name:"The Untitled Novel",gag:"The plot might be fine. The index is a rumour."}],
+    "role-words":[{emoji:"🧳",name:"The Tourist",gag:"Lovely visit. The postcard never says where."}],
+    "first-person":[{emoji:"📔",name:"The Diary",gag:"Wants benefits. Has not met a verb."}],
+    "long":[{emoji:"🎬",name:"The Director's Cut",gag:"Nobody asked for the commentary track."}],
+    "no-phone":[{emoji:"👻",name:"The Polite Ghost",gag:"You may write. You may not call."}],
+    "clean":[{emoji:"🐕",name:"The Spreadsheet Retriever",gag:"Brought the numbers. Used a coaster."}],
+    "thin-text":[{emoji:"🗒️",name:"The Sticky Note",gag:"Business casual. The career is not on the note."}]
+  };
+
+  var PUNCH={
+    "no-email":"Put an email in the first lines.",
+    "few-numbers":"Add a real number to three bullets. Years don't count.",
+    "duties":"Swap \"responsible for\" for what actually changed.",
+    "stock":"Retire the poster phrases. One fact only you can claim.",
+    "sections":"Add Experience, Education, Skills. Own line, plain words.",
+    "role-words":"Put the title you really hold in the first lines.",
+    "first-person":"Start with the verb. \"I\" can wait for the interview.",
+    "long":"Cut it toward two pages. The sequel can wait.",
+    "no-phone":"Add a phone number if you are happy to be called."
+  };
+
+  var BADGE={
+    low:{name:"NEEDS A NUMBER",hr:"HR? not yet"},
+    mid:{name:"MID-TIER MAGIC",hr:"HR? circling it"},
+    high:{name:"CERTIFIED SPREADSHEET WARRIOR",hr:"HR? stamp it"}
   };
 
   function hash(text){
@@ -202,6 +199,37 @@
     return {headline:headline,also:also,totalComp:total,city:city,us:us,neighbour:neighbour,thin:thin};
   }
 
+  var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function prettyDate(iso){
+    var p=String(iso||"").split("-");
+    if(p.length!==3)return iso||"";
+    return String(Number(p[2]))+" "+MONTHS[Number(p[1])-1]+" "+p[0];
+  }
+  function sourceName(row){
+    return String(row.source||"").replace(", as quoted by Masai School"," via Masai");
+  }
+  function sourceLine(row){
+    if(!row)return "Source: no cited row for this experience · estimate";
+    return "Source: "+sourceName(row)+" · read "+prettyDate(row.sourceDate)+" · estimate";
+  }
+  function counts(text,check,findings){
+    function n(id){
+      var f=findings.filter(function(x){return x.id===id;})[0];
+      if(!f)return 0;
+      var m=/^(\d+)/.exec(f.msg);
+      return m?Number(m[1]):1;
+    }
+    return {
+      responsible:(String(text).match(/responsible for/gi)||[]).length,
+      duties:n("duties"),
+      stock:n("stock"),
+      me:(String(text).match(/\b(I|I'm|I've|my|me)\b/g)||[]).length,
+      numbered:check.withNumber,
+      bullets:check.bullets,
+      words:check.words
+    };
+  }
+
   function cite(row){
     if(!row)return "";
     var bits=[row.source,row.role,row.region,row.sample,"read "+row.sourceDate];
@@ -224,34 +252,47 @@
     var key=!raw.trim()?"thin-text":(check.words<80?"thin-text":(primary?primary.id:"clean"));
     if(LINES[key]==null)key="clean";
     var seed=hash(key+"\n"+raw);
-    var animalPair=pick(ANIMALS[key]||ANIMALS.clean,seed);
-    var line=pick(LINES[key],seed>>>3);
+    var stats=counts(raw,check,findings);
+    var animal=pick(ANIMALS[key]||ANIMALS.clean,seed);
+    var lineFn=pick(LINES[key],seed>>>3);
+    var line=lineFn(stats);
     var pay=lookup(data,opts.role,opts.years,opts.location);
     var vibe=raw.trim()?vibeOf(check,findings):8;
     var marker=raw.trim()?markerOf(check,findings):"low";
     var mood=vibe>=62?"party":"trombone";
-    var fixes=findings.filter(function(f){return f.id!=="thin-text"&&f.fix;}).slice(0,3).map(function(f){
-      return {id:f.id,filter:FILTERS[f.id]||"Clarity",msg:f.msg,fix:f.fix,level:f.level};
+    var badge=key==="thin-text"?{name:"SNACK RESUME",hr:"HR? come back"}:BADGE[marker];
+    var fixes=findings.filter(function(f){return f.id!=="thin-text"&&PUNCH[f.id];}).slice(0,3).map(function(f){
+      return {id:f.id,filter:FILTERS[f.id]||"Clarity",msg:f.msg,fix:f.fix,punch:PUNCH[f.id],level:f.level};
     });
+    if(!fixes.length){
+      fixes=key==="thin-text"
+        ?[{id:"thin-text",filter:"Speed",punch:"Paste the whole resume. This one is a snack.",fix:"Paste the whole resume.",level:"WARN"}]
+        :[
+          {id:"keep-numbers",filter:"Evidence",punch:"Keep the numbers you can defend.",fix:"Keep the numbers you can defend.",level:"PASS"},
+          {id:"keep-plain",filter:"Clarity",punch:"Leave the poster phrases in the bin.",fix:"Leave the poster phrases in the bin.",level:"PASS"},
+          {id:"keep-payer",filter:"Relevance",punch:"Who pays still moves this band the most.",fix:"Who pays still moves this band the most.",level:"PASS"}
+        ];
+    }
     var role=byId(data.roles,opts.role);
     var years=byId(data.years,opts.years);
     var loc=byId(data.locations,opts.location);
-    var rangeBit;
-    if(pay.headline)rangeBit="Cited estimate (not an offer): "+bandText(pay.headline)+", "+pay.headline.role+", "+pay.headline.region+", "+(years?years.label:"")+".";
-    else rangeBit="The spreadsheet had no cited band for this role and experience, and it refused to invent one.";
-    var share=["My resume's salary spirit animal is "+animalPair[0]+".",rangeBit,"What CTC does yours deserve?"].join(" ");
+    var footer=sourceLine(pay.headline);
+    var rangeBit=pay.headline?bandText(pay.headline)+", an estimate":"No cited band for this one";
+    var share=["My salary spirit animal is "+animal.name+". "+animal.gag,rangeBit,"What CTC does yours deserve?"].join(" ");
     return {
       check:check,
       findings:findings,
       scan:scan(raw,check),
       key:key,
       line:line,
-      animal:{name:animalPair[0],why:animalPair[1]},
+      animal:animal,
       vibe:vibe,
       marker:marker,
       mood:mood,
+      badge:badge,
       fixes:fixes,
       pay:pay,
+      sourceLine:footer,
       role:role,years:years,location:loc,
       shareText:share,
       page:"https://skillsmith.tech/roast/"

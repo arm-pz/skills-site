@@ -1,10 +1,11 @@
 /* Page behaviour for /roast/. The resume is read here and never sent anywhere.
    pdf.js and html-to-image are local files. Pay bands are fetched from this origin. */
-var LINES_LOADING=[
-  "A recruiter is judging you…",
-  "Counting the times you wrote responsible…",
-  "Looking for a number with the courage to show up…",
-  "Asking the spreadsheet how it feels about this…"
+var BEATS=[
+  ["🧐","A recruiter is putting on the tiny glasses…"],
+  ["👀","Six-second scan. Blink and the verb is gone…"],
+  ["🧮","Counting every \"responsible for\" like a jump scare…"],
+  ["🦫","The beaver is looking for a number. Nervously…"],
+  ["🔏","Warming up a very unofficial stamp…"]
 ];
 
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -23,106 +24,81 @@ function fillSelect(id,rows){
 
 function opts(){return {role:$("role").value,years:$("years").value,location:$("location").value};}
 
-function finePrint(row){
-  var p=el("p","fine");
-  p.appendChild(document.createTextNode("Estimate. "));
-  if(row.lowLakh!=null)p.appendChild(document.createTextNode(window.Roast.bandText(row)+". "));
-  else if(row.medianLakh!=null)p.appendChild(document.createTextNode("Median ₹"+window.Roast.lakh(row.medianLakh)+" LPA total comp. "));
-  else if(row.medianLabel)p.appendChild(document.createTextNode(row.medianLabel+" total comp. "));
-  else if(row.averageLakh!=null)p.appendChild(document.createTextNode("Average ₹"+window.Roast.lakh(row.averageLakh)+" L. "));
-  p.appendChild(document.createTextNode(row.role+", "+row.region+". "+row.measure+" "+row.sample+". "));
-  if(row.p25Lakh!=null)p.appendChild(document.createTextNode("25th percentile about ₹"+window.Roast.lakh(row.p25Lakh)+" L ("+row.p25UsdLabel+"). "+row.p25Note+" "));
-  else if(row.p25Label)p.appendChild(document.createTextNode("25th percentile "+row.p25Label+". "));
-  var a=el("a",null,row.source);
-  a.href=row.url;a.rel="noopener";a.target="_blank";
-  p.appendChild(a);
-  p.appendChild(document.createTextNode(", read "+row.sourceDate+". Not an employer's band. Not an offer."));
-  if(row.note)p.appendChild(document.createTextNode(" "+row.note));
-  if(row.yearsNote)p.appendChild(document.createTextNode(" "+row.yearsNote));
-  return p;
+function chipFor(pay){
+  if(pay.us)return "US sticker: "+pay.us.medianLabel+" total comp";
+  if(pay.totalComp)return "Other spreadsheet: ₹"+window.Roast.lakh(pay.totalComp.medianLakh)+" L total comp";
+  if(pay.city&&pay.city.lowLakh!=null)return pay.city.region.split(",")[0]+" cut: "+window.Roast.bandText(pay.city);
+  if(pay.city&&pay.city.averageLakh!=null)return pay.city.region.split(",")[0]+" average ₹"+window.Roast.lakh(pay.city.averageLakh)+" L";
+  return "";
+}
+
+function sourceBlock(r){
+  var details=el("details","sources");
+  var sum=el("summary",null,"Where these numbers come from");
+  details.appendChild(sum);
+  details.appendChild(el("p",null,"Market estimates from the sources below, each with a role, a region and a date. One label for the lot: not your employer's band, and not an offer."));
+  window.Roast.figuresIn(r).forEach(function(row){
+    var p=el("p");
+    var bit="";
+    if(row.lowLakh!=null)bit=window.Roast.bandText(row)+". ";
+    else if(row.medianLakh!=null)bit="Median ₹"+window.Roast.lakh(row.medianLakh)+" LPA. ";
+    else if(row.medianLabel)bit=row.medianLabel+". ";
+    else if(row.averageLakh!=null)bit="Average ₹"+window.Roast.lakh(row.averageLakh)+" L. ";
+    p.appendChild(document.createTextNode(bit+row.role+", "+row.region+". "+row.measure+" "+row.sample+". "));
+    if(row.p25Note)p.appendChild(document.createTextNode(row.p25Note+" "));
+    var a=el("a",null,row.source);
+    a.href=row.url;a.rel="noopener";a.target="_blank";
+    p.appendChild(a);
+    p.appendChild(document.createTextNode(", read "+row.sourceDate+"."));
+    if(row.note)p.appendChild(document.createTextNode(" "+row.note));
+    if(row.yearsNote)p.appendChild(document.createTextNode(" "+row.yearsNote));
+    if(row.altTitle)p.appendChild(document.createTextNode(" Different title, shown beside the main band, not averaged."));
+    details.appendChild(p);
+  });
+  if(r.pay.neighbour&&!r.pay.headline){
+    details.appendChild(el("p",null,"The card has no band because this role and experience are not in the file. A neighbour row exists for a different experience. It is in the list above and it is not yours."));
+  }
+  r.pay.thin.forEach(function(t){details.appendChild(el("p",null,t));});
+  return details;
 }
 
 function render(r){
   var card=el("article","card roast");
   card.id="ctc-card";
-  card.appendChild(el("p","kicker",r.mood==="party"?"Confetti. What CTC does your resume deserve?":"Wah-wah. What CTC does your resume deserve?"));
-  card.appendChild(el("div","stamp","Estimate"));
-  var h=el("h3",null,r.role?r.role.label:"This resume");
+  card.appendChild(el("p","badge",r.badge.name));
+  card.appendChild(el("p","hr-stamp",r.badge.hr));
+  var h=el("h3","roast-line",r.line);
   card.appendChild(h);
-  var meta=el("p","pin-label",(r.years?r.years.label:"")+(r.location?" · "+r.location.label:""));
-  card.appendChild(meta);
 
-  var pay=r.pay;
-  var range=el("p","range");
-  if(pay.headline){
-    range.appendChild(document.createTextNode(window.Roast.bandText(pay.headline)));
-    var small=el("small",null,pay.headline.role+", "+pay.headline.region+" · annual band, stock excluded");
-    range.appendChild(small);
-  }else{
-    range.appendChild(document.createTextNode("No cited band"));
-    range.appendChild(el("small",null,"This role and experience are not in the dataset. Nothing was invented."));
-  }
-  card.appendChild(range);
-
-  if(pay.headline){
-    var pin=el("div","pin "+r.marker);
-    pin.appendChild(el("i"));
-    pin.setAttribute("role","img");
-    var pinLabel=r.marker==="high"?"Arguing for the top of this cited band":r.marker==="low"?"Auditioning for the low end of this cited band":"Standing in the middle of this cited band, holding a polite sign";
-    pin.setAttribute("aria-label",pinLabel);
-    card.appendChild(pin);
-    card.appendChild(el("p","pin-label",pinLabel+". The numbers above stay the source's full band. A better resume argues for the top of it. It does not mint a new rupee."));
-  }
-
-  card.appendChild(el("p","roast-line",r.line));
+  var mid=el("div","mid");
   var animal=el("div","animal");
+  animal.appendChild(el("span","emoji",r.animal.emoji));
+  animal.lastChild.setAttribute("aria-hidden","true");
   var who=el("p");
-  who.appendChild(el("b",null,"Salary spirit animal: "+r.animal.name+"."));
-  who.appendChild(document.createTextNode(" "+r.animal.why));
+  who.appendChild(el("b",null,r.animal.name));
+  who.appendChild(el("span",null,r.animal.gag));
   animal.appendChild(who);
-  card.appendChild(animal);
+  mid.appendChild(animal);
+  var payblock=el("div","payblock");
+  var pay=r.pay;
+  if(pay.headline){
+    payblock.appendChild(el("p","range",window.Roast.bandText(pay.headline)));
+    var meta=(r.role?r.role.label:"")+(r.years?" · "+r.years.label:"")+(r.location?" · "+r.location.label:"");
+    payblock.appendChild(el("p","paymeta",meta));
+  }else{
+    payblock.appendChild(el("p","range","No cited band"));
+    payblock.appendChild(el("p","paymeta","The spreadsheet left the chat."));
+  }
+  var chip=chipFor(pay);
+  if(chip)payblock.appendChild(el("p","chip",chip));
+  mid.appendChild(payblock);
+  card.appendChild(mid);
 
-  var vibe=el("div","vibe");
-  var meter=el("div","meter");
-  var bar=el("i");
-  bar.style.width=r.vibe+"%";
-  meter.appendChild(bar);
-  meter.setAttribute("role","meter");
-  meter.setAttribute("aria-valuemin","0");
-  meter.setAttribute("aria-valuemax","100");
-  meter.setAttribute("aria-valuenow",String(r.vibe));
-  meter.setAttribute("aria-label","Resume vibe meter, a joke, not a salary");
-  vibe.appendChild(meter);
-  vibe.appendChild(el("p",null,"Vibe meter: "+r.vibe+" / 100. A gag built from the findings. Not a recruiter's score and not a pay figure."));
-  card.appendChild(vibe);
-
-  pay.also.forEach(function(b){
-    card.appendChild(el("p","also","Same experience, different title: "+b.role+" is "+window.Roast.bandText(b)+". Shown beside, not averaged."));
-  });
-  if(pay.totalComp){
-    var tc=pay.totalComp;
-    card.appendChild(el("p","aside","The other spreadsheet, "+tc.source+" total comp (stock included): median ₹"+window.Roast.lakh(tc.medianLakh)+" LPA"+(tc.p25Lakh!=null?", 25th about ₹"+window.Roast.lakh(tc.p25Lakh)+" L":"")+". "+tc.sample+". A different sample. Not added to the band above."));
-  }
-  if(pay.city){
-    var c=pay.city;
-    var cityLine=c.averageLakh!=null
-      ?c.region+" average ₹"+window.Roast.lakh(c.averageLakh)+" L ("+c.role+"). An average, not your experience band."
-      :c.region+": "+window.Roast.bandText(c)+" for the "+c.role+" title. A different cut from the band above.";
-    card.appendChild(el("p","aside",cityLine));
-  }
-  if(pay.us){
-    card.appendChild(el("p","aside","US comparison, "+pay.us.role+": median "+pay.us.medianLabel+" total comp, "+pay.us.sample+". Not a currency conversion and not a remote-India offer."));
-  }
-  if(!pay.headline&&pay.neighbour){
-    card.appendChild(el("p","thin","Neighbour, not yours: "+pay.neighbour.role+" at another experience is "+window.Roast.bandText(pay.neighbour)+". It is cited so you can see what we have. It is not your estimate."));
-  }
-  pay.thin.forEach(function(t){card.appendChild(el("p","thin",t));});
-
-  var shown=window.Roast.figuresIn(r);
-  if(!pay.headline&&pay.neighbour){
-    /* neighbour is included by figuresIn */
-  }
-  shown.forEach(function(row){card.appendChild(finePrint(row));});
+  var punches=el("ol","punches");
+  if(!r.fixes.length)punches.appendChild(el("li",null,"Nothing left to tease. The band still depends on who pays."));
+  r.fixes.forEach(function(f){punches.appendChild(el("li",null,f.punch));});
+  card.appendChild(punches);
+  card.appendChild(el("p","src",r.sourceLine));
 
   var box=$("result");
   box.textContent="";
@@ -131,37 +107,23 @@ function render(r){
   if(r.mood==="party"&&!reduced){
     var conf=el("div","confetti");
     conf.setAttribute("aria-hidden","true");
-    for(var i=0;i<16;i++){
-      var bit=el("i");
-      bit.style.left=(6+i*5.5)+"%";
+    var bits=["🎉","✨","🪙","⭐","🎊"];
+    for(var i=0;i<18;i++){
+      var bit=el("i",null,bits[i%bits.length]);
+      bit.style.left=(4+i*5.2)+"%";
       bit.style.animationDelay=(i*0.04)+"s";
-      if(i%2)bit.style.background="var(--roast-ink)";
       conf.appendChild(bit);
     }
     stage.appendChild(conf);
   }else if(r.mood==="trombone"&&!reduced){
     card.classList.add("is-wah");
+    var horn=el("div","reaction is-wah","🎺");
+    horn.setAttribute("aria-hidden","true");
+    stage.appendChild(horn);
+    setTimeout(function(){if(horn.parentNode)horn.remove();},1800);
   }
   box.appendChild(stage);
-
-  var fixes=el("section","fixes");
-  fixes.appendChild(el("h3",null,"Three fixes that would help you argue for the top of the band"));
-  fixes.appendChild(el("p","pin-label","From the findings, in recruiter-lens order: speed, evidence, clarity, relevance. They do not come with a made-up raise. Risk (gaps, short stints, title inflation) is not something this script can judge."));
-  if(!r.fixes.length){
-    fixes.appendChild(el("p",null,"The script did not find a fix that would change the argument. The band still depends on employer type more than on adjectives. career-track's rule stands: no source, no new range."));
-  }else{
-    var ol=el("ol");
-    r.fixes.forEach(function(f,i){
-      var li=el("li");
-      li.appendChild(el("p","filter",(i+1)+". "+f.filter));
-      li.appendChild(el("p",null,f.msg));
-      li.appendChild(el("p",null,f.fix));
-      ol.appendChild(li);
-    });
-    if(r.fixes.length<3)ol.appendChild(el("li",null,"The other slot"+(r.fixes.length===1?"s are":" is")+" empty. The script did not find more, and it will not invent a third scolding."));
-    fixes.appendChild(ol);
-  }
-  box.appendChild(fixes);
+  box.appendChild(sourceBlock(r));
 
   var scan=el("section","fixes");
   scan.appendChild(el("h3",null,"First scan: "+r.scan.seen+" of "+r.scan.of+" facts were easy to see"));
@@ -200,42 +162,52 @@ function downloadPng(card,btn){
     document.body.appendChild(a);a.click();a.remove();
     finish();
   };
+  var frame=document.createElement("div");
+  frame.style.cssText="position:fixed;left:0;top:0;width:1200px;height:675px;z-index:20;pointer-events:none;background:transparent;";
+  var shot=card.cloneNode(true);
+  shot.removeAttribute("id");
+  shot.style.width="1200px";
+  shot.style.height="675px";
+  shot.style.maxWidth="none";
+  shot.style.aspectRatio="auto";
+  shot.style.position="relative";
+  shot.style.left="0";
+  shot.style.top="0";
+  frame.appendChild(shot);
+  document.body.appendChild(frame);
   var bg=getComputedStyle(card).backgroundColor;
+  var done=function(url){frame.remove();save(url);};
   if(window.htmlToImage&&window.htmlToImage.toPng){
-    window.htmlToImage.toPng(card,{pixelRatio:2,cacheBust:true,backgroundColor:bg}).then(save).catch(function(){
-      save(canvasCard(card));
-    });
-  }else save(canvasCard(card));
+    window.htmlToImage.toPng(shot,{width:1200,height:675,pixelRatio:1,cacheBust:true,backgroundColor:bg}).then(function(url){
+      if(url.length<80000)done(canvasCard(card));
+      else done(url);
+    }).catch(function(){done(canvasCard(card));});
+  }else done(canvasCard(card));
 }
 
 function canvasCard(card){
   var ink=getComputedStyle(card).color;
   var bg=getComputedStyle(card).backgroundColor;
-  var accent=getComputedStyle(card.querySelector(".stamp")).color;
+  var accent=getComputedStyle(card.querySelector(".badge")).backgroundColor;
   var c=document.createElement("canvas");
-  c.width=1200;c.height=1500;
+  c.width=1200;c.height=675;
   var g=c.getContext("2d");
-  g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);
-  g.fillStyle=accent;g.fillRect(0,0,c.width,14);
+  g.fillStyle=bg;g.fillRect(0,0,1200,675);
+  g.strokeStyle=accent;g.lineWidth=14;g.strokeRect(8,8,1184,659);
   g.fillStyle=ink;
-  g.font="600 28px sans-serif";
-  g.fillText("What CTC does your resume deserve?",64,100);
+  g.font="italic 48px Georgia, serif";
+  var y=90;
+  var headline=(card.querySelector(".roast-line")||{}).textContent||"";
+  wrap(g,headline,48,y,780).forEach(function(row){g.fillText(row,48,y);y+=56;});
   g.font="64px Georgia, serif";
-  var lines=[];
-  card.querySelectorAll("h3,.range,.roast-line,.animal b,.aside,.also,.thin").forEach(function(n){
-    var t=n.textContent.replace(/\s+/g," ").trim();
-    if(t)lines.push(t);
-  });
-  var y=180;
-  g.font="42px Georgia, serif";
-  lines.slice(0,8).forEach(function(t){
-    wrap(g,t,64,y,1070,52).forEach(function(row){g.fillText(row,64,y);y+=56;});
-    y+=12;
-  });
+  var range=(card.querySelector(".range")||{}).textContent||"";
+  g.fillText(range,48,360);
+  g.font="28px sans-serif";
+  var animal=(card.querySelector(".animal")||{}).textContent||"";
+  g.fillText(animal.replace(/\s+/g," ").trim().slice(0,80),48,440);
   g.font="22px sans-serif";
-  var fine=card.querySelector(".fine");
-  g.fillStyle=fine?getComputedStyle(fine).color:ink;
-  g.fillText("Estimate. skillsmith.tech/roast",64,y+20);
+  var src=(card.querySelector(".src")||{}).textContent||"";
+  g.fillText(src,48,620);
   return c.toDataURL("image/png");
 }
 function wrap(g,text,x,y,max){
@@ -254,17 +226,18 @@ function pause(ms){return reduced?Promise.resolve():new Promise(function(r){setT
 async function judging(){
   var box=$("judging");
   box.hidden=false;
+  var face=el("span","face",BEATS[0][0]);
+  face.setAttribute("aria-hidden","true");
+  var line=el("b",null,BEATS[0][1]);
   box.textContent="";
-  box.appendChild(el("b",null,LINES_LOADING[0]));
-  var ol=el("ol");
-  LINES_LOADING.forEach(function(t,i){ol.appendChild(el("li",i?"":"is-on",t));});
-  box.appendChild(ol);
-  var items=ol.children;
-  for(var i=1;i<items.length;i++){
-    await pause(420);
-    items[i].className="is-on";
+  box.appendChild(face);
+  box.appendChild(line);
+  for(var i=1;i<BEATS.length;i++){
+    await pause(380);
+    face.textContent=BEATS[i][0];
+    line.textContent=BEATS[i][1];
   }
-  await pause(280);
+  await pause(240);
   box.hidden=true;
 }
 

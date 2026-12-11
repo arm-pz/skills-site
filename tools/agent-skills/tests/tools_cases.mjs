@@ -71,7 +71,10 @@ for(const row of [...bands.bands,...bands.totalComp,...bands.us,...bands.cities]
 const demo=roastMod.roast(roastMod.DEMO,{role:"software-engineer",years:"3-6",location:"bengaluru"},bands);
 const demoIds=demo.findings.map(f=>f.id);
 ok("roast: demo reuses resume findings",demoIds.includes("few-numbers")&&demoIds.includes("duties")&&demoIds.includes("stock"));
-ok("roast: spirit animal follows the top finding",/calculator|ruler/.test(demo.animal.name),demo.animal.name);
+ok("roast: spirit animal follows the top finding",demo.animal.name==="The Beaver"&&demo.animal.emoji==="🦫",demo.animal.name);
+ok("roast: headline is a short meme line",demo.line.length<120&&!/Not an offer|mint a new/.test(demo.line),demo.line);
+ok("roast: source footer stays one compact line",demo.sourceLine.length<110&&/estimate/.test(demo.sourceLine)&&!/Not an offer/.test(demo.sourceLine),demo.sourceLine);
+ok("roast: fixes on the card are one-liners",demo.fixes.every(f=>f.punch&&f.punch.length<80));
 ok("roast: demo band is the cited 3–6 year row",demo.pay.headline&&demo.pay.headline.lowLakh===9.3&&demo.pay.headline.highLakh===10.3);
 ok("roast: bengaluru is a separate cited cut",demo.pay.city&&demo.pay.city.id==="bengaluru"&&demo.pay.city.lowLakh===9.5);
 ok("roast: weak demo is a trombone at the low end",demo.mood==="trombone"&&demo.marker==="low");
