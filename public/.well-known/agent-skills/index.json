@@ -23,6 +23,20 @@
       "digest": "sha256:cc4b46403b50ad1a4aa45ca1c29efc48674b0962930a2dea9c7ea43299fa11a3"
     },
     {
+      "name": "agent-rule-eval",
+      "description": "Agent skill that tests whether one rule in your AGENTS.md or CLAUDE.md changes what your coding agent does. Builds an eval: a realistic task that never names the rule, a fresh repo per run, with-rule vs no-rule versions, scripted outcome and order graders, 5 runs each, pass rates and a regression baseline. From Daniel Moka's Eval Engineering 101.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/agent-rule-eval.tar.gz",
+      "digest": "sha256:fc7937f3f070a57e506f32a3eeda5e8c0cbd44e109dcc0bf1b6015fa75d88685"
+    },
+    {
+      "name": "agent-use-case-triage",
+      "description": "Agent skill that decides whether a proposed AI agent use case should be built. Scores 15 technical, commercial and readiness questions with a script and returns Build, Delay, Redirect or Backlog, with next steps and a ranked backlog. Based on Anthropic's forward-deployed intake method. Judges only; never builds, deploys or sends.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/agent-use-case-triage.tar.gz",
+      "digest": "sha256:7102abd3b3a9bef98fb765daad6b9e3104e62e6f2fa15c0ebd745cce6347ccd0"
+    },
+    {
       "name": "ai-consulting-proposal",
       "description": "Agent skill for AI consultants: turns discovery notes into an ROI-led proposal. Sorts pains into make money, quality and time with client quotes, prices off year-1 return, adds done-when tests, then drafts a one-click invoice and same-day e-sign close. Drafts only.",
       "type": "archive",

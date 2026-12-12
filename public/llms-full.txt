@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 86 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 88 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -276,6 +276,14 @@ Cuts token and quota burn in EGM (multi-lens Goldfish) reviews and multi-agent S
 
 - Install: `npx skills add arm-pz/economize-swarm`
 - Not for: a single agent working alone with no subagents
+
+### agent-use-case-triage
+
+Skill page: https://skillsmith.tech/agent-use-case-triage/
+
+Use when someone has a proposed or backlogged AI agent use case (or a list of them) and needs to decide whether it should be an agent at all and whether it is ready to build: "should this be an agent?", "which of these agent ideas do we…
+
+- Install: `npx skills add arm-pz/agent-use-case-triage`
 
 ## Publish & Discover
 
@@ -753,6 +761,14 @@ Use when someone asks to draft an X (Twitter) post or tweet to get GitHub stars 
 
 - Install: `npx skills add arm-pz/x-growth-post`
 - Not for: multi-platform packs, calendars or full threads (use platform-content); sales pages and ads (use sales-copy); rewriting a post they already wrote (use wordsmith); GitHub README and listing setup (use findable)
+
+### agent-rule-eval
+
+Skill page: https://skillsmith.tech/agent-rule-eval/
+
+Use when someone wants to know whether one rule in AGENTS.md, CLAUDE.md, a skill or a prompt actually changes what their coding agent does, or whether it still works after a model, harness or instruction change: "test my TDD rule", "does…
+
+- Install: `npx skills add arm-pz/agent-rule-eval`
 
 ## Outbound
 
