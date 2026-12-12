@@ -5648,6 +5648,216 @@
           "a single agent working alone with no subagents"
         ]
       }
+    },
+    {
+      "name": "agent-rule-eval",
+      "repo": "arm-pz/agent-rule-eval",
+      "path": ".",
+      "group": "writing-growth",
+      "tag": "content",
+      "title": "Agent Rule Eval",
+      "pageTitle": "Agent Rule Eval — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Use when someone wants to know whether one rule in AGENTS.md, CLAUDE.md, a skill or a prompt actually changes what their coding agent does, or whether it still works after a model, harness or instruction change: \"test my TDD rule\", \"does…",
+      "stats": "21 files · 1,621 lines · 23 KB",
+      "install": "npx skills add arm-pz/agent-rule-eval",
+      "page": "generated",
+      "order": 950,
+      "pageSource": {
+        "description": "Use when someone wants to know whether one rule in AGENTS.md, CLAUDE.md, a skill or a prompt actually changes what their coding agent does, or whether it still works after a model, harness or instruction change: \"test my TDD rule\", \"does this rule do anything?\", \"write an eval for this instruction\", \"did my AGENTS.md edit cause a regression?\", \"is this rule dead weight on the new model?\", even if they never say \"eval\". Builds one eval per rule: a realistic task that never states the rule, a fresh repo copy per run, versions with and without the rule, scripted outcome and order graders, 5 runs each, pass rates and a baseline to compare after changes. Not for auditing a whole instruction file (use harness-audit), a suite for a recurring loop from real history (use skill-eval-suite), whether a skill triggers (use tune-skill), rules a hook can enforce (write the hook), or writing the rule. Never runs the agent without a yes to the cost.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 349
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 800
+          },
+          {
+            "path": ".gitignore",
+            "lines": 4,
+            "bytes": 35
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 114,
+            "bytes": 7629
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 59,
+            "bytes": 3403
+          },
+          {
+            "path": "examples/tdd-bug-fix/README.md",
+            "lines": 15,
+            "bytes": 1201
+          },
+          {
+            "path": "examples/tdd-bug-fix/checks/outcome.py",
+            "lines": 35,
+            "bytes": 1214
+          },
+          {
+            "path": "examples/tdd-bug-fix/eval.json",
+            "lines": 55,
+            "bytes": 1317
+          },
+          {
+            "path": "examples/tdd-bug-fix/fake_agent.py",
+            "lines": 65,
+            "bytes": 2707
+          },
+          {
+            "path": "examples/tdd-bug-fix/fixture/repo/shop/__init__.py",
+            "lines": 0,
+            "bytes": 0
+          },
+          {
+            "path": "examples/tdd-bug-fix/fixture/repo/shop/cart.py",
+            "lines": 6,
+            "bytes": 172
+          },
+          {
+            "path": "examples/tdd-bug-fix/fixture/repo/tests/__init__.py",
+            "lines": 0,
+            "bytes": 0
+          },
+          {
+            "path": "examples/tdd-bug-fix/fixture/repo/tests/test_cart.py",
+            "lines": 15,
+            "bytes": 306
+          },
+          {
+            "path": "examples/tdd-bug-fix/prompt.txt",
+            "lines": 1,
+            "bytes": 101
+          },
+          {
+            "path": "examples/tdd-bug-fix/versions/rule.md",
+            "lines": 1,
+            "bytes": 129
+          },
+          {
+            "path": "examples/tdd-bug-fix/versions/short.md",
+            "lines": 1,
+            "bytes": 23
+          },
+          {
+            "path": "references/eval-design.md",
+            "lines": 120,
+            "bytes": 6244
+          },
+          {
+            "path": "references/eval-json.md",
+            "lines": 54,
+            "bytes": 3137
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 28,
+            "bytes": 2105
+          },
+          {
+            "path": "scripts/rule_eval.py",
+            "lines": 658,
+            "bytes": 29564
+          },
+          {
+            "path": "scripts/test_rule_eval.py",
+            "lines": 376,
+            "bytes": 16566
+          }
+        ],
+        "fileCount": 21,
+        "lines": 1621,
+        "bytes": 23161,
+        "license": "MIT",
+        "commit": "848e03648d735f461c21c7d244f7a42b8f178310",
+        "sha256": "fc7937f3f070a57e506f32a3eeda5e8c0cbd44e109dcc0bf1b6015fa75d88685"
+      }
+    },
+    {
+      "name": "agent-use-case-triage",
+      "repo": "arm-pz/agent-use-case-triage",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Agent Use Case Triage",
+      "pageTitle": "Agent Use Case Triage — AI Agent Skill for Claude Code",
+      "blurb": "Use when someone has a proposed or backlogged AI agent use case (or a list of them) and needs to decide whether it should be an agent at all and whether it is ready to build: \"should this be an agent?\", \"which of these agent ideas do we…",
+      "stats": "11 files · 826 lines · 13 KB",
+      "install": "npx skills add arm-pz/agent-use-case-triage",
+      "page": "generated",
+      "order": 951,
+      "pageSource": {
+        "description": "Use when someone has a proposed or backlogged AI agent use case (or a list of them) and needs to decide whether it should be an agent at all and whether it is ready to build: \"should this be an agent?\", \"which of these agent ideas do we build first?\", triage or rank an agent backlog, is this workflow agent-shaped, go or no-go before scoping an enterprise agent, even if they never say \"triage\". Scores 15 questions (technical fit, commercial fit, build readiness) with a bundled script and returns a verdict per case: Build, Delay, Redirect or Backlog, with next steps and a ranked list. Not for designing or building the agent or its prompts, auditing an agent that exists (use agent-audit), a solo operator's first AI team (use ai-team-blueprint), evals for a live loop (use skill-eval-suite), or a business strategy decision (use strategy-memo). Judges and recommends only; never builds, deploys or contacts anyone.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 332
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 804
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 95,
+            "bytes": 5398
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 49,
+            "bytes": 2760
+          },
+          {
+            "path": "references/checklist.md",
+            "lines": 54,
+            "bytes": 3209
+          },
+          {
+            "path": "references/example-cases.json",
+            "lines": 27,
+            "bytes": 1823
+          },
+          {
+            "path": "references/next-steps.md",
+            "lines": 48,
+            "bytes": 2213
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 39,
+            "bytes": 2572
+          },
+          {
+            "path": "scripts/test_triage.py",
+            "lines": 245,
+            "bytes": 9346
+          },
+          {
+            "path": "scripts/triage.py",
+            "lines": 252,
+            "bytes": 12290
+          }
+        ],
+        "fileCount": 11,
+        "lines": 826,
+        "bytes": 13499,
+        "license": "MIT",
+        "commit": "6d9768e880067107e1ba6ebf3ee6c2fade07c89e",
+        "sha256": "7102abd3b3a9bef98fb765daad6b9e3104e62e6f2fa15c0ebd745cce6347ccd0"
+      }
     }
   ],
   "workflows": [
