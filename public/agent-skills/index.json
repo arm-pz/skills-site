@@ -30,6 +30,13 @@
       "digest": "sha256:fc7937f3f070a57e506f32a3eeda5e8c0cbd44e109dcc0bf1b6015fa75d88685"
     },
     {
+      "name": "agent-step-graph",
+      "description": "Agent skill that cuts model calls on a repeatable job: plan once, save the plan as a step graph of exact commands with checks (file exists, tests pass), and let a script run it, calling the model only when a check fails or a step needs a decision. Validator, runner and ledger included. Based on HarnessMM (Microsoft Research Asia).",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/agent-step-graph.tar.gz",
+      "digest": "sha256:d2b3ff086a9719a3fcd74472a860410927e0fa559205ea6aeb7a043dd9e21089"
+    },
+    {
       "name": "agent-use-case-triage",
       "description": "Agent skill that decides whether a proposed AI agent use case should be built. Scores 15 technical, commercial and readiness questions with a script and returns Build, Delay, Redirect or Backlog, with next steps and a ranked backlog. Based on Anthropic's forward-deployed intake method. Judges only; never builds, deploys or sends.",
       "type": "archive",

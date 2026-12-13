@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 88 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 89 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -890,6 +890,14 @@ Use when someone hunting for remote work asks where to look: which remote job bo
 
 - Install: `npx skills add arm-pz/remote-job-boards`
 - Not for: rewriting a resume or cover letter (use applicant-kit); judging a resume (use recruiter-lens); an application tracker or follow-ups (use application-pilot); career planning or salary talks (use career-track)
+
+### agent-step-graph
+
+Skill page: https://skillsmith.tech/agent-step-graph/
+
+Use when a repeatable agent job burns tokens because the model is asked what to do after every step (write the file, compile, run tests, lint, build, migrate, release) even though the next step is already known: "my agent keeps calling the…
+
+- Install: `npx skills add arm-pz/agent-step-graph`
 
 ## Thinking & Learning
 
