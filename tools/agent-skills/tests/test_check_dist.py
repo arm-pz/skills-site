@@ -71,6 +71,7 @@ class CheckDistTest(unittest.TestCase):
             '<url><loc>https://skillsmith.tech/map/</loc></url>'
             '<url><loc>https://skillsmith.tech/seo-check/</loc></url>'
             '<url><loc>https://skillsmith.tech/resume/</loc></url>'
+            '<url><loc>https://skillsmith.tech/roast/</loc></url>'
             '<url><loc>https://skillsmith.tech/list/</loc></url>'
             '<url><loc>https://skillsmith.tech/runs/</loc></url>'
             '<url><loc>https://skillsmith.tech/alpha/</loc></url>'
@@ -104,12 +105,12 @@ class CheckDistTest(unittest.TestCase):
         (self.root / "dist/check/index.html").write_text("<title>check</title>")
         (self.root / "dist/prose").mkdir()
         (self.root / "dist/prose/index.html").write_text("<title>prose</title>")
-        for name in ("checks", "map", "seo-check", "resume", "list", "runs"):
+        for name in ("checks", "map", "seo-check", "resume", "roast", "list", "runs"):
             (self.root / "dist" / name).mkdir()
             (self.root / "dist" / name / "index.html").write_text(f"<title>{name}</title>")
         for name in ("404.html", "_headers"):
             (self.root / "dist" / name).write_text("x")
-        (self.root / "dist/_redirects").write_text("")
+        (self.root / "dist/_redirects").write_text(skilllib.redirects(manifest))
         (self.root / "dist/.well-known/skills.json").write_text("{}")
         (self.root / "dist/fonts").mkdir()
         (self.root / "dist/fonts/fonts.css").write_text("x")
@@ -174,7 +175,7 @@ class CheckDistTest(unittest.TestCase):
         manifest = json.loads((self.root / "site/skills.json").read_text())
         manifest["skills"][0]["aliases"] = ["old-alpha"]
         (self.root / "site/skills.json").write_text(json.dumps(manifest))
-        self.assertTrue(check_dist.check(self.root))  # _redirects is still empty
+        self.assertTrue(check_dist.check(self.root))  # _redirects does not yet list the new alias
         (self.root / "dist/_redirects").write_text(skilllib.redirects(manifest))
         self.assertEqual(check_dist.check(self.root), [])
         self.assertIn("/old-alpha/ /alpha/ 301", skilllib.redirects(manifest))
