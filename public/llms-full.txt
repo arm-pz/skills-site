@@ -284,6 +284,7 @@ Skill page: https://skillsmith.tech/agent-use-case-triage/
 Use when someone has a proposed or backlogged AI agent use case (or a list of them) and needs to decide whether it should be an agent at all and whether it is ready to build: "should this be an agent?", "which of these agent ideas do we…
 
 - Install: `npx skills add arm-pz/agent-use-case-triage`
+- Not for: designing or building the agent or its prompts, auditing an agent that exists (use agent-audit); a solo operator's first AI team (use ai-team-blueprint); evals for a live loop (use skill-eval-suite); a business strategy decision (use strategy-memo)
 
 ## Publish & Discover
 
@@ -769,6 +770,7 @@ Skill page: https://skillsmith.tech/agent-rule-eval/
 Use when someone wants to know whether one rule in AGENTS.md, CLAUDE.md, a skill or a prompt actually changes what their coding agent does, or whether it still works after a model, harness or instruction change: "test my TDD rule", "does…
 
 - Install: `npx skills add arm-pz/agent-rule-eval`
+- Not for: auditing a whole instruction file (use harness-audit); a suite for a recurring loop from real history (use skill-eval-suite); whether a skill triggers (use tune-skill); rules a hook can enforce (write the hook); writing the rule
 
 ## Outbound
 

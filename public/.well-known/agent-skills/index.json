@@ -174,7 +174,7 @@
       "description": "Standalone agent skill that stops EGM goldfish and Swarm workers inheriting the lead's frontier model. Pins haiku/flash per spawn, checks what served, shares one context packet, stops on blockers, and reports usage before and after. Claude Code, Codex, Antigravity.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/economize-swarm.tar.gz",
-      "digest": "sha256:cbcb36d08b0734b5c3a8b1b6bff19e63b2e8ca2959329ce4d6e58b5707d13bd2"
+      "digest": "sha256:215f5ccf596a474f551bb34a2370699d84f62286e125376e48771219fc004ba8"
     },
     {
       "name": "email-preflight",
