@@ -101,13 +101,13 @@
         "lines": 430,
         "bytes": 11152,
         "license": "MIT",
-        "commit": "6ee1cf76d343169730eafd66380b693f80500d13",
+        "commit": "5d9cd96ccf163762c18a104a1b81aa20ce1aa4c0",
         "sha256": "a7f2b3e6e00a0f7cb2fbf5f7f47ceeeaea64084d62a6a121edee856c28e74f41"
       },
       "order": 101,
       "quality": {
         "version": "1.1.0",
-        "commit": "6ee1cf7",
+        "commit": "5d9cd96",
         "updated": "2026-12-13",
         "notFor": [
           "a request one skill already owns (load that skill directly)",
@@ -456,13 +456,13 @@
         "lines": 1288,
         "bytes": 20897,
         "license": "MIT",
-        "commit": "6ee1cf76d343169730eafd66380b693f80500d13",
+        "commit": "5d9cd96ccf163762c18a104a1b81aa20ce1aa4c0",
         "sha256": "e79c3f9cbd44fd97b950ca333c4a51b40f644416361a221b0754d0fa31e31a28"
       },
       "order": 208,
       "quality": {
         "version": "0.1.0",
-        "commit": "6ee1cf7",
+        "commit": "5d9cd96",
         "updated": "2026-12-13",
         "notFor": []
       },
@@ -555,13 +555,13 @@
         "lines": 627,
         "bytes": 10387,
         "license": "MIT",
-        "commit": "6ee1cf76d343169730eafd66380b693f80500d13",
+        "commit": "5d9cd96ccf163762c18a104a1b81aa20ce1aa4c0",
         "sha256": "0261e8afac9fd1c1a6bc03685149f45eae4a09c0c0b6f48f1e61b1ca60093aa9"
       },
       "order": 209,
       "quality": {
         "version": "0.1.0",
-        "commit": "6ee1cf7",
+        "commit": "5d9cd96",
         "updated": "2026-12-13",
         "notFor": []
       },
@@ -629,13 +629,13 @@
         "lines": 416,
         "bytes": 8798,
         "license": "MIT",
-        "commit": "6ee1cf76d343169730eafd66380b693f80500d13",
+        "commit": "5d9cd96ccf163762c18a104a1b81aa20ce1aa4c0",
         "sha256": "e251bd35aaa98277f1890c428168174b5a4b51b8a5cb046e19e9e42f648dacf7"
       },
       "order": 210,
       "quality": {
         "version": "0.1.0",
-        "commit": "6ee1cf7",
+        "commit": "5d9cd96",
         "updated": "2026-12-13",
         "notFor": [
           "a tune with no release (use tune-skill)",
@@ -953,13 +953,13 @@
         "lines": 176,
         "bytes": 5502,
         "license": "MIT",
-        "commit": "6ee1cf76d343169730eafd66380b693f80500d13",
+        "commit": "5d9cd96ccf163762c18a104a1b81aa20ce1aa4c0",
         "sha256": "abfbc87173233388ad673f65e9f5f93398ee4be7467e9fde41a19f4f8eaea93c"
       },
       "order": 307,
       "quality": {
         "version": "1.0.0",
-        "commit": "6ee1cf7",
+        "commit": "5d9cd96",
         "updated": "2026-12-13",
         "notFor": [
           "one skill (use tune-skill)",
@@ -1516,13 +1516,13 @@
         "lines": 382,
         "bytes": 8599,
         "license": "MIT",
-        "commit": "6ee1cf76d343169730eafd66380b693f80500d13",
+        "commit": "5d9cd96ccf163762c18a104a1b81aa20ce1aa4c0",
         "sha256": "aa899229f4acf3958153101b486761c1a158737941d2a0cbfb143ff18ebb0572"
       },
       "order": 411,
       "quality": {
         "version": "1.0.0",
-        "commit": "6ee1cf7",
+        "commit": "5d9cd96",
         "updated": "2026-12-13",
         "notFor": []
       },
@@ -1620,13 +1620,13 @@
         "lines": 950,
         "bytes": 15781,
         "license": "MIT",
-        "commit": "6ee1cf76d343169730eafd66380b693f80500d13",
+        "commit": "5d9cd96ccf163762c18a104a1b81aa20ce1aa4c0",
         "sha256": "483f9eaa604c13a11140d9ee8ba44deaf5ae46289fd23c277f366014f623312e"
       },
       "order": 412,
       "quality": {
         "version": "0.1.0",
-        "commit": "6ee1cf7",
+        "commit": "5d9cd96",
         "updated": "2026-12-13",
         "notFor": []
       },
@@ -1720,13 +1720,13 @@
         "lines": 872,
         "bytes": 15078,
         "license": "MIT",
-        "commit": "6ee1cf76d343169730eafd66380b693f80500d13",
+        "commit": "5d9cd96ccf163762c18a104a1b81aa20ce1aa4c0",
         "sha256": "adba47438bba3c1f43fd30aa8492bdc79bc2a956b812292dc9ab09277f7c1667"
       },
       "order": 413,
       "quality": {
         "version": "0.1.0",
-        "commit": "6ee1cf7",
+        "commit": "5d9cd96",
         "updated": "2026-12-13",
         "notFor": []
       },
@@ -1850,13 +1850,13 @@
         "lines": 1588,
         "bytes": 30959,
         "license": "MIT",
-        "commit": "6ee1cf76d343169730eafd66380b693f80500d13",
+        "commit": "5d9cd96ccf163762c18a104a1b81aa20ce1aa4c0",
         "sha256": "9fa3a48b71b2026a6d834903d0a2322ebf5dcc7cf065e441ef8041cf4184a711"
       },
       "order": 414,
       "quality": {
         "version": "0.1.0",
-        "commit": "6ee1cf7",
+        "commit": "5d9cd96",
         "updated": "2026-12-13",
         "notFor": []
       },
@@ -1940,13 +1940,13 @@
         "lines": 597,
         "bytes": 11489,
         "license": "MIT",
-        "commit": "6ee1cf76d343169730eafd66380b693f80500d13",
+        "commit": "5d9cd96ccf163762c18a104a1b81aa20ce1aa4c0",
         "sha256": "c7c6f2ea1d16245d3a4c154d259877fbe004ea186bc701eac3027c58972e6ed0"
       },
       "order": 415,
       "quality": {
         "version": "0.1.0",
-        "commit": "6ee1cf7",
+        "commit": "5d9cd96",
         "updated": "2026-12-13",
         "notFor": []
       },
@@ -3047,13 +3047,13 @@
         "lines": 302,
         "bytes": 6084,
         "license": "MIT",
-        "commit": "6ee1cf76d343169730eafd66380b693f80500d13",
+        "commit": "5d9cd96ccf163762c18a104a1b81aa20ce1aa4c0",
         "sha256": "1e8dfe3ceb472fd5ceab966ed884b027cd7e84f669755fb5a85695facc6efe87"
       },
       "order": 909,
       "quality": {
         "version": "1.0.0",
-        "commit": "6ee1cf7",
+        "commit": "5d9cd96",
         "updated": "2026-12-13",
         "notFor": [
           "one person's own learning plan (use study-system)",
@@ -5975,6 +5975,57 @@
         "license": "MIT",
         "commit": "58603ea2ef3495c3b8c662966bbc0c9aeef76d62",
         "sha256": "d2b3ff086a9719a3fcd74472a860410927e0fa559205ea6aeb7a043dd9e21089"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "58603ea",
+        "updated": "2026-12-13",
+        "notFor": [
+          "choosing models or effort for spawned subagents (use economize-swarm)",
+          "pruning CLAUDE.md or AGENTS.md (use harness-audit)",
+          "writing a skill (use draft-skill)",
+          "a one-off task, or CI pipeline design"
+        ]
+      }
+    },
+    {
+      "name": "trim-agent-harness",
+      "repo": "arm-pz/trim-agent-harness",
+      "path": "trim-agent-harness",
+      "group": "ship-checks",
+      "tag": "build",
+      "title": "Trim Agent Harness",
+      "pageTitle": "Trim Agent Harness — AI Agent Skill for Claude Code",
+      "blurb": "Audit an AI agent harness (system prompt, tool list, command timeouts, context compaction) and produce a trim plan that hands decisions back to a capable model, following the Freehand paper (arXiv 2612.02442) - one shell with model-set…",
+      "stats": "3 files · 339 lines · 9 KB",
+      "install": "npx skills add arm-pz/trim-agent-harness",
+      "page": "generated",
+      "order": 953,
+      "pageSource": {
+        "description": "Audit an AI agent harness (system prompt, tool list, command timeouts, context compaction) and produce a trim plan that hands decisions back to a capable model, following the Freehand paper (arXiv 2612.02442) - one shell with model-set timeouts, memory as an editable file, a per-turn meter, nothing else decided in advance. Produces an inventory, a cut/replace/keep table across strategy, execution and memory, a draft lean system prompt, and an A/B plan. Use whenever the user asks why their coding agent is slow, costly or stuck polling, wants to shrink a system prompt or tool set, asks whether plain bash beats many tools, is designing or reviewing an agent loop or harness, or cites the Bitter Lesson for agents, even if they never say \"harness\". Not for writing or slimming a SKILL.md (use tune-skill or write-skill), running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are.",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 71,
+            "bytes": 7304
+          },
+          {
+            "path": "references/freehand.md",
+            "lines": 51,
+            "bytes": 6030
+          },
+          {
+            "path": "scripts/harness_inventory.py",
+            "lines": 217,
+            "bytes": 8750
+          }
+        ],
+        "fileCount": 3,
+        "lines": 339,
+        "bytes": 8984,
+        "license": "MIT",
+        "commit": "2913de719e6cff8bf568031e4e1a8a5ccdd26cd6",
+        "sha256": "33b207ee6d84fd220f8a164d5c25e9c1ceba43722ddc89377554a9089ce92f0d"
       }
     }
   ],

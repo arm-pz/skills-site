@@ -569,6 +569,13 @@
       "digest": "sha256:a7e38ff304212fd72ba684cf7b24379e4af2a23433c6782e49a5bc8f63102b94"
     },
     {
+      "name": "trim-agent-harness",
+      "description": "Agent skill that audits an AI agent harness (system prompt, tools, timeouts, context compaction) and writes a trim plan from the Freehand paper: one shell, memory as a file, a meter. For Claude Code, Codex, Cursor and any SKILL.md agent.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/trim-agent-harness.tar.gz",
+      "digest": "sha256:33b207ee6d84fd220f8a164d5c25e9c1ceba43722ddc89377554a9089ce92f0d"
+    },
+    {
       "name": "tune-and-polish",
       "description": "Tunes triggers and boundaries with Tune-Skill, then polishes discovery with Findable-Polish — use it only when you want both halves at once. A triggering-only fix belongs to tune-skill, a listing-only one to findable-polish. Not for creating skills (use draft-skill).",
       "type": "archive",

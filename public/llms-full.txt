@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 89 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 90 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -635,6 +635,14 @@ Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexi
 - Install: `npx skills add arm-pz/aeo-loss-diagnosis`
 - Not for: the first audit that builds the question set (use OpenAEO); Google ranking or indexing (use diagnose-search-visibility); a site crawl (use seo-crawl); writing the fixed pages
 
+### trim-agent-harness
+
+Skill page: https://skillsmith.tech/trim-agent-harness/
+
+Audit an AI agent harness (system prompt, tool list, command timeouts, context compaction) and produce a trim plan that hands decisions back to a capable model, following the Freehand paper (arXiv 2612.02442) - one shell with model-set…
+
+- Install: `npx skills add arm-pz/trim-agent-harness`
+
 ## SEO & Search
 
 ### seo-crawl
@@ -898,6 +906,7 @@ Skill page: https://skillsmith.tech/agent-step-graph/
 Use when a repeatable agent job burns tokens because the model is asked what to do after every step (write the file, compile, run tests, lint, build, migrate, release) even though the next step is already known: "my agent keeps calling the…
 
 - Install: `npx skills add arm-pz/agent-step-graph`
+- Not for: choosing models or effort for spawned subagents (use economize-swarm); pruning CLAUDE.md or AGENTS.md (use harness-audit); writing a skill (use draft-skill); a one-off task, or CI pipeline design
 
 ## Thinking & Learning
 
