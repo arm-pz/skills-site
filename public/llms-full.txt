@@ -642,6 +642,7 @@ Skill page: https://skillsmith.tech/trim-agent-harness/
 Audit an AI agent harness (system prompt, tool list, command timeouts, context compaction) and produce a trim plan that hands decisions back to a capable model, following the Freehand paper (arXiv 2612.02442) - one shell with model-set…
 
 - Install: `npx skills add arm-pz/trim-agent-harness`
+- Not for: writing or slimming a SKILL.md (use tune-skill or write-skill); running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are
 
 ## SEO & Search
 
