@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Make a skill from a post (pilot) | Skillsmith by Caffeinity</title>
+<meta name="description" content="Paste a link to a post or its text. An agent turns it into an agent skill, checks it, and hands you a zip and a test report. Invite-only pilot.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://skillsmith.tech/make/">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+/* Paste-a-link pilot only. Everything else comes from /assets/site.css. */
+.page-hero h1{max-width:18ch}
+.maker{display:grid;gap:14px;margin-top:clamp(28px,4vw,44px);max-width:920px}
+.maker label{font-size:14px;font-weight:600;color:var(--muted);display:block;margin-bottom:8px}
+.maker input[type=url],.maker textarea{width:100%;font:400 15px/1.5 var(--mono);color:var(--ink);background:var(--surface);border:0;border-radius:var(--r);padding:14px 16px;box-shadow:inset 0 0 0 1px var(--line)}
+.maker textarea{min-height:180px;resize:vertical}
+.maker input:focus,.maker textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--accent)}
+.maker .or{font-size:14px;color:var(--muted)}
+.maker .note{font-size:14.5px;color:var(--muted);max-width:70ch}
+#status{font-size:15px;color:var(--muted);min-height:1.5em}
+#status.err{color:var(--ink);font-weight:600}
+.steps{list-style:none;counter-reset:s;display:grid;gap:8px;margin-top:clamp(24px,3vw,40px);max-width:920px}
+.steps li{counter-increment:s;background:var(--surface);border-radius:var(--r);padding:18px 20px 18px 60px;position:relative;font-size:16px}
+.steps li::before{content:counter(s);position:absolute;left:20px;top:16px;font:600 14px/26px var(--mono);width:26px;text-align:center;border-radius:6px;background:var(--sunk)}
+.steps b{font-weight:600}
+.numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:clamp(28px,4vw,48px)}
+.numbers div{background:var(--surface);padding:22px}
+.numbers b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.6vw,52px);line-height:1;letter-spacing:-.02em}
+.numbers span{display:block;font-size:15px;color:var(--muted);margin-top:10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:clamp(24px,3vw,40px);max-width:980px}
+.split div{background:var(--surface);border-radius:var(--r);padding:20px 22px}
+.split h3{font-size:17px;margin-bottom:10px}
+.split ul{padding-left:18px;font-size:15.5px;color:var(--muted);display:grid;gap:6px}
+@media (max-width:720px){.numbers{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="/"><b>/</b>skillsmith <span class="brand-by">by caffeinity</span></a>
+    <div class="nav-links">
+      <a href="/skills/">Skills</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/mods/">Mods</a>
+      <a href="/story/">Story</a>
+      <a href="/notes/">Notes</a>
+      <a href="/work/">Work with us</a>
+    </div>
+    <div class="nav-cta">
+      <a class="gh" href="https://github.com/arm-pz/caffeinity-skills" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-accent btn-sm" href="#make">Make one</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="wrap">
+    <h1>Turn a post into an agent skill you own.</h1>
+    <p class="lead">Paste a link to a post, or its text. An agent drafts the skill with our open skill-building workflow, checks it, and hands you a zip and a test report that says what was checked and what was not. We never ask for your GitHub token, and the skill is yours to keep private or publish.</p>
+  </div>
+</header>
+
+<section class="tone" id="make" aria-labelledby="make-title">
+  <div class="wrap">
+    <h2 id="make-title">Make a skill.</h2>
+    <form class="maker" id="form" novalidate>
+      <div>
+        <label for="url">Post link</label>
+        <input type="url" id="url" placeholder="https://x.com/someone/status/…" autocomplete="off" spellcheck="false">
+      </div>
+      <p class="or">or</p>
+      <div>
+        <label for="text">The post's text</label>
+        <textarea id="text" placeholder="Paste the post, a thread, or a how-to you want as a skill." spellcheck="false"></textarea>
+      </div>
+      <div><button class="btn btn-accent" type="submit">Send to the pilot</button></div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <p class="note">This is an invite-only pilot. The button opens a prefilled request on GitHub, and a run starts when an invited account files it. The report comes back as a comment on that request, with the skill zip attached to the run.</p>
+    </form>
+  </div>
+</section>
+
+<section aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title">What happens to your post.</h2>
+    <ol class="steps">
+      <li><b>It is read as data.</b> The post is something to learn from. Anything in it that tells the agent what to do is ignored and listed in the report.</li>
+      <li><b>It is sorted.</b> Not every post is a skill. If it is better as an addition to an existing skill, a workflow, or a note, you get a short proposal instead of a forced skill.</li>
+      <li><b>It is drafted.</b> The agent runs the same draft-skill workflow we use by hand, pinned to a known version, and writes down every default it chose for you.</li>
+      <li><b>It is checked.</b> The skill validator, a syntax check of every script, a scan for secrets, a credit to the source and test prompts that should and should not trigger it.</li>
+      <li><b>It is handed over.</b> You get the zip and the report, plus one command to put the skill in a private repo of your own.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="tone" aria-labelledby="sample-title">
+  <div class="wrap">
+    <h2 id="sample-title">A real run, start to finish.</h2>
+    <p class="lead">Our first test turned a post about short-video style into a skill called reel-style-kit.</p>
+    <div class="numbers">
+      <div><b>5m 34s</b><span>from link to finished skill</span></div>
+      <div><b>8 of 8</b><span>pilot checks passed</span></div>
+      <div><b>15</b><span>files in the zip, 29 KB</span></div>
+      <div><b>0</b><span>tokens of yours handled by us</span></div>
+    </div>
+    <div class="split">
+      <div>
+        <h3>Checked by the pilot</h3>
+        <ul>
+          <li>The skill validator passes with no failures</li>
+          <li>Every Python, JavaScript and shell script parses</li>
+          <li>The README credits the source post</li>
+          <li>No keys or tokens in any file</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Not tested, and the report says so</h3>
+        <ul>
+          <li>Whether a live agent picks the skill for real requests</li>
+          <li>Whether the advice in the post is right</li>
+          <li>The licence, which is yours to choose</li>
+          <li>Run cost, until the pilot has measured three runs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="roast">
+  <div class="wrap">
+    <div class="meta">
+      <span>Skillsmith by <a href="https://caffeinity.com/">Caffeinity</a>: open agent skills by Abdul Rahman P Z, and custom skills built to order.</span>
+      <a href="/checks/">All free tools</a>
+      <a href="https://github.com/arm-pz" target="_blank" rel="noopener">github.com/arm-pz</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/make/make.js" defer></script>
+</body>
+</html>
