@@ -870,7 +870,7 @@ Skill page: https://skillsmith.tech/prompts-to-workflow/
 Turns a pasted batch of prompts that together do one multi-step job into a workflow, then decides how to split it into skills.
 
 - Install: `npx skills add arm-pz/prompts-to-workflow`
-- Not for: prompts that each become their own skill (use prompts-to-skill); a single idea (use draft-skill or skill-launch); an outcome described without prompts (use caffeinity-routing); an existing skill (use tune-and-polish)
+- Not for: prompts that each become their own skill (use prompts-to-skill); a single idea (use draft-skill or skill-launch); an outcome described without prompts (use workflow-router); an existing skill (use tune-and-polish)
 - Latest graded run (PARTIAL, 2026-11-13): four real-shaped release-notes prompts checked against the live catalog. The run mapped the 4 prompts to 4 ordered steps with gates, marked 2 steps as reuse of wordsmith and 2 as new skills (summarize-changes-since-tag, verify-release-notes), and wrote workflow, chain SKILL.md, 2 briefs and trigger… https://skillsmith.tech/runs/prompts-to-workflow/#run-2026-11-13
 
 ### opus-playbook

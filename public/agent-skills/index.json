@@ -342,7 +342,7 @@
       "description": "Agent skill that turns a batch of repeated prompts into a sequenced workflow, maps dependencies, and splits steps between existing and new skills.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/prompts-to-workflow.tar.gz",
-      "digest": "sha256:61aea39bf7ac54c409acdff08f2a933dec058890cdb6c5917d39591c99f71529"
+      "digest": "sha256:e763206c432b39d682ec64ce43a2061ac091376e3465e3bf35e6a63bda11caa7"
     },
     {
       "name": "public-domain-match-cut",
@@ -636,7 +636,7 @@
       "description": "Picks which caffeinity skills to run, in what order, for a goal that spans more than one of them, and says what each step hands the next: build and publish a skill, get a project found, pass a release gate, grow organic search traffic, run a job search, make a decision, learn a skill, run cold outbound, launch a one-person product, set up a coding agent for a repo, or set up and keep the skills themselves healthy. Checks which of those skills are installed and names the missing ones instead of improvising their work. Use whenever someone asks which skill to use, what to run first, how the skills fit together, or describes a multi-step outcome such as \"take this idea to a published skill\" or \"get my site ready to ship and ranking\", even if they never name a skill. Not for a request one skill already owns (load that skill directly), and not for doing a step's work itself: the named skill does it.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/workflow-router.tar.gz",
-      "digest": "sha256:a7f2b3e6e00a0f7cb2fbf5f7f47ceeeaea64084d62a6a121edee856c28e74f41"
+      "digest": "sha256:4d4797dc55c2ca600c6c3864550f61a83371cdb110c3eaf693849015eeb39e26"
     },
     {
       "name": "x-growth-post",
