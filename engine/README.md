@@ -13,7 +13,7 @@ nothing else. Cloudflare's free Workers plan covers this; nothing here needs a p
 | File | What it does |
 | --- | --- |
 | `worker.js` | Serves the page, checks the access key, starts runs, reports progress, returns the report and zip |
-| `page.html` | The forge page with the stage tracker, sign-in and the result |
+| `page.html` | The page: a post going into Skillsmith and a skill coming out, the six stages, sign-in and the result |
 | `wrangler.toml` | Worker name and the four plain settings below |
 | `test/worker.test.mjs` | 8 tests with GitHub mocked: sign-in, cap, dispatch inputs, stage mapping, zip reading |
 
