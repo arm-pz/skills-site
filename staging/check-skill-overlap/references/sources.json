@@ -1,0 +1,16 @@
+{
+  "_note": "Where check-skill-overlap looks. Types: skills_json (a Skillsmith-style site/skills.json), discovery (an agentskills.io discovery index), git (a public GitHub repo, shallow-cloned, every SKILL.md read), local (a folder of installed skills). Add or drop entries freely; a source that fails is reported and skipped.",
+  "sources": [
+    {"label": "skillsmith", "type": "skills_json",
+     "url": "https://raw.githubusercontent.com/arm-pz/skills-site/main/site/skills.json",
+     "page": "https://skillsmith.tech/{name}/"},
+    {"label": "caffeinity-skills", "type": "git", "repo": "arm-pz/caffeinity-skills"},
+    {"label": "anthropic", "type": "git", "repo": "anthropics/skills"},
+    {"label": "openai-plugins", "type": "git", "repo": "openai/plugins"},
+    {"label": "openai-skills", "type": "git", "repo": "openai/skills"},
+    {"label": "google-gemini-cli", "type": "git", "repo": "google-gemini/gemini-cli",
+     "exclude": ["*test-data/*", "*/examples/*", "*/fixtures/*"]},
+    {"label": "installed-claude", "type": "local", "path": "~/.claude/skills"},
+    {"label": "installed-agents", "type": "local", "path": "~/.agents/skills"}
+  ]
+}
