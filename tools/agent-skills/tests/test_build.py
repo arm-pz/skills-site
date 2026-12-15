@@ -72,6 +72,12 @@ class BuildTest(unittest.TestCase):
                 {f"skills/demo/{k}": v for k, v in FILES.items()} | {"README.md": b"# demo\n"}),
             about_fetch=about, legacy_dir=self.legacy)
 
+    def test_skill_in_a_shared_repo_uses_its_own_description(self):
+        twin = dict(self.manifest["skills"][0], name="twin", order=3)
+        self.manifest["skills"].append(twin)
+        entries = self.run_build(about=lambda repo: "The whole marketplace.")
+        self.assertEqual({e["name"]: e["description"] for e in entries}["demo"], "A demo skill.")
+
     def test_entries_sorted_and_index_written(self):
         entries = self.run_build()
         self.assertEqual([e["name"] for e in entries], ["demo", "legacy"])

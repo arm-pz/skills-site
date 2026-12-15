@@ -101,14 +101,14 @@
         "lines": 430,
         "bytes": 11152,
         "license": "MIT",
-        "commit": "76068ccc60093a7e5c5995bc0126d253ddf59ca8",
+        "commit": "dbf87ca109faf1abe3dd7ab33f86ef84f0fbdf1b",
         "sha256": "a7f2b3e6e00a0f7cb2fbf5f7f47ceeeaea64084d62a6a121edee856c28e74f41"
       },
       "order": 101,
       "quality": {
         "version": "1.1.0",
-        "commit": "76068cc",
-        "updated": "2026-11-27",
+        "commit": "dbf87ca",
+        "updated": "2026-12-14",
         "notFor": [
           "a request one skill already owns (load that skill directly)",
           "not for doing a step's work itself: the named skill does it"
@@ -148,8 +148,8 @@
       ],
       "quality": {
         "version": "1.0.0",
-        "commit": "fbbb4ac",
-        "updated": "2026-11-06",
+        "commit": "adc7ca0",
+        "updated": "2026-12-13",
         "notFor": [
           "turning a batch of existing prompts into a skill (use prompts-to-skill)",
           "tightening a skill that already exists (use tune-skill)",
@@ -213,8 +213,8 @@
       "install": "npx skills add arm-pz/tune-skill",
       "quality": {
         "version": "1.0.0",
-        "commit": "31f7b57",
-        "updated": "2026-11-06",
+        "commit": "afef3e4",
+        "updated": "2026-12-13",
         "notFor": [
           "creating a skill from scratch (use draft-skill) or from a list of prompts (use prompts-to-skill)",
           "for making a skill run automatically at a moment such as before git push (use skill-to-mod)"
@@ -456,14 +456,14 @@
         "lines": 1288,
         "bytes": 20897,
         "license": "MIT",
-        "commit": "76068ccc60093a7e5c5995bc0126d253ddf59ca8",
+        "commit": "dbf87ca109faf1abe3dd7ab33f86ef84f0fbdf1b",
         "sha256": "e79c3f9cbd44fd97b950ca333c4a51b40f644416361a221b0754d0fa31e31a28"
       },
       "order": 208,
       "quality": {
         "version": "0.1.0",
-        "commit": "76068cc",
-        "updated": "2026-11-27",
+        "commit": "dbf87ca",
+        "updated": "2026-12-14",
         "notFor": []
       },
       "latestRun": {
@@ -555,14 +555,14 @@
         "lines": 627,
         "bytes": 10387,
         "license": "MIT",
-        "commit": "76068ccc60093a7e5c5995bc0126d253ddf59ca8",
+        "commit": "dbf87ca109faf1abe3dd7ab33f86ef84f0fbdf1b",
         "sha256": "0261e8afac9fd1c1a6bc03685149f45eae4a09c0c0b6f48f1e61b1ca60093aa9"
       },
       "order": 209,
       "quality": {
         "version": "0.1.0",
-        "commit": "76068cc",
-        "updated": "2026-11-27",
+        "commit": "dbf87ca",
+        "updated": "2026-12-14",
         "notFor": []
       },
       "tested": {
@@ -629,14 +629,14 @@
         "lines": 416,
         "bytes": 8798,
         "license": "MIT",
-        "commit": "76068ccc60093a7e5c5995bc0126d253ddf59ca8",
+        "commit": "dbf87ca109faf1abe3dd7ab33f86ef84f0fbdf1b",
         "sha256": "e251bd35aaa98277f1890c428168174b5a4b51b8a5cb046e19e9e42f648dacf7"
       },
       "order": 210,
       "quality": {
         "version": "0.1.0",
-        "commit": "76068cc",
-        "updated": "2026-11-27",
+        "commit": "dbf87ca",
+        "updated": "2026-12-14",
         "notFor": [
           "a tune with no release (use tune-skill)",
           "drafts with nothing pushed (use tune-and-polish)",
@@ -905,6 +905,7 @@
       "tag": "publishing",
       "title": "Publish Release Gate",
       "page": "none",
+      "pageRedirect": "/skills/",
       "order": 306,
       "legacy": {
         "archive": "publish-release-gate.tar.gz",
@@ -952,14 +953,14 @@
         "lines": 176,
         "bytes": 5502,
         "license": "MIT",
-        "commit": "76068ccc60093a7e5c5995bc0126d253ddf59ca8",
+        "commit": "dbf87ca109faf1abe3dd7ab33f86ef84f0fbdf1b",
         "sha256": "abfbc87173233388ad673f65e9f5f93398ee4be7467e9fde41a19f4f8eaea93c"
       },
       "order": 307,
       "quality": {
         "version": "1.0.0",
-        "commit": "76068cc",
-        "updated": "2026-11-27",
+        "commit": "dbf87ca",
+        "updated": "2026-12-14",
         "notFor": [
           "one skill (use tune-skill)",
           "one listing (use findable)",
@@ -1131,8 +1132,8 @@
       "install": "npx skills add arm-pz/web-preflight",
       "quality": {
         "version": "1.0.0",
-        "commit": "a064eb7",
-        "updated": "2026-11-22",
+        "commit": "ae00392",
+        "updated": "2026-12-13",
         "notFor": [
           "penetration testing, exploitation, credential testing, broad port scanning, or application-code review",
           "use a dedicated authorized security-testing or code-review workflow instead"
@@ -1188,8 +1189,8 @@
       "install": "npx skills add arm-pz/pre-ship-performance-audit",
       "quality": {
         "version": "1.0.0",
-        "commit": "d7fb7f8",
-        "updated": "2026-11-22",
+        "commit": "2104d5e",
+        "updated": "2026-12-13",
         "notFor": [
           "authorization and abuse testing (use pre-ship-security-red-team) or exposed secrets and source files (use web-preflight)"
         ]
@@ -1457,6 +1458,7 @@
       "tag": "release",
       "title": "Release Gate",
       "page": "none",
+      "pageRedirect": "/release-gate-chair/",
       "order": 410,
       "legacy": {
         "archive": "release-gate.tar.gz",
@@ -1514,14 +1516,14 @@
         "lines": 382,
         "bytes": 8599,
         "license": "MIT",
-        "commit": "76068ccc60093a7e5c5995bc0126d253ddf59ca8",
+        "commit": "dbf87ca109faf1abe3dd7ab33f86ef84f0fbdf1b",
         "sha256": "aa899229f4acf3958153101b486761c1a158737941d2a0cbfb143ff18ebb0572"
       },
       "order": 411,
       "quality": {
         "version": "1.0.0",
-        "commit": "76068cc",
-        "updated": "2026-11-27",
+        "commit": "dbf87ca",
+        "updated": "2026-12-14",
         "notFor": []
       },
       "latestRun": {
@@ -1618,14 +1620,14 @@
         "lines": 950,
         "bytes": 15781,
         "license": "MIT",
-        "commit": "76068ccc60093a7e5c5995bc0126d253ddf59ca8",
+        "commit": "dbf87ca109faf1abe3dd7ab33f86ef84f0fbdf1b",
         "sha256": "483f9eaa604c13a11140d9ee8ba44deaf5ae46289fd23c277f366014f623312e"
       },
       "order": 412,
       "quality": {
         "version": "0.1.0",
-        "commit": "76068cc",
-        "updated": "2026-11-27",
+        "commit": "dbf87ca",
+        "updated": "2026-12-14",
         "notFor": []
       },
       "tested": {
@@ -1718,14 +1720,14 @@
         "lines": 872,
         "bytes": 15078,
         "license": "MIT",
-        "commit": "76068ccc60093a7e5c5995bc0126d253ddf59ca8",
+        "commit": "dbf87ca109faf1abe3dd7ab33f86ef84f0fbdf1b",
         "sha256": "adba47438bba3c1f43fd30aa8492bdc79bc2a956b812292dc9ab09277f7c1667"
       },
       "order": 413,
       "quality": {
         "version": "0.1.0",
-        "commit": "76068cc",
-        "updated": "2026-11-27",
+        "commit": "dbf87ca",
+        "updated": "2026-12-14",
         "notFor": []
       },
       "tested": {
@@ -1848,14 +1850,14 @@
         "lines": 1588,
         "bytes": 30959,
         "license": "MIT",
-        "commit": "76068ccc60093a7e5c5995bc0126d253ddf59ca8",
+        "commit": "dbf87ca109faf1abe3dd7ab33f86ef84f0fbdf1b",
         "sha256": "9fa3a48b71b2026a6d834903d0a2322ebf5dcc7cf065e441ef8041cf4184a711"
       },
       "order": 414,
       "quality": {
         "version": "0.1.0",
-        "commit": "76068cc",
-        "updated": "2026-11-27",
+        "commit": "dbf87ca",
+        "updated": "2026-12-14",
         "notFor": []
       },
       "tested": {
@@ -1938,14 +1940,14 @@
         "lines": 597,
         "bytes": 11489,
         "license": "MIT",
-        "commit": "76068ccc60093a7e5c5995bc0126d253ddf59ca8",
+        "commit": "dbf87ca109faf1abe3dd7ab33f86ef84f0fbdf1b",
         "sha256": "c7c6f2ea1d16245d3a4c154d259877fbe004ea186bc701eac3027c58972e6ed0"
       },
       "order": 415,
       "quality": {
         "version": "0.1.0",
-        "commit": "76068cc",
-        "updated": "2026-11-27",
+        "commit": "dbf87ca",
+        "updated": "2026-12-14",
         "notFor": []
       },
       "tested": {
@@ -2053,13 +2055,13 @@
         "lines": 1886,
         "bytes": 19138,
         "license": "MIT",
-        "commit": "9c78758d4db8a7b3787a6d1cced82f2f91706c65",
+        "commit": "19faeee66ed6a054f09b5969a8214e9c6c1a3e08",
         "sha256": "3aead46f426b138af3c0072a2d77f3d11404a91b809bd8da656705cd1e090781"
       },
       "quality": {
         "version": "1.0.0",
-        "commit": "9c78758",
-        "updated": "2026-11-06",
+        "commit": "19faeee",
+        "updated": "2026-12-13",
         "notFor": [
           "Search Console clicks, impressions, rankings or keyword volumes",
           "Core Web Vitals, Lighthouse or bundle performance",
@@ -2704,14 +2706,14 @@
         "lines": 407,
         "bytes": 12504,
         "license": "MIT",
-        "commit": "48adefcc768a011ab187440ad24977086f0ebcf3",
+        "commit": "a304c34c34e9c049d20a0b86d4e0cd723357888a",
         "sha256": "f56313444cf01ea0a6a4e87335ea7d67f18d339ea43e1861f91824d7bf611951"
       },
       "order": 902,
       "quality": {
         "version": "1.0.0",
-        "commit": "48adefc",
-        "updated": "2026-11-06",
+        "commit": "a304c34",
+        "updated": "2026-12-13",
         "notFor": [
           "writing the pandas or R code that crunches the file (use production-code)",
           "for market research outside the user's own data (use research-brief) or for the strategic roadmap that follows (use strategy-memo)"
@@ -2753,8 +2755,8 @@
       "install": "npx skills add arm-pz/crash-test --skill crash-test",
       "quality": {
         "version": "1.0.0",
-        "commit": "666c379",
-        "updated": "2026-11-20",
+        "commit": "c52bd4e",
+        "updated": "2026-12-13",
         "notFor": [
           "factual lookups, small edits, debugging an actual crash, or reviewing code for defects: it examines a decision, not a diff"
         ]
@@ -2787,8 +2789,8 @@
       "install": "npx skills add arm-pz/do-better",
       "quality": {
         "version": "1.0.0",
-        "commit": "80bf4b7",
-        "updated": "2026-10-24",
+        "commit": "a4eb951",
+        "updated": "2026-12-13",
         "notFor": [
           "stress-testing a decision or plan before building it (use crash-test)"
         ]
@@ -2886,14 +2888,14 @@
         "lines": 329,
         "bytes": 7001,
         "license": "MIT",
-        "commit": "1520056694c1a219e0fd156b8e2721ebe5ba91f5",
+        "commit": "9156ebdcb5bab29266151de017efec7fe9955847",
         "sha256": "e56e75b406a4eb1ca0f14934f6884493a792a388f801fec99d0153dddb5c1b8c"
       },
       "order": 906,
       "quality": {
         "version": "1.0.0",
-        "commit": "1520056",
-        "updated": "2026-11-06",
+        "commit": "9156ebd",
+        "updated": "2026-12-13",
         "notFor": [
           "job hunting (application-pilot, applicant-kit)",
           "SEO for an existing site (seo-audit)",
@@ -2928,8 +2930,8 @@
       "install": "npx skills add arm-pz/topic-primer",
       "quality": {
         "version": "1.0.0",
-        "commit": "0ad10bd",
-        "updated": "2026-10-15",
+        "commit": "9335f32",
+        "updated": "2026-12-13",
         "notFor": [
           "file-format conversion (use wordsmith)",
           "resume screening (use recruiter-lens)",
@@ -3045,14 +3047,14 @@
         "lines": 302,
         "bytes": 6084,
         "license": "MIT",
-        "commit": "76068ccc60093a7e5c5995bc0126d253ddf59ca8",
+        "commit": "dbf87ca109faf1abe3dd7ab33f86ef84f0fbdf1b",
         "sha256": "1e8dfe3ceb472fd5ceab966ed884b027cd7e84f669755fb5a85695facc6efe87"
       },
       "order": 909,
       "quality": {
         "version": "1.0.0",
-        "commit": "76068cc",
-        "updated": "2026-11-27",
+        "commit": "dbf87ca",
+        "updated": "2026-12-14",
         "notFor": [
           "one person's own learning plan (use study-system)",
           "for being taught the topic (use topic-primer)",
@@ -3401,13 +3403,13 @@
         "lines": 153,
         "bytes": 4047,
         "license": "MIT",
-        "commit": "2cf9364d72c03963d9265c41301ed992e1a9f98a",
+        "commit": "7aaf61d8e943c81aa14970b198b92378ea22824f",
         "sha256": "45eeb13f024ea74189d450cb142d3a68b54f7368ea80c0631723851064bd12aa"
       },
       "quality": {
         "version": "1.0.0",
-        "commit": "2cf9364",
-        "updated": "2026-11-06",
+        "commit": "7aaf61d",
+        "updated": "2026-12-13",
         "notFor": [
           "architectural redesign, live security red-teaming (use pre-ship-security-red-team)",
           "live performance scoring (use pre-ship-performance-audit)",
@@ -3467,13 +3469,13 @@
         "lines": 220,
         "bytes": 5858,
         "license": "MIT",
-        "commit": "f7c9cabdd756b4b0e833ec07204794cae9448544",
+        "commit": "4f0245ca45bcf4e1f10aed270044499f271a2ceb",
         "sha256": "99197678c19687fe7a75ee18c884a11983cbc26e264122bf3b790bb9ffeee850"
       },
       "quality": {
         "version": "1.0.0",
-        "commit": "f7c9cab",
-        "updated": "2026-11-06",
+        "commit": "4f0245c",
+        "updated": "2026-12-13",
         "notFor": [
           "writing agent code against the Claude API or Agent SDK (use claude-api)",
           "building a single skill (use draft-skill)",
@@ -3597,13 +3599,13 @@
         "lines": 454,
         "bytes": 8379,
         "license": "MIT",
-        "commit": "95b980907ee843480af5f235cf02d841fdd589f3",
+        "commit": "9a521d248379e21a85765df67c55c939c15229fe",
         "sha256": "e0e734fa450c6ccfbb05312a21b5edb3375987cb434ad0da435fbac62d80031f"
       },
       "quality": {
         "version": null,
-        "commit": "95b9809",
-        "updated": "2026-11-05",
+        "commit": "9a521d2",
+        "updated": "2026-12-13",
         "notFor": [
           "writing a new setup, rules, map sections or guardrails for a named problem area (use portable-harness)",
           "reviewing application code (use consistent-code-review)",
@@ -4571,13 +4573,13 @@
         "lines": 1894,
         "bytes": 42257,
         "license": "MIT",
-        "commit": "1d03dbe7d09d9472a81b4c190d9155492a104871",
+        "commit": "5377ae66361ea3c887e8f47d8c3fc0b12331d2a9",
         "sha256": "1b49cbe7a98cda85547308da874507fe4e8864412a9fe9b20215ba545c3da1d3"
       },
       "quality": {
         "version": "0.4.0",
-        "commit": "1d03dbe",
-        "updated": "2026-11-24",
+        "commit": "5377ae6",
+        "updated": "2026-12-13",
         "notFor": [
           "scheduling a skill (use loop-schedule)",
           "whether a description triggers (use tune-skill)",
@@ -4622,6 +4624,1416 @@
         "notFor": [
           "writing a review (use consistent-code-review)",
           "adding features, rebasing for conflicts, or merging (merge_gate.py decides that)"
+        ]
+      }
+    },
+    {
+      "name": "agent-attack-preflight",
+      "repo": "arm-pz/agent-attack-preflight",
+      "path": ".",
+      "group": "ship-checks",
+      "tag": "build",
+      "title": "Agent Attack Preflight",
+      "pageTitle": "Agent Attack Preflight — AI Agent Skill for Claude Code",
+      "blurb": "Authorized pre-launch audit of your own code and public footprint against how autonomous AI attack agents hunt cloud and model-API credentials.",
+      "stats": "7 files · 455 lines · 11 KB",
+      "install": "npx skills add arm-pz/agent-attack-preflight",
+      "page": "generated",
+      "order": 935,
+      "pageSource": {
+        "description": "Authorized pre-launch audit of your own code and public footprint against how autonomous AI attack agents hunt cloud and model-API credentials. Four lanes: secrets in full git history, published packages, mobile builds, frontend bundles and owned buckets; whether the SSRF validator pins the IP at connection time and rejects encoded IPs, redirects and DNS rebinding; exposed demo, staging and management APIs and what a stolen key could invoke; and whether logs would link a campaign spread over throwaway accounts and proxies. Emits per-lane verdicts and AGENTATTACK findings. Use when someone asks \"could an AI agent steal our AWS or Bedrock keys\", \"are we exposed to that Perplexity attack\", \"check our URL fetcher for SSRF bypasses\", \"did we leak keys in git history or npm\". Not for probing a live URL (use web-preflight), executing attacks on a local app (use pre-ship-security-red-team), or any target you do not own.",
+        "files": [
+          {
+            "path": ".gitignore",
+            "lines": 5,
+            "bytes": 51
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 100,
+            "bytes": 8339
+          },
+          {
+            "path": "assets/report-template.md",
+            "lines": 43,
+            "bytes": 1194
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 14,
+            "bytes": 1051
+          },
+          {
+            "path": "references/checks.md",
+            "lines": 135,
+            "bytes": 8522
+          },
+          {
+            "path": "scripts/ssrf_cases.py",
+            "lines": 128,
+            "bytes": 5097
+          },
+          {
+            "path": "tests.md",
+            "lines": 30,
+            "bytes": 3414
+          }
+        ],
+        "fileCount": 7,
+        "lines": 455,
+        "bytes": 11177,
+        "license": "MIT",
+        "commit": "5f734a06de67010501388a7680b14e236388d17d",
+        "sha256": "cc4b46403b50ad1a4aa45ca1c29efc48674b0962930a2dea9c7ea43299fa11a3"
+      },
+      "quality": {
+        "version": "1.0.0",
+        "commit": "5f734a0",
+        "updated": "2026-12-03",
+        "notFor": [
+          "probing a live URL (use web-preflight)",
+          "executing attacks on a local app (use pre-ship-security-red-team)",
+          "any target you do not own"
+        ]
+      }
+    },
+    {
+      "name": "ai-starter-course",
+      "repo": "arm-pz/ai-starter-course",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Ai Starter Course",
+      "pageTitle": "Ai Starter Course — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Runs a fun, self-paced weekly course on AI for one non-technical learner: how AI and LLMs work in plain words (tokens, parameters, weights, GPUs), today's tools for images, video, voiceovers and slides, using Claude or ChatGPT in daily…",
+      "stats": "8 files · 357 lines · 11 KB",
+      "install": "npx skills add arm-pz/ai-starter-course",
+      "page": "generated",
+      "order": 936,
+      "pageSource": {
+        "description": "Runs a fun, self-paced weekly course on AI for one non-technical learner: how AI and LLMs work in plain words (tokens, parameters, weights, GPUs), today's tools for images, video, voiceovers and slides, using Claude or ChatGPT in daily life and at work, what agents are and a hands-on lab building nine everyday agents, then vibe coding a site and putting it online. Delivers a fixed weekly schedule up front and Week 1 in full, then each next week with exercises and a quiz when the learner is ready. Use when someone says they are not technical and wants to learn AI basics, asks for an AI course or weekly AI plan instead of buying an influencer course, or wants to go from \"what is ChatGPT\" to building agents, even if they never say \"course\". Not for being taught one AI concept in depth (use topic-primer), designing a course for a class or team you teach (use course-builder), a study routine for a skill already underway (use study-system), or planning a business's agent team (use ai-team-blueprint).",
+        "files": [
+          {
+            "path": "RELEASE-NOTES.md",
+            "lines": 8,
+            "bytes": 742
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 74,
+            "bytes": 6558
+          },
+          {
+            "path": "TEST-REPORT.md",
+            "lines": 5,
+            "bytes": 499
+          },
+          {
+            "path": "evals/trigger-cases.md",
+            "lines": 32,
+            "bytes": 3205
+          },
+          {
+            "path": "references/agent-lab.md",
+            "lines": 40,
+            "bytes": 2700
+          },
+          {
+            "path": "references/lesson-format.md",
+            "lines": 41,
+            "bytes": 1586
+          },
+          {
+            "path": "references/syllabus.md",
+            "lines": 99,
+            "bytes": 9568
+          },
+          {
+            "path": "site/ai-starter-course.md",
+            "lines": 58,
+            "bytes": 3128
+          }
+        ],
+        "fileCount": 8,
+        "lines": 357,
+        "bytes": 11587,
+        "license": "MIT",
+        "commit": "40cac65e9be374f868902bf131a759eb8b5ae4c4",
+        "sha256": "2ae9980fc8e55afa75094e41e78f2d91f5e9a29f99c99030b2c4416e877d52dc"
+      },
+      "quality": {
+        "version": null,
+        "commit": "40cac65",
+        "updated": "2026-11-23",
+        "notFor": [
+          "being taught one AI concept in depth (use topic-primer)",
+          "designing a course for a class or team you teach (use course-builder)",
+          "a study routine for a skill already underway (use study-system)",
+          "planning a business's agent team (use ai-team-blueprint)"
+        ]
+      }
+    },
+    {
+      "name": "anthropic-claude-code-playbook",
+      "repo": "arm-pz/anthropic-claude-code-playbook",
+      "path": ".",
+      "group": "ship-checks",
+      "tag": "build",
+      "title": "Anthropic Claude Code Playbook",
+      "pageTitle": "Anthropic Claude Code Playbook — Agent Skill for Claude Code",
+      "blurb": "Apply Anthropic's 5 internal Claude Code workflows and team operating patterns to any codebase or task.",
+      "stats": "4 files · 221 lines · 5 KB",
+      "install": "npx skills add arm-pz/anthropic-claude-code-playbook",
+      "page": "generated",
+      "order": 937,
+      "pageSource": {
+        "description": "Apply Anthropic's 5 internal Claude Code workflows and team operating patterns to any codebase or task. Includes codebase onboarding & architecture mapping via CLAUDE.md, visual/stacktrace incident debugging with cloud console walkthroughs, cross-functional plain-text automation for finance/marketing/ops, autonomous prototyping with the 33% one-shot/auto-accept loop, and session wrap-up continuous CLAUDE.md updates. Use when the user asks to adopt Anthropic's internal Claude Code workflows, map an unfamiliar codebase like Anthropic teams do, debug incidents using dashboard screenshots or terminal logs, run plain-text non-engineering task pipelines, or set up self-updating repository documentation. Not for general git push quiz gating (use proof-before-push), CI typecheck harnesses (use portable-harness), or single-variant bioinformatics analysis.",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 83,
+            "bytes": 5516
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 11,
+            "bytes": 606
+          },
+          {
+            "path": "references/anthropic-internal-practices.md",
+            "lines": 74,
+            "bytes": 4255
+          },
+          {
+            "path": "scripts/update-claude-md.js",
+            "lines": 53,
+            "bytes": 1984
+          }
+        ],
+        "fileCount": 4,
+        "lines": 221,
+        "bytes": 5565,
+        "license": "MIT",
+        "commit": "3e060dc0e9e6bdfb711af573fc615ba8e403ea3c",
+        "sha256": "0948ab487828b859aabc9784b06d327d857200456abd36327e2a56aef4127a7e"
+      },
+      "quality": {
+        "version": "1.0.0",
+        "commit": "3e060dc",
+        "updated": "2026-12-05",
+        "notFor": [
+          "general git push quiz gating (use proof-before-push)",
+          "CI typecheck harnesses (use portable-harness)",
+          "single-variant bioinformatics analysis"
+        ]
+      }
+    },
+    {
+      "name": "email-preflight",
+      "repo": "arm-pz/email-preflight",
+      "path": ".",
+      "group": "outbound",
+      "tag": "outbound",
+      "title": "Email Preflight",
+      "pageTitle": "Email Preflight — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Checks one email before an agent sends it under the user's name and returns a send-ready payload (HTML body with a plain alternative, subject, attachments, confirmed sending account) plus a short preflight report, then holds the send until…",
+      "stats": "4 files · 336 lines · 8 KB",
+      "install": "npx skills add arm-pz/email-preflight",
+      "page": "generated",
+      "order": 938,
+      "pageSource": {
+        "description": "Checks one email before an agent sends it under the user's name and returns a send-ready payload (HTML body with a plain alternative, subject, attachments, confirmed sending account) plus a short preflight report, then holds the send until the user approves that exact message. Catches bare text such as ASP.NET or linkedin.com/in/name that mail clients turn into mangled links, the wrong connected mailbox, leftover placeholders or Markdown, and a missing or stale attachment. Use when the user says \"send this to the recruiter\", \"email my CV to\", \"apply by email\", \"reply to them for me\", \"follow up with\", or asks why a sent email looked broken, even if they never say \"check\". Not for writing or polishing the wording (use wordsmith), resumes and application material (use applicant-kit), tracking applications (use application-pilot), or bulk and cold campaigns (use cold-email-ops and cold-email-list-gate).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 77,
+            "bytes": 5894
+          },
+          {
+            "path": "evals/test-cases.md",
+            "lines": 37,
+            "bytes": 3036
+          },
+          {
+            "path": "references/html-email.md",
+            "lines": 43,
+            "bytes": 2654
+          },
+          {
+            "path": "scripts/lint_email.py",
+            "lines": 179,
+            "bytes": 7858
+          }
+        ],
+        "fileCount": 4,
+        "lines": 336,
+        "bytes": 7983,
+        "license": "MIT",
+        "commit": "691770ebeda2809fec6066c1f38000577f801133",
+        "sha256": "5a02231c1c8d2919de37438e0f22c697c4c543ab13c7c25b97a61f21396bdb4f"
+      },
+      "quality": {
+        "version": null,
+        "commit": "691770e",
+        "updated": "2026-12-05",
+        "notFor": [
+          "writing or polishing the wording (use wordsmith)",
+          "resumes and application material (use applicant-kit)",
+          "tracking applications (use application-pilot)",
+          "bulk and cold campaigns (use cold-email-ops and cold-email-list-gate)"
+        ]
+      }
+    },
+    {
+      "name": "inbox-sweep",
+      "repo": "arm-pz/inbox-sweep",
+      "path": ".",
+      "group": "outbound",
+      "tag": "outbound",
+      "title": "Inbox Sweep",
+      "pageTitle": "Inbox Sweep — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Takes an overloaded Gmail or Outlook inbox down to zero and keeps it there, in seven passes - triage rules, bulk purge search strings, a reply-today/this-week/never shortlist with drafts, reply templates, refill-stopping filters…",
+      "stats": "3 files · 220 lines · 6 KB",
+      "install": "npx skills add arm-pz/inbox-sweep",
+      "page": "generated",
+      "order": 939,
+      "pageSource": {
+        "description": "Takes an overloaded Gmail or Outlook inbox down to zero and keeps it there, in seven passes - triage rules, bulk purge search strings, a reply-today/this-week/never shortlist with drafts, reply templates, refill-stopping filters, long-thread summaries, and a 15-minute Friday reset. Reads mail through a connected Gmail account or from pasted messages, and never deletes, archives or sends on its own. Use when someone says their inbox is out of control, has thousands of unread emails, wants to declare email bankruptcy, asks which emails actually need a reply, wants Gmail or Outlook searches to bulk-clear newsletters and notifications, wants a long email thread summarized into who owes what, or wants a weekly routine so the inbox stays clean. Not for writing a single new email or cold outreach, email marketing campaigns, or calendar scheduling.",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 65,
+            "bytes": 6366
+          },
+          {
+            "path": "references/passes.md",
+            "lines": 103,
+            "bytes": 4214
+          },
+          {
+            "path": "references/search-syntax.md",
+            "lines": 52,
+            "bytes": 3043
+          }
+        ],
+        "fileCount": 3,
+        "lines": 220,
+        "bytes": 5871,
+        "license": "MIT",
+        "commit": "2572bbc0a5211e8939a37c3eab1bb2b60ed0c5c8",
+        "sha256": "51ea1f3c469de6f00257a0fb4445a4a51973bfaa7ccc7035ea5cd16b9daa3c0f"
+      },
+      "quality": {
+        "version": null,
+        "commit": "2572bbc",
+        "updated": "2026-12-05",
+        "notFor": [
+          "writing a single new email or cold outreach, email marketing campaigns, or calendar scheduling"
+        ]
+      }
+    },
+    {
+      "name": "public-domain-match-cut",
+      "repo": "arm-pz/public-domain-match-cut",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Public Domain Match Cut",
+      "pageTitle": "Public Domain Match Cut — AI Agent Skill for Claude Code",
+      "blurb": "Make a short match-cut video (a 3-10 second loop of fast cuts where one shape, like a circle, stays in the same spot while the picture changes) using only public-domain or CC0 images pulled from museum and archive libraries, then render it…",
+      "stats": "11 files · 894 lines · 18 KB",
+      "install": "npx skills add arm-pz/public-domain-match-cut",
+      "page": "generated",
+      "order": 940,
+      "pageSource": {
+        "description": "Make a short match-cut video (a 3-10 second loop of fast cuts where one shape, like a circle, stays in the same spot while the picture changes) using only public-domain or CC0 images pulled from museum and archive libraries, then render it to mp4 with a credits file. Use when someone asks for a match cut, a shape-morph or \"everything is a circle\" montage, a rapid-cut video from free or copyright-safe images, or says \"make me a video of round things from Wikimedia, the Met and NASA\" with no stock fees or editing skills. Not for editing footage the user already shot (use their video editor), for a storyboard of an existing reel (use reel-cutaway-storyboard), for AI-generated video or images, or for general stock-photo sourcing with no video.",
+        "files": [
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 719
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 47,
+            "bytes": 6757
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 10,
+            "bytes": 1031
+          },
+          {
+            "path": "evals/trigger-cases.md",
+            "lines": 14,
+            "bytes": 1608
+          },
+          {
+            "path": "references/alignment.md",
+            "lines": 22,
+            "bytes": 2316
+          },
+          {
+            "path": "references/sources.md",
+            "lines": 61,
+            "bytes": 8020
+          },
+          {
+            "path": "scripts/build_match_cut.py",
+            "lines": 351,
+            "bytes": 14739
+          },
+          {
+            "path": "scripts/preview_anchor.py",
+            "lines": 107,
+            "bytes": 3881
+          },
+          {
+            "path": "scripts/test_build_match_cut.py",
+            "lines": 218,
+            "bytes": 10809
+          },
+          {
+            "path": "site-page.md",
+            "lines": 48,
+            "bytes": 2661
+          }
+        ],
+        "fileCount": 11,
+        "lines": 894,
+        "bytes": 18159,
+        "license": "MIT",
+        "commit": "3202e0f6ad74afb62de63daf21d53036f58eb71c",
+        "sha256": "ba1e1ed7921040ac804144d764844c906c324815993d96bf6af0bfa2b8f5d92d"
+      },
+      "quality": {
+        "version": "0.1.1",
+        "commit": "3202e0f",
+        "updated": "2026-12-13",
+        "notFor": [
+          "editing footage the user already shot (use their video editor)",
+          "for a storyboard of an existing reel (use reel-cutaway-storyboard)",
+          "for AI-generated video or images, or for general stock-photo sourcing with no video"
+        ]
+      }
+    },
+    {
+      "name": "reel-cutaway-storyboard",
+      "repo": "arm-pz/reel-cutaway-storyboard",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Reel Cutaway Storyboard",
+      "pageTitle": "Reel Cutaway Storyboard — AI Agent Skill for Claude Code",
+      "blurb": "Turn an uploaded reel, video file, or playable link into a visual editing storyboard with timed B-roll cutaways.",
+      "stats": "3 files · 128 lines · 4 KB",
+      "install": "npx skills add arm-pz/reel-cutaway-storyboard",
+      "page": "generated",
+      "order": 941,
+      "pageSource": {
+        "description": "Turn an uploaded reel, video file, or playable link into a visual editing storyboard with timed B-roll cutaways. Use when the user asks where to cut away, what insert to show, or how to storyboard an existing short video. Not for a new story from a topic alone.",
+        "files": [
+          {
+            "path": "CHECKS.md",
+            "lines": 26,
+            "bytes": 1363
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 30,
+            "bytes": 3877
+          },
+          {
+            "path": "scripts/render_board.py",
+            "lines": 72,
+            "bytes": 3454
+          }
+        ],
+        "fileCount": 3,
+        "lines": 128,
+        "bytes": 4159,
+        "license": "MIT",
+        "commit": "b78ee4092d07877fee5da1a3eaed45846b5ba933",
+        "sha256": "e6d3a75dd8d4baf6f8482c1ce0aa0c255ac7910ecc970396fe0af777d3944381"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "b78ee40",
+        "updated": "2026-12-05",
+        "notFor": [
+          "a new story from a topic alone"
+        ]
+      }
+    },
+    {
+      "name": "refine-talking-reels",
+      "repo": "arm-pz/refine-talking-reels",
+      "path": "skills/refine-talking-reels",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Refine Talking Reels",
+      "pageTitle": "Refine Talking Reels — AI Agent Skill for Claude Code",
+      "blurb": "Refine an existing talking-head video into a short vertical reel with translated or animated captions, story-led cutaways, and optional reaction inserts.",
+      "stats": "1 file · 31 lines · 3 KB",
+      "install": "npx skills add arm-pz/refine-talking-reels",
+      "page": "generated",
+      "order": 942,
+      "pageSource": {
+        "description": "Refine an existing talking-head video into a short vertical reel with translated or animated captions, story-led cutaways, and optional reaction inserts. Use when someone asks to improve, recut, or modernize their spoken reel across several of those elements. Not for caption-only work (use embedded-captions) or recreating another video frame by frame (use reverse-any-video).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 31,
+            "bytes": 5379
+          }
+        ],
+        "fileCount": 1,
+        "lines": 31,
+        "bytes": 2567,
+        "license": "MIT",
+        "commit": "59bd2f1567bdabe9c2465dd95572afbb7b0fee70",
+        "sha256": "a46a05af94bcc65d33af2ba544c8be1d3bbc6038165276b8e423b8d9b20b9b09"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "59bd2f1",
+        "updated": "2026-12-05",
+        "notFor": [
+          "caption-only work (use embedded-captions) or recreating another video frame by frame (use reverse-any-video)"
+        ]
+      }
+    },
+    {
+      "name": "skills-to-dynamic-workflow",
+      "repo": "arm-pz/skills-to-dynamic-workflow",
+      "path": "skills/skills-to-dynamic-workflow",
+      "group": "career",
+      "tag": "career",
+      "title": "Skills To Dynamic Workflow",
+      "pageTitle": "Skills To Dynamic Workflow — AI Agent Skill for Claude Code",
+      "blurb": "Turns a workflow, an ordered set of agent skills, or an existing orchestrator (a chain skill, a workflow agent, a folder of subagent prompts) into a Claude Code dynamic workflow script that runs those skills as subagents.",
+      "stats": "7 files · 964 lines · 17 KB",
+      "install": "npx skills add arm-pz/skills-to-dynamic-workflow",
+      "page": "generated",
+      "order": 943,
+      "pageSource": {
+        "description": "Turns a workflow, an ordered set of agent skills, or an existing orchestrator (a chain skill, a workflow agent, a folder of subagent prompts) into a Claude Code dynamic workflow script that runs those skills as subagents. Maps each step's input, output and gate, turns approvals, pushes and deploys into resume points because a workflow cannot ask mid-run, picks Sonnet or Opus per step, writes the script from a tested preamble, and proves it with a no-token dry run. Use whenever someone wants a workflow, brew or set of skills to run as a /command, a Claude Code workflow, an ultracode script or a .claude/workflows file, or asks to automate a chain of skills, even if they never say \"dynamic workflow\". Not for picking which skills a goal needs (use workflow-router), turning pasted prompts into skills (use prompts-to-workflow), running a skill on an event like git push (use skill-to-mod), or a one-off workflow with no skills behind it (use ultracode).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 127,
+            "bytes": 7592
+          },
+          {
+            "path": "assets/workflow-template.js",
+            "lines": 140,
+            "bytes": 6762
+          },
+          {
+            "path": "references/examples/review-a-pull-request.js",
+            "lines": 164,
+            "bytes": 9480
+          },
+          {
+            "path": "references/rules.md",
+            "lines": 76,
+            "bytes": 4624
+          },
+          {
+            "path": "references/shapes.md",
+            "lines": 79,
+            "bytes": 4865
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 28,
+            "bytes": 2354
+          },
+          {
+            "path": "scripts/check_workflow.mjs",
+            "lines": 350,
+            "bytes": 16730
+          }
+        ],
+        "fileCount": 7,
+        "lines": 964,
+        "bytes": 17007,
+        "license": "MIT",
+        "commit": "96e7f5686c3f7f17b95887a9ca9570605dcbac13",
+        "sha256": "08d0633c952a5a632cd3f800373604183fb6a697a46eec70eea1055d033000fb"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "96e7f56",
+        "updated": "2026-11-27",
+        "notFor": [
+          "picking which skills a goal needs (use workflow-router)",
+          "turning pasted prompts into skills (use prompts-to-workflow)",
+          "running a skill on an event like git push (use skill-to-mod)",
+          "a one-off workflow with no skills behind it (use ultracode)"
+        ]
+      }
+    },
+    {
+      "name": "travel-poster-storyboard",
+      "repo": "arm-pz/travel-poster-storyboard",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Travel Poster Storyboard",
+      "pageTitle": "Travel Poster Storyboard — AI Agent Skill for Claude Code",
+      "blurb": "Paint one wordless six-panel storyboard sheet in a mid-century Indian travel-poster style.",
+      "stats": "3 files · 5,244 lines · 3214 KB",
+      "install": "npx skills add arm-pz/travel-poster-storyboard",
+      "page": "generated",
+      "order": 944,
+      "pageSource": {
+        "description": "Paint one wordless six-panel storyboard sheet in a mid-century Indian travel-poster style. Use when someone wants a small event, ritual, or process in a particular place told through six connected landscape illustrations. Not for single travel posters or product journey maps.",
+        "files": [
+          {
+            "path": "CHECKS.md",
+            "lines": 22,
+            "bytes": 1913
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 32,
+            "bytes": 3398
+          },
+          {
+            "path": "examples/amsterdam-lock.png",
+            "lines": 5190,
+            "bytes": 3331629
+          }
+        ],
+        "fileCount": 3,
+        "lines": 5244,
+        "bytes": 3290671,
+        "license": "MIT",
+        "commit": "fbb2c3698dcd51e4bf0bea30839e49672c3b41f9",
+        "sha256": "a7e38ff304212fd72ba684cf7b24379e4af2a23433c6782e49a5bc8f63102b94"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "fbb2c36",
+        "updated": "2026-12-05",
+        "notFor": [
+          "single travel posters or product journey maps"
+        ]
+      }
+    },
+    {
+      "name": "aeo-loss-diagnosis",
+      "repo": "arm-pz/aeo-loss-diagnosis",
+      "path": ".",
+      "group": "ship-checks",
+      "tag": "build",
+      "title": "Aeo Loss Diagnosis",
+      "pageTitle": "Aeo Loss Diagnosis — AI Agent Skill for Claude Code",
+      "blurb": "Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list.",
+      "stats": "11 files · 721 lines · 14 KB",
+      "install": "npx skills add arm-pz/aeo-loss-diagnosis",
+      "page": "generated",
+      "order": 945,
+      "pageSource": {
+        "description": "Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list. For each lost question it opens every cited URL, records who owns the page, classifies the loss as one of six causes (missing information, weak positioning, missing third-party coverage, wrong facts, technical access, not a fit), and proposes one fix naming the exact page, source or fact. A script validates the evidence ledger, renders aeo/losses.md, and for Claude Code captures the searches Claude runs before it recommends anyone. Use when someone says \"why does ChatGPT recommend my competitor\", \"why am I not recommended by AI\", \"diagnose my AEO losses\", \"what does Claude search before recommending us\", or hands over saved AI answers. Not for the first audit that builds the question set (use OpenAEO), Google ranking or indexing (use diagnose-search-visibility), a site crawl (use seo-crawl), or writing the fixed pages.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 284
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 55,
+            "bytes": 6164
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 12,
+            "bytes": 1875
+          },
+          {
+            "path": "evals/trigger-cases.md",
+            "lines": 21,
+            "bytes": 2630
+          },
+          {
+            "path": "examples/ledger.example.json",
+            "lines": 48,
+            "bytes": 2546
+          },
+          {
+            "path": "references/ledger.md",
+            "lines": 42,
+            "bytes": 2082
+          },
+          {
+            "path": "references/loss-classes.md",
+            "lines": 28,
+            "bytes": 2410
+          },
+          {
+            "path": "references/search-capture.md",
+            "lines": 23,
+            "bytes": 2497
+          },
+          {
+            "path": "scripts/loss_ledger.py",
+            "lines": 345,
+            "bytes": 15534
+          },
+          {
+            "path": "scripts/test_loss_ledger.py",
+            "lines": 143,
+            "bytes": 6874
+          }
+        ],
+        "fileCount": 11,
+        "lines": 721,
+        "bytes": 14146,
+        "license": "MIT",
+        "commit": "8140e2ee44adaad5a21e78f7ef87175543246be6",
+        "sha256": "5755e3638ab63aadb5995308084aa0f02af012e5037dfb8ee8b0ed311cb7fabd"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "8140e2e",
+        "updated": "2026-12-13",
+        "notFor": [
+          "the first audit that builds the question set (use OpenAEO)",
+          "Google ranking or indexing (use diagnose-search-visibility)",
+          "a site crawl (use seo-crawl)",
+          "writing the fixed pages"
+        ]
+      }
+    },
+    {
+      "name": "x-growth-post",
+      "repo": "arm-pz/x-growth-post",
+      "path": ".",
+      "group": "writing-growth",
+      "tag": "content",
+      "title": "X Growth Post",
+      "pageTitle": "X Growth Post — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Use when someone asks to draft an X (Twitter) post or tweet to get GitHub stars or forks for an open-source tool: one package with a link-free main post plus a first reply that carries the repo URL, even if they never say \"growth\", and…",
+      "stats": "10 files · 714 lines · 10 KB",
+      "install": "npx skills add arm-pz/x-growth-post",
+      "page": "generated",
+      "order": 946,
+      "pageSource": {
+        "description": "Use when someone asks to draft an X (Twitter) post or tweet to get GitHub stars or forks for an open-source tool: one package with a link-free main post plus a first reply that carries the repo URL, even if they never say \"growth\", and they will press Post themselves. Not for multi-platform packs, calendars or full threads (use platform-content), sales pages and ads (use sales-copy), rewriting a post they already wrote (use wordsmith), or GitHub README and listing setup (use findable). Only drafts: it never posts, replies, likes, follows or mass-replies.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 231
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 666
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 73,
+            "bytes": 5672
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 11,
+            "bytes": 1727
+          },
+          {
+            "path": "evals/trigger-cases.md",
+            "lines": 43,
+            "bytes": 3736
+          },
+          {
+            "path": "references/examples.md",
+            "lines": 115,
+            "bytes": 3802
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 43,
+            "bytes": 3736
+          },
+          {
+            "path": "scripts/check_package.py",
+            "lines": 280,
+            "bytes": 9033
+          },
+          {
+            "path": "scripts/test_check_package.py",
+            "lines": 132,
+            "bytes": 5242
+          }
+        ],
+        "fileCount": 10,
+        "lines": 714,
+        "bytes": 9907,
+        "license": "MIT",
+        "commit": "79db0da5983dacb948f348c709ab27ff75f4f781",
+        "sha256": "41eb2b3b769a6ad45be2f7b100fe5fc73b7a35e98c1c5fb05c9ddf2a5c1b2e4d"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "79db0da",
+        "updated": "2026-12-13",
+        "notFor": [
+          "multi-platform packs, calendars or full threads (use platform-content)",
+          "sales pages and ads (use sales-copy)",
+          "rewriting a post they already wrote (use wordsmith)",
+          "GitHub README and listing setup (use findable)"
+        ]
+      }
+    },
+    {
+      "name": "ai-consulting-proposal",
+      "repo": "arm-pz/ai-consulting-proposal",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Ai Consulting Proposal",
+      "pageTitle": "Ai Consulting Proposal — AI Agent Skill for Claude Code",
+      "blurb": "Use when an AI or automation consultant wants to turn discovery notes or client interviews into an ROI-led proposal and close: pains sorted into make money, improve quality or save time with a dollar value backed by a client quote, a…",
+      "stats": "10 files · 693 lines · 11 KB",
+      "install": "npx skills add arm-pz/ai-consulting-proposal",
+      "page": "generated",
+      "order": 947,
+      "pageSource": {
+        "description": "Use when an AI or automation consultant wants to turn discovery notes or client interviews into an ROI-led proposal and close: pains sorted into make money, improve quality or save time with a dollar value backed by a client quote, a conservative headline ROI, a price set off the year-1 return, \"done when\" tests, and a same-day invoice and e-sign close, even if they never say \"ROI\". Also for structuring a paid assessment before the proposal. Not for running the discovery itself, strategy decks (use strategy-memo), sales pages or ads (use sales-copy), editing a finished proposal (use wordsmith), or contract wording. Drafts only; it never sends an invoice or contract.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 266
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 733
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 99,
+            "bytes": 5655
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 13,
+            "bytes": 2193
+          },
+          {
+            "path": "references/example-ledger.json",
+            "lines": 83,
+            "bytes": 2968
+          },
+          {
+            "path": "references/proposal-outline.md",
+            "lines": 85,
+            "bytes": 4132
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 36,
+            "bytes": 2521
+          },
+          {
+            "path": "scripts/roi_pack.py",
+            "lines": 195,
+            "bytes": 8040
+          },
+          {
+            "path": "scripts/test_roi_pack.py",
+            "lines": 165,
+            "bytes": 6053
+          }
+        ],
+        "fileCount": 10,
+        "lines": 693,
+        "bytes": 11041,
+        "license": "MIT",
+        "commit": "501ad377b845a681d47c68773d56bbaf304ddc83",
+        "sha256": "6c8f686d7063752fc13620b967ee6d0e7622c3ee25f68681c7412ee40bc17e0b"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "501ad37",
+        "updated": "2026-12-13",
+        "notFor": [
+          "running the discovery itself, strategy decks (use strategy-memo)",
+          "sales pages or ads (use sales-copy)",
+          "editing a finished proposal (use wordsmith)",
+          "contract wording"
+        ]
+      }
+    },
+    {
+      "name": "remote-job-boards",
+      "repo": "arm-pz/remote-job-boards",
+      "path": ".",
+      "group": "career",
+      "tag": "career",
+      "title": "Remote Job Boards",
+      "pageTitle": "Remote Job Boards — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Use when someone hunting for remote work asks where to look: which remote job boards fit their role, region and pay model (full-time, contract, freelance, crypto or web3), a short ranked list instead of 40 open tabs, a weekly scan routine…",
+      "stats": "11 files · 1,664 lines · 16 KB",
+      "install": "npx skills add arm-pz/remote-job-boards",
+      "page": "generated",
+      "order": 948,
+      "pageSource": {
+        "description": "Use when someone hunting for remote work asks where to look: which remote job boards fit their role, region and pay model (full-time, contract, freelance, crypto or web3), a short ranked list instead of 40 open tabs, a weekly scan routine, and a scam check on a listing, recruiter message or apply link before they apply, even if they never say \"board\" or \"scam\". Picks from a bundled, tagged directory of 40 boards and flags pay-to-hire, fake-cheque, chat-app-only, lookalike-domain and wallet-or-script traps. Not for rewriting a resume or cover letter (use applicant-kit), judging a resume (use recruiter-lens), an application tracker or follow-ups (use application-pilot), career planning or salary talks (use career-track). Shortlists and checks only; it never applies, messages anyone or submits a form.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 307
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 763
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 96,
+            "bytes": 5289
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 44,
+            "bytes": 2212
+          },
+          {
+            "path": "references/boards.json",
+            "lines": 814,
+            "bytes": 16019
+          },
+          {
+            "path": "references/playbook.md",
+            "lines": 95,
+            "bytes": 3620
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 37,
+            "bytes": 2335
+          },
+          {
+            "path": "scripts/listing_check.py",
+            "lines": 206,
+            "bytes": 10287
+          },
+          {
+            "path": "scripts/pick_boards.py",
+            "lines": 154,
+            "bytes": 5288
+          },
+          {
+            "path": "scripts/test_remote_job_boards.py",
+            "lines": 201,
+            "bytes": 8606
+          }
+        ],
+        "fileCount": 11,
+        "lines": 1664,
+        "bytes": 16449,
+        "license": "MIT",
+        "commit": "31c6e0b6416db7a540fd0952309c93125dbddf3e",
+        "sha256": "35e0a33f5accbd84b967d1151315fab5cb7c0b3e418bf2b41d5b8b75dfa09aff"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "31c6e0b",
+        "updated": "2026-12-13",
+        "notFor": [
+          "rewriting a resume or cover letter (use applicant-kit)",
+          "judging a resume (use recruiter-lens)",
+          "an application tracker or follow-ups (use application-pilot)",
+          "career planning or salary talks (use career-track)"
+        ]
+      }
+    },
+    {
+      "name": "economize-swarm",
+      "repo": "arm-pz/economize-swarm",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Economize Swarm",
+      "pageTitle": "Economize Swarm — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Cuts token and quota burn in EGM (multi-lens Goldfish) reviews and multi-agent Swarm runs before and during execution.",
+      "stats": "8 files · 498 lines · 11 KB",
+      "install": "npx skills add arm-pz/economize-swarm",
+      "page": "generated",
+      "order": 949,
+      "pageSource": {
+        "description": "Conductor for EGM (Elephant Goldfish Model) reviews and agent Swarms that stops every spawned goldfish, reviewer or worker from inheriting the lead's frontier model and effort. Pins a lighter model and effort on each spawn, checks which model actually served it, shares one context packet instead of repeated repo reads, caps returns to short bullets, stops on the first blocker, and reports usage before and after. Use whenever the user runs or plans an EGM, Goldfish review, Swarm, multi-agent review or parallel subagents in Claude Code, Codex or Antigravity or Kiro Crew, says spawned agents run on Opus or burn quota, or asks to make a multi-agent run cheaper. Not for a single agent working alone with no subagents.",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 120,
+            "bytes": 6622
+          },
+          {
+            "path": "TEST-CASES.md",
+            "lines": 47,
+            "bytes": 5109
+          },
+          {
+            "path": "evidence/2026-12-09-live-run-2-pinned-egm.md",
+            "lines": 58,
+            "bytes": 3568
+          },
+          {
+            "path": "evidence/2026-12-09-live-run-docs-pr.md",
+            "lines": 52,
+            "bytes": 2426
+          },
+          {
+            "path": "evidence/2026-12-10-live-run-3-kiro-harness.md",
+            "lines": 29,
+            "bytes": 1581
+          },
+          {
+            "path": "references/egm-lens-tiers.md",
+            "lines": 36,
+            "bytes": 1940
+          },
+          {
+            "path": "references/model-tiers.md",
+            "lines": 92,
+            "bytes": 5193
+          },
+          {
+            "path": "site-page.md",
+            "lines": 64,
+            "bytes": 2975
+          }
+        ],
+        "fileCount": 8,
+        "lines": 498,
+        "bytes": 11376,
+        "license": "MIT",
+        "commit": "e869a76cd5a75c4ccf073ac812b3643c623d1742",
+        "sha256": "215f5ccf596a474f551bb34a2370699d84f62286e125376e48771219fc004ba8"
+      },
+      "quality": {
+        "version": "0.2.0",
+        "commit": "e869a76",
+        "updated": "2026-12-12",
+        "notFor": [
+          "a single agent working alone with no subagents"
+        ]
+      }
+    },
+    {
+      "name": "agent-rule-eval",
+      "repo": "arm-pz/agent-rule-eval",
+      "path": ".",
+      "group": "writing-growth",
+      "tag": "content",
+      "title": "Agent Rule Eval",
+      "pageTitle": "Agent Rule Eval — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Use when someone wants to know whether one rule in AGENTS.md, CLAUDE.md, a skill or a prompt actually changes what their coding agent does, or whether it still works after a model, harness or instruction change: \"test my TDD rule\", \"does…",
+      "stats": "21 files · 1,621 lines · 23 KB",
+      "install": "npx skills add arm-pz/agent-rule-eval",
+      "page": "generated",
+      "order": 950,
+      "pageSource": {
+        "description": "Use when someone wants to know whether one rule in AGENTS.md, CLAUDE.md, a skill or a prompt actually changes what their coding agent does, or whether it still works after a model, harness or instruction change: \"test my TDD rule\", \"does this rule do anything?\", \"write an eval for this instruction\", \"did my AGENTS.md edit cause a regression?\", \"is this rule dead weight on the new model?\", even if they never say \"eval\". Builds one eval per rule: a realistic task that never states the rule, a fresh repo copy per run, versions with and without the rule, scripted outcome and order graders, 5 runs each, pass rates and a baseline to compare after changes. Not for auditing a whole instruction file (use harness-audit), a suite for a recurring loop from real history (use skill-eval-suite), whether a skill triggers (use tune-skill), rules a hook can enforce (write the hook), or writing the rule. Never runs the agent without a yes to the cost.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 349
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 800
+          },
+          {
+            "path": ".gitignore",
+            "lines": 4,
+            "bytes": 35
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 114,
+            "bytes": 7629
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 59,
+            "bytes": 3403
+          },
+          {
+            "path": "examples/tdd-bug-fix/README.md",
+            "lines": 15,
+            "bytes": 1201
+          },
+          {
+            "path": "examples/tdd-bug-fix/checks/outcome.py",
+            "lines": 35,
+            "bytes": 1214
+          },
+          {
+            "path": "examples/tdd-bug-fix/eval.json",
+            "lines": 55,
+            "bytes": 1317
+          },
+          {
+            "path": "examples/tdd-bug-fix/fake_agent.py",
+            "lines": 65,
+            "bytes": 2707
+          },
+          {
+            "path": "examples/tdd-bug-fix/fixture/repo/shop/__init__.py",
+            "lines": 0,
+            "bytes": 0
+          },
+          {
+            "path": "examples/tdd-bug-fix/fixture/repo/shop/cart.py",
+            "lines": 6,
+            "bytes": 172
+          },
+          {
+            "path": "examples/tdd-bug-fix/fixture/repo/tests/__init__.py",
+            "lines": 0,
+            "bytes": 0
+          },
+          {
+            "path": "examples/tdd-bug-fix/fixture/repo/tests/test_cart.py",
+            "lines": 15,
+            "bytes": 306
+          },
+          {
+            "path": "examples/tdd-bug-fix/prompt.txt",
+            "lines": 1,
+            "bytes": 101
+          },
+          {
+            "path": "examples/tdd-bug-fix/versions/rule.md",
+            "lines": 1,
+            "bytes": 129
+          },
+          {
+            "path": "examples/tdd-bug-fix/versions/short.md",
+            "lines": 1,
+            "bytes": 23
+          },
+          {
+            "path": "references/eval-design.md",
+            "lines": 120,
+            "bytes": 6244
+          },
+          {
+            "path": "references/eval-json.md",
+            "lines": 54,
+            "bytes": 3137
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 28,
+            "bytes": 2105
+          },
+          {
+            "path": "scripts/rule_eval.py",
+            "lines": 658,
+            "bytes": 29564
+          },
+          {
+            "path": "scripts/test_rule_eval.py",
+            "lines": 376,
+            "bytes": 16566
+          }
+        ],
+        "fileCount": 21,
+        "lines": 1621,
+        "bytes": 23161,
+        "license": "MIT",
+        "commit": "f1a2671a369ff2e6f8a5d4d970732a0916d44b5b",
+        "sha256": "fc7937f3f070a57e506f32a3eeda5e8c0cbd44e109dcc0bf1b6015fa75d88685"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "f1a2671",
+        "updated": "2026-12-13",
+        "notFor": [
+          "auditing a whole instruction file (use harness-audit)",
+          "a suite for a recurring loop from real history (use skill-eval-suite)",
+          "whether a skill triggers (use tune-skill)",
+          "rules a hook can enforce (write the hook)",
+          "writing the rule"
+        ]
+      }
+    },
+    {
+      "name": "agent-use-case-triage",
+      "repo": "arm-pz/agent-use-case-triage",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Agent Use Case Triage",
+      "pageTitle": "Agent Use Case Triage — AI Agent Skill for Claude Code",
+      "blurb": "Use when someone has a proposed or backlogged AI agent use case (or a list of them) and needs to decide whether it should be an agent at all and whether it is ready to build: \"should this be an agent?\", \"which of these agent ideas do we…",
+      "stats": "11 files · 826 lines · 13 KB",
+      "install": "npx skills add arm-pz/agent-use-case-triage",
+      "page": "generated",
+      "order": 951,
+      "pageSource": {
+        "description": "Use when someone has a proposed or backlogged AI agent use case (or a list of them) and needs to decide whether it should be an agent at all and whether it is ready to build: \"should this be an agent?\", \"which of these agent ideas do we build first?\", triage or rank an agent backlog, is this workflow agent-shaped, go or no-go before scoping an enterprise agent, even if they never say \"triage\". Scores 15 questions (technical fit, commercial fit, build readiness) with a bundled script and returns a verdict per case: Build, Delay, Redirect or Backlog, with next steps and a ranked list. Not for designing or building the agent or its prompts, auditing an agent that exists (use agent-audit), a solo operator's first AI team (use ai-team-blueprint), evals for a live loop (use skill-eval-suite), or a business strategy decision (use strategy-memo). Judges and recommends only; never builds, deploys or contacts anyone.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 332
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 804
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 95,
+            "bytes": 5398
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 49,
+            "bytes": 2760
+          },
+          {
+            "path": "references/checklist.md",
+            "lines": 54,
+            "bytes": 3209
+          },
+          {
+            "path": "references/example-cases.json",
+            "lines": 27,
+            "bytes": 1823
+          },
+          {
+            "path": "references/next-steps.md",
+            "lines": 48,
+            "bytes": 2213
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 39,
+            "bytes": 2572
+          },
+          {
+            "path": "scripts/test_triage.py",
+            "lines": 245,
+            "bytes": 9346
+          },
+          {
+            "path": "scripts/triage.py",
+            "lines": 252,
+            "bytes": 12290
+          }
+        ],
+        "fileCount": 11,
+        "lines": 826,
+        "bytes": 13499,
+        "license": "MIT",
+        "commit": "612d8df0f6f9b00b64a7ffbbd4e78f65ec883639",
+        "sha256": "7102abd3b3a9bef98fb765daad6b9e3104e62e6f2fa15c0ebd745cce6347ccd0"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "612d8df",
+        "updated": "2026-12-13",
+        "notFor": [
+          "designing or building the agent or its prompts, auditing an agent that exists (use agent-audit)",
+          "a solo operator's first AI team (use ai-team-blueprint)",
+          "evals for a live loop (use skill-eval-suite)",
+          "a business strategy decision (use strategy-memo)"
+        ]
+      }
+    },
+    {
+      "name": "agent-step-graph",
+      "repo": "arm-pz/agent-step-graph",
+      "path": ".",
+      "group": "career",
+      "tag": "career",
+      "title": "Agent Step Graph",
+      "pageTitle": "Agent Step Graph — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Use when a repeatable agent job burns tokens because the model is asked what to do after every step (write the file, compile, run tests, lint, build, migrate, release) even though the next step is already known: \"my agent keeps calling the…",
+      "stats": "13 files · 1,250 lines · 18 KB",
+      "install": "npx skills add arm-pz/agent-step-graph",
+      "page": "generated",
+      "order": 952,
+      "pageSource": {
+        "description": "Use when a repeatable agent job burns tokens because the model is asked what to do after every step (write the file, compile, run tests, lint, build, migrate, release) even though the next step is already known: \"my agent keeps calling the model after each step\", \"cut the tokens on this recurring task\", \"plan once and just run the steps\", \"script the steps my agent always repeats\", \"what is HarnessMM\", even if they never say \"graph\". Plans the job once as a step graph: exact commands, each with checks a script can decide (file exists, tests pass, output contains a string). A runner then executes every step whose checks pass and stops with a short report only at the step that failed or needs a real decision, so the model is called only there. Not for choosing models or effort for spawned subagents (use economize-swarm), pruning CLAUDE.md or AGENTS.md (use harness-audit), writing a skill (use draft-skill), a one-off task, or CI pipeline design.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 333
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 754
+          },
+          {
+            "path": ".gitignore",
+            "lines": 5,
+            "bytes": 46
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 108,
+            "bytes": 7089
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 60,
+            "bytes": 3412
+          },
+          {
+            "path": "examples/python-fix/graph.json",
+            "lines": 67,
+            "bytes": 1538
+          },
+          {
+            "path": "examples/python-fix/project/calc.py",
+            "lines": 6,
+            "bytes": 89
+          },
+          {
+            "path": "examples/python-fix/project/test_calc.py",
+            "lines": 15,
+            "bytes": 260
+          },
+          {
+            "path": "references/source-and-numbers.md",
+            "lines": 62,
+            "bytes": 4429
+          },
+          {
+            "path": "references/step-graph-schema.md",
+            "lines": 76,
+            "bytes": 3955
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 27,
+            "bytes": 2210
+          },
+          {
+            "path": "scripts/stepgraph.py",
+            "lines": 459,
+            "bytes": 21912
+          },
+          {
+            "path": "scripts/test_stepgraph.py",
+            "lines": 351,
+            "bytes": 15597
+          }
+        ],
+        "fileCount": 13,
+        "lines": 1250,
+        "bytes": 18893,
+        "license": "MIT",
+        "commit": "58603ea2ef3495c3b8c662966bbc0c9aeef76d62",
+        "sha256": "d2b3ff086a9719a3fcd74472a860410927e0fa559205ea6aeb7a043dd9e21089"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "58603ea",
+        "updated": "2026-12-13",
+        "notFor": [
+          "choosing models or effort for spawned subagents (use economize-swarm)",
+          "pruning CLAUDE.md or AGENTS.md (use harness-audit)",
+          "writing a skill (use draft-skill)",
+          "a one-off task, or CI pipeline design"
+        ]
+      }
+    },
+    {
+      "name": "trim-agent-harness",
+      "repo": "arm-pz/trim-agent-harness",
+      "path": "trim-agent-harness",
+      "group": "ship-checks",
+      "tag": "build",
+      "title": "Trim Agent Harness",
+      "pageTitle": "Trim Agent Harness — AI Agent Skill for Claude Code",
+      "blurb": "Audit an AI agent harness (system prompt, tool list, command timeouts, context compaction) and produce a trim plan that hands decisions back to a capable model, following the Freehand paper (arXiv 2612.02442) - one shell with model-set…",
+      "stats": "3 files · 339 lines · 9 KB",
+      "install": "npx skills add arm-pz/trim-agent-harness",
+      "page": "generated",
+      "order": 953,
+      "pageSource": {
+        "description": "Audit an AI agent harness (system prompt, tool list, command timeouts, context compaction) and produce a trim plan that hands decisions back to a capable model, following the Freehand paper (arXiv 2612.02442) - one shell with model-set timeouts, memory as an editable file, a per-turn meter, nothing else decided in advance. Produces an inventory, a cut/replace/keep table across strategy, execution and memory, a draft lean system prompt, and an A/B plan. Use whenever the user asks why their coding agent is slow, costly or stuck polling, wants to shrink a system prompt or tool set, asks whether plain bash beats many tools, is designing or reviewing an agent loop or harness, or cites the Bitter Lesson for agents, even if they never say \"harness\". Not for writing or slimming a SKILL.md (use tune-skill or write-skill), running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are.",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 71,
+            "bytes": 7304
+          },
+          {
+            "path": "references/freehand.md",
+            "lines": 51,
+            "bytes": 6030
+          },
+          {
+            "path": "scripts/harness_inventory.py",
+            "lines": 217,
+            "bytes": 8750
+          }
+        ],
+        "fileCount": 3,
+        "lines": 339,
+        "bytes": 8984,
+        "license": "MIT",
+        "commit": "2913de719e6cff8bf568031e4e1a8a5ccdd26cd6",
+        "sha256": "33b207ee6d84fd220f8a164d5c25e9c1ceba43722ddc89377554a9089ce92f0d"
+      },
+      "quality": {
+        "version": null,
+        "commit": "2913de7",
+        "updated": "2026-12-11",
+        "notFor": [
+          "writing or slimming a SKILL.md (use tune-skill or write-skill)",
+          "running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are"
         ]
       }
     }
