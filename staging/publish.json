@@ -1,0 +1,10 @@
+{
+  "_note": "Skills in staging/ to publish as public repos arm-pz/<name>. The publish-staged workflow acts on each entry when this lands on main; folders not listed here stay drafts.",
+  "skills": [
+    {
+      "name": "check-skill-overlap",
+      "about": "Agent skill that checks a proposed skill against Skillsmith, Anthropic, OpenAI and Gemini CLI skill catalogs and returns new, overlaps or duplicate as JSON, before anyone drafts it. Free, offline scoring.",
+      "topics": ["deduplication", "skill-catalog"]
+    }
+  ]
+}
