@@ -106,5 +106,30 @@ class OwnerTest(unittest.TestCase):
         self.assertIn("skill-smith/good-one", out.getvalue())
 
 
+class HardeningTest(unittest.TestCase):
+    def test_validator_never_sees_tokens(self):
+        with mock.patch.dict("os.environ", {"GH_TOKEN": "secret", "DISPATCH_TOKEN": "d"}), \
+                mock.patch.object(publish_staged.subprocess, "run") as run:
+            run.return_value = mock.Mock(stdout="OK", returncode=0)
+            publish_staged.validate("check_skill.py", Path("x"))
+        env = run.call_args.kwargs["env"]
+        self.assertNotIn("GH_TOKEN", env)
+        self.assertNotIn("DISPATCH_TOKEN", env)
+
+    def test_existing_repo_gets_metadata_but_no_push(self):
+        calls = []
+
+        def fake_gh(*args, data=None, ok_missing=False, token=None):
+            calls.append(args)
+            return '{"size": 12}' if args[1] == "repos/skill-smith/x" else "{}"
+
+        with mock.patch.object(publish_staged, "gh", side_effect=fake_gh), \
+                mock.patch.object(publish_staged, "push_folder") as push:
+            result = publish_staged.publish({"name": "x", "about": "a"}, Path("x"), "skill-smith", "t")
+        push.assert_not_called()
+        self.assertIn("metadata refreshed", result)
+        self.assertIn("repos/skill-smith/x/topics", [c[3] for c in calls if len(c) > 3])
+
+
 if __name__ == "__main__":
     unittest.main()

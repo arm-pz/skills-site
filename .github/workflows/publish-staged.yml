@@ -33,11 +33,18 @@ jobs:
       contents: write  # only to send the skill-updated dispatch to this repo
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: fetch tune-skill's validator at HEAD
-        run: git clone -q --depth 1 https://github.com/arm-pz/tune-skill "$RUNNER_TEMP/tune-skill"
+      - name: fetch tune-skill's validator (pinned; it runs beside the publishing token)
+        env:
+          TUNE_SKILL_SHA: afef3e457746e084dc4b04c46981ea2b144d99cf
+        run: |
+          git init -q "$RUNNER_TEMP/tune-skill"
+          git -C "$RUNNER_TEMP/tune-skill" fetch -q --depth 1 https://github.com/arm-pz/tune-skill "$TUNE_SKILL_SHA"
+          git -C "$RUNNER_TEMP/tune-skill" checkout -q FETCH_HEAD
       - name: publish
         env:
           GH_TOKEN: ${{ secrets.SKILL_REPO_TOKEN }}

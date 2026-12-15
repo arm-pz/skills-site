@@ -84,8 +84,13 @@ def gh(*args, data=None, ok_missing=False, token=None):
     return p.stdout
 
 
+SECRET_ENV = ("GH_TOKEN", "GITHUB_TOKEN", "DISPATCH_TOKEN", "ACTIONS_RUNTIME_TOKEN", "ACTIONS_ID_TOKEN_REQUEST_TOKEN")
+
+
 def validate(validator, folder):
-    p = subprocess.run([sys.executable, validator, str(folder)], capture_output=True, text=True)
+    # The validator is code from another repo: it never sees a token.
+    env = {k: v for k, v in os.environ.items() if k not in SECRET_ENV}
+    p = subprocess.run([sys.executable, validator, str(folder)], capture_output=True, text=True, env=env)
     fails = [l for l in p.stdout.splitlines() if l.startswith("FAIL")]
     return fails or ([f"validator exited {p.returncode}"] if p.returncode and not fails else [])
 
@@ -98,10 +103,19 @@ def publish(e, folder, owner, token):
         kind = json.loads(gh("api", f"users/{owner}")).get("type")
         endpoint = f"orgs/{owner}/repos" if kind == "Organization" else "user/repos"
         gh("api", endpoint, "-f", f"name={name}", "-F", "private=false", "-f", f"description={e['about']}")
-    elif json.loads(info).get("size", 0) > 0:
-        # Has content: published already. (If size lags, the plain push below is rejected as
-        # non-fast-forward, never forced, so an existing repo is still left alone.)
-        return "already published; skipped"
+    pushed = False
+    if info is not None and json.loads(info).get("size", 0) > 0:
+        # Has content: never push again (edits happen in that repo). Metadata below is still
+        # applied, so a run that died after the push heals on the next one.
+        pass
+    else:
+        push_folder(folder, repo, name, token)
+        pushed = True
+    set_metadata(e, owner, repo, name)
+    return "published" if pushed else "already published; metadata refreshed"
+
+
+def push_folder(folder, repo, name, token):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / name
         shutil.copytree(folder, work, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"))
@@ -111,14 +125,17 @@ def publish(e, folder, owner, token):
         subprocess.run(git + ["add", "-A"], check=True)
         subprocess.run(git + ["commit", "-q", "-m", f"{name}: first release from skills-site staging"], check=True)
         url = f"https://x-access-token:{token}@github.com/{repo}.git"
+        # A plain push: if size lagged and the repo has commits, this is rejected, never forced.
         subprocess.run(git[:3] + ["push", "-q", url, "main"], check=True, capture_output=True)
+
+
+def set_metadata(e, owner, repo, name):
     patch = ["-f", f"description={e['about']}"]
     if owner.lower() == skilllib.OWNER.lower():
         # skills-site's sync lists OWNER's repos only; another owner's page would be a 404.
         patch += ["-f", f"homepage={skilllib.SITE}/{name}/"]
     gh("api", "-X", "PATCH", f"repos/{repo}", *patch)
     gh("api", "-X", "PUT", f"repos/{repo}/topics", "--input", "-", data=json.dumps({"names": topics_for(e)}))
-    return "published"
 
 
 def main(argv=None):
@@ -142,6 +159,11 @@ def main(argv=None):
     failed, published = False, False
     for e, problem in entries:
         name = e.get("name")
+        if problem and problem.endswith("is missing") and args.apply:
+            info = gh("api", f"repos/{args.owner}/{name}", ok_missing=True)
+            if info is not None and json.loads(info).get("size", 0) > 0:
+                print(f"{name}: already published; staging folder removed (drop it from publish.json)")
+                continue
         if problem:
             print(f"{name}: skipped: {problem}")
             failed = True

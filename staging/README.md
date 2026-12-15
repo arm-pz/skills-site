@@ -7,9 +7,23 @@ repos, not from here.
 To publish one, add it to `staging/publish.json` (name, About text, extra topics) and merge to main.
 The `publish staged skills` workflow runs tune-skill's validator, creates the public repo `skill-smith/<name>`,
 pushes the folder, sets About, homepage and topics, and triggers the site sync. Once the repo exists, it is
-the source of truth: make edits there, and delete the folder here. The workflow needs the
+the source of truth: make edits there, and delete the folder here and its `publish.json` entry. The workflow needs the
 `SKILL_REPO_TOKEN` secret (see the comment at the top of `.github/workflows/publish-staged.yml`).
 Folders not listed in `publish.json` stay drafts.
+
+## How #skill-requests feeds this folder
+
+From 2026-12-15 the Slack channel #skill-requests runs end to end with no manual GitHub step:
+
+1. Someone posts a link, article, X post or idea as a new message in #skill-requests.
+2. A Claude run picks it up (:eyes:) and runs `check-skill-overlap` against Skillsmith, caffeinity-skills,
+   and the Anthropic, OpenAI and Gemini CLI skill catalogs. A `duplicate` stops here, and the thread says
+   which skill already covers it.
+3. Otherwise it runs Workflow 1 (draft-skill or prompts-to-skill, then tune-skill's validator, then a free
+   dry run of the trigger cases) and opens a skills-site PR adding `staging/<name>/` and its `publish.json` entry.
+4. The PR goes through the PR Graph gate. On merge, `publish staged skills` creates `skill-smith/<name>`,
+   pushes it and sets its About text and topics.
+5. The thread gets the result (:white_check_mark:), or :warning: with what needs a person.
 
 | Folder | Ladder level | Status |
 | --- | --- | --- |

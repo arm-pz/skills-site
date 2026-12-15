@@ -236,7 +236,11 @@ def check(args):
     if not desc:
         raise SystemExit("candidate has no text")
     ignore = set(args.ignore or [])
-    ranked = score(doc_terms(name or "", desc), index, ignore)
+    terms = doc_terms(name or "", desc)
+    if not terms:
+        # Only stopwords: a 0.00 score would read as "new" and wave the candidate through.
+        raise SystemExit("candidate has no scorable words; describe what the skill does")
+    ranked = score(terms, index, ignore)
 
     same_name = [e for _, e, _, _ in ranked if name and e["name"] == name]
     top = ranked[: args.top]
