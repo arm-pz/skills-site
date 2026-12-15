@@ -5,6 +5,11 @@
       "name": "check-skill-overlap",
       "about": "Agent skill that checks a proposed skill against Skillsmith, Anthropic, OpenAI and Gemini CLI skill catalogs and returns new, overlaps or duplicate as JSON, before anyone drafts it. Free, offline scoring.",
       "topics": ["deduplication", "skill-catalog"]
+    },
+    {
+      "name": "eval-hillclimb",
+      "about": "Agent skill that builds an eval for an LLM feature on any provider and hill-climbs a prompt, model or effort setting against it, with a held-out test set and a keep-or-revert rule that catches overfitting.",
+      "topics": ["evals", "llm-evaluation", "prompt-engineering", "hill-climbing"]
     }
   ]
 }
