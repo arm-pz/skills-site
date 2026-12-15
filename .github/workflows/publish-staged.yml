@@ -1,13 +1,15 @@
 name: publish staged skills
 
 # A skill drafted in staging/<name>/ and listed in staging/publish.json becomes its own public
-# repo arm-pz/<name> as soon as that lands on main: tune-skill's validator must pass, then the repo
-# is created, pushed, given its About, homepage and topics, and the site sync is dispatched.
+# repo skill-smith/<name> (SKILL_REPO_OWNER below) as soon as that lands on main: tune-skill's validator must pass, then the repo
+# is created, pushed, given its About and topics, and the site sync is dispatched. (The sync
+# lists arm-pz repos only today, so skill-smith repos get no skillsmith.tech page or homepage yet.)
 # No human step. An already-published repo is skipped, so re-runs are safe.
 #
-# One-time setup: a fine-grained token owned by the account that will own the repos, with
+# One-time setup: a fine-grained token whose resource owner is the skill-smith organization, with
 # Repository access "All repositories" and permissions Administration + Contents (read and
-# write), saved as the repository secret SKILL_REPO_TOKEN. Without it the job prints the
+# write), saved as the repository secret SKILL_REPO_TOKEN. That token can only touch skill-smith
+# repos; the sync request back to this repo uses the workflow's own token. Without it the job prints the
 # plan and a warning, and publishes nothing.
 
 on:
@@ -27,6 +29,8 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write  # only to send the skill-updated dispatch to this repo
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,6 +41,8 @@ jobs:
       - name: publish
         env:
           GH_TOKEN: ${{ secrets.SKILL_REPO_TOKEN }}
+          DISPATCH_TOKEN: ${{ github.token }}
+          SKILL_REPO_OWNER: skill-smith
         run: |
           cd tools/agent-skills
           python publish_staged.py --apply --validator "$RUNNER_TEMP/tune-skill/scripts/check_skill.py"

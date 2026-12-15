@@ -1,3 +1,4 @@
+import io
 import json
 import sys
 import tempfile
@@ -69,6 +70,40 @@ class MainTest(unittest.TestCase):
             root = Path(tmp)
             stage(root, [{"name": "missing", "about": "a"}], {})
             self.assertEqual(publish_staged.main(["--staging", tmp]), 1)
+
+
+class OwnerTest(unittest.TestCase):
+    def test_org_owner_creates_through_the_org_endpoint(self):
+        calls = []
+
+        def fake_gh(*args, data=None, ok_missing=False, token=None):
+            calls.append(args)
+            if args[1] == "repos/skill-smith/x":
+                return None
+            if args[1] == "users/skill-smith":
+                return '{"type": "Organization"}'
+            return "{}"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "x"
+            folder.mkdir()
+            (folder / "SKILL.md").write_text("---\nname: x\n---\n")
+            with mock.patch.object(publish_staged, "gh", side_effect=fake_gh), \
+                    mock.patch.object(publish_staged.subprocess, "run"):
+                publish_staged.publish({"name": "x", "about": "a"}, folder, "skill-smith", "tok")
+        self.assertIn("orgs/skill-smith/repos", [c[1] for c in calls])
+        self.assertNotIn("user/repos", [c[1] for c in calls])
+
+    def test_default_owner_is_skill_smith(self):
+        with mock.patch.dict("os.environ", {}, clear=False):
+            import os
+            os.environ.pop("SKILL_REPO_OWNER", None)
+            with tempfile.TemporaryDirectory() as tmp:
+                stage(Path(tmp), [{"name": "good-one", "about": "a"}], {"good-one": "good-one"})
+                out = io.StringIO()
+                with mock.patch("sys.stdout", out):
+                    publish_staged.main(["--staging", tmp])
+        self.assertIn("skill-smith/good-one", out.getvalue())
 
 
 if __name__ == "__main__":

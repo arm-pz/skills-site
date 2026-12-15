@@ -9,13 +9,15 @@ staging/publish.json ({"name", "about", "topics"}), with a folder staging/<name>
 whose frontmatter name matches:
 
   1. run tune-skill's check_skill.py on the folder; any FAIL skips the skill
-  2. skip it if arm-pz/<name> already has commits (published; edit that repo from then on)
+  2. skip it if <owner>/<name> already has commits (published; edit that repo from then on)
   3. create the public repo (or reuse an empty one), push the folder as its first commit
   4. set About, homepage (the skill's skillsmith.tech page) and topics
   5. ask skills-site to sync now instead of waiting for the hourly run
 
 Folders in staging/ that publish.json does not list are never touched. Needs GH_TOKEN: a token
-owned by the account that will own the repos, with Administration and Contents read/write.
+whose resource owner is --owner (an organization or a user), with Administration and Contents
+read/write. The sync request uses DISPATCH_TOKEN (the workflow's own token) when set, because a
+token owned by another organization cannot reach skills-site.
 """
 import argparse
 import json
@@ -72,8 +74,9 @@ def topics_for(e):
     return seen[:20]
 
 
-def gh(*args, data=None, ok_missing=False):
-    p = subprocess.run(["gh", *args], input=data, capture_output=True, text=True)
+def gh(*args, data=None, ok_missing=False, token=None):
+    env = dict(os.environ, GH_TOKEN=token) if token else None
+    p = subprocess.run(["gh", *args], input=data, capture_output=True, text=True, env=env)
     if p.returncode:
         if ok_missing and "Not Found" in (p.stderr + p.stdout):
             return None
@@ -92,7 +95,9 @@ def publish(e, folder, owner, token):
     repo = f"{owner}/{name}"
     info = gh("api", f"repos/{repo}", ok_missing=True)
     if info is None:
-        gh("api", "user/repos", "-f", f"name={name}", "-F", "private=false", "-f", f"description={e['about']}")
+        kind = json.loads(gh("api", f"users/{owner}")).get("type")
+        endpoint = f"orgs/{owner}/repos" if kind == "Organization" else "user/repos"
+        gh("api", endpoint, "-f", f"name={name}", "-F", "private=false", "-f", f"description={e['about']}")
     elif json.loads(info).get("size", 0) > 0:
         # Has content: published already. (If size lags, the plain push below is rejected as
         # non-fast-forward, never forced, so an existing repo is still left alone.)
@@ -107,8 +112,11 @@ def publish(e, folder, owner, token):
         subprocess.run(git + ["commit", "-q", "-m", f"{name}: first release from skills-site staging"], check=True)
         url = f"https://x-access-token:{token}@github.com/{repo}.git"
         subprocess.run(git[:3] + ["push", "-q", url, "main"], check=True, capture_output=True)
-    gh("api", "-X", "PATCH", f"repos/{repo}", "-f", f"description={e['about']}",
-       "-f", f"homepage={skilllib.SITE}/{name}/")
+    patch = ["-f", f"description={e['about']}"]
+    if owner.lower() == skilllib.OWNER.lower():
+        # skills-site's sync lists OWNER's repos only; another owner's page would be a 404.
+        patch += ["-f", f"homepage={skilllib.SITE}/{name}/"]
+    gh("api", "-X", "PATCH", f"repos/{repo}", *patch)
     gh("api", "-X", "PUT", f"repos/{repo}/topics", "--input", "-", data=json.dumps({"names": topics_for(e)}))
     return "published"
 
@@ -117,7 +125,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--validator", help="path to tune-skill's scripts/check_skill.py")
-    ap.add_argument("--owner", default=os.environ.get("GITHUB_REPOSITORY_OWNER", "arm-pz"))
+    ap.add_argument("--owner", default=os.environ.get("SKILL_REPO_OWNER", "skill-smith"))
     ap.add_argument("--staging", default=str(ROOT / "staging"))
     args = ap.parse_args(argv)
     staging = Path(args.staging)
@@ -157,7 +165,7 @@ def main(argv=None):
         published |= result == "published"
     if published:
         gh("api", "-X", "POST", f"repos/{os.environ.get('GITHUB_REPOSITORY', 'arm-pz/skills-site')}/dispatches",
-           "-f", "event_type=skill-updated")
+           "-f", "event_type=skill-updated", token=os.environ.get("DISPATCH_TOKEN") or None)
     return 1 if failed else 0
 
 

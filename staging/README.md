@@ -5,7 +5,7 @@ copies only the static pages and generated skill pages, and `sync.py` reads skil
 repos, not from here.
 
 To publish one, add it to `staging/publish.json` (name, About text, extra topics) and merge to main.
-The `publish staged skills` workflow runs tune-skill's validator, creates the public repo `arm-pz/<name>`,
+The `publish staged skills` workflow runs tune-skill's validator, creates the public repo `skill-smith/<name>`,
 pushes the folder, sets About, homepage and topics, and triggers the site sync. Once the repo exists, it is
 the source of truth: make edits there, and delete the folder here. The workflow needs the
 `SKILL_REPO_TOKEN` secret (see the comment at the top of `.github/workflows/publish-staged.yml`).

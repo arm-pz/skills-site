@@ -1,5 +1,5 @@
 {
-  "_note": "Skills in staging/ to publish as public repos arm-pz/<name>. The publish-staged workflow acts on each entry when this lands on main; folders not listed here stay drafts.",
+  "_note": "Skills in staging/ to publish as public repos skill-smith/<name>. The publish-staged workflow acts on each entry when this lands on main; folders not listed here stay drafts.",
   "skills": [
     {
       "name": "check-skill-overlap",
