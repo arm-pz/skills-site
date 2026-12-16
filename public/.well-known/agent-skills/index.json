@@ -496,7 +496,7 @@
       "description": "Takes a whole collection of agent skill repos from scattered to published, consistent and self-maintaining, in gated phases: inventory every repo, reconcile site, marketplace and README listings, test and tune the family, close workflow gaps, wire publishing so new skill repos go live on their own, bundle a plugin with agents, add trigger tests and directory listings, and leave a maintenance loop and a map. Each phase hands off to the skill that owns it and ends in PRs. Use when someone's skills site and GitHub disagree, wants all their skill repos audited or cleaned up, wants new skills to publish themselves, or wants that cleanup repeated on another org, even if they never say estate. Not for one skill (use tune-skill), one listing (use findable), the site pipeline alone (use publish-pipeline), or weekly upkeep (use workflow-router's maintain-skills workflow).",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/skill-estate.tar.gz",
-      "digest": "sha256:abfbc87173233388ad673f65e9f5f93398ee4be7467e9fde41a19f4f8eaea93c"
+      "digest": "sha256:9c89d697ab94bea11318f4cefa8ead4660af982732721e17b410e459d8400570"
     },
     {
       "name": "skill-eval-suite",
@@ -636,7 +636,7 @@
       "description": "Picks which caffeinity skills to run, in what order, for a goal that spans more than one of them, and says what each step hands the next: build and publish a skill, get a project found, pass a release gate, grow organic search traffic, run a job search, make a decision, learn a skill, run cold outbound, launch a one-person product, set up a coding agent for a repo, or set up and keep the skills themselves healthy. Checks which of those skills are installed and names the missing ones instead of improvising their work. Use whenever someone asks which skill to use, what to run first, how the skills fit together, or describes a multi-step outcome such as \"take this idea to a published skill\" or \"get my site ready to ship and ranking\", even if they never name a skill. Not for a request one skill already owns (load that skill directly), and not for doing a step's work itself: the named skill does it.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/workflow-router.tar.gz",
-      "digest": "sha256:21f853a16f6a080db09396fefb1514a896d1ce6e3de27d10439296346013022b"
+      "digest": "sha256:081a4ba783b3536104646b4ddfef447d87d57c64233d96e9d62b1e56d3f4253c"
     },
     {
       "name": "x-growth-post",
