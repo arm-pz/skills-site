@@ -27,6 +27,7 @@ EXTERNAL = [
     "claude-api",                             # built into the agents; ai-team-blueprint hands off to it
     "job-application-agent",                  # third-party, denied in site/deny.json
     "caffeinity-routing",                     # a plugin in arm-pz/caffeinity-skills; prompts-to-workflow hands off to it
+    "agent-audit",                            # a plugin in arm-pz/caffeinity-skills; agent-use-case-triage hands off to it
 ]
 
 # Family skills that a published skill already hands off to but that are not published yet.
