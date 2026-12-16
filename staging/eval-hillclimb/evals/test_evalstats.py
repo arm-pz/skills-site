@@ -18,7 +18,9 @@ def run(*args):
 
 class EvalStats(unittest.TestCase):
     def setUp(self):
-        self.dir = tempfile.mkdtemp()
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = tmp.name
         self.cases = os.path.join(self.dir, "cases.jsonl")
         with open(self.cases, "w") as f:
             for i in range(40):
@@ -77,6 +79,54 @@ class EvalStats(unittest.TestCase):
         b = self.results("b.jsonl", 0.5, 0.5, 12)
         code, out = run("agree", a, b)
         self.assertFalse(out["ok"])
+
+    def test_errored_candidate_reverts(self):
+        base = self.results("base.jsonl", 0.5, 0.5, 1)
+        cand = self.results("cand.jsonl", 0.95, 0.95, 21)
+        rows = [json.loads(l) for l in open(cand)]
+        for r in rows:
+            if int(r["case"][1:]) % 3 == 0:
+                r["error"] = "timeout"
+        with open(cand, "w") as f:
+            f.writelines(json.dumps(r) + "\n" for r in rows)
+        code, out = run("compare", base, cand, "--split", self.split_path)
+        self.assertEqual((code, out["decision"]), (10, "revert"))
+        with open(cand, "w") as f:
+            f.writelines(json.dumps(dict(r, error="timeout")) + "\n" for r in rows)
+        code, out = run("compare", base, cand, "--split", self.split_path)
+        self.assertEqual((code, out["decision"]), (10, "revert"))
+
+    def test_too_few_cases_is_not_a_win(self):
+        split = os.path.join(self.dir, "tiny.json")
+        with open(split, "w") as f:
+            json.dump({"train": ["a"], "test": ["b"]}, f)
+        base = os.path.join(self.dir, "tb.jsonl")
+        cand = os.path.join(self.dir, "tc.jsonl")
+        with open(base, "w") as f:
+            f.write('{"case":"a","rep":1,"score":0.5}\n{"case":"b","rep":1,"score":0.5}\n')
+        with open(cand, "w") as f:
+            f.write('{"case":"a","rep":1,"score":0.51}\n{"case":"b","rep":1,"score":0.51}\n')
+        code, out = run("compare", base, cand, "--split", split)
+        self.assertEqual((code, out["decision"]), (10, "revert"))
+
+    def test_split_rejects_bad_fraction(self):
+        code, _ = run("split", self.cases, "--test-frac", "1.0")
+        self.assertEqual(code, 1)
+
+    def test_constant_judge_score_is_not_a_flip(self):
+        path = os.path.join(self.dir, "c.jsonl")
+        with open(path, "w") as f:
+            f.write('{"case":"x","rep":1,"score":0.5}\n{"case":"x","rep":2,"score":0.5}\n')
+        _, out = run("summary", path)
+        self.assertEqual(out["all"]["cases_that_flip_between_reps"], 0)
+
+    def test_null_score_is_a_json_error(self):
+        path = os.path.join(self.dir, "n.jsonl")
+        with open(path, "w") as f:
+            f.write('{"case":"x","rep":1,"score":null}\n')
+        p = subprocess.run([sys.executable, "-I", SCRIPT, "summary", path], capture_output=True, text=True)
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("error", json.loads(p.stderr))
 
     def test_missing_file_is_exit_1(self):
         code, _ = run("summary", os.path.join(self.dir, "nope.jsonl"))

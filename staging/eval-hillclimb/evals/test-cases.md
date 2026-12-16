@@ -1,6 +1,6 @@
 # Test cases
 
-Status: **dry run 2026-12-16, free.** The script was run for real (`evals/test_evalstats.py`, 5 tests pass: split, keep, revert on overfit, revert on regression, flat, plumbing, headroom, grader agreement, missing file). The trigger cases below were routed by hand from the skill descriptions alone (tune-skill's by-hand method), not by live triggering. No model was called.
+Status: **dry run 2026-12-16, free.** The script was run for real (`evals/test_evalstats.py`, 10 tests pass: split, keep, revert on overfit, revert on regression, revert on errored or missing candidate cases, revert on too few cases, flat, plumbing, headroom, grader agreement, bad input). The trigger cases below were routed by hand from the skill descriptions alone (tune-skill's by-hand method), not by live triggering. No model was called.
 
 | # | Message | Expected skill | Expected mode | Pass condition |
 | --- | --- | --- | --- | --- |

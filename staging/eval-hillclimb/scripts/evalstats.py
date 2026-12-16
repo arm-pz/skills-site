@@ -10,6 +10,8 @@ Commands
     summary RESULTS.jsonl [--split split.json]          -> score, 95% interval, noise floor, plumbing, headroom
     agree GRADE_A.jsonl GRADE_B.jsonl                   -> how often the grader changed its verdict on the same output
     compare BASE.jsonl CAND.jsonl --split split.json    -> keep / revert / flat, by the round rule
+                                                           (BASE is the last kept version; errored, cut-off or
+                                                           missing candidate cases, or too few cases, revert)
 
 Exit codes: 0 ok (compare: keep), 10 compare: revert, 20 compare: flat, 1 error.
 """
@@ -76,10 +78,14 @@ def cmd_split(a):
     ids = [str(r["id"]) for r in read_jsonl(a.cases)]
     if len(set(ids)) != len(ids):
         raise SystemExit("case ids are not unique")
+    if not 0 < a.test_frac < 1:
+        raise SystemExit("--test-frac must be between 0 and 1")
+    if len(ids) < 2:
+        raise SystemExit("need at least 2 cases to split")
     rng = random.Random(a.seed)
     shuffled = sorted(ids)
     rng.shuffle(shuffled)
-    k = max(1, round(len(ids) * a.test_frac))
+    k = min(len(ids) - 1, max(1, round(len(ids) * a.test_frac)))
     out = {"seed": a.seed, "test_frac": a.test_frac,
            "train": sorted(shuffled[k:]), "test": sorted(shuffled[:k])}
     print(json.dumps(out, indent=2))
@@ -92,10 +98,11 @@ def subset_summary(rows, keep=None):
     truncated = sum(1 for r in picked if r.get("stop_reason") in TRUNCATED)
     means = case_means(picked)
     m, half, n = mean_ci(list(means.values()))
-    reps = defaultdict(int)
+    scores = defaultdict(list)
     for r in picked:
-        reps[str(r["case"])] += 1
-    flips = sum(1 for c, v in means.items() if 0 < v < 1 and reps[c] > 1)
+        if not r.get("error"):
+            scores[str(r["case"])].append(float(r["score"]))
+    flips = sum(1 for v in scores.values() if len(v) > 1 and max(v) != min(v))
     out = {"cases": n or 0, "rows": len(picked), "score": None if m is None else round(m, 4),
            "ci95_half_width": None if half is None else round(half, 4),
            "noise_floor": None if half is None else round(half, 4),
@@ -141,18 +148,29 @@ def cmd_agree(a):
     return 0
 
 
+MIN_CASES = 3
+
+
+def plumbing(rows, keep):
+    picked = [r for r in rows if str(r["case"]) in keep]
+    return {"errors": sum(1 for r in picked if r.get("error")),
+            "truncated": sum(1 for r in picked if r.get("stop_reason") in TRUNCATED),
+            "scored_cases": len(case_means(picked))}
+
+
 def paired_delta(base, cand, keep):
     b, c = case_means(base, keep), case_means(cand, keep)
     shared = sorted(set(b) & set(c))
     m, half, n = mean_ci([c[k] - b[k] for k in shared])
     return {"cases": len(shared), "delta": None if m is None else round(m, 4),
-            "ci95_half_width": None if half is None else round(half, 4)}
+            "ci95_half_width": None if half is None else round(half, 4),
+            "base_plumbing": plumbing(base, keep), "cand_plumbing": plumbing(cand, keep)}
 
 
 def movement(d):
-    if d["delta"] is None:
+    if d["delta"] is None or d["ci95_half_width"] is None or d["cases"] < MIN_CASES:
         return "unknown"
-    half = d["ci95_half_width"] or 0.0
+    half = d["ci95_half_width"]
     if d["delta"] - half > 0:
         return "up"
     if d["delta"] + half < 0:
@@ -160,15 +178,23 @@ def movement(d):
     return "flat"
 
 
+def worse_plumbing(d):
+    b, c = d["base_plumbing"], d["cand_plumbing"]
+    return (c["errors"] + c["truncated"] > b["errors"] + b["truncated"]
+            or c["scored_cases"] < b["scored_cases"])
+
+
 def cmd_compare(a):
     split = load_split(a.split)
-    if not split:
-        raise SystemExit("compare needs --split")
     base, cand = read_jsonl(a.base), read_jsonl(a.cand)
     train = paired_delta(base, cand, split["train"])
     test = paired_delta(base, cand, split["test"])
     mt, ms = movement(train), movement(test)
-    if "down" in (mt, ms):
+    if worse_plumbing(train) or worse_plumbing(test):
+        decision, why, code = "revert", "the candidate has more errored, cut-off or missing cases than the base; fix the runner before judging the score", 10
+    elif "unknown" in (mt, ms):
+        decision, why, code = "revert", f"fewer than {MIN_CASES} cases scored in both runs on train or test, so no change can be called; keep the base", 10
+    elif "down" in (mt, ms):
         decision, why, code = "revert", "a regression on train or test", 10
     elif mt == "up" and ms == "up":
         decision, why, code = "keep", "train and test both improved beyond noise", 0
@@ -196,7 +222,7 @@ def main(argv=None):
     except OSError as exc:
         print(json.dumps({"error": str(exc)}), file=sys.stderr)
         return 1
-    except (KeyError, ValueError) as exc:
+    except (KeyError, ValueError, TypeError) as exc:
         print(json.dumps({"error": f"bad row: {exc}"}), file=sys.stderr)
         return 1
 

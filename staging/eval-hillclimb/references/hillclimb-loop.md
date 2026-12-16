@@ -32,7 +32,7 @@ Guards:
 1. Read the previous round's train failures.
 2. Name the cause. Make one patch aimed at the cause, not a reworded line.
 3. Run train and test with the same repetitions and effort as the baseline.
-4. `evalstats.py compare previous.jsonl new.jsonl --split split.json`:
+4. `evalstats.py compare kept.jsonl cand.jsonl --split split.json`, where `kept.jsonl` is the last kept version (the baseline before round one). More errored, cut-off or missing cases in the candidate, or fewer than 3 scored cases in either set, is a revert before the table below applies:
 
 | Train | Test | Call |
 | --- | --- | --- |
