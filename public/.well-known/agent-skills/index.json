@@ -303,6 +303,13 @@
       "digest": "sha256:b6ee1f57be911ad2c60b6ff1b85c3338f3fca826878a69c6f27a958dd084b98f"
     },
     {
+      "name": "post-hooks",
+      "description": "Agent skill that writes scroll-stopping hooks for posts, threads, LinkedIn posts and newsletters: about 10 opening-line variants scored on five checks from attention research (mirror the reader, let them half-guess, one surprise, exact numbers, one breath), then picks the best. Never invents numbers.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/post-hooks.tar.gz",
+      "digest": "sha256:2983f4eb5ef7f6413028b60ab9337657d5d4a8c2b596d898c5f7f697fa22e6f8"
+    },
+    {
       "name": "pre-ship-performance-audit",
       "description": "Agent skill that audits and fixes web app performance before launch: four read-only subagents check images, fonts, bundles, database queries and servers, then same-condition mobile Lighthouse medians prove each fix. Works with Claude Code, Cursor and Qoder.",
       "type": "archive",
