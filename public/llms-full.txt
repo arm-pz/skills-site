@@ -788,6 +788,7 @@ Skill page: https://skillsmith.tech/post-hooks/
 Use when someone wants the opening line of a post, thread, LinkedIn post or newsletter intro written or improved: "write a hook for my post", "give me 10 hooks for this thread", "my posts get no impressions, fix the first line", "make this…
 
 - Install: `npx skills add arm-pz/post-hooks`
+- Not for: whole posts, threads or content packs (use platform-content or x-client-calendar); X posts for repo stars (use x-growth-post); sales and ad headlines (use sales-copy); general editing (use wordsmith)
 
 ## Outbound
 
