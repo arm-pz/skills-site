@@ -5,6 +5,11 @@
       "name": "check-skill-overlap",
       "about": "Agent skill that checks a proposed skill against Skillsmith, Anthropic, OpenAI and Gemini CLI skill catalogs and returns new, overlaps or duplicate as JSON, before anyone drafts it. Free, offline scoring.",
       "topics": ["deduplication", "skill-catalog"]
+    },
+    {
+      "name": "eval-agent-docs",
+      "about": "Evaluate whether coding agents can finish an SDK, CLI or API task from your developer docs. Compare before and after, grade the output, and record what was actually read.",
+      "topics": ["documentation", "agent-evals"]
     }
   ]
 }
