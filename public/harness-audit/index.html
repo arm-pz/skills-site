@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skillsmith by Caffeinity">
 <meta property="og:title" content="Harness Audit — AI Agent Skill for Claude Code and Codex">
-<meta property="og:description" content="Audits an existing coding-agent harness (CLAUDE.md, AGENTS.md, rules files, hooks, MCP and tool config, skills) against the project&#x27;s past Claude Code sessions, then returns a ranked findings report plus proposed diffs applied only after approval. Flags bloated instruction files, rules with no evidence they help, prose rules nothing enforces, unused or overlapping tools, stale docs, and corrections that recur across sessions without a rule. Use when the user wants to prune, slim down, clean up or garden their agent setup, says CLAUDE.md has grown too long, asks which rules or MCP servers are dead weight, or says the agent keeps repeating mistakes without knowing which, even if they never say harness. Not for writing a new setup, rules, map sections or guardrails for a named problem area (use portable-harness), reviewing application code (use consistent-code-review), or tuning one skill&#x27;s description (use tune-skill).">
+<meta property="og:description" content="Audits an existing coding-agent harness (CLAUDE.md, AGENTS.md, rules files, hooks, MCP and tool config, skills) against the project&#x27;s past Claude Code sessions, then returns a ranked findings report plus proposed diffs applied only after approval. Flags bloated instruction files, an always-loaded evergreen token budget that has grown too large, rules with no evidence they help, prose rules nothing enforces, unused or overlapping tools, skills invoked in under 1% of sessions, flat skill catalogs that should become an index loaded on demand, stale docs, and corrections that recur across sessions without a rule. Use when the user wants to prune, slim down, clean up or garden their agent setup, says CLAUDE.md has grown too long, asks which rules, skills or MCP servers are dead weight, or says the agent keeps repeating mistakes without knowing which, even if they never say harness. Not for writing a new setup, rules, map sections or guardrails for a named problem area (use portable-harness), reviewing application code (use consistent-code-review), or tuning one skill&#x27;s description (use tune-skill).">
 <meta property="og:url" content="https://skillsmith.tech/harness-audit/">
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light dark">
@@ -27,7 +27,7 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
   "url": "https://skillsmith.tech/harness-audit/",
-  "description": "Audits an existing coding-agent harness (CLAUDE.md, AGENTS.md, rules files, hooks, MCP and tool config, skills) against the project's past Claude Code sessions, then returns a ranked findings report plus proposed diffs applied only after approval. Flags bloated instruction files, rules with no evidence they help, prose rules nothing enforces, unused or overlapping tools, stale docs, and corrections that recur across sessions without a rule. Use when the user wants to prune, slim down, clean up or garden their agent setup, says CLAUDE.md has grown too long, asks which rules or MCP servers are dead weight, or says the agent keeps repeating mistakes without knowing which, even if they never say harness. Not for writing a new setup, rules, map sections or guardrails for a named problem area (use portable-harness), reviewing application code (use consistent-code-review), or tuning one skill's description (use tune-skill).",
+  "description": "Audits an existing coding-agent harness (CLAUDE.md, AGENTS.md, rules files, hooks, MCP and tool config, skills) against the project's past Claude Code sessions, then returns a ranked findings report plus proposed diffs applied only after approval. Flags bloated instruction files, an always-loaded evergreen token budget that has grown too large, rules with no evidence they help, prose rules nothing enforces, unused or overlapping tools, skills invoked in under 1% of sessions, flat skill catalogs that should become an index loaded on demand, stale docs, and corrections that recur across sessions without a rule. Use when the user wants to prune, slim down, clean up or garden their agent setup, says CLAUDE.md has grown too long, asks which rules, skills or MCP servers are dead weight, or says the agent keeps repeating mistakes without knowing which, even if they never say harness. Not for writing a new setup, rules, map sections or guardrails for a named problem area (use portable-harness), reviewing application code (use consistent-code-review), or tuning one skill's description (use tune-skill).",
   "codeRepository": "https://github.com/arm-pz/harness-audit",
   "license": "https://spdx.org/licenses/MIT.html",
   "publisher": {
@@ -98,18 +98,18 @@
     <div class="install-line">
       <button class="cmd" type="button" data-copy="npx skills add arm-pz/harness-audit" aria-label="Copy the install command"><span id="cmd">npx skills add arm-pz/harness-audit</span><span class="copy" aria-hidden="true">Copy</span></button>
     </div>
-    <p class="facts">5 files and 661 lines, free under MIT. Built from <a href="https://github.com/arm-pz/harness-audit" target="_blank" rel="noopener">arm-pz/harness-audit</a> at <code>33153c8</code>.</p>
+    <p class="facts">6 files and 1,456 lines, free under MIT. Built from <a href="https://github.com/arm-pz/harness-audit" target="_blank" rel="noopener">arm-pz/harness-audit</a> at <code>5bfa3bc</code>.</p>
   </div>
 </header>
 
 <section class="purpose tone" aria-labelledby="for-h">
   <div class="wrap">
     <h2 id="for-h">What it is for</h2>
-    <p class="body">Audits an existing coding-agent harness (CLAUDE.md, AGENTS.md, rules files, hooks, MCP and tool config, skills) against the project&#x27;s past Claude Code sessions, then returns a ranked findings report plus proposed diffs applied only after approval. Flags bloated instruction files, rules with no evidence they help, prose rules nothing enforces, unused or overlapping tools, stale docs, and corrections that recur across sessions without a rule.</p>
+    <p class="body">Audits an existing coding-agent harness (CLAUDE.md, AGENTS.md, rules files, hooks, MCP and tool config, skills) against the project&#x27;s past Claude Code sessions, then returns a ranked findings report plus proposed diffs applied only after approval. Flags bloated instruction files, an always-loaded evergreen token budget that has grown too large, rules with no evidence they help, prose rules nothing enforces, unused or overlapping tools, skills invoked in under 1% of sessions, flat skill catalogs that should become an index loaded on demand, stale docs, and corrections that recur across sessions without a rule.</p>
     <div class="uses">
     <div class="uses-col when">
       <h3>Reach for it when</h3>
-      <ul><li>The user wants to prune, slim down, clean up or garden their agent setup, says CLAUDE.md has grown too long, asks which rules or MCP servers are dead weight, or says the agent keeps repeating mistakes without knowing which, even if they never say harness.</li></ul>
+      <ul><li>The user wants to prune, slim down, clean up or garden their agent setup, says CLAUDE.md has grown too long, asks which rules, skills or MCP servers are dead weight, or says the agent keeps repeating mistakes without knowing which, even if they never say harness.</li></ul>
     </div>
     <div class="uses-col not">
       <h3>Not for</h3>
@@ -125,7 +125,7 @@
     <h2 id="qb-h">Know what you are installing.</h2>
     <p class="qb-lead">Version, date and limits are read from the repo on every sync, and the check runs every night. Real-world runs are listed only with their evidence.</p>
     <dl class="qb-grid">
-      <div><dt>Version</dt><dd>Unversioned<small>commit 33153c8</small></dd></div>
+      <div><dt>Version</dt><dd>Unversioned<small>commit 5bfa3bc</small></dd></div>
       <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/harness-audit/commits" target="_blank" rel="noopener">18 Dec 2026</a><small>last commit to the repo</small></dd></div>
       <div><dt>Works in</dt><dd>Claude Code, Codex, Cursor, Qoder and any agent that loads a SKILL.md<small>plain text; no API keys</small></dd></div>
       <div><dt>Nightly check</dt><dd>Passing<small>No failures or warnings. <a href="https://github.com/arm-pz/skills-site/blob/main/.github/workflows/health.yml" target="_blank" rel="noopener">How it is checked</a></small></dd></div>
@@ -140,17 +140,18 @@
 <section class="ships" aria-labelledby="ships-h">
   <div class="wrap">
     <h2 id="ships-h">Every file it installs</h2>
-    <p class="sub">Measured from the packed archive at commit <code>33153c8</code>. A skill is plain text your agent reads, so this list is all of it.</p>
+    <p class="sub">Measured from the packed archive at commit <code>5bfa3bc</code>. A skill is plain text your agent reads, so this list is all of it.</p>
     <table class="files">
       <thead class="sr-only"><tr><th>File</th><th>Lines</th><th>Bytes</th></tr></thead>
       <tbody>
-        <tr><td>SKILL.md</td><td class="n">97</td><td class="n bytes">7,119 B</td></tr>
-        <tr><td>references/checks.md</td><td class="n">75</td><td class="n bytes">5,494 B</td></tr>
-        <tr><td>scripts/inventory.py</td><td class="n">244</td><td class="n bytes">9,747 B</td></tr>
-        <tr><td>scripts/mine_sessions.py</td><td class="n">161</td><td class="n bytes">6,413 B</td></tr>
-        <tr><td>scripts/score.py</td><td class="n">84</td><td class="n bytes">3,472 B</td></tr>
+        <tr><td>SKILL.md</td><td class="n">97</td><td class="n bytes">9,151 B</td></tr>
+        <tr><td>references/checks.md</td><td class="n">90</td><td class="n bytes">12,352 B</td></tr>
+        <tr><td>scripts/common.py</td><td class="n">675</td><td class="n bytes">25,761 B</td></tr>
+        <tr><td>scripts/inventory.py</td><td class="n">265</td><td class="n bytes">10,781 B</td></tr>
+        <tr><td>scripts/mine_sessions.py</td><td class="n">220</td><td class="n bytes">9,182 B</td></tr>
+        <tr><td>scripts/score.py</td><td class="n">109</td><td class="n bytes">4,999 B</td></tr>
       </tbody>
-      <tfoot><tr><td>5 files</td><td class="n">661</td><td class="n bytes">11 KB</td></tr></tfoot>
+      <tfoot><tr><td>6 files</td><td class="n">1,456</td><td class="n bytes">22 KB</td></tr></tfoot>
     </table>
   </div>
 </section>

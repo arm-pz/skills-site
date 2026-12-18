@@ -237,7 +237,7 @@
       "description": "Audit and prune an existing coding-agent harness: flags bloated CLAUDE.md/AGENTS.md, unproven and unenforced rules, unused MCP tools, stale docs, and corrections that recur across past Claude Code sessions, with diffs applied only after approval.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/harness-audit.tar.gz",
-      "digest": "sha256:5d937b0ff26ee33af97ec628206acaacfd9d392416fc1765350ebb15107e98bd"
+      "digest": "sha256:e04efc600534d51a919b367b6a7eb97dd65a206cdd65a29c8c790cd931cbd354"
     },
     {
       "name": "inbox-sweep",
