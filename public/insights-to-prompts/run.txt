@@ -30,6 +30,8 @@ Example: Run insights-to-prompts from skillsmith.tech and turn my /insights repo
 - rewriting one prompt pasted in chat with no report behind it (use a sharpen-prompt skill)
 - building a new skill from prompts (use prompts-to-skill)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/insights-to-prompts`

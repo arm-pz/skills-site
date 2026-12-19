@@ -28,6 +28,8 @@ Example: Run upstream-check from skillsmith.tech and tell me which local commits
 - making a repo discoverable (use findable)
 - deciding whether a build is safe to deploy (use release-gate-chair)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/upstream-check`

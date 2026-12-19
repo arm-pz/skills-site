@@ -35,6 +35,8 @@ Example: Run release-gate-ledger from skillsmith.tech and run the ledger release
 - a single-lane check, not for the default go/no-go (use release-gate-chair)
 - not for penetration testing of production, not for performing the deploy
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/release-gate-ledger`

@@ -39,6 +39,8 @@ Example: Run x-growth-post from skillsmith.tech and draft an X post to get GitHu
 - rewriting a post they already wrote (use wordsmith)
 - GitHub README and listing setup (use findable)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/x-growth-post`

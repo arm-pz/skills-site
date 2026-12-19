@@ -41,6 +41,8 @@ Example: Run skill-to-mod from skillsmith.tech and check whether this skill shou
 - improving a skill's wording or triggering (use tune-skill)
 - plain skill packaging (use skill-creator)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/skill-to-mod --skill skill-to-mod`

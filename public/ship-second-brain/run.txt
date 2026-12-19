@@ -27,6 +27,8 @@ Example: Run ship-second-brain from skillsmith.tech and set up a team second bra
 - a one-off summary of one document, a shareable doc built from the vault (use docs)
 - a database or Notion setup
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/ship-second-brain`

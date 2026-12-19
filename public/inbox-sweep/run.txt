@@ -26,6 +26,8 @@ Example: Run inbox-sweep from skillsmith.tech and take my inbox down to zero.
 
 - writing a single new email or cold outreach, email marketing campaigns, or calendar scheduling
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/inbox-sweep`

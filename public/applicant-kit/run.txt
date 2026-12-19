@@ -27,6 +27,8 @@ Example: Run applicant-kit from skillsmith.tech and tailor my resume to this job
 
 - running the search itself (finding roles, the application tracker, follow-ups, interview briefings): use the application-pilot skill
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/applicant-kit --skill applicant-kit`

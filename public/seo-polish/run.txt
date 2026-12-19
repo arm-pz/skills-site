@@ -29,6 +29,8 @@ Example: Run seo-polish from skillsmith.tech and crawl my site and rewrite the w
 
 - keyword cannibalization resolution (use keyword-resolver) or mass page generation (use programmatic-seo)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/seo-polish --skill seo-polish`

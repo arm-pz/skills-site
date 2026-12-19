@@ -27,6 +27,8 @@ Example: Run trim-agent-harness from skillsmith.tech and trim my agent's system 
 - writing or slimming a SKILL.md (use tune-skill or write-skill)
 - running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/trim-agent-harness`

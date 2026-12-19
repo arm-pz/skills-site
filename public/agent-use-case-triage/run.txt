@@ -40,6 +40,8 @@ Example: Run agent-use-case-triage from skillsmith.tech and tell me whether this
 - evals for a live loop (use skill-eval-suite)
 - a business strategy decision (use strategy-memo)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/agent-use-case-triage`

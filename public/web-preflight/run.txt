@@ -27,6 +27,8 @@ Example: Run web-preflight from skillsmith.tech and check my site before I ship 
 - penetration testing, exploitation, credential testing, broad port scanning, or application-code review
 - use a dedicated authorized security-testing or code-review workflow instead
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/web-preflight`

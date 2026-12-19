@@ -31,6 +31,8 @@ Example: Run cold-email-ops from skillsmith.tech and tell me how many inboxes an
 - WhatsApp/RCS messaging (integrate-whatsapp, sent-two-way-messaging)
 - finding the market/ICP
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/cold-email-ops`

@@ -30,6 +30,8 @@ Example: Run tune-and-polish from skillsmith.tech and fix the triggering and the
 - creating skills from scratch (use draft-skill)
 - not for a triggering-only or listing-only request, which belong to tune-skill and findable-polish alone
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/tune-and-polish --skill tune-and-polish`

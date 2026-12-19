@@ -28,6 +28,8 @@ Example: Run sales-copy from skillsmith.tech and write a sales page for my produ
 - editing text the user already wrote (use wordsmith)
 - pricing and go-to-market decisions (use strategy-memo)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/sales-copy`

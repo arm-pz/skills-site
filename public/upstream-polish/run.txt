@@ -29,6 +29,8 @@ Example: Run upstream-polish from skillsmith.tech and check what is not pushed a
 
 - creating skills from scratch (use draft-skill) or tuning trigger language only (use tune-skill)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/upstream-polish --skill upstream-polish`

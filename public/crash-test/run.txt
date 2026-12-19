@@ -25,6 +25,8 @@ Example: Run crash-test from skillsmith.tech and crash-test this decision before
 
 - factual lookups, small edits, debugging an actual crash, or reviewing code for defects: it examines a decision, not a diff
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/crash-test --skill crash-test`

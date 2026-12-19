@@ -27,6 +27,8 @@ Example: Run cold-email-list-gate from skillsmith.tech and check this lead list 
 - writing the email copy (wordsmith)
 - diagnosing a list that already sent (cold-email-ops)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/cold-email-list-gate`

@@ -26,6 +26,8 @@ Example: Run address-findings from skillsmith.tech and fix the CRITICAL and HIGH
 - writing a review (use consistent-code-review)
 - adding features, rebasing for conflicts, or merging (merge_gate.py decides that)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/address-findings`

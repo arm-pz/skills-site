@@ -31,6 +31,8 @@ Example: Run recruiter-lens from skillsmith.tech and review my resume the way a 
 
 - prose editing (wordsmith, if installed) or producing the final .docx or .pdf (the file skills)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/recruiter-lens`

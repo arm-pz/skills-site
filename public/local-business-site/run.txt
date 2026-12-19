@@ -26,6 +26,8 @@ Example: Run local-business-site from skillsmith.tech and build a website for my
 - visual restyling of an existing page (design-taste-frontend or frontend-design)
 - app or product UI, multi-page sites, online shops or logins, or a business the user does not run
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/local-business-site`

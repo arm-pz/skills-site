@@ -26,6 +26,8 @@ Example: Run pitch-deck-from-notes from skillsmith.tech and make a pitch deck fr
 - editing an existing .pptx or changing its design (pptx)
 - sales or conference talks, or decks over 10 slides
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/pitch-deck-from-notes`

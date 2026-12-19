@@ -39,6 +39,8 @@ Example: Run public-domain-match-cut from skillsmith.tech and make me a match-cu
 - for a storyboard of an existing reel (use reel-cutaway-storyboard)
 - for AI-generated video or images, or for general stock-photo sourcing with no video
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/public-domain-match-cut`

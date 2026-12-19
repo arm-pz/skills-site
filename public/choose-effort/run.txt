@@ -25,6 +25,8 @@ Example: Run choose-effort from skillsmith.tech and tell me which effort level t
 
 - past usage drains, persistent model tiers, plan limits, prices, or model support
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/choose-effort`

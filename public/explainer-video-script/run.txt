@@ -26,6 +26,8 @@ Example: Run explainer-video-script from skillsmith.tech and write a script for 
 - animating or rendering video (remotion-capcut-motion-graphics)
 - long-form videos, or editing an existing Word file (docx)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/explainer-video-script`

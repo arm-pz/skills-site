@@ -28,6 +28,8 @@ Example: Run application-pilot from skillsmith.tech and build me a shortlist of 
 
 - judging (scans, ATS checks, critique, rejection reasons, gap analysis): use recruiter-lens
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/application-pilot --skill application-pilot`

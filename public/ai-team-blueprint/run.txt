@@ -33,6 +33,8 @@ Example: Run ai-team-blueprint from skillsmith.tech and plan a team of AI agents
 - building a single skill (use draft-skill)
 - running agents on a task right now, or picking one AI tool for a one-off task
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/ai-team-blueprint`

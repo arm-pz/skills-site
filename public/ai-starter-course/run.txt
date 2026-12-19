@@ -37,6 +37,8 @@ Example: Run ai-starter-course from skillsmith.tech and start a weekly AI course
 - a study routine for a skill already underway (use study-system)
 - planning a business's agent team (use ai-team-blueprint)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/ai-starter-course`

@@ -37,6 +37,8 @@ Example: Run get-listed from skillsmith.tech and find the best-of lists that nam
 - general competitor research (use research-brief)
 - sending email at volume (use cold-email-ops)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/get-listed`

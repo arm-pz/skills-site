@@ -29,6 +29,8 @@ Example: Run production-code from skillsmith.tech and fix this error and give me
 - for the business decision behind the build (use strategy-memo)
 - for reviewing code or a diff without changing it (use consistent-code-review, which this skill calls for its review mode)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/production-code`

@@ -43,6 +43,8 @@ Example: Run seo-crawl from skillsmith.tech and crawl my site and list its techn
 - release security and exposed files
 - content rewriting or keyword strategy
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/seo-crawl`

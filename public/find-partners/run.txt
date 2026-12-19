@@ -34,6 +34,8 @@ Example: Run find-partners from skillsmith.tech and find non-competing businesse
 - dead entries on lists (use replace-dead-tools)
 - competitor research (use research-brief)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/find-partners`

@@ -33,6 +33,8 @@ Example: Run email-preflight from skillsmith.tech and check this email before yo
 - tracking applications (use application-pilot)
 - bulk and cold campaigns (use cold-email-ops and cold-email-list-gate)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/email-preflight`

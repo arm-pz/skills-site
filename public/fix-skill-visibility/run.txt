@@ -27,6 +27,8 @@ Example: Run fix-skill-visibility from skillsmith.tech and fix the skill page pr
 - a sitewide SEO sweep (use seo-sweep)
 - submission alone (use get-indexed)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/fix-skill-visibility`

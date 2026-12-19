@@ -29,6 +29,8 @@ Example: Run findable from skillsmith.tech and make this repo show up for what i
 
 - authoring a new skill (use draft-skill) or tuning a SKILL.md description so an agent triggers it better (use tune-skill)
 
-## Install instead
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
 
 `npx skills add arm-pz/findable --skill findable`
