@@ -15,7 +15,8 @@ OWNER = "arm-pz"
 # holds one generated page per workflow, and /runs/ one per skill with a test run (gen_runs.py). RESERVED are section names kept for what comes next.
 STATIC_PAGES = ["pr-graph", "work", "story", "notes", "notes/web-preflight", "notes/skill-test-results", "skills", "mods", "workflows", "seo", "check", "prose",
                 "checks", "map", "seo-check", "resume", "list", "runs", "make"]
-RESERVED = STATIC_PAGES + ["agents", "subagents", "harnesses", "schemas"]
+# /raw/<skill>/ serves each skill's files as plain text for agents that run a skill without installing it.
+RESERVED = STATIC_PAGES + ["agents", "subagents", "harnesses", "schemas", "raw"]
 INDEX_SCHEMA = "https://schemas.agentskills.io/discovery/0.2.0/schema.json"
 NAME_RE = re.compile(r"^[a-z0-9-]{1,64}$")
 GROUP_IDS = ("start-here", "writing-growth", "career", "thinking-learning", "skill-authoring",
@@ -186,6 +187,13 @@ def validate_manifest(data):
             _req(isinstance(quality.get("notFor"), list)
                  and all(isinstance(n, str) for n in quality["notFor"]),
                  f"{name}: quality.notFor must be a list of strings")
+            _req(quality.get("files") is None
+                 or (isinstance(quality["files"], list) and all(isinstance(f, str) and f for f in quality["files"])),
+                 f"{name}: quality.files must be a list of paths")
+        if s.get("runExample") is not None:
+            _req(isinstance(s["runExample"], str) and s["runExample"].strip()
+                 and "\n" not in s["runExample"],
+                 f"{name}: runExample must be one line of text")
         if s.get("featured") is not None:
             _req(s["featured"] in (1, 2, 3), f"{name}: featured must be 1, 2 or 3")
             _req(s.get("tested") is not None, f"{name}: a featured skill needs a tested run")
@@ -367,6 +375,15 @@ def _block_scalar(body, style, chomp):
     return value.strip("\n") if chomp == "-" else value.rstrip("\n")
 
 
+def has_license(files):
+    return any(name in files for name in ("LICENSE", "LICENSE.md", "LICENSE.txt"))
+
+
+def shape_warnings(files):
+    """What a person may want to fix, but that never keeps a skill off the site."""
+    return [] if has_license(files) else ["no LICENSE at root; the page says the author keeps all rights"]
+
+
 def shape_failures(repo, files, denied=frozenset(), is_fork=False):
     fails = []
     paths = set(files)
@@ -376,8 +393,9 @@ def shape_failures(repo, files, denied=frozenset(), is_fork=False):
     if len(all_skill_md) != 1 or sk is None:
         fails.append("clause 1: expected exactly one SKILL.md at SKILL.md, "
                      "<repo>/SKILL.md or skills/<repo>/SKILL.md")
-    if "LICENSE" not in paths:
-        fails.append("clause 2: no LICENSE at root")
+    # Clause 2 (a LICENSE at root) used to hold a repo back, so a skill published without one
+    # never reached the site and nobody was told. A missing LICENSE is now shown on the page
+    # instead (license "none"); see shape_warnings.
     if "README.md" not in paths:
         fails.append("clause 3: no README.md at root")
 
@@ -536,7 +554,8 @@ def _llms_header(manifest, pages, full=False):
            "> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: "
            f"{count_label(pages)} mapped into {len(flows)} workflows "
            "(build a skill, get found, gate a release, grow search traffic, land a job, decide, "
-           "learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.", "",
+           "learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed "
+           "and each page states its license. Any agent that can open a web page can run a skill with no install.", "",
            "Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, "
            "github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named "
            "SkillSmith. Skillsmith by Caffeinity "
@@ -550,11 +569,13 @@ def _llms_header(manifest, pages, full=False):
             "- Codex: " + " ".join(f"`{c}`" for c in INSTALL["codex"])
             + ", then install caffeinity from the Plugins directory",
             "- Any agent, one skill: " + " ".join(f"`{c}`" for c in INSTALL["any"]),
+            f"- Any agent that can fetch a web page, no install: {RUN_HOWTO}",
             f"- Discovery index: {SITE}/.well-known/agent-skills/index.json", "",
             "## Key Pages", "",
             f"- [Home]({SITE}/): what the skills do, grouped by outcome"]
     out += [f"- [{label}]({SITE}/{path}/): {line.format(flows=len(flows))}" for path, label, line in LLMS_KEY_PAGES]
     out += ["", "## Common Tasks", "",
+            f"- \"Run <skill> from skillsmith.tech and <task>\": {RUN_HOWTO} Then do the task.",
             "- Find the skills for a goal. Ask your assistant: \"Use workflow-router: I want to <outcome>.\" "
             f"It picks a workflow and names the skills in order. Or describe the goal at {SITE}/map/",
             "- Install everything in Claude Code: " + " then ".join(f"`{c}`" for c in INSTALL["claude"]),
@@ -565,7 +586,8 @@ def _llms_header(manifest, pages, full=False):
             f"- See how a skill did on a real task: {SITE}/runs/<skill>/", "",
             "## FAQ", "",
             "Q: Is Skillsmith by Caffeinity free?",
-            "A: Yes. Every skill is MIT licensed and free, with no account, no API keys and no usage quota.", "",
+            "A: Yes. Every skill is free, with no account, no API keys and no usage quota. Most are MIT licensed; "
+            "each skill page states its license.", "",
             "Q: Which agents does it work with?",
             "A: Claude Code and Codex through their plugin systems, and Cursor or any other agent that reads "
             "a SKILL.md through `npx skills add`.", "",
@@ -586,6 +608,123 @@ def _llms_header(manifest, pages, full=False):
             "A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds custom skills "
             f"for teams: hello@caffeinity.com, {SITE}/work/", ""]
     return out
+
+
+RUN_HOWTO = (f"fetch {SITE}/<skill>/run.txt (the skill name in lowercase with hyphens, for example "
+             f"{SITE}/straight-prose/run.txt) and follow it. It links SKILL.md and every reference and "
+             "script the skill uses as plain text, so nothing is installed or cloned.")
+
+# Files a skill needs at run time; tests, evals and housekeeping are listed apart in run.txt.
+RUN_SKIP_DIRS = ("tests", "test", "evals", "eval", "examples-out", ".github")
+RUN_SKIP_FILES = (".gitignore", ".gitattributes", "metadata.json", "publish-commands.txt")
+
+
+def skill_files(entry):
+    """Paths in the skill folder, as recorded at the last sync (quality.files, else pageSource)."""
+    files = (entry.get("quality") or {}).get("files")
+    if files is None:
+        files = [f["path"] for f in (entry.get("pageSource") or {}).get("files", [])]
+    return sorted(files)
+
+
+BINARY_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".pdf", ".zip", ".gz", ".tgz",
+              ".mp4", ".mov", ".mp3", ".wav", ".woff", ".woff2", ".ttf", ".otf", ".pyc", ".so",
+              ".exe", ".dll", ".bin", ".psd", ".sqlite", ".db"}
+
+
+def text_path(path):
+    """A path the site serves as plain text under /raw/ (build.py also checks the bytes)."""
+    parts = path.split("/")
+    ext = ("." + parts[-1].rsplit(".", 1)[-1].lower()) if "." in parts[-1] else ""
+    return ext not in BINARY_EXT and "__pycache__" not in parts and ".." not in parts
+
+
+def servable_files(entry):
+    """skill_files minus binaries and the repo-level files the archive leaves out."""
+    out = []
+    for path in skill_files(entry):
+        top = path.split("/")[0]
+        if entry.get("path", ".") == "." and (top in REPO_META or top in REPO_META_DIRS):
+            continue
+        if text_path(path):
+            out.append(path)
+    return out
+
+
+def runs_without_install(entry):
+    return entry.get("page") != "none" and entry.get("kind", "skill") == "skill" and entry.get("repo")
+
+
+def split_run_files(paths):
+    """(files the skill uses, other files), SKILL.md excluded from both."""
+    needed, other = [], []
+    for path in paths:
+        if path == "SKILL.md":
+            continue
+        top = path.split("/")[0]
+        name = path.rsplit("/", 1)[-1]
+        test_like = (top in RUN_SKIP_DIRS or name in RUN_SKIP_FILES
+                     or re.match(r"test_.*\.py$|.*_test\.py$|.*\.test\.[jt]s$", name))
+        (other if test_like else needed).append(path)
+    return needed, other
+
+
+def raw_url(name, path, site=SITE):
+    return f"{site}/raw/{name}/{path}"
+
+
+def run_example(entry):
+    return (entry.get("runExample") or "help me with <your task>").strip().rstrip(".")
+
+
+def run_prompt(entry):
+    return f"Run {entry['name']} from skillsmith.tech and {run_example(entry)}."
+
+
+def runbook_txt(entry, mirrored, packed=()):
+    """/<skill>/run.txt: everything an agent with only web fetch needs to run the skill.
+
+    mirrored lists the paths actually served under /raw/<skill>/ (text files only); packed lists
+    every path in the skill's archive."""
+    name = entry["name"]
+    quality = entry.get("quality") or {}
+    needed, other = split_run_files([p for p in mirrored])
+    skipped = sorted(set(packed) - set(mirrored) - {"SKILL.md"})
+    version = quality.get("version")
+    commit = quality.get("commit") or (entry.get("pageSource") or {}).get("commit", "")[:7]
+    stamp = ", ".join(x for x in (f"version {version}" if version else "",
+                                  f"commit {commit}" if commit else "") if x)
+    out = [f"# {name}: run it with no install", "",
+           " ".join(((entry.get("pageSource") or {}).get("description") or entry.get("blurb", "")).split()), "",
+           f"Page: {SITE}/{name}/",
+           f"Source: https://github.com/{entry['repo']}" + (f" ({stamp})" if stamp else ""), "",
+           f"## How to run it", "",
+           f"When someone says \"Run {name} from skillsmith.tech and <task>\":", "",
+           f"1. Fetch SKILL.md and follow it as your instructions for the task: {raw_url(name, 'SKILL.md')}",
+           "2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. "
+           f"Paths in SKILL.md are relative to the skill folder, so scripts/x.py is {raw_url(name, 'scripts/x.py')}.",
+           "3. Run a script only where you can execute code. If you cannot, read the script and apply its "
+           "checks by hand, and tell the user which checks were done that way.",
+           "4. If SKILL.md hands part of the job to another skill by name, fetch "
+           f"{SITE}/<that-skill>/run.txt the same way.",
+           "5. Nothing is installed or cloned, and no account or API key is needed.", "",
+           f"Example: {run_prompt(entry)}", ""]
+    out += ["## Files the skill uses", ""]
+    out += [f"- {raw_url(name, p)}" for p in needed] or ["- none besides SKILL.md"]
+    out.append("")
+    if other:
+        out += ["## Other files (tests and housekeeping, not needed to run it)", ""]
+        out += [f"- {raw_url(name, p)}" for p in other]
+        out.append("")
+    if skipped:
+        out += ["## Not served as text (binary)", ""]
+        out += [f"- {p}: in the archive {SITE}/agent-skills/{name}.tar.gz" for p in skipped]
+        out.append("")
+    nots = quality.get("notFor") or []
+    if nots:
+        out += ["## Not for", ""] + [f"- {n}" for n in nots] + [""]
+    out += ["## Install instead", "", f"`{entry.get('install') or 'npx skills add ' + entry['repo']}`", ""]
+    return "\n".join(out)
 
 
 def _llms_lead(blurb):
@@ -630,6 +769,9 @@ def llms_full_txt(manifest):
             kind = "Mod" if s.get("kind") == "mod" else "Skill"
             out += [f"### {s['name']}", "", f"{kind} page: {SITE}/{s['name']}/", "",
                     " ".join(s["blurb"].split()), "", f"- Install: `{s['install']}`"]
+            if runs_without_install(s):
+                out.append(f"- Run with no install: {SITE}/{s['name']}/run.txt, "
+                           f"for example \"{run_prompt(s)}\"")
             not_for = s.get("quality", {}).get("notFor")
             if not_for:
                 out.append("- Not for: " + "; ".join(not_for))

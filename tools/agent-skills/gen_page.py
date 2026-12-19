@@ -16,6 +16,23 @@ QUALITY_START = "<!-- gen:quality:start -->"
 QUALITY_END = "<!-- gen:quality:end -->"
 QUALITY_CSS_START = "<!-- gen:quality-css:start -->"
 QUALITY_CSS_END = "<!-- gen:quality-css:end -->"
+RUN_START = "<!-- gen:run:start -->"
+RUN_END = "<!-- gen:run:end -->"
+RUN_LINKS_MAX = 8
+# Self-contained, because hand-written pages use their own palettes and stylesheets.
+# inline-block, so a centred hero centres it and a left-aligned one keeps it left.
+RUN_CSS = (".runp{display:inline-block;width:100%;max-width:46rem;margin:22px 0 26px;text-align:left;vertical-align:top}"
+           ".runp-k{margin:0 0 8px;font:600 12px/1.3 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);"
+           "letter-spacing:.08em;text-transform:uppercase;opacity:.72}"
+           ".runp-say{display:block;margin:0;padding:14px 16px;border-radius:12px;"
+           "border:1px solid color-mix(in srgb,currentColor 30%,transparent);"
+           "background:color-mix(in srgb,currentColor 5%,transparent);"
+           "font:500 15px/1.5 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);"
+           "white-space:normal;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}"
+           ".runp-files{margin:10px 0 0;font-size:14px;line-height:1.6;opacity:.86}"
+           ".runp-files a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;"
+           "text-underline-offset:.2em}"
+           ".runp-files code{font:inherit;font-family:var(--mono,ui-monospace,monospace)}")
 HEALTH_URL = "https://github.com/arm-pz/skills-site/blob/main/.github/workflows/health.yml"
 AGENTS = "Claude Code, Codex, Cursor, Qoder and any agent that loads a SKILL.md"
 # Hand-written pages come in a dark and a light palette; the fallbacks cover both.
@@ -223,6 +240,29 @@ def quality_css():
     return f"{QUALITY_CSS_START}\n{QUALITY_CSS}\n{QUALITY_CSS_END}"
 
 
+def run_html(entry):
+    """The prompt-first block above the install command: what to say to an agent that will
+    run the skill straight from skillsmith.tech, and the plain-text files it will read."""
+    if not skilllib.runs_without_install(entry):
+        return f"{RUN_START}\n{RUN_END}"
+    name = esc(entry["name"])
+    needed, _ = skilllib.split_run_files(skilllib.servable_files(entry))
+    links = [f'<a href="/raw/{name}/{esc(p)}"><code>{esc(p)}</code></a>' for p in needed[:RUN_LINKS_MAX]]
+    if len(needed) > RUN_LINKS_MAX:
+        links.append(f"{len(needed) - RUN_LINKS_MAX} more listed in run.txt")
+    uses = (", then " + (", ".join(links[:-1]) + " and " + links[-1] if len(links) > 1 else links[0])
+            if links else "")
+    return (f'{RUN_START}\n<style>{RUN_CSS}</style>\n'
+            f'<div class="runp" aria-label="Run it with no install">\n'
+            f'  <p class="runp-k">No install: say this to your agent</p>\n'
+            f'  <code class="runp-say">{esc(skilllib.run_prompt(entry))}</code>\n'
+            f'  <p class="runp-files">Any agent that can open a web page follows '
+            f'<a href="/{name}/run.txt"><code>run.txt</code></a>: it reads '
+            f'<a href="/raw/{name}/SKILL.md"><code>SKILL.md</code></a>{uses}. '
+            f'To keep it, install it with the command below.</p>\n'
+            f'</div>\n{RUN_END}')
+
+
 def replace_region(text, start, end, block, label):
     i, j = text.find(start), text.find(end)
     if i < 0 or j < i:
@@ -233,6 +273,9 @@ def replace_region(text, start, end, block, label):
 def render_bespoke(entry, text, health=None):
     """A hand-written page with only its generated regions rewritten."""
     text = replace_region(text, QUALITY_CSS_START, QUALITY_CSS_END, quality_css(), entry["name"])
+    # Every skill page carries the run block; a mod page may leave the markers out.
+    if skilllib.runs_without_install(entry) or RUN_START in text:
+        text = replace_region(text, RUN_START, RUN_END, run_html(entry), entry["name"])
     return replace_region(text, QUALITY_START, QUALITY_END, quality_html(entry, health), entry["name"])
 
 
@@ -241,6 +284,7 @@ def render_page(entry, manifest=None, health=None):
     name = entry["name"]
     license_id = source["license"]
     osi = license_id in OSI
+    unlicensed = license_id == "none"
     repo_url = f"https://github.com/{entry['repo']}"
     commit = source["commit"]
     canonical = f"{skilllib.SITE}/{name}/"
@@ -268,13 +312,14 @@ def render_page(entry, manifest=None, health=None):
         "url": canonical,
         "description": source["description"],
         "codeRepository": repo_url,
-        "license": (f"https://spdx.org/licenses/{license_id}.html" if osi
-                    else f"{repo_url}/blob/{commit}/LICENSE"),
         "publisher": {"@type": "Organization", "name": "Caffeinity",
                       "url": "https://caffeinity.com/"},
         "author": {"@type": "Person", "name": "Abdul Rahman P Z", "url": "https://github.com/arm-pz"},
         "sameAs": [repo_url],
     }
+    if not unlicensed:  # a repo with no LICENSE file declares no license
+        ld["license"] = (f"https://spdx.org/licenses/{license_id}.html" if osi
+                         else f"{repo_url}/blob/{commit}/LICENSE")
     version = (entry.get("quality") or {}).get("version")
     if version:  # only a version the repo actually declares
         ld["softwareVersion"] = version
@@ -304,7 +349,10 @@ def render_page(entry, manifest=None, health=None):
         "FILE_WORD": "file" if source["fileCount"] == 1 else "files",
         "LINES": f'{source["lines"]:,}',
         "KB": str(kb),
-        "LICENSE_FACT": esc(f"free under {license_id}" if osi else "see LICENSE for terms"),
+        "LICENSE_FACT": esc(f"free under {license_id}" if osi else
+                            "no license file yet, so the author keeps all rights" if unlicensed
+                            else "see LICENSE for terms"),
+        "RUN": run_html(entry),
         "FILES_TABLE": table_rows,
         "SOURCE_PATH": esc(entry["path"]),
         "COMMIT": esc(commit[:7]),

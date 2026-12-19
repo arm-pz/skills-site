@@ -29,7 +29,6 @@
   "url": "https://skillsmith.tech/site-prompt/",
   "description": "Writes one self-contained, paste-and-build prompt for a website from a topic. Narrows the topic to a concrete subject, derives the concept from that subject's world, builds and verifies the site in a scratch folder, then embeds every file verbatim with a pinned stack, final copy, code-native visuals and the checks that were actually run. Use when the user asks for a website prompt, one-shot build prompt, mega-prompt or SELENE-style prompt for a new site, landing page or one-pager. Not for building, hosting or reviewing the site itself, not for redesigning an existing page, and not for authoring skills.",
   "codeRepository": "https://github.com/arm-pz/site-prompt",
-  "license": "https://spdx.org/licenses/MIT.html",
   "publisher": {
     "@type": "Organization",
     "name": "Caffeinity",
@@ -43,6 +42,7 @@
   "sameAs": [
     "https://github.com/arm-pz/site-prompt"
   ],
+  "license": "https://spdx.org/licenses/MIT.html",
   "softwareVersion": "1.0.0",
   "offers": {
     "@type": "Offer",
@@ -96,6 +96,14 @@
     <p class="crumbs"><a href="/skills/">Skills</a><span>site-prompt</span></p>
     <h1>Site Prompt</h1>
     <p class="lead">Turns a website topic into one self-contained, paste-and-build prompt: it builds and verifies the site in a scratch folder first, then embeds every file verbatim with a pinned stack and the checks that actually ran.</p>
+<!-- gen:run:start -->
+<style>.runp{display:inline-block;width:100%;max-width:46rem;margin:22px 0 26px;text-align:left;vertical-align:top}.runp-k{margin:0 0 8px;font:600 12px/1.3 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.72}.runp-say{display:block;margin:0;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);font:500 15px/1.5 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);white-space:normal;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.runp-files{margin:10px 0 0;font-size:14px;line-height:1.6;opacity:.86}.runp-files a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.runp-files code{font:inherit;font-family:var(--mono,ui-monospace,monospace)}</style>
+<div class="runp" aria-label="Run it with no install">
+  <p class="runp-k">No install: say this to your agent</p>
+  <code class="runp-say">Run site-prompt from skillsmith.tech and write a one-shot build prompt for a landing page about &lt;topic&gt;.</code>
+  <p class="runp-files">Any agent that can open a web page follows <a href="/site-prompt/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/site-prompt/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/site-prompt/references/prompt-format.md"><code>references/prompt-format.md</code></a>, <a href="/raw/site-prompt/references/stack-presets.md"><code>references/stack-presets.md</code></a>, <a href="/raw/site-prompt/references/subject-brief.md"><code>references/subject-brief.md</code></a>, <a href="/raw/site-prompt/references/verification.md"><code>references/verification.md</code></a> and <a href="/raw/site-prompt/scripts/replay-prompt.mjs"><code>scripts/replay-prompt.mjs</code></a>. To keep it, install it with the command below.</p>
+</div>
+<!-- gen:run:end -->
     <div class="install-line">
       <button class="cmd" type="button" data-copy="npx skills add arm-pz/site-prompt" aria-label="Copy the install command"><span id="cmd">npx skills add arm-pz/site-prompt</span><span class="copy" aria-hidden="true">Copy</span></button>
     </div>

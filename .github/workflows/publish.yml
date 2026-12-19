@@ -1,6 +1,6 @@
 name: publish
 
-# Anything live on GitHub reaches main without a human merge: every hour
+# Anything live on GitHub reaches main without a human merge: twice an hour
 # sync.py adds new skill repos, refreshes generated pages whose repo moved,
 # follows renames (with 301s) and drops repos that went away. The build and
 # every gate must pass before the sync is committed. The gated dist/ is then
@@ -13,8 +13,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  # GitHub runs scheduled jobs late or skips them under load: the single hourly slot ran only
+  # every 4 to 7 hours in December 2026, so a new skill repo waited that long to appear. Two slots
+  # an hour roughly halves the wait. For an instant publish after creating a repo, run
+  # `gh workflow run publish.yml -R arm-pz/skills-site`.
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17,47 * * * *"
   workflow_dispatch:
   repository_dispatch:
     types: [skill-updated]
@@ -100,7 +104,8 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          python tools/agent-skills/sync.py --write --summary "$GITHUB_STEP_SUMMARY" | tee "$RUNNER_TEMP/sync.txt"
+          python tools/agent-skills/sync.py --write --summary "$GITHUB_STEP_SUMMARY" \
+            --attention "$RUNNER_TEMP/attention.md" | tee "$RUNNER_TEMP/sync.txt"
       - name: unit tests
         run: python -m unittest discover -s tools/agent-skills/tests -v
       - name: generated surfaces are current
@@ -131,6 +136,21 @@ jobs:
           git commit -m "sync: add what is live on GitHub" -m "$(head -40 "$RUNNER_TEMP/sync.txt")"
           git pull --rebase origin main
           git push origin HEAD:main
+      - name: raise or close the attention issue
+        # A held repo used to show up only in this run's summary, so a skill could stay off the site
+        # with nobody told. One issue lists what a person can fix; it closes when nothing is left.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          title="Skill repos held off skillsmith.tech"
+          open=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -s "$RUNNER_TEMP/attention.md" ]; then
+            if [ -n "$open" ]; then gh issue edit "$open" --body-file "$RUNNER_TEMP/attention.md"
+            else gh issue create --title "$title" --body-file "$RUNNER_TEMP/attention.md"; fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Nothing is held any more."
+          fi
       - name: publish dist to the deploy branch
         # The branch holds only the gated build under public/ (Pages output directory), one
         # commit per change. An unchanged build pushes nothing, so Cloudflare builds nothing.

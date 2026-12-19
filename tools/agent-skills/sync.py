@@ -157,9 +157,14 @@ def plan(root, manifest, deny):
             if any(p.endswith("SKILL.md") for p in files):
                 actions.append(("hold", name, "; ".join(fails)))
             continue
-        if not (r.get("description") or "").strip():
-            actions.append(("hold", name, "repository About is empty; the build needs it"))
-            continue
+        # An empty About and a missing LICENSE used to hold a new repo back with only a line in the
+        # run summary, so a published skill could stay off the site for good. The build now falls
+        # back to the SKILL.md description, and the page states a missing license; both are
+        # reported as warnings so a person can still tidy them.
+        for warning in skilllib.shape_warnings(files) + (
+                [] if (r.get("description") or "").strip()
+                else ["repository About is empty; the SKILL.md description stands in"]):
+            actions.append(("warn", name, warning))
         actions.append(("add", name, files))
     return actions
 
@@ -243,12 +248,38 @@ def apply(root, manifest, actions):
             group = discover.assign_group(name, source["description"])
             tag = discover.assign_tag(group, name, source["description"])
             order = max([s["order"] for s in by_name.values()] + [0]) + 1
-            by_name[name] = discover.candidate_entry(name, path, group, tag, source, order)
+            entry = discover.candidate_entry(name, path, group, tag, source, order)
+            # Read the quality record now, so the first deploy already shows version and limits.
+            sha, date = head(entry["repo"])
+            entry["quality"] = discover.quality(files, path, sha, date)
+            by_name[name] = entry
         elif kind == "hold":
             notes.append(f"{name}: held, {detail}")
+        elif kind == "warn":
+            notes.append(f"{name}: published, but {detail}")
     manifest["skills"] = sorted(by_name.values(), key=lambda s: s["order"])
     skilllib.validate_manifest(manifest)
     return notes
+
+
+# Holds that say a repo is not a single-skill repo at all (a site, a monorepo, a marketplace) are
+# expected and permanent, so they never raise the attention issue.
+STRUCTURAL = ("clause 1:", "clause 7:", "clause 8:", "outside")
+
+
+def attention_md(actions):
+    rows = [(kind, name, detail) for kind, name, detail in actions
+            if kind == "hold" and isinstance(detail, str)
+            and not (kind == "hold" and all(any(m in part for m in STRUCTURAL)
+                                              for part in detail.split("; ")))]
+    if not rows:
+        return ""
+    lines = ["Skill repos the sync found that it keeps off skillsmith.tech until a person fixes them. "
+             "Warnings about repos that did publish (no LICENSE, empty About) are in each run's summary.", "",
+             "| Repo | What to fix |", "|---|---|"]
+    lines += [f"| [{name}](https://github.com/{OWNER}/{name}) | {detail} |" for kind, name, detail in rows]
+    lines += ["", "This issue is rewritten on every sync and closes itself when the list is empty."]
+    return "\n".join(lines) + "\n"
 
 
 def main(argv=None):
@@ -256,6 +287,8 @@ def main(argv=None):
     parser.add_argument("--root", default=".")
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--summary", help="append a markdown summary to this file")
+    parser.add_argument("--attention", help="write the holds a person can act on, "
+                        "as markdown, to this file (empty when there are none)")
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
     manifest = skilllib.load_manifest(root)
@@ -266,7 +299,7 @@ def main(argv=None):
              for kind, name, detail in actions]
     print("\n".join(lines) or "in sync: nothing to change")
     notes = []
-    if args.write and any(kind != "hold" for kind, _, _ in actions):
+    if args.write and any(kind not in ("hold", "warn") for kind, _, _ in actions):
         notes = apply(root, manifest, actions)
         with open(root / "site" / "skills.json", "w", encoding="utf-8", newline="\n") as fh:
             json.dump(manifest, fh, indent=2, ensure_ascii=False)
@@ -278,6 +311,8 @@ def main(argv=None):
         notes = [f"{name}: held, {detail}" for kind, name, detail in actions if kind == "hold"]
     for note in notes:
         print(f"NOTE {note}")
+    if args.attention:
+        Path(args.attention).write_text(attention_md(actions), encoding="utf-8")
     if args.summary:
         with open(args.summary, "a", encoding="utf-8") as fh:
             fh.write("## sync\n\n" + ("\n".join(f"- `{l}`" for l in lines) or "- in sync") + "\n")
