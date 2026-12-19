@@ -151,6 +151,21 @@ jobs:
           elif [ -n "$open" ]; then
             gh issue close "$open" --comment "Nothing is held any more."
           fi
+      - name: open MIT LICENSE pull requests
+        # Skill repos are MIT by default. A published repo with no license gets one pull request
+        # adding it (never merged here). Needs the LICENSE_PR_TOKEN secret, a fine-grained token
+        # owned by arm-pz with Contents and Pull requests read/write; without it this only lists.
+        env:
+          GH_TOKEN: ${{ secrets.LICENSE_PR_TOKEN || github.token }}
+          HAS_TOKEN: ${{ secrets.LICENSE_PR_TOKEN != '' }}
+        run: |
+          set -euo pipefail
+          if [ "$HAS_TOKEN" = "true" ]; then
+            python tools/agent-skills/license_prs.py --apply --summary "$GITHUB_STEP_SUMMARY"
+          else
+            python tools/agent-skills/license_prs.py --summary "$GITHUB_STEP_SUMMARY"
+            echo "::warning::LICENSE_PR_TOKEN is not set, so no LICENSE pull requests were opened"
+          fi
       - name: publish dist to the deploy branch
         # The branch holds only the gated build under public/ (Pages output directory), one
         # commit per change. An unchanged build pushes nothing, so Cloudflare builds nothing.
