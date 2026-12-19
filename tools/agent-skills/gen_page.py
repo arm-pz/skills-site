@@ -350,7 +350,7 @@ def render_page(entry, manifest=None, health=None):
         "LINES": f'{source["lines"]:,}',
         "KB": str(kb),
         "LICENSE_FACT": esc(f"free under {license_id}" if osi else
-                            "no license file yet, so the author keeps all rights" if unlicensed
+                            "no license file yet" if unlicensed
                             else "see LICENSE for terms"),
         "RUN": run_html(entry),
         "FILES_TABLE": table_rows,
