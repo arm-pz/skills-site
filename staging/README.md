@@ -29,6 +29,7 @@ From 2026-12-15 the Slack channel #skill-requests runs end to end with no manual
 | --- | --- | --- |
 | `skill-eval-suite/` | 3 | 0.4.0, drafted 2026-11-24 (first named eval-harness, renamed to avoid collisions): Uber suite mix, EDD gates, pipeline gate checks, per-skill token windows; 60 script checks pass; not yet run on a real loop |
 | `check-skill-overlap/` | 2 | 0.1.0, drafted 2026-12-15 from #skill-requests: checks a proposed skill against Skillsmith, caffeinity-skills, Anthropic, OpenAI and Gemini CLI catalogs (875 skills) and returns new / overlaps / duplicate; dry run 8/8; listed in `publish.json` |
+| `eval-hillclimb/` | 3 | 0.1.0, drafted 2026-12-16 from #skill-requests (Anthropic's eval design and hill-climbing post): builds an eval for an LLM feature on any provider and climbs a prompt or setting against it with a train/test split; stdlib `evalstats.py` with 10 passing tests; trigger cases routed by hand; listed in `publish.json` |
 | `log-papercut/` | 3 (feeds it) | 0.1.0, drafted 2026-11-24: always-on friction reports; 20 script checks pass with a fake `gh` |
 
 `evals/known-bad/` at the repo root is this site's own known-bad set, with four entries (two real incidents, two synthetic) and a control for each.
