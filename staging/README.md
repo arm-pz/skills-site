@@ -30,6 +30,7 @@ From 2026-12-15 the Slack channel #skill-requests runs end to end with no manual
 | `skill-eval-suite/` | 3 | 0.4.0, drafted 2026-11-24 (first named eval-harness, renamed to avoid collisions): Uber suite mix, EDD gates, pipeline gate checks, per-skill token windows; 60 script checks pass; not yet run on a real loop |
 | `check-skill-overlap/` | 2 | 0.1.0, drafted 2026-12-15 from #skill-requests: checks a proposed skill against Skillsmith, caffeinity-skills, Anthropic, OpenAI and Gemini CLI catalogs (875 skills) and returns new / overlaps / duplicate; dry run 8/8; listed in `publish.json` |
 | `log-papercut/` | 3 (feeds it) | 0.1.0, drafted 2026-11-24: always-on friction reports; 20 script checks pass with a fake `gh` |
+| `caffeinity-search-report/` | n/a (a page, not a skill) | drafted 2026-12-11: the $19 "Why isn't my site on Google?" order page, to publish on caffeinity.com, not here, so skillsmith.tech keeps its "nothing here is for sale" promise. Orders by email to hello@caffeinity.com until a payment link exists |
 
 `evals/known-bad/` at the repo root is this site's own known-bad set, with four entries (two real incidents, two synthetic) and a control for each.
 

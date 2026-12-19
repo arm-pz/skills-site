@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why isn't my site on Google? A plain-English fix list | Caffeinity</title>
+<meta name="description" content="Send us your site address. A person checks it and sends back the five fixes most likely to get you found on Google, in plain English. $19, first 20 free.">
+<!-- Draft for caffeinity.com. Set the canonical URL to wherever this page is published. -->
+<link rel="canonical" href="https://caffeinity.com/search-report/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Caffeinity">
+<meta property="og:title" content="Why isn't my site on Google?">
+<meta property="og:description" content="The five fixes most likely to get your site found, in plain English. $19.">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    --bg: #fbfaf7; --ink: #1d1b18; --muted: #5f5a52; --line: #e4dfd5;
+    --card: #ffffff; --accent: #b4441f; --accent-ink: #ffffff; --ok: #2f6b3a;
+    --radius: 10px; --measure: 40rem;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161513; --ink: #eeebe5; --muted: #a8a196; --line: #34312c;
+            --card: #1f1d1a; --accent: #e0703f; --accent-ink: #161513; --ok: #7cc28a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 1.0625rem; }
+  .wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+  a { color: var(--accent); }
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: center; padding-block: .9rem; }
+  header.top a.brand { color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: -.01em; }
+  .hero { padding: 4.5rem 0 3rem; }
+  .eyebrow { color: var(--muted); font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 .75rem; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: -.025em; margin: 0 0 1.1rem; max-width: 18ch; }
+  h2 { font-size: 1.55rem; letter-spacing: -.015em; margin: 0 0 1rem; }
+  .lead { font-size: 1.2rem; color: var(--muted); max-width: var(--measure); margin: 0 0 1.75rem; }
+  .price { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+  .btn { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none;
+         font-weight: 650; padding: .85rem 1.35rem; border-radius: var(--radius); }
+  .btn:hover, .btn:focus-visible { filter: brightness(1.08); }
+  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .price-note { color: var(--muted); font-size: .98rem; }
+  .price-note b { color: var(--ink); }
+  section { padding: 3rem 0; border-top: 1px solid var(--line); }
+  .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 1.25rem;
+             grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); }
+  ol.steps li { counter-increment: s; padding-top: 2.6rem; position: relative; }
+  ol.steps li::before { content: counter(s); position: absolute; top: 0; left: 0; width: 2rem; height: 2rem;
+                        border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent);
+                        display: grid; place-items: center; font-weight: 700; font-size: .95rem; }
+  ol.steps b { display: block; margin-bottom: .25rem; }
+  ul.plain { padding-left: 1.1rem; margin: 0; }
+  ul.plain li { margin-bottom: .45rem; }
+  .sample { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.5rem; max-width: 44rem; }
+  .sample .tag { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 .6rem; }
+  .sample h3 { margin: 0 0 .75rem; font-size: 1.2rem; }
+  .sample dl { margin: 0; display: grid; grid-template-columns: 9rem 1fr; gap: .5rem 1rem; }
+  .sample dt { color: var(--muted); font-size: .95rem; }
+  .sample dd { margin: 0; }
+  .sample code { font-size: .92em; background: color-mix(in srgb, var(--line) 55%, transparent); padding: .05rem .3rem; border-radius: 4px; }
+  @media (max-width: 34rem) { .sample dl { grid-template-columns: 1fr; } .sample dd { margin-bottom: .5rem; } }
+  .yes h3, .no h3 { font-size: 1.05rem; margin: 0 0 .6rem; }
+  .yes h3 { color: var(--ok); }
+  .faq dt { font-weight: 650; margin-top: 1.1rem; }
+  .faq dd { margin: .25rem 0 0; color: var(--muted); max-width: var(--measure); }
+  .closing { text-align: left; padding-bottom: 4rem; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+  footer .wrap { padding-block: 1.5rem; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://caffeinity.com/">Caffeinity</a>
+    <a href="#order">Order a report</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Search report</p>
+      <h1>Why isn't my site on Google?</h1>
+      <p class="lead">Send us your site address. A person checks it and emails you back the five changes most likely to get you found, ranked, in plain English. Each one says what's wrong, where, and exactly what to do or what to tell your web person.</p>
+      <div class="price">
+        <a class="btn" href="mailto:hello@caffeinity.com?subject=Search%20report%20order&amp;body=Site%20address%3A%20%0AWhat%20you%20sell%2C%20in%20one%20line%3A%20%0AUp%20to%203%20searches%20you%20want%20to%20show%20up%20for%3A%20%0A1.%20%0A2.%20%0A3.%20%0A%0AThis%20is%20my%20site%2C%20or%20I%27m%20allowed%20to%20have%20it%20checked%3A%20yes%0A">Order by email</a>
+        <span class="price-note"><b>$19</b> per report. <b>The first 20 are free</b> in exchange for honest feedback.</span>
+      </div>
+    </div>
+  </div>
+
+  <section aria-labelledby="how">
+    <div class="wrap">
+      <h2 id="how">How it works</h2>
+      <ol class="steps">
+        <li><b>You send three things</b>Your site address, what you sell in one line, and up to three searches you want to show up for. The order button fills in the email for you.</li>
+        <li><b>We reply with a payment link</b>Work starts once it's paid. For the first 20 reports there's nothing to pay.</li>
+        <li><b>We check your site</b>We look at your public pages only. Nothing to install, no password, no access to your accounts.</li>
+        <li><b>You get the fix list</b>By email within 3 business days: five fixes, most important first, each written so you can act on it today.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="sample">
+    <div class="wrap">
+      <h2 id="sample">What one fix looks like</h2>
+      <div class="sample">
+        <p class="tag">Example, not from a real customer</p>
+        <h3>1. Google is told to skip your product pages</h3>
+        <dl>
+          <dt>What's wrong</dt>
+          <dd>Your 24 product pages carry a "don't list this page" tag, so Google leaves them out of search results.</dd>
+          <dt>Where</dt>
+          <dd>Every page under <code>/products/</code>, for example <code>/products/oak-shelf</code></dd>
+          <dt>What to do</dt>
+          <dd>In your shop settings, turn off "hide from search engines" for products. If someone else built your site, forward them this line: <em>remove the noindex tag from product templates.</em></dd>
+          <dt>Why it's first</dt>
+          <dd>Until this is fixed, nothing else on this list can help those pages.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="scope">
+    <div class="wrap">
+      <h2 id="scope">What we check, and what we don't</h2>
+      <div class="grid">
+        <div class="yes">
+          <h3>We check</h3>
+          <ul class="plain">
+            <li>Whether Google can find and list your pages at all</li>
+            <li>Page titles and the short descriptions shown in results</li>
+            <li>Whether your pages match the searches you gave us</li>
+            <li>Pages competing with each other for the same search</li>
+            <li>Broken links and missing pages</li>
+            <li>Slow pages, where speed is clearly holding you back</li>
+          </ul>
+        </div>
+        <div class="no">
+          <h3>We don't</h3>
+          <ul class="plain">
+            <li>Promise a ranking or a date. Nobody honest can.</li>
+            <li>Log in to your site or change anything on it</li>
+            <li>Buy links, write articles or run ads</li>
+            <li>Check sites you don't own or have permission to have checked</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq">
+    <div class="wrap">
+      <h2 id="faq">Questions</h2>
+      <dl class="faq">
+        <dt>Does it work for Shopify, WordPress, Wix or Squarespace?</dt>
+        <dd>Yes. We only read your public pages, so it works whatever your site is built with. Fixes are written for the platform you use.</dd>
+        <dt>Do I need to give you a password or access?</dt>
+        <dd>No. Everything we check is what Google itself can see.</dd>
+        <dt>What if you don't find anything worth fixing?</dt>
+        <dd>Then we tell you so, and you get your money back.</dd>
+        <dt>Can I do this myself instead?</dt>
+        <dd>Yes. We use the free, open <a href="https://skillsmith.tech/workflows/grow-search-traffic/">grow-search-traffic workflow</a> from Skillsmith by Caffeinity, which you can run yourself with an AI coding agent. The report is for people who'd rather have a person do it and explain the results.</dd>
+        <dt>Will you check again later?</dt>
+        <dd>Not yet. If people find the first report useful, a follow-up check that compares against your last one is next.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="order" class="closing" aria-labelledby="order-h">
+    <div class="wrap">
+      <h2 id="order-h">Get your fix list</h2>
+      <p class="lead">Email us your site address, what you sell, and up to three searches. The button below starts that email for you.</p>
+      <div class="price">
+        <a class="btn" href="mailto:hello@caffeinity.com?subject=Search%20report%20order&amp;body=Site%20address%3A%20%0AWhat%20you%20sell%2C%20in%20one%20line%3A%20%0AUp%20to%203%20searches%20you%20want%20to%20show%20up%20for%3A%20%0A1.%20%0A2.%20%0A3.%20%0A%0AThis%20is%20my%20site%2C%20or%20I%27m%20allowed%20to%20have%20it%20checked%3A%20yes%0A">Order by email</a>
+        <span class="price-note">Or write to <a href="mailto:hello@caffeinity.com">hello@caffeinity.com</a>. <b>$19</b>, first 20 free.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Caffeinity. The open skills behind this report are free at <a href="https://skillsmith.tech/">skillsmith.tech</a>.</div>
+</footer>
+
+</body>
+</html>
