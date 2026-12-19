@@ -627,6 +627,30 @@ def skill_files(entry):
     return sorted(files)
 
 
+BINARY_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".pdf", ".zip", ".gz", ".tgz",
+              ".mp4", ".mov", ".mp3", ".wav", ".woff", ".woff2", ".ttf", ".otf", ".pyc", ".so",
+              ".exe", ".dll", ".bin", ".psd", ".sqlite", ".db"}
+
+
+def text_path(path):
+    """A path the site serves as plain text under /raw/ (build.py also checks the bytes)."""
+    parts = path.split("/")
+    ext = ("." + parts[-1].rsplit(".", 1)[-1].lower()) if "." in parts[-1] else ""
+    return ext not in BINARY_EXT and "__pycache__" not in parts and ".." not in parts
+
+
+def servable_files(entry):
+    """skill_files minus binaries and the repo-level files the archive leaves out."""
+    out = []
+    for path in skill_files(entry):
+        top = path.split("/")[0]
+        if entry.get("path", ".") == "." and (top in REPO_META or top in REPO_META_DIRS):
+            continue
+        if text_path(path):
+            out.append(path)
+    return out
+
+
 def runs_without_install(entry):
     return entry.get("page") != "none" and entry.get("kind", "skill") == "skill" and entry.get("repo")
 
@@ -657,14 +681,15 @@ def run_prompt(entry):
     return f"Run {entry['name']} from skillsmith.tech and {run_example(entry)}."
 
 
-def runbook_txt(entry, mirrored):
+def runbook_txt(entry, mirrored, packed=()):
     """/<skill>/run.txt: everything an agent with only web fetch needs to run the skill.
 
-    mirrored lists the paths actually served under /raw/<skill>/ (text files only)."""
+    mirrored lists the paths actually served under /raw/<skill>/ (text files only); packed lists
+    every path in the skill's archive."""
     name = entry["name"]
     quality = entry.get("quality") or {}
     needed, other = split_run_files([p for p in mirrored])
-    skipped = sorted(set(skill_files(entry)) - set(mirrored) - {"SKILL.md"})
+    skipped = sorted(set(packed) - set(mirrored) - {"SKILL.md"})
     version = quality.get("version")
     commit = quality.get("commit") or (entry.get("pageSource") or {}).get("commit", "")[:7]
     stamp = ", ".join(x for x in (f"version {version}" if version else "",

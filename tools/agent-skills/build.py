@@ -57,7 +57,7 @@ def write_raw(out_dir, skill, files):
     base = Path(out_dir) / "raw" / name
     mirrored = []
     for rel, data in sorted(files.items()):
-        if not is_text(data) or ".." in rel.split("/"):
+        if not skilllib.text_path(rel) or not is_text(data):
             continue
         target = base / rel
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -65,7 +65,7 @@ def write_raw(out_dir, skill, files):
         mirrored.append(rel)
     run_dir = Path(out_dir) / "run"
     run_dir.mkdir(parents=True, exist_ok=True)
-    (run_dir / f"{name}.txt").write_text(skilllib.runbook_txt(skill, mirrored), encoding="utf-8",
+    (run_dir / f"{name}.txt").write_text(skilllib.runbook_txt(skill, mirrored, list(files)), encoding="utf-8",
                                          newline="\n")
     return mirrored
 

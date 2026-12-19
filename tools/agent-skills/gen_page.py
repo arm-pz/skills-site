@@ -246,7 +246,7 @@ def run_html(entry):
     if not skilllib.runs_without_install(entry):
         return f"{RUN_START}\n{RUN_END}"
     name = esc(entry["name"])
-    needed, _ = skilllib.split_run_files(skilllib.skill_files(entry))
+    needed, _ = skilllib.split_run_files(skilllib.servable_files(entry))
     links = [f'<a href="/raw/{name}/{esc(p)}"><code>{esc(p)}</code></a>' for p in needed[:RUN_LINKS_MAX]]
     if len(needed) > RUN_LINKS_MAX:
         links.append(f"{len(needed) - RUN_LINKS_MAX} more listed in run.txt")
