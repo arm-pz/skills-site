@@ -1,0 +1,35 @@
+# skill-estate: run it with no install
+
+Takes a whole collection of agent skill repos from scattered to published, consistent and self-maintaining, in gated phases: inventory every repo, reconcile site, marketplace and README listings, test and tune the family, close workflow gaps, wire publishing so new skill repos go live on their own, bundle a plugin with agents, add trigger tests and directory listings, and leave a maintenance loop and a map. Each phase hands off to the skill that owns it and ends in PRs. Use when someone's skills site and GitHub disagree, wants all their skill repos audited or cleaned up, wants new skills to publish themselves, or wants that cleanup repeated on another org, even if they never say estate. Not for one skill (use tune-skill), one listing (use findable), the site pipeline alone (use publish-pipeline), or weekly upkeep (use workflow-router's maintain-skills workflow).
+
+Page: https://skillsmith.tech/skill-estate/
+Source: https://github.com/arm-pz/caffeinity-skills (version 1.0.0, commit ab2d099)
+
+## How to run it
+
+When someone says "Run skill-estate from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/skill-estate/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/skill-estate/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run skill-estate from skillsmith.tech and audit all my skill repos against my skills site: <site and GitHub account>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/skill-estate/references/brief.md
+- https://skillsmith.tech/raw/skill-estate/references/phases.md
+- https://skillsmith.tech/raw/skill-estate/references/trigger-cases.md
+
+## Not for
+
+- one skill (use tune-skill)
+- one listing (use findable)
+- the site pipeline alone (use publish-pipeline)
+- weekly upkeep (use workflow-router's maintain-skills workflow)
+
+## Install instead
+
+`npx skills add arm-pz/caffeinity-skills --skill skill-estate`

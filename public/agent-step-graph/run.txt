@@ -1,0 +1,47 @@
+# agent-step-graph: run it with no install
+
+Use when a repeatable agent job burns tokens because the model is asked what to do after every step (write the file, compile, run tests, lint, build, migrate, release) even though the next step is already known: "my agent keeps calling the model after each step", "cut the tokens on this recurring task", "plan once and just run the steps", "script the steps my agent always repeats", "what is HarnessMM", even if they never say "graph". Plans the job once as a step graph: exact commands, each with checks a script can decide (file exists, tests pass, output contains a string). A runner then executes every step whose checks pass and stops with a short report only at the step that failed or needs a real decision, so the model is called only there. Not for choosing models or effort for spawned subagents (use economize-swarm), pruning CLAUDE.md or AGENTS.md (use harness-audit), writing a skill (use draft-skill), a one-off task, or CI pipeline design.
+
+Page: https://skillsmith.tech/agent-step-graph/
+Source: https://github.com/arm-pz/agent-step-graph (version 0.1.0, commit 58603ea)
+
+## How to run it
+
+When someone says "Run agent-step-graph from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/agent-step-graph/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/agent-step-graph/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run agent-step-graph from skillsmith.tech and turn this repeatable agent job into a step graph: <the job>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/agent-step-graph/.about.txt
+- https://skillsmith.tech/raw/agent-step-graph/.github-meta.md
+- https://skillsmith.tech/raw/agent-step-graph/examples/python-fix/graph.json
+- https://skillsmith.tech/raw/agent-step-graph/examples/python-fix/project/calc.py
+- https://skillsmith.tech/raw/agent-step-graph/references/source-and-numbers.md
+- https://skillsmith.tech/raw/agent-step-graph/references/step-graph-schema.md
+- https://skillsmith.tech/raw/agent-step-graph/references/trigger-cases.md
+- https://skillsmith.tech/raw/agent-step-graph/scripts/stepgraph.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/agent-step-graph/.gitignore
+- https://skillsmith.tech/raw/agent-step-graph/evals/evals.json
+- https://skillsmith.tech/raw/agent-step-graph/examples/python-fix/project/test_calc.py
+- https://skillsmith.tech/raw/agent-step-graph/scripts/test_stepgraph.py
+
+## Not for
+
+- choosing models or effort for spawned subagents (use economize-swarm)
+- pruning CLAUDE.md or AGENTS.md (use harness-audit)
+- writing a skill (use draft-skill)
+- a one-off task, or CI pipeline design
+
+## Install instead
+
+`npx skills add arm-pz/agent-step-graph`

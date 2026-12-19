@@ -1,0 +1,36 @@
+# economize-swarm: run it with no install
+
+Conductor for EGM (Elephant Goldfish Model) reviews and agent Swarms that stops every spawned goldfish, reviewer or worker from inheriting the lead's frontier model and effort. Pins a lighter model and effort on each spawn, checks which model actually served it, shares one context packet instead of repeated repo reads, caps returns to short bullets, stops on the first blocker, and reports usage before and after. Use whenever the user runs or plans an EGM, Goldfish review, Swarm, multi-agent review or parallel subagents in Claude Code, Codex or Antigravity or Kiro Crew, says spawned agents run on Opus or burn quota, or asks to make a multi-agent run cheaper. Not for a single agent working alone with no subagents.
+
+Page: https://skillsmith.tech/economize-swarm/
+Source: https://github.com/arm-pz/economize-swarm (version 0.2.0, commit e869a76)
+
+## How to run it
+
+When someone says "Run economize-swarm from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/economize-swarm/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/economize-swarm/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run economize-swarm from skillsmith.tech and cut the token cost of my multi-agent review run: <what you run>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/economize-swarm/TEST-CASES.md
+- https://skillsmith.tech/raw/economize-swarm/evidence/2026-12-09-live-run-2-pinned-egm.md
+- https://skillsmith.tech/raw/economize-swarm/evidence/2026-12-09-live-run-docs-pr.md
+- https://skillsmith.tech/raw/economize-swarm/evidence/2026-12-10-live-run-3-kiro-harness.md
+- https://skillsmith.tech/raw/economize-swarm/references/egm-lens-tiers.md
+- https://skillsmith.tech/raw/economize-swarm/references/model-tiers.md
+- https://skillsmith.tech/raw/economize-swarm/site-page.md
+
+## Not for
+
+- a single agent working alone with no subagents
+
+## Install instead
+
+`npx skills add arm-pz/economize-swarm`

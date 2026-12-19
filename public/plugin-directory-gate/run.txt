@@ -1,0 +1,39 @@
+# plugin-directory-gate: run it with no install
+
+Checks a Claude Code plugin folder against the Claude plugin directory's submission rules and returns GO or HOLD, with each blocking issue, policy hold and warning as rule, file:line and fix (scripts, install lines even in docs, download-and-run, credentials, manifest fields, frontmatter, file limits). Turns a pasted portal validation report into fixes, and says when to split out a Markdown-only directory edition instead. Use when someone asks whether a plugin will pass the Claude directory, is about to submit one there, or got back "blocking issues", "policy holds" or "your organization isn't Verified", even if they never say gate. Not for choosing where to list (use findable), packaging or versioning a release (use prompts-to-skill-release), or go/no-go on a site or app launch (use release-gate).
+
+Page: https://skillsmith.tech/plugin-directory-gate/
+Source: https://github.com/arm-pz/plugin-directory-gate (commit 7af6ea3)
+
+## How to run it
+
+When someone says "Run plugin-directory-gate from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/plugin-directory-gate/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/plugin-directory-gate/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run plugin-directory-gate from skillsmith.tech and check whether this plugin will pass the Claude directory: <repo link>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/plugin-directory-gate/references/rules.md
+- https://skillsmith.tech/raw/plugin-directory-gate/scripts/screen.py
+- https://skillsmith.tech/raw/plugin-directory-gate/tests.md
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/plugin-directory-gate/.gitignore
+- https://skillsmith.tech/raw/plugin-directory-gate/scripts/test_screen.py
+
+## Not for
+
+- choosing where to list (use findable)
+- packaging or versioning a release (use prompts-to-skill-release)
+- go/no-go on a site or app launch (use release-gate)
+
+## Install instead
+
+`npx skills add arm-pz/plugin-directory-gate`

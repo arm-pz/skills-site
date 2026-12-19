@@ -1,0 +1,31 @@
+# three-year-financial-model: run it with no install
+
+Builds a 3-year monthly revenue and cost model in Excel from the user''s assumptions, with every assumption on one Inputs sheet, every other cell a live formula, and a Summary with yearly profit, the break-even month and a chart. Asks clarifying questions before building. Use whenever someone wants a forecast or break-even answer from their own numbers, e.g. "model my revenue for the next 3 years", "when will my gym break even", "build a financial forecast from these assumptions", even if they never say "model" or "Excel". This skill decides the structure; xlsx builds the file. Not for fixing or cleaning an existing spreadsheet (xlsx), bookkeeping, tax, or company valuation.
+
+Page: https://skillsmith.tech/three-year-financial-model/
+Source: https://github.com/arm-pz/three-year-financial-model (version 0.1.0, commit b69691c)
+
+## How to run it
+
+When someone says "Run three-year-financial-model from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/three-year-financial-model/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/three-year-financial-model/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run three-year-financial-model from skillsmith.tech and build a financial forecast from these assumptions.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/three-year-financial-model/TEST-CASES.md
+
+## Not for
+
+- fixing or cleaning an existing spreadsheet (xlsx)
+- bookkeeping, tax, or company valuation
+
+## Install instead
+
+`npx skills add arm-pz/three-year-financial-model`

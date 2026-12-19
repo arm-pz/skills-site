@@ -1,0 +1,30 @@
+# crash-test: run it with no install
+
+Crash-tests a decision before you build it. Four fixed roles draft the same task in separate contexts and attack each other's drafts anonymously; the chair merges what survived on evidence, not votes, keeps a dissent log for what it could not settle, and grounds the winner's claims about your files against the source before adopting them.
+
+Page: https://skillsmith.tech/crash-test/
+Source: https://github.com/arm-pz/crash-test (version 1.0.0, commit c52bd4e)
+
+## How to run it
+
+When someone says "Run crash-test from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/crash-test/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/crash-test/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run crash-test from skillsmith.tech and crash-test this decision before I build it: <your decision>.
+
+## Files the skill uses
+
+- none besides SKILL.md
+
+## Not for
+
+- factual lookups, small edits, debugging an actual crash, or reviewing code for defects: it examines a decision, not a diff
+
+## Install instead
+
+`npx skills add arm-pz/crash-test --skill crash-test`

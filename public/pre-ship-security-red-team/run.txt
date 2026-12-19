@@ -1,0 +1,37 @@
+# pre-ship-security-red-team: run it with no install
+
+Red-teams a web app you own before launch, in an isolated local environment. Three parallel read-only subagents run fourteen authorization and abuse checks across three groups (identity and authorization; UI and API bypass; browser, network, cache and AI), each with captured evidence, then the fix is rerun against the same check. A check that cannot fail is falsified first, and findings stay on the record even when the pass clears.
+
+Page: https://skillsmith.tech/pre-ship-security-red-team/
+Source: https://github.com/arm-pz/pre-ship-security-red-team (version 1.0.0, commit 8eb6a79)
+
+## How to run it
+
+When someone says "Run pre-ship-security-red-team from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/pre-ship-security-red-team/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/pre-ship-security-red-team/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run pre-ship-security-red-team from skillsmith.tech and red-team my web app before launch: <repo link>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/pre-ship-security-red-team/assets/brief-template.md
+- https://skillsmith.tech/raw/pre-ship-security-red-team/assets/negative-control.mjs
+- https://skillsmith.tech/raw/pre-ship-security-red-team/assets/results-table.md
+- https://skillsmith.tech/raw/pre-ship-security-red-team/references/attacks.md
+- https://skillsmith.tech/raw/pre-ship-security-red-team/references/guardrails.md
+- https://skillsmith.tech/raw/pre-ship-security-red-team/scripts/check_results.mjs
+- https://skillsmith.tech/raw/pre-ship-security-red-team/scripts/scaffold_run.mjs
+- https://skillsmith.tech/raw/pre-ship-security-red-team/scripts/shared.mjs
+
+## Not for
+
+- production, or for a passive exposure check (use web-preflight)
+
+## Install instead
+
+`npx skills add arm-pz/pre-ship-security-red-team`

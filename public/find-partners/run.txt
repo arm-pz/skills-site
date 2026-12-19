@@ -1,0 +1,39 @@
+# find-partners: run it with no install
+
+Finds real, non-competing businesses and publishers that share your audience, such as complementary tools, agencies, newsletters and podcasts, screens out link sellers, picks one collaboration per partner (guest post, expert quote, co-made data, integration listing, podcast) and drafts the ask, written to a partners CSV and one ask file per partner. Use whenever someone wants partners for backlinks or exposure: find sites to collaborate with, guest post opportunities, who could we co-market with, swap links for me, find link exchange partners, even if they never say partnership. Link-swap requests get the collaboration that earns the link without a swap. Step 3, the last of a three-step handover after replace-dead-tools. Not for best-of list outreach (use get-listed), dead entries on lists (use replace-dead-tools), or competitor research (use research-brief).
+
+Page: https://skillsmith.tech/find-partners/
+Source: https://github.com/arm-pz/find-partners (version 1.0.0, commit 4143542)
+
+## How to run it
+
+When someone says "Run find-partners from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/find-partners/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/find-partners/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run find-partners from skillsmith.tech and find non-competing businesses that share my audience: <your site URL>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/find-partners/references/ask.md
+- https://skillsmith.tech/raw/find-partners/references/handover.md
+- https://skillsmith.tech/raw/find-partners/references/partners.md
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/find-partners/evals/evals.json
+- https://skillsmith.tech/raw/find-partners/evals/trigger-cases.md
+
+## Not for
+
+- best-of list outreach (use get-listed)
+- dead entries on lists (use replace-dead-tools)
+- competitor research (use research-brief)
+
+## Install instead
+
+`npx skills add arm-pz/find-partners`

@@ -1,0 +1,39 @@
+# portable-harness: run it with no install
+
+Set up a repo so any coding agent (Claude Code, Codex, Cursor) behaves the same wherever it runs - writes 12 working rules at the top of CLAUDE.md or AGENTS.md, adds map sections only where the agent keeps getting things wrong, and installs guardrails it cannot talk past - a type check that fails only on new errors, live-service tests that run only on request, and tests plus type check before every deploy from main. Use when someone wants agent rules for a repo, a better CLAUDE.md or AGENTS.md, says the agent keeps ignoring conventions, hiding behind old type errors or calling real services in tests, or wants their setup to move between harnesses, even if they never say harness. Not for pruning or auditing a setup that already exists (use harness-audit), reviewing code (use consistent-code-review), writing features or fixes (use production-code), or turning a skill into a Claude Code plugin (use skill-to-mod).
+
+Page: https://skillsmith.tech/portable-harness/
+Source: https://github.com/arm-pz/portable-harness (version 1.0.0, commit 8b900db)
+
+## How to run it
+
+When someone says "Run portable-harness from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/portable-harness/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/portable-harness/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run portable-harness from skillsmith.tech and set up agent rules for this repo: <repo link>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/portable-harness/references/guardrails.md
+- https://skillsmith.tech/raw/portable-harness/references/rules.md
+- https://skillsmith.tech/raw/portable-harness/scripts/typecheck_gate.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/portable-harness/scripts/test_typecheck_gate.py
+
+## Not for
+
+- pruning or auditing a setup that already exists (use harness-audit)
+- reviewing code (use consistent-code-review)
+- writing features or fixes (use production-code)
+- turning a skill into a Claude Code plugin (use skill-to-mod)
+
+## Install instead
+
+`npx skills add arm-pz/portable-harness`

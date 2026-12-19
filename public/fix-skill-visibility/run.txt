@@ -1,0 +1,32 @@
+# fix-skill-visibility: run it with no install
+
+Apply and verify evidence-backed fixes for individual agent skill pages missing from Google, using a check-skill-visibility report or equivalent URL-level findings. Use when asked to fix a completed skill visibility diagnosis, repair identified canonical or discovery gaps, improve mismatched task copy, or correct stale listings for the affected skills. Produces a change and verification record tied to each finding. Not for a first diagnosis (use check-skill-visibility), a sitewide SEO sweep (use seo-sweep), or submission alone (use get-indexed).
+
+Page: https://skillsmith.tech/fix-skill-visibility/
+Source: https://github.com/arm-pz/fix-skill-visibility (commit c287d43)
+
+## How to run it
+
+When someone says "Run fix-skill-visibility from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/fix-skill-visibility/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/fix-skill-visibility/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run fix-skill-visibility from skillsmith.tech and fix the skill page problems in this visibility audit: <paste the audit>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/fix-skill-visibility/references/repairs.md
+
+## Not for
+
+- a first diagnosis (use check-skill-visibility)
+- a sitewide SEO sweep (use seo-sweep)
+- submission alone (use get-indexed)
+
+## Install instead
+
+`npx skills add arm-pz/fix-skill-visibility`

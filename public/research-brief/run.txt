@@ -1,0 +1,34 @@
+# research-brief: run it with no install
+
+Decision-grade research: topic overviews, competitor and industry analysis, literature reviews, fact checks with conflicting sources flagged, synthesis of expert positions, trend scans, due diligence on a partner or investment, interpretation of numbers found in public sources and one-page executive briefs, with every claim tied to a dated source read in the session and unknowns named instead of filled in. Use whenever someone asks what is known about a subject: research X for me, who else does this, is this claim true, what is the market size, brief me before I meet them, summarise this literature, even if they never say research. Not for turning findings into a recommendation and roadmap (use strategy-memo), for analysing the user's own dataset (use data-readout), or for being taught a topic step by step (use topic-primer).
+
+Page: https://skillsmith.tech/research-brief/
+Source: https://github.com/arm-pz/research-brief (version 1.0.0, commit bca3871)
+
+## How to run it
+
+When someone says "Run research-brief from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/research-brief/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/research-brief/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run research-brief from skillsmith.tech and research <subject> and give me a sourced brief.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/research-brief/references/due-diligence.md
+- https://skillsmith.tech/raw/research-brief/references/report-formats.md
+- https://skillsmith.tech/raw/research-brief/references/verification.md
+
+## Not for
+
+- turning findings into a recommendation and roadmap (use strategy-memo)
+- for analysing the user's own dataset (use data-readout)
+- for being taught a topic step by step (use topic-primer)
+
+## Install instead
+
+`npx skills add arm-pz/research-brief`

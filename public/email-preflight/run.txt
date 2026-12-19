@@ -1,0 +1,38 @@
+# email-preflight: run it with no install
+
+Checks one email before an agent sends it under the user's name and returns a send-ready payload (HTML body with a plain alternative, subject, attachments, confirmed sending account) plus a short preflight report, then holds the send until the user approves that exact message. Catches bare text such as ASP.NET or linkedin.com/in/name that mail clients turn into mangled links, the wrong connected mailbox, leftover placeholders or Markdown, and a missing or stale attachment. Use when the user says "send this to the recruiter", "email my CV to", "apply by email", "reply to them for me", "follow up with", or asks why a sent email looked broken, even if they never say "check". Not for writing or polishing the wording (use wordsmith), resumes and application material (use applicant-kit), tracking applications (use application-pilot), or bulk and cold campaigns (use cold-email-ops and cold-email-list-gate).
+
+Page: https://skillsmith.tech/email-preflight/
+Source: https://github.com/arm-pz/email-preflight (commit 691770e)
+
+## How to run it
+
+When someone says "Run email-preflight from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/email-preflight/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/email-preflight/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run email-preflight from skillsmith.tech and check this email before you send it to the recruiter: <paste the email>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/email-preflight/references/html-email.md
+- https://skillsmith.tech/raw/email-preflight/scripts/lint_email.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/email-preflight/evals/test-cases.md
+
+## Not for
+
+- writing or polishing the wording (use wordsmith)
+- resumes and application material (use applicant-kit)
+- tracking applications (use application-pilot)
+- bulk and cold campaigns (use cold-email-ops and cold-email-list-gate)
+
+## Install instead
+
+`npx skills add arm-pz/email-preflight`

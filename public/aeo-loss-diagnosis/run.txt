@@ -1,0 +1,45 @@
+# aeo-loss-diagnosis: run it with no install
+
+Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list. For each lost question it opens every cited URL, records who owns the page, classifies the loss as one of six causes (missing information, weak positioning, missing third-party coverage, wrong facts, technical access, not a fit), and proposes one fix naming the exact page, source or fact. A script validates the evidence ledger, renders aeo/losses.md, and for Claude Code captures the searches Claude runs before it recommends anyone. Use when someone says "why does ChatGPT recommend my competitor", "why am I not recommended by AI", "diagnose my AEO losses", "what does Claude search before recommending us", or hands over saved AI answers. Not for the first audit that builds the question set (use OpenAEO), Google ranking or indexing (use diagnose-search-visibility), a site crawl (use seo-crawl), or writing the fixed pages.
+
+Page: https://skillsmith.tech/aeo-loss-diagnosis/
+Source: https://github.com/arm-pz/aeo-loss-diagnosis (version 0.1.0, commit 8140e2e)
+
+## How to run it
+
+When someone says "Run aeo-loss-diagnosis from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/aeo-loss-diagnosis/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/aeo-loss-diagnosis/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run aeo-loss-diagnosis from skillsmith.tech and find out why ChatGPT recommends my competitor instead of me: <your product>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/aeo-loss-diagnosis/.about.txt
+- https://skillsmith.tech/raw/aeo-loss-diagnosis/examples/ledger.example.json
+- https://skillsmith.tech/raw/aeo-loss-diagnosis/references/ledger.md
+- https://skillsmith.tech/raw/aeo-loss-diagnosis/references/loss-classes.md
+- https://skillsmith.tech/raw/aeo-loss-diagnosis/references/search-capture.md
+- https://skillsmith.tech/raw/aeo-loss-diagnosis/scripts/loss_ledger.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/aeo-loss-diagnosis/.gitignore
+- https://skillsmith.tech/raw/aeo-loss-diagnosis/evals/evals.json
+- https://skillsmith.tech/raw/aeo-loss-diagnosis/evals/trigger-cases.md
+- https://skillsmith.tech/raw/aeo-loss-diagnosis/scripts/test_loss_ledger.py
+
+## Not for
+
+- the first audit that builds the question set (use OpenAEO)
+- Google ranking or indexing (use diagnose-search-visibility)
+- a site crawl (use seo-crawl)
+- writing the fixed pages
+
+## Install instead
+
+`npx skills add arm-pz/aeo-loss-diagnosis`

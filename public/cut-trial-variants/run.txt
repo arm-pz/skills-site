@@ -1,0 +1,38 @@
+# cut-trial-variants: run it with no install
+
+Turn one source video or list video into 3-5 genuinely distinct Instagram trial reel variants with an overlap budget, unique captions, a spaced posting schedule, and a 48-hour scorecard. Use whenever the user says turn this into trial reels, make versions that will not get flagged as duplicates, test one video five ways, or plan trial cut order and captions, even if they never say trial reels. Not for posting to Instagram (publishing tool), clipping long videos (clipping skill), general editing, or diagnosing why a reel flopped (analytics).
+
+Page: https://skillsmith.tech/cut-trial-variants/
+Source: https://github.com/arm-pz/cut-trial-variants (commit 0a530f0)
+
+## How to run it
+
+When someone says "Run cut-trial-variants from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/cut-trial-variants/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/cut-trial-variants/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run cut-trial-variants from skillsmith.tech and turn this into trial reels.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/cut-trial-variants/references/rules.md
+- https://skillsmith.tech/raw/cut-trial-variants/scripts/overlap_check.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/cut-trial-variants/metadata.json
+- https://skillsmith.tech/raw/cut-trial-variants/publish-commands.txt
+
+## Not for
+
+- posting to Instagram (publishing tool)
+- clipping long videos (clipping skill)
+- general editing, or diagnosing why a reel flopped (analytics)
+
+## Install instead
+
+`npx skills add arm-pz/cut-trial-variants`

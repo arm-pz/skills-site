@@ -1,0 +1,44 @@
+# skill-eval-suite: run it with no install
+
+Builds and runs the eval suite for a recurring agent loop or skill - about 5% golden, 80% real prompts graded on trajectory, 15% author-judged, with must-do, must-not and keep-working cases. Scores how often each case passes over 3+ trials, reports same-case flips instead of averages, gates on a token budget, checks a hidden holdout for overfitting, and trusts no check or judge until it fails a known-bad set. Feeds cases from real sessions, papercuts and rejected PRs. Use when the user wants to know if a skill or scheduled run is any good, asks for evals, a golden set or a scorecard, says a loop got worse or is sometimes wrong, asks whether a skill earns its tokens, or wants a failed run explained, even if they never say eval. Not for scheduling a skill (use loop-schedule), whether a description triggers (use tune-skill), filing friction mid-task (use log-papercut), or rules mined from past sessions (use harness-audit).
+
+Page: https://skillsmith.tech/skill-eval-suite/
+Source: https://github.com/arm-pz/skill-eval-suite (version 0.4.0, commit 5377ae6)
+
+## How to run it
+
+When someone says "Run skill-eval-suite from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/skill-eval-suite/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/skill-eval-suite/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run skill-eval-suite from skillsmith.tech and build an eval suite for this skill: <repo link>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/skill-eval-suite/references/ablation.md
+- https://skillsmith.tech/raw/skill-eval-suite/references/failure-taxonomy.md
+- https://skillsmith.tech/raw/skill-eval-suite/references/gates.md
+- https://skillsmith.tech/raw/skill-eval-suite/references/suite.md
+- https://skillsmith.tech/raw/skill-eval-suite/scripts/ablation.py
+- https://skillsmith.tech/raw/skill-eval-suite/scripts/intake.py
+- https://skillsmith.tech/raw/skill-eval-suite/scripts/score.py
+- https://skillsmith.tech/raw/skill-eval-suite/scripts/traces.py
+
+## Not served as text (binary)
+
+- scripts/__pycache__/traces.cpython-314.pyc: in the archive https://skillsmith.tech/agent-skills/skill-eval-suite.tar.gz
+
+## Not for
+
+- scheduling a skill (use loop-schedule)
+- whether a description triggers (use tune-skill)
+- filing friction mid-task (use log-papercut)
+- rules mined from past sessions (use harness-audit)
+
+## Install instead
+
+`npx skills add arm-pz/skill-eval-suite`

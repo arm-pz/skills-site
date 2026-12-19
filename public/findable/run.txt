@@ -1,0 +1,34 @@
+# findable: run it with no install
+
+Sets up discovery for a GitHub repo, skill, plugin or MCP server so it gets found by what it does, not only by its name. It audits where you rank today, works out the queries strangers type, then drafts the About text, topics, README opening, release notes, site page and directory plan — real numbers only, and nothing public changes without your go-ahead.
+
+Page: https://skillsmith.tech/findable/
+Source: https://github.com/arm-pz/findable (version 1.0.0, commit 460170f)
+
+## How to run it
+
+When someone says "Run findable from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/findable/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/findable/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run findable from skillsmith.tech and make this repo show up for what it does: <repo link>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/findable/references/audit.md
+- https://skillsmith.tech/raw/findable/references/distribution.md
+- https://skillsmith.tech/raw/findable/references/listing.md
+- https://skillsmith.tech/raw/findable/references/site-page.md
+- https://skillsmith.tech/raw/findable/scripts/check_listing.py
+
+## Not for
+
+- authoring a new skill (use draft-skill) or tuning a SKILL.md description so an agent triggers it better (use tune-skill)
+
+## Install instead
+
+`npx skills add arm-pz/findable --skill findable`

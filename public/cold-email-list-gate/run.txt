@@ -1,0 +1,32 @@
+# cold-email-list-gate: run it with no install
+
+Gate a cold-email lead list before it loads: sample ten rows, check company, title, size, and mailbox against the ICP, compare data providers on the same criteria, and return a GO or HOLD decision with the fail pattern and the re-run condition. Use when someone wants a list QA'd, checked, sampled, or approved before a send, asks whether a list is clean or safe to load, or is choosing between data providers for one filter set. Not for buying, scraping, or enriching contacts (out of scope), writing the email copy (wordsmith), or diagnosing a list that already sent (cold-email-ops).
+
+Page: https://skillsmith.tech/cold-email-list-gate/
+Source: https://github.com/arm-pz/cold-email-list-gate (version 1.0.0, commit 0059368)
+
+## How to run it
+
+When someone says "Run cold-email-list-gate from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/cold-email-list-gate/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/cold-email-list-gate/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run cold-email-list-gate from skillsmith.tech and check this lead list before I send to it: <paste the list or a link>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/cold-email-list-gate/references/gate-rules.md
+
+## Not for
+
+- buying, scraping, or enriching contacts (out of scope)
+- writing the email copy (wordsmith)
+- diagnosing a list that already sent (cold-email-ops)
+
+## Install instead
+
+`npx skills add arm-pz/cold-email-list-gate`

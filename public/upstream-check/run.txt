@@ -1,0 +1,33 @@
+# upstream-check: run it with no install
+
+Find local work that never reached its remote and push only what is safe, then check whether published listings agree with the repos. Fetches a folder of git clones, classifies every repo as push-ready, level, behind, diverged, no-upstream or no-remote, screens the outgoing diff for credential-shaped lines, and with --push fast-forwards only the clean ones and never forces, uses --no-verify, or touches a diverged repo. A second checker counts a catalogue wherever it is published (site index, homepage, marketplace, READMEs) against the repos that ship a SKILL.md, and names what drifted. Use when the user asks what has not been pushed, whether clones are behind upstream, to push a batch, or why a site and a README list different numbers than GitHub. Not for writing or tuning a skill (use draft-skill or tune-skill), making a repo discoverable (use findable), or deciding whether a build is safe to deploy (use release-gate-chair).
+
+Page: https://skillsmith.tech/upstream-check/
+Source: https://github.com/arm-pz/upstream-check (version 1.0.0, commit d6fb82d)
+
+## How to run it
+
+When someone says "Run upstream-check from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/upstream-check/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/upstream-check/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run upstream-check from skillsmith.tech and tell me which local commits never reached GitHub in <folder>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/upstream-check/scripts/drift_check.mjs
+- https://skillsmith.tech/raw/upstream-check/scripts/upstream_check.mjs
+
+## Not for
+
+- writing or tuning a skill (use draft-skill or tune-skill)
+- making a repo discoverable (use findable)
+- deciding whether a build is safe to deploy (use release-gate-chair)
+
+## Install instead
+
+`npx skills add arm-pz/upstream-check`

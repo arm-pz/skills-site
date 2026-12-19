@@ -1,0 +1,32 @@
+# ship-second-brain: run it with no install
+
+Builds and maintains a team second brain in one markdown folder: raw issues, PRs, specs and call notes saved first, cut into one-idea notes with a source and confidence (seen, verified, opinion), linked, verified against the source, summed up in today.md, and checked by an answer test, with misses in gaps.md. Use whenever a question or task touches such a vault (a folder with raw/ and notes carrying confidence front matter): what did we decide about X and where is it written down, a new spec or source that says something different from a verified note, ingest PRs or issues, file call notes, verify or upgrade notes, clean up or delete files, run the answer test, stop re-explaining context every session. Even if they never say second brain. Not for a one-off summary of one document, a shareable doc built from the vault (use docs), or a database or Notion setup.
+
+Page: https://skillsmith.tech/ship-second-brain/
+Source: https://github.com/arm-pz/ship-second-brain (version 0.1.0, commit 28e5c64)
+
+## How to run it
+
+When someone says "Run ship-second-brain from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/ship-second-brain/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/ship-second-brain/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run ship-second-brain from skillsmith.tech and set up a team second brain in this folder: <folder or repo>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/ship-second-brain/references/note-format.md
+- https://skillsmith.tech/raw/ship-second-brain/scripts/check_vault.py
+
+## Not for
+
+- a one-off summary of one document, a shareable doc built from the vault (use docs)
+- a database or Notion setup
+
+## Install instead
+
+`npx skills add arm-pz/ship-second-brain`

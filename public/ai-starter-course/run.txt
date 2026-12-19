@@ -1,0 +1,42 @@
+# ai-starter-course: run it with no install
+
+Runs a fun, self-paced weekly course on AI for one non-technical learner: how AI and LLMs work in plain words (tokens, parameters, weights, GPUs), today's tools for images, video, voiceovers and slides, using Claude or ChatGPT in daily life and at work, what agents are and a hands-on lab building nine everyday agents, then vibe coding a site and putting it online. Delivers a fixed weekly schedule up front and Week 1 in full, then each next week with exercises and a quiz when the learner is ready. Use when someone says they are not technical and wants to learn AI basics, asks for an AI course or weekly AI plan instead of buying an influencer course, or wants to go from "what is ChatGPT" to building agents, even if they never say "course". Not for being taught one AI concept in depth (use topic-primer), designing a course for a class or team you teach (use course-builder), a study routine for a skill already underway (use study-system), or planning a business's agent team (use ai-team-blueprint).
+
+Page: https://skillsmith.tech/ai-starter-course/
+Source: https://github.com/arm-pz/ai-starter-course (commit 40cac65)
+
+## How to run it
+
+When someone says "Run ai-starter-course from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/ai-starter-course/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/ai-starter-course/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run ai-starter-course from skillsmith.tech and start a weekly AI course for me; I am not technical.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/ai-starter-course/RELEASE-NOTES.md
+- https://skillsmith.tech/raw/ai-starter-course/TEST-REPORT.md
+- https://skillsmith.tech/raw/ai-starter-course/references/agent-lab.md
+- https://skillsmith.tech/raw/ai-starter-course/references/lesson-format.md
+- https://skillsmith.tech/raw/ai-starter-course/references/syllabus.md
+- https://skillsmith.tech/raw/ai-starter-course/site/ai-starter-course.md
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/ai-starter-course/evals/trigger-cases.md
+
+## Not for
+
+- being taught one AI concept in depth (use topic-primer)
+- designing a course for a class or team you teach (use course-builder)
+- a study routine for a skill already underway (use study-system)
+- planning a business's agent team (use ai-team-blueprint)
+
+## Install instead
+
+`npx skills add arm-pz/ai-starter-course`

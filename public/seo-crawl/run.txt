@@ -1,0 +1,48 @@
+# seo-crawl: run it with no install
+
+Use when you need evidence about the technical SEO state of a site you own or are authorized to crawl, covering HTTP statuses and redirects, indexability (meta and header robots), robots.txt, canonical tags, titles, meta descriptions, H1s, internal links, sitemap coverage, and static JSON-LD. Runs a bounded, read-only crawl and returns deterministic findings JSON with stable IDs and explicit INCONCLUSIVE checks, so an SEO audit or content change starts from measured evidence instead of guesses. Trigger phrases include "crawl the site for SEO", "check sitemap coverage", "find broken internal links", "why is this page not indexed", "check titles and metas", "canonical audit", and "pre-audit crawl". Not for Search Console clicks, impressions, rankings or keyword volumes; Core Web Vitals, Lighthouse or bundle performance; release security and exposed files; content rewriting or keyword strategy.
+
+Page: https://skillsmith.tech/seo-crawl/
+Source: https://github.com/arm-pz/seo-crawl (version 1.0.0, commit 19faeee)
+
+## How to run it
+
+When someone says "Run seo-crawl from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/seo-crawl/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/seo-crawl/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run seo-crawl from skillsmith.tech and crawl my site and list its technical SEO problems: <your site URL>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/seo-crawl/examples/sample-report.md
+- https://skillsmith.tech/raw/seo-crawl/package.json
+- https://skillsmith.tech/raw/seo-crawl/references/checks.md
+- https://skillsmith.tech/raw/seo-crawl/references/findings-schema.md
+- https://skillsmith.tech/raw/seo-crawl/scripts/lib/checks.mjs
+- https://skillsmith.tech/raw/seo-crawl/scripts/lib/crawl.mjs
+- https://skillsmith.tech/raw/seo-crawl/scripts/lib/fetch.mjs
+- https://skillsmith.tech/raw/seo-crawl/scripts/lib/parse.mjs
+- https://skillsmith.tech/raw/seo-crawl/scripts/lib/report.mjs
+- https://skillsmith.tech/raw/seo-crawl/scripts/lib/robots.mjs
+- https://skillsmith.tech/raw/seo-crawl/scripts/lib/sitemap.mjs
+- https://skillsmith.tech/raw/seo-crawl/scripts/seo-crawl.mjs
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/seo-crawl/.gitignore
+
+## Not for
+
+- Search Console clicks, impressions, rankings or keyword volumes
+- Core Web Vitals, Lighthouse or bundle performance
+- release security and exposed files
+- content rewriting or keyword strategy
+
+## Install instead
+
+`npx skills add arm-pz/seo-crawl`

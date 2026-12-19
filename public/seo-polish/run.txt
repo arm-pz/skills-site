@@ -1,0 +1,34 @@
+# seo-polish: run it with no install
+
+seo-crawl's measured findings, an optional seo-audit diagnosis, then Wordsmith drafts optimized alternatives for every High and Medium finding: titles, meta descriptions, headings and internal-link anchors.
+
+Page: https://skillsmith.tech/seo-polish/
+Source: https://github.com/arm-pz/seo-polish (version 1.0.0, commit 6396aa3)
+
+## How to run it
+
+When someone says "Run seo-polish from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/seo-polish/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/seo-polish/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run seo-polish from skillsmith.tech and crawl my site and rewrite the weak titles and meta descriptions: <your site URL>.
+
+## Files the skill uses
+
+- none besides SKILL.md
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/seo-polish/.gitignore
+
+## Not for
+
+- keyword cannibalization resolution (use keyword-resolver) or mass page generation (use programmatic-seo)
+
+## Install instead
+
+`npx skills add arm-pz/seo-polish --skill seo-polish`

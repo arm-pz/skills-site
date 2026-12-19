@@ -86,6 +86,13 @@
       "digest": "sha256:5ddd486bd6fcc8048c862aac68063362571f86908f3d7e9f0f32984b251eaae2"
     },
     {
+      "name": "blog-to-pdf-guide",
+      "description": "Turns blog posts the user already wrote into a give-away PDF guide for growing an email list: 5 to 7 chapters in a logical order, repeats cut, a checklist after each chapter, title and contents pages and a final call to action, in the author''s voice. Asks clarifying questions before building. Use whenever someone wants to repackage their own posts or articles, e.g. \"turn my blog posts into an ebook\", \"make a lead magnet from my articles\", \"compile these posts into a free guide\", even if they never say \"PDF\". This skill decides the content; pdf builds the file. Not for merging, splitting or editing existing PDFs (pdf), writing new posts (searchfit-seo:create-content), or print books.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/blog-to-pdf-guide.tar.gz",
+      "digest": "sha256:e78e6e37eb5039d59854d8f6f945b0221eb076126394e655de471581d1b3606b"
+    },
+    {
       "name": "career-track",
       "description": "Agent skill for the moves around a career: a positioning line, the promotion case, review self-assessments, salary scripts, a pivot path, executive presence, a dated network map and ninety-day milestones. Missing numbers stay labelled gaps, never invented.",
       "type": "archive",
@@ -142,6 +149,13 @@
       "digest": "sha256:ab569772a6bf39fbb14baff39153a6b38f1a671b8d4407920c4bdb120a33deb1"
     },
     {
+      "name": "cut-trial-variants",
+      "description": "AI agent skill: turn one video into 3-5 distinct Instagram trial reel variants with an overlap checker, unique captions, spaced schedule and 48h scorecard. For Claude Code, Codex and Cursor.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/cut-trial-variants.tar.gz",
+      "digest": "sha256:45a2d1f069ea6c6fd59b632e95ecee310eb609ddc053b1c18be2c3d3b03b5afa"
+    },
+    {
       "name": "data-readout",
       "description": "Agent skill that turns the numbers you own into a decision: it opens the real file first, then returns an executive summary, findings ranked by impact, statistics with test and effect size, chart build specs, forecast ranges on stated assumptions and A/B calls.",
       "type": "archive",
@@ -189,6 +203,13 @@
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/email-preflight.tar.gz",
       "digest": "sha256:5a02231c1c8d2919de37438e0f22c697c4c543ab13c7c25b97a61f21396bdb4f"
+    },
+    {
+      "name": "explainer-video-script",
+      "description": "Writes a 60-second explainer video script (about 150 spoken words) and a shot list table in one Word file, so a video editor can start without a call: problem in the first 5 seconds, the product''s fix in 3 steps, one call to action, timings that add up to 60 seconds. Asks clarifying questions before building. Use whenever someone wants a short product or promo video written, e.g. \"write a script for our product video\", \"I need a 1-minute explainer\", \"script and shot list for an ad\", even if they never say \"shot list\". Not for animating or rendering video (remotion-capcut-motion-graphics), long-form videos, or editing an existing Word file (docx).",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/explainer-video-script.tar.gz",
+      "digest": "sha256:5e9833fd01ba7a7d06f4d650f9b05f6fa5a869dd7bd2015b9f900a82af0d690d"
     },
     {
       "name": "find-partners",
@@ -268,6 +289,20 @@
       "digest": "sha256:68038867c13de02e6d7636e6b4ea96162fe613b5a55efdac08da38fe57a7e060"
     },
     {
+      "name": "local-business-site",
+      "description": "Builds a finished one-page website for a small local business (shop, salon, trade, clinic, cafe) from the owner''s own details: services, prices, hours and contact info, as one HTML file that works on phones. Asks clarifying questions before building. Use whenever someone wants a simple site or landing page for their own local business, e.g. \"build a website for my bakery\", \"my plumbing business needs somewhere online with our prices\", \"make a page for my barbershop with hours\", \"turn this flyer into a website\", even if they never say \"one-page\". Not for visual restyling of an existing page (design-taste-frontend or frontend-design), app or product UI, multi-page sites, online shops or logins, or a business the user does not run.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/local-business-site.tar.gz",
+      "digest": "sha256:07bf7f8b17501dfff62fe5c330d4333e94cdcf09953c37e63cab3667e4943c63"
+    },
+    {
+      "name": "localize-document",
+      "description": "Translates a Word or PowerPoint file into another language for readers in a specific country, editing a copy so layout and formatting stay the same: local date, number and phone formats, idioms swapped for local equivalents, amounts and brand names untouched, plus a list of every adapted phrase. Asks clarifying questions before building. Use whenever someone attaches a .docx or .pptx and wants a version for another market, e.g. \"translate this deck for our German clients\", \"localize this Word doc for Mexico\", \"French-Canadian version of this brochure\", even if they never say \"localize\". Not for website or SEO translation (searchfit-seo:content-translation), PDFs, or translating a few lines in chat.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/localize-document.tar.gz",
+      "digest": "sha256:5e617e0b2f0babb03ed5bdca47671b49f50bf2ada154b8e33d124726df19474d"
+    },
+    {
       "name": "opus-playbook",
       "description": "Verify what a subagent says it did before you relay or ship it. Agent skill for a lead model (Fable leading Opus, or any orchestrator and worker): checkable brief, enforcement rules, a nine-step check ladder, a diff inventory script and an explicit go/no-go. For Claude Code and any agent that loads a SKILL.md. Not an Opus prompting guide.",
       "type": "archive",
@@ -280,6 +315,13 @@
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/paper-trail.tar.gz",
       "digest": "sha256:aa899229f4acf3958153101b486761c1a158737941d2a0cbfb143ff18ebb0572"
+    },
+    {
+      "name": "pitch-deck-from-notes",
+      "description": "Turns a founder''s scattered notes into a 10-slide PowerPoint pitch deck (problem, solution, product, market, model, traction, competition, team, ask, contact) with one full-sentence headline per slide and only the numbers in the notes. Asks clarifying questions before building. Use whenever someone wants a pitch, funding or loan deck built from their own notes, e.g. \"make a pitch deck from my notes\", \"I need slides for the investor meeting\", \"build a deck for the bank loan\", even if they never say \"PowerPoint\". This skill decides the content; pptx builds the file. Not for editing an existing .pptx or changing its design (pptx), sales or conference talks, or decks over 10 slides.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/pitch-deck-from-notes.tar.gz",
+      "digest": "sha256:32faccf758f294a0880000496787557bad3b4950da3c3c9d8cb49590b5073ceb"
     },
     {
       "name": "platform-content",
@@ -560,6 +602,20 @@
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/study-system.tar.gz",
       "digest": "sha256:e5bc7563653658439e55cebc08f91b672b52cdeb807c465f6cd1c2cc9c040f0e"
+    },
+    {
+      "name": "survey-findings-report",
+      "description": "Turns a raw survey export (CSV) into the Word findings report a research freelancer would hand back: answer counts for every question, open-text answers grouped into themes, charts, real quotes and three recommendations, with every number rechecked against the file. Asks clarifying questions before building. Use whenever someone has survey or feedback-form results and wants them written up, e.g. \"write up our survey results for the board\", \"what did customers say in this survey CSV\", \"turn these Google Form responses into a report\", even if they never say \"findings report\". Not for cleaning or reshaping the spreadsheet itself (xlsx), designing a survey (design:user-research), or dashboards.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/survey-findings-report.tar.gz",
+      "digest": "sha256:ab118f477fef1501a28008de802921d5a3f28c987bd1597ce7b719451522335c"
+    },
+    {
+      "name": "three-year-financial-model",
+      "description": "Builds a 3-year monthly revenue and cost model in Excel from the user''s assumptions, with every assumption on one Inputs sheet, every other cell a live formula, and a Summary with yearly profit, the break-even month and a chart. Asks clarifying questions before building. Use whenever someone wants a forecast or break-even answer from their own numbers, e.g. \"model my revenue for the next 3 years\", \"when will my gym break even\", \"build a financial forecast from these assumptions\", even if they never say \"model\" or \"Excel\". This skill decides the structure; xlsx builds the file. Not for fixing or cleaning an existing spreadsheet (xlsx), bookkeeping, tax, or company valuation.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/three-year-financial-model.tar.gz",
+      "digest": "sha256:0f27ea642b19786d9300a8b329b8a7ed9be7d848f8e8869565b983040931423b"
     },
     {
       "name": "topic-primer",

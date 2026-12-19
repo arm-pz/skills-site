@@ -1,0 +1,44 @@
+# ai-consulting-proposal: run it with no install
+
+Use when an AI or automation consultant wants to turn discovery notes or client interviews into an ROI-led proposal and close: pains sorted into make money, improve quality or save time with a dollar value backed by a client quote, a conservative headline ROI, a price set off the year-1 return, "done when" tests, and a same-day invoice and e-sign close, even if they never say "ROI". Also for structuring a paid assessment before the proposal. Not for running the discovery itself, strategy decks (use strategy-memo), sales pages or ads (use sales-copy), editing a finished proposal (use wordsmith), or contract wording. Drafts only; it never sends an invoice or contract.
+
+Page: https://skillsmith.tech/ai-consulting-proposal/
+Source: https://github.com/arm-pz/ai-consulting-proposal (version 0.1.0, commit 501ad37)
+
+## How to run it
+
+When someone says "Run ai-consulting-proposal from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/ai-consulting-proposal/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/ai-consulting-proposal/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run ai-consulting-proposal from skillsmith.tech and turn these discovery notes into a proposal: <paste your notes>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/ai-consulting-proposal/.about.txt
+- https://skillsmith.tech/raw/ai-consulting-proposal/.github-meta.md
+- https://skillsmith.tech/raw/ai-consulting-proposal/references/example-ledger.json
+- https://skillsmith.tech/raw/ai-consulting-proposal/references/proposal-outline.md
+- https://skillsmith.tech/raw/ai-consulting-proposal/references/trigger-cases.md
+- https://skillsmith.tech/raw/ai-consulting-proposal/scripts/roi_pack.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/ai-consulting-proposal/.gitignore
+- https://skillsmith.tech/raw/ai-consulting-proposal/evals/evals.json
+- https://skillsmith.tech/raw/ai-consulting-proposal/scripts/test_roi_pack.py
+
+## Not for
+
+- running the discovery itself, strategy decks (use strategy-memo)
+- sales pages or ads (use sales-copy)
+- editing a finished proposal (use wordsmith)
+- contract wording
+
+## Install instead
+
+`npx skills add arm-pz/ai-consulting-proposal`

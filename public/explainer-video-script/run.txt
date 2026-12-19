@@ -1,0 +1,31 @@
+# explainer-video-script: run it with no install
+
+Writes a 60-second explainer video script (about 150 spoken words) and a shot list table in one Word file, so a video editor can start without a call: problem in the first 5 seconds, the product''s fix in 3 steps, one call to action, timings that add up to 60 seconds. Asks clarifying questions before building. Use whenever someone wants a short product or promo video written, e.g. "write a script for our product video", "I need a 1-minute explainer", "script and shot list for an ad", even if they never say "shot list". Not for animating or rendering video (remotion-capcut-motion-graphics), long-form videos, or editing an existing Word file (docx).
+
+Page: https://skillsmith.tech/explainer-video-script/
+Source: https://github.com/arm-pz/explainer-video-script (version 0.1.0, commit 053b23f)
+
+## How to run it
+
+When someone says "Run explainer-video-script from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/explainer-video-script/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/explainer-video-script/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run explainer-video-script from skillsmith.tech and write a script for our product video.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/explainer-video-script/TEST-CASES.md
+
+## Not for
+
+- animating or rendering video (remotion-capcut-motion-graphics)
+- long-form videos, or editing an existing Word file (docx)
+
+## Install instead
+
+`npx skills add arm-pz/explainer-video-script`

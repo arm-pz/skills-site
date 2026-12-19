@@ -1,0 +1,30 @@
+# choose-effort: run it with no install
+
+Recommends reasoning effort and an execution mode before heavy work in Claude Code or Codex, with setup instructions and a usage checkpoint. Use when the user asks which effort level to use, what the orchestrator level is, when to use Ultra, how to use less going forward, or how to set up a long run with subagents, goal mode, workflows, or agent teams. Not for past usage drains, persistent model tiers, plan limits, prices, or model support. Use diagnose-usage for past drains, setup-claude-advisor for persistent model tiers, and product-self-knowledge in Claude Code or official Codex docs for plan limits, prices, or model support.
+
+Page: https://skillsmith.tech/choose-effort/
+Source: https://github.com/arm-pz/choose-effort (version 1.1.0, commit 619e391)
+
+## How to run it
+
+When someone says "Run choose-effort from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/choose-effort/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/choose-effort/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run choose-effort from skillsmith.tech and tell me which effort level this task deserves: <your task>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/choose-effort/references/trigger-cases.md
+
+## Not for
+
+- past usage drains, persistent model tiers, plan limits, prices, or model support
+
+## Install instead
+
+`npx skills add arm-pz/choose-effort`

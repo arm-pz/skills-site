@@ -1,0 +1,35 @@
+# tune-and-polish: run it with no install
+
+For a skill that both misfires and hides: Tune-Skill fixes the triggering description, sibling overlaps and stale counts, gated on check_skill.py with zero FAILs; then Findable-Polish audits and polishes the README, About and site copy against real queries. Listings are written from the final description, never before.
+
+Page: https://skillsmith.tech/tune-and-polish/
+Source: https://github.com/arm-pz/tune-and-polish (version 1.0.0, commit 9cb6260)
+
+## How to run it
+
+When someone says "Run tune-and-polish from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/tune-and-polish/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/tune-and-polish/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run tune-and-polish from skillsmith.tech and fix the triggering and the listing copy of this skill: <repo link>.
+
+## Files the skill uses
+
+- none besides SKILL.md
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/tune-and-polish/.gitignore
+
+## Not for
+
+- creating skills from scratch (use draft-skill)
+- not for a triggering-only or listing-only request, which belong to tune-skill and findable-polish alone
+
+## Install instead
+
+`npx skills add arm-pz/tune-and-polish --skill tune-and-polish`

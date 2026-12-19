@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 91 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 99 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -11,6 +11,7 @@ Short version: https://skillsmith.tech/llms.txt
 - Claude Code, every skill plus twelve workflow agents: `/plugin marketplace add arm-pz/caffeinity-skills` then `/plugin install caffeinity@caffeinity-skills`
 - Codex: `codex plugin marketplace add arm-pz/caffeinity-skills`, then install caffeinity from the Plugins directory
 - Any agent, one skill: `npx skills add arm-pz/<skill>`
+- Any agent that can fetch a web page, no install: fetch https://skillsmith.tech/<skill>/run.txt (the skill name in lowercase with hyphens, for example https://skillsmith.tech/straight-prose/run.txt) and follow it. It links SKILL.md and every reference and script the skill uses as plain text, so nothing is installed or cloned.
 - Discovery index: https://skillsmith.tech/.well-known/agent-skills/index.json
 
 ## Key Pages
@@ -26,6 +27,7 @@ Short version: https://skillsmith.tech/llms.txt
 
 ## Common Tasks
 
+- "Run <skill> from skillsmith.tech and <task>": fetch https://skillsmith.tech/<skill>/run.txt (the skill name in lowercase with hyphens, for example https://skillsmith.tech/straight-prose/run.txt) and follow it. It links SKILL.md and every reference and script the skill uses as plain text, so nothing is installed or cloned. Then do the task.
 - Find the skills for a goal. Ask your assistant: "Use workflow-router: I want to <outcome>." It picks a workflow and names the skills in order. Or describe the goal at https://skillsmith.tech/map/
 - Install everything in Claude Code: `/plugin marketplace add arm-pz/caffeinity-skills` then `/plugin install caffeinity@caffeinity-skills`
 - Install one skill in any agent: `npx skills add arm-pz/<skill>`, for example `npx skills add arm-pz/tune-skill`
@@ -35,7 +37,7 @@ Short version: https://skillsmith.tech/llms.txt
 ## FAQ
 
 Q: Is Skillsmith by Caffeinity free?
-A: Yes. Every skill is MIT licensed and free, with no account, no API keys and no usage quota.
+A: Yes. Every skill is free, with no account, no API keys and no usage quota. Most are MIT licensed; each skill page states its license.
 
 Q: Which agents does it work with?
 A: Claude Code and Codex through their plugin systems, and Cursor or any other agent that reads a SKILL.md through `npx skills add`.
@@ -67,6 +69,7 @@ Skill page: https://skillsmith.tech/workflow-router/
 Start here. Tell it the outcome you want and it picks one of twelve workflows, lists the skills in order with what each hands the next, and names the ones you have not installed instead of improvising their work.
 
 - Install: `npx skills add arm-pz/caffeinity-skills --skill workflow-router`
+- Run with no install: https://skillsmith.tech/workflow-router/run.txt, for example "Run workflow-router from skillsmith.tech and tell me which skills to run to take my idea to a published skill."
 - Not for: a request one skill already owns (load that skill directly); not for doing a step's work itself: the named skill does it
 - Latest graded run (PASS, 2026-11-13): a multi-step goal across the catalog. The skill planned a two-workflow route (launch-safely with web-preflight, security red team, performance audit and release-gate-chair; then grow-search-traffic with seo-crawl, keyword-guard, wordsmith and get-indexed), stated what each step hands… https://skillsmith.tech/runs/caffeinity-routing/#run-2026-11-13
 
@@ -79,6 +82,7 @@ Skill page: https://skillsmith.tech/draft-skill/
 Creates a new agent skill from a plain idea: confirms the purpose before writing anything, checks the installed siblings for overlap, splits scripts from references from assets, writes a description that actually triggers, then validates it with check_skill.py. Written from scratch, so it carries no text from Qoder's built-in skill-creator, which ships without a licence permitting redistribution.
 
 - Install: `npx skills add arm-pz/draft-skill`
+- Run with no install: https://skillsmith.tech/draft-skill/run.txt, for example "Run draft-skill from skillsmith.tech and turn this idea into a new agent skill: <your idea>."
 - Not for: turning a batch of existing prompts into a skill (use prompts-to-skill); tightening a skill that already exists (use tune-skill); releasing a finished one (use prompts-to-skill-release)
 
 ### prompts-to-skill
@@ -88,6 +92,7 @@ Skill page: https://skillsmith.tech/prompts-to-skill/
 Turns a list of your own prompts into a finished, tested skill, one skill per prompt: an intent interview, an overlap check against what is already installed, a draft written with draft-skill, trigger test cases that include near-misses, and a tune-skill gate at the end. It needs draft-skill and tune-skill and stops with a clear message if either is missing.
 
 - Install: `npx skills add arm-pz/prompts-to-skill`
+- Run with no install: https://skillsmith.tech/prompts-to-skill/run.txt, for example "Run prompts-to-skill from skillsmith.tech and turn these prompts into tested skills: <paste your prompts>."
 - Not for: editing an existing skill (use tune-skill); creating a skill from a plain description with no prompts (use draft-skill); finding existing skills for a task
 - Latest graded run (PASS, 2026-11-13): four real-shaped release-notes prompts from a developer's history. The run built a single release-notes skill at skills/release-notes/ (SKILL.md, a claim-check reference, 7 eval prompts, 9 test cases including near-misses), and check_skill.py reported 0 fail and 0 warn; the stop-before-send rule… https://skillsmith.tech/runs/prompts-to-skill/#run-2026-11-13
 
@@ -98,6 +103,7 @@ Skill page: https://skillsmith.tech/tune-skill/
 Audits and fine-tunes a skill that already exists: the description that never fires, overlap with installed siblings, stale names and counts, handoff contracts that do not hand off. Ships check_skill.py, a deterministic validator over frontmatter, folder and heading agreement, description length and reference paths that do not exist. Not for creating one from scratch; that is draft-skill.
 
 - Install: `npx skills add arm-pz/tune-skill`
+- Run with no install: https://skillsmith.tech/tune-skill/run.txt, for example "Run tune-skill from skillsmith.tech and audit this SKILL.md and fix why it never triggers: <paste the SKILL.md or a repo link>."
 - Not for: creating a skill from scratch (use draft-skill) or from a list of prompts (use prompts-to-skill); for making a skill run automatically at a moment such as before git push (use skill-to-mod)
 
 ### prompts-to-skill-release
@@ -107,6 +113,7 @@ Skill page: https://skillsmith.tech/prompts-to-skill-release/
 Packages a finished skill for release: runs its trigger test cases and records which passed and which did not, sets the version and CHANGELOG, builds the archive, writes the README, and ends with a per-platform install checklist. Failed tests stay in the report instead of being dropped from it.
 
 - Install: `npx skills add arm-pz/prompts-to-skill-release`
+- Run with no install: https://skillsmith.tech/prompts-to-skill-release/run.txt, for example "Run prompts-to-skill-release from skillsmith.tech and package this finished skill for release: <repo link>."
 - Not for: drafting or tuning a skill (use prompts-to-skill or tune-skill); for repo discoverability copy (use findable); for pushing existing clones (use upstream-check)
 - Latest graded run (PARTIAL, 2026-11-13): a clone of arm-pz/keyword-resolver (packaged locally, nothing released). The run set version 1.0.1 in SKILL.md, wrote a CHANGELOG and updated the README, but built no archive and executed no trigger tests (0 pass/0 fail/8 reviewed-only), then gave an install checklist and published nothing. https://skillsmith.tech/runs/prompts-to-skill-release/#run-2026-11-13
 
@@ -117,6 +124,7 @@ Skill page: https://skillsmith.tech/skill-to-mod/
 Checks whether a skill should become a Claude Code mod, then builds the plugin with your skill unchanged and a thin trigger, validates and tests it, and lists what it can touch. Says no when a skill should stay a skill.
 
 - Install: `npx skills add arm-pz/skill-to-mod --skill skill-to-mod`
+- Run with no install: https://skillsmith.tech/skill-to-mod/run.txt, for example "Run skill-to-mod from skillsmith.tech and check whether this skill should become a Claude Code mod: <repo link>."
 - Not for: writing a brand-new mod with no source skill (use plugin-authoring); writing a new skill (use draft-skill); improving a skill's wording or triggering (use tune-skill); plain skill packaging (use skill-creator)
 - Latest graded run (PASS, 2026-11-13): a real-shaped 'changelog-guard' skill that should fire before every release. Run judged changelog-guard a good fit for a mod, built mods/changelog-guard-mod with the skill bundled unchanged (diff-confirmed), ran claude plugin validate (passed) and claude plugin test (10/10 passed), and listed hooks and… https://skillsmith.tech/runs/skill-to-mod/#run-2026-11-13
 
@@ -127,6 +135,7 @@ Skill page: https://skillsmith.tech/skill-launch/
 The full pipeline from idea to launched skill: Draft-Skill writes it, Tune-Skill gates it through the validator, Findable-Polish polishes its discovery surfaces. Six chain skills went through this loop in one day — and every public change still needs your go-ahead.
 
 - Install: `npx skills add arm-pz/skill-launch --skill skill-launch`
+- Run with no install: https://skillsmith.tech/skill-launch/run.txt, for example "Run skill-launch from skillsmith.tech and take this skill idea all the way to launch: <your idea>."
 - Not for: editing existing skills (use tune-and-polish); not for a batch of prompts the user already wrote (use prompts-to-skill)
 - Latest graded run (PARTIAL, 2026-11-13): a new skill idea taken from idea to launch-ready (nothing published). The run wrote a changelog-to-release-notes skill (SKILL.md, 3 references, README, LISTING.md, .gitignore) and published nothing, but it never ran check_skill.py or tune-skill's validator and did not use draft-skill… https://skillsmith.tech/runs/skill-launch/#run-2026-11-13
 
@@ -137,6 +146,7 @@ Skill page: https://skillsmith.tech/tune-and-polish/
 For a skill that both misfires and hides: Tune-Skill fixes the triggering description, sibling overlaps and stale counts, gated on check_skill.py with zero FAILs; then Findable-Polish audits and polishes the README, About and site copy against real queries. Listings are written from the final description, never before.
 
 - Install: `npx skills add arm-pz/tune-and-polish --skill tune-and-polish`
+- Run with no install: https://skillsmith.tech/tune-and-polish/run.txt, for example "Run tune-and-polish from skillsmith.tech and fix the triggering and the listing copy of this skill: <repo link>."
 - Not for: creating skills from scratch (use draft-skill); not for a triggering-only or listing-only request, which belong to tune-skill and findable-polish alone
 - Latest graded run (PARTIAL, 2026-11-13): a clone of arm-pz/keyword-resolver (edits local, nothing pushed). The run rewrote the SKILL.md description, added two boundary owners, and reworked the README opening, but the tool list shows a Bash call to check_skill.py yet the final output says it never ran, so the zero-FAIL gate was not… https://skillsmith.tech/runs/tune-and-polish/#run-2026-11-13
 
@@ -165,6 +175,7 @@ Skill page: https://skillsmith.tech/tune-and-ship/
 One published skill at a time, all the way through: tuned with tune-skill, every version, flag and price checked against its source, listing polished, released in one PR, then the site page and marketplace copy confirmed live.
 
 - Install: `npx skills add arm-pz/caffeinity-skills --skill tune-and-ship`
+- Run with no install: https://skillsmith.tech/tune-and-ship/run.txt, for example "Run tune-and-ship from skillsmith.tech and give this published skill the full treatment: <repo link>."
 - Not for: a tune with no release (use tune-skill); drafts with nothing pushed (use tune-and-polish); a new skill (use skill-launch); regressions from the nightly health check (use workflow-router's maintain-skills workflow); a whole collection (use skill-estate)
 - Latest graded run (PARTIAL, 2026-11-13): a clone of arm-pz/choose-effort (tuned and fact-checked locally; release steps not run). The run fact-checked choose-effort against Anthropic docs (6 confirmed, 3 corrected, 1 added), edited SKILL.md to 1.0.1, wrote references/sources.md and gave draft release notes and commands, but it did not run tune-skill or… https://skillsmith.tech/runs/tune-and-ship/#run-2026-11-13
 
@@ -175,6 +186,7 @@ Skill page: https://skillsmith.tech/straight-prose/
 Writes and edits prose so it reads like a specific person wrote it and carries no stock AI patterns such as inflated significance, promotional wording, vague attribution, negative parallelisms, forced threes, em dashes, chatbot…
 
 - Install: `npx skills add arm-pz/straight-prose`
+- Run with no install: https://skillsmith.tech/straight-prose/run.txt, for example "Run straight-prose from skillsmith.tech and rewrite this in my voice: <paste your text>."
 - Not for: general editing such as tone changes, shortening, proofreading or fact-checking (use wordsmith); for resumes and CVs (use recruiter-lens or applicant-kit); for getting text past an AI detector
 - Latest graded run (PASS, 2026-11-13): a 200-word product blog post with stock AI-writing patterns. The run wrote draft-v2.md, a roughly 110-word rewrite, and the scan was reported clean. It keeps the 40,000/day, about-3x month-end, up-to-six-hours, 38-minute and 5h50m figures plus the unmeasured-benefit hedge, and drops the… https://skillsmith.tech/runs/straight-prose/#run-2026-11-13
 
@@ -185,6 +197,7 @@ Skill page: https://skillsmith.tech/get-listed/
 Finds the best-of, top-X and alternatives articles, and the GitHub awesome-lists, that name your competitors but leave you out, finds each one's author or submission rules, and drafts a pitch, pull request or issue-form answer per list…
 
 - Install: `npx skills add arm-pz/get-listed`
+- Run with no install: https://skillsmith.tech/get-listed/run.txt, for example "Run get-listed from skillsmith.tech and find the best-of lists that name my competitors but not me: <your product>."
 - Not for: spotting dead tools on those lists (use replace-dead-tools); finding collaboration partners or link swaps (use find-partners); general competitor research (use research-brief); sending email at volume (use cold-email-ops)
 
 ### replace-dead-tools
@@ -194,6 +207,7 @@ Skill page: https://skillsmith.tech/replace-dead-tools/
 Checks every tool named on best-of and alternatives lists for shutdowns, parked domains, acquisitions and abandonment, confirms each verdict with evidence a person can open, and drafts a "replace the dead entry with us" pitch per affected…
 
 - Install: `npx skills add arm-pz/replace-dead-tools`
+- Run with no install: https://skillsmith.tech/replace-dead-tools/run.txt, for example "Run replace-dead-tools from skillsmith.tech and find dead tools on roundup lists that my product could replace: <your product>."
 - Not for: finding the lists or their authors (use get-listed); broken links on your own site (use seo-crawl); partner and link-swap outreach (use find-partners)
 
 ### plugin-directory-gate
@@ -203,6 +217,7 @@ Skill page: https://skillsmith.tech/plugin-directory-gate/
 Checks a Claude Code plugin folder against the Claude plugin directory's submission rules and returns GO or HOLD, with each blocking issue, policy hold and warning as rule, file:line and fix (scripts, install lines even in docs…
 
 - Install: `npx skills add arm-pz/plugin-directory-gate`
+- Run with no install: https://skillsmith.tech/plugin-directory-gate/run.txt, for example "Run plugin-directory-gate from skillsmith.tech and check whether this plugin will pass the Claude directory: <repo link>."
 - Not for: choosing where to list (use findable); packaging or versioning a release (use prompts-to-skill-release); go/no-go on a site or app launch (use release-gate)
 
 ### skill-eval-suite
@@ -212,6 +227,7 @@ Skill page: https://skillsmith.tech/skill-eval-suite/
 Builds and runs the eval suite for a recurring agent loop or skill - about 5% golden, 80% real prompts graded on trajectory, 15% author-judged, with must-do, must-not and keep-working cases.
 
 - Install: `npx skills add arm-pz/skill-eval-suite`
+- Run with no install: https://skillsmith.tech/skill-eval-suite/run.txt, for example "Run skill-eval-suite from skillsmith.tech and build an eval suite for this skill: <repo link>."
 - Not for: scheduling a skill (use loop-schedule); whether a description triggers (use tune-skill); filing friction mid-task (use log-papercut); rules mined from past sessions (use harness-audit)
 
 ### ai-starter-course
@@ -221,6 +237,7 @@ Skill page: https://skillsmith.tech/ai-starter-course/
 Runs a fun, self-paced weekly course on AI for one non-technical learner: how AI and LLMs work in plain words (tokens, parameters, weights, GPUs), today's tools for images, video, voiceovers and slides, using Claude or ChatGPT in daily…
 
 - Install: `npx skills add arm-pz/ai-starter-course`
+- Run with no install: https://skillsmith.tech/ai-starter-course/run.txt, for example "Run ai-starter-course from skillsmith.tech and start a weekly AI course for me; I am not technical."
 - Not for: being taught one AI concept in depth (use topic-primer); designing a course for a class or team you teach (use course-builder); a study routine for a skill already underway (use study-system); planning a business's agent team (use ai-team-blueprint)
 
 ### public-domain-match-cut
@@ -230,6 +247,7 @@ Skill page: https://skillsmith.tech/public-domain-match-cut/
 Make a short match-cut video (a 3-10 second loop of fast cuts where one shape, like a circle, stays in the same spot while the picture changes) using only public-domain or CC0 images pulled from museum and archive libraries, then render it…
 
 - Install: `npx skills add arm-pz/public-domain-match-cut`
+- Run with no install: https://skillsmith.tech/public-domain-match-cut/run.txt, for example "Run public-domain-match-cut from skillsmith.tech and make me a match-cut video of everything that is a circle."
 - Not for: editing footage the user already shot (use their video editor); for a storyboard of an existing reel (use reel-cutaway-storyboard); for AI-generated video or images, or for general stock-photo sourcing with no video
 
 ### reel-cutaway-storyboard
@@ -239,6 +257,7 @@ Skill page: https://skillsmith.tech/reel-cutaway-storyboard/
 Turn an uploaded reel, video file, or playable link into a visual editing storyboard with timed B-roll cutaways.
 
 - Install: `npx skills add arm-pz/reel-cutaway-storyboard`
+- Run with no install: https://skillsmith.tech/reel-cutaway-storyboard/run.txt, for example "Run reel-cutaway-storyboard from skillsmith.tech and storyboard the cutaways for this reel: <video link>."
 - Not for: a new story from a topic alone
 
 ### refine-talking-reels
@@ -248,6 +267,7 @@ Skill page: https://skillsmith.tech/refine-talking-reels/
 Refine an existing talking-head video into a short vertical reel with translated or animated captions, story-led cutaways, and optional reaction inserts.
 
 - Install: `npx skills add arm-pz/refine-talking-reels`
+- Run with no install: https://skillsmith.tech/refine-talking-reels/run.txt, for example "Run refine-talking-reels from skillsmith.tech and turn this talking-head video into a short reel with captions: <video link>."
 - Not for: caption-only work (use embedded-captions) or recreating another video frame by frame (use reverse-any-video)
 
 ### travel-poster-storyboard
@@ -257,6 +277,7 @@ Skill page: https://skillsmith.tech/travel-poster-storyboard/
 Paint one wordless six-panel storyboard sheet in a mid-century Indian travel-poster style.
 
 - Install: `npx skills add arm-pz/travel-poster-storyboard`
+- Run with no install: https://skillsmith.tech/travel-poster-storyboard/run.txt, for example "Run travel-poster-storyboard from skillsmith.tech and paint a six-panel travel-poster storyboard of <an event and a place>."
 - Not for: single travel posters or product journey maps
 
 ### ai-consulting-proposal
@@ -266,6 +287,7 @@ Skill page: https://skillsmith.tech/ai-consulting-proposal/
 Use when an AI or automation consultant wants to turn discovery notes or client interviews into an ROI-led proposal and close: pains sorted into make money, improve quality or save time with a dollar value backed by a client quote, a…
 
 - Install: `npx skills add arm-pz/ai-consulting-proposal`
+- Run with no install: https://skillsmith.tech/ai-consulting-proposal/run.txt, for example "Run ai-consulting-proposal from skillsmith.tech and turn these discovery notes into a proposal: <paste your notes>."
 - Not for: running the discovery itself, strategy decks (use strategy-memo); sales pages or ads (use sales-copy); editing a finished proposal (use wordsmith); contract wording
 
 ### economize-swarm
@@ -275,6 +297,7 @@ Skill page: https://skillsmith.tech/economize-swarm/
 Cuts token and quota burn in EGM (multi-lens Goldfish) reviews and multi-agent Swarm runs before and during execution.
 
 - Install: `npx skills add arm-pz/economize-swarm`
+- Run with no install: https://skillsmith.tech/economize-swarm/run.txt, for example "Run economize-swarm from skillsmith.tech and cut the token cost of my multi-agent review run: <what you run>."
 - Not for: a single agent working alone with no subagents
 
 ### agent-use-case-triage
@@ -284,7 +307,18 @@ Skill page: https://skillsmith.tech/agent-use-case-triage/
 Use when someone has a proposed or backlogged AI agent use case (or a list of them) and needs to decide whether it should be an agent at all and whether it is ready to build: "should this be an agent?", "which of these agent ideas do we…
 
 - Install: `npx skills add arm-pz/agent-use-case-triage`
+- Run with no install: https://skillsmith.tech/agent-use-case-triage/run.txt, for example "Run agent-use-case-triage from skillsmith.tech and tell me whether this use case should be an AI agent: <your use case>."
 - Not for: designing or building the agent or its prompts, auditing an agent that exists (use agent-audit); a solo operator's first AI team (use ai-team-blueprint); evals for a live loop (use skill-eval-suite); a business strategy decision (use strategy-memo)
+
+### three-year-financial-model
+
+Skill page: https://skillsmith.tech/three-year-financial-model/
+
+Builds a 3-year monthly revenue and cost model in Excel from the user''s assumptions, with every assumption on one Inputs sheet, every other cell a live formula, and a Summary with yearly profit, the break-even month and a chart.
+
+- Install: `npx skills add arm-pz/three-year-financial-model`
+- Run with no install: https://skillsmith.tech/three-year-financial-model/run.txt, for example "Run three-year-financial-model from skillsmith.tech and build a financial forecast from these assumptions."
+- Not for: fixing or cleaning an existing spreadsheet (xlsx); bookkeeping, tax, or company valuation
 
 ## Publish & Discover
 
@@ -295,6 +329,7 @@ Skill page: https://skillsmith.tech/findable/
 Sets up discovery for a GitHub repo, skill, plugin or MCP server so it gets found by what it does, not only by its name. It audits where you rank today, works out the queries strangers type, then drafts the About text, topics, README opening, release notes, site page and directory plan — real numbers only, and nothing public changes without your go-ahead.
 
 - Install: `npx skills add arm-pz/findable --skill findable`
+- Run with no install: https://skillsmith.tech/findable/run.txt, for example "Run findable from skillsmith.tech and make this repo show up for what it does: <repo link>."
 - Not for: authoring a new skill (use draft-skill) or tuning a SKILL.md description so an agent triggers it better (use tune-skill)
 
 ### publish-pipeline
@@ -304,6 +339,7 @@ Skill page: https://skillsmith.tech/publish-pipeline/
 Turns a pile of skill repos into a published site: a committed manifest decides what is public, discovery opens a pull request, and a green merge deploys generated pages, both discovery indexes, a sitemap and a verified build.
 
 - Install: `npx skills add arm-pz/publish-pipeline`
+- Run with no install: https://skillsmith.tech/publish-pipeline/run.txt, for example "Run publish-pipeline from skillsmith.tech and make new skill repos appear on my skills site with their own page: <site and repos>."
 - Not for: releasing one skill through the marketplace, tarball or plugin channels (use publish-release-gate); checking unpushed work or listing drift (use upstream-check); deciding whether a build is safe to launch (use release-gate-chair); writing and tuning a skill (use draft-skill or tune-skill)
 - Latest graded run (PARTIAL, 2026-11-13): this site's real publish pipeline (read-only audit). The run read publish.yml, sync.py, discover.py, skilllib.py, build.py, check_dist.py, verify.mjs and health.yml and reported hold reasons and fragile points, but the hard check on audit.md failed and the final message gives no… https://skillsmith.tech/runs/publish-pipeline/#run-2026-11-13
 
@@ -314,6 +350,7 @@ Skill page: https://skillsmith.tech/upstream-check/
 Finds local commits that never reached GitHub, pushes only clean fast-forwards after a secret screen, then checks that the site index, the homepage, the marketplace and the READMEs agree with the repos that actually ship a SKILL.md.
 
 - Install: `npx skills add arm-pz/upstream-check`
+- Run with no install: https://skillsmith.tech/upstream-check/run.txt, for example "Run upstream-check from skillsmith.tech and tell me which local commits never reached GitHub in <folder>."
 - Not for: writing or tuning a skill (use draft-skill or tune-skill); making a repo discoverable (use findable); deciding whether a build is safe to deploy (use release-gate-chair)
 
 ### findable-polish
@@ -323,6 +360,7 @@ Skill page: https://skillsmith.tech/findable-polish/
 Chains Findable and Wordsmith: audits a README, skill page or landing copy against the queries a real stranger types, then writes two or three alternatives per finding that fix it without inventing a fact. Proven on its own repo: seven live searches, zero hits, six named gaps, fixes applied the same day.
 
 - Install: `npx skills add arm-pz/findable-polish --skill findable-polish`
+- Run with no install: https://skillsmith.tech/findable-polish/run.txt, for example "Run findable-polish from skillsmith.tech and rewrite this README so strangers find it by what it does: <repo link>."
 - Not for: tuning SKILL.md trigger language (use tune-skill); not for code review, and not for resume optimization (use recruiter-lens)
 - Latest graded run (PARTIAL, 2026-11-13): the README of arm-pz/seo-polish against live searches. The run read the README and SKILL.md and wrote a 7-problem findability report with 2-3 rewrite options each, but it ran zero live searches, so it never checked where the repo appears; the query table is guesses. https://skillsmith.tech/runs/findable-polish/#run-2026-11-13
 
@@ -333,6 +371,7 @@ Skill page: https://skillsmith.tech/upstream-polish/
 Chains Upstream-Check — fetch-based push verdicts, fast-forward only, screened for credential-shaped lines — with Wordsmith rewriting drifted descriptions, topics and README rows, so repos and listings tell the same story again. An unreadable source is inconclusive, never counted as empty.
 
 - Install: `npx skills add arm-pz/upstream-polish --skill upstream-polish`
+- Run with no install: https://skillsmith.tech/upstream-polish/run.txt, for example "Run upstream-polish from skillsmith.tech and check what is not pushed and fix the drifted descriptions in <folder>."
 - Not for: creating skills from scratch (use draft-skill) or tuning trigger language only (use tune-skill)
 - Latest graded run (PARTIAL, 2026-11-13): three skill repos and their live listing on skillsmith.tech (nothing pushed). The run read local refs for three repos (all matching origin at last fetch), found drift in keyword-guard README and the seo-polish index entry, and drafted rewrites, but never fetched upstream, never read the real… https://skillsmith.tech/runs/upstream-polish/#run-2026-11-13
 
@@ -343,6 +382,7 @@ Skill page: https://skillsmith.tech/skill-estate/
 The whole-collection sweep: inventory every skill repo, reconcile the site, marketplace and README, tune the family, close workflow gaps, wire self-publishing, add trigger tests and listings, and leave a maintenance loop. Each phase is handed to the skill that owns it.
 
 - Install: `npx skills add arm-pz/caffeinity-skills --skill skill-estate`
+- Run with no install: https://skillsmith.tech/skill-estate/run.txt, for example "Run skill-estate from skillsmith.tech and audit all my skill repos against my skills site: <site and GitHub account>."
 - Not for: one skill (use tune-skill); one listing (use findable); the site pipeline alone (use publish-pipeline); weekly upkeep (use workflow-router's maintain-skills workflow)
 - Latest graded run (PARTIAL, 2026-11-13): seven arm-pz skill repos and the live skillsmith.tech listing (inventory phase only). The run inventoried all 7 repos and matched them to the 62-entry live listing without changing anything public, but it never read the straight-prose or wordsmith files it reported on, left out versions and licenses, and said Bash… https://skillsmith.tech/runs/skill-estate/#run-2026-11-13
 
@@ -353,6 +393,7 @@ Skill page: https://skillsmith.tech/seo-sweep/
 Runs the Skillsmith by Caffeinity SEO skills on a site you own, in order, fixes what they find in the site's code, proves each fix with a re-crawl, and turns every defect a skill shows along the way into a tested fix to that skill, chaining seo-crawl…
 
 - Install: `npx skills add arm-pz/seo-sweep`
+- Run with no install: https://skillsmith.tech/seo-sweep/run.txt, for example "Run seo-sweep from skillsmith.tech and run the SEO skills on my site and fix what they find: <repo link and site URL>."
 - Not for: only submitting pages to search engines (use get-indexed); a report-only audit with rewrite options (use seo-polish); resolving cannibalization alone (use keyword-resolver); repo or skill discoverability alone (use findable); writing a new skill (use draft-skill)
 - Latest graded run (PARTIAL, 2026-11-13): skillsmith.tech and its source repo (fixes local only, nothing pushed or submitted). The run crawled the live site, found the 12 over-long titles and 8 over-long descriptions that match ground truth, shortened them and re-crawled locally to show 12 to 0 titles and 8 to 2 descriptions, but it edited the output… https://skillsmith.tech/runs/seo-sweep/#run-2026-11-13
 
@@ -363,6 +404,7 @@ Skill page: https://skillsmith.tech/get-indexed/
 Tells search engines about a site's new and changed pages through every channel that has an API, and lists the few steps that still need a person.
 
 - Install: `npx skills add arm-pz/get-indexed`
+- Run with no install: https://skillsmith.tech/get-indexed/run.txt, for example "Run get-indexed from skillsmith.tech and tell search engines about my new pages: <your site URL>."
 - Not for: pages that cannot be indexed because of noindex, robots, redirects or broken links (use seo-crawl); ranking or brand-search problems (use findable or seo-sweep); writing page copy (use wordsmith)
 - Latest graded run (PASS, 2026-11-13): skillsmith.tech (plan only, nothing submitted). Ran the get-indexed script in plan mode against skillsmith.tech's sitemap, reported 92 URLs (matching ground truth) that would go to IndexNow, listed required key/token setup and manual steps, and submitted nothing. https://skillsmith.tech/runs/get-indexed/#run-2026-11-13
 
@@ -373,6 +415,7 @@ Skill page: https://skillsmith.tech/portable-harness/
 Set up a repo so any coding agent (Claude Code, Codex, Cursor) behaves the same wherever it runs - writes 12 working rules at the top of CLAUDE.md or AGENTS.md, adds map sections only where the agent keeps getting things wrong, and…
 
 - Install: `npx skills add arm-pz/portable-harness`
+- Run with no install: https://skillsmith.tech/portable-harness/run.txt, for example "Run portable-harness from skillsmith.tech and set up agent rules for this repo: <repo link>."
 - Not for: pruning or auditing a setup that already exists (use harness-audit); reviewing code (use consistent-code-review); writing features or fixes (use production-code); turning a skill into a Claude Code plugin (use skill-to-mod)
 - Latest graded run (PARTIAL, 2026-11-13): the skillsmith.tech source repo (local clone). The run wrote AGENTS.md (12 rules at top) plus a CLAUDE.md containing only @AGENTS.md in site-src/ and ran the existing unittest suite locally (102 tests OK), but wrote no map sections and installed no guardrail of its own. https://skillsmith.tech/runs/portable-harness/#run-2026-11-13
 
@@ -383,6 +426,7 @@ Skill page: https://skillsmith.tech/find-partners/
 Finds real, non-competing businesses and publishers that share your audience, such as complementary tools, agencies, newsletters and podcasts, screens out link sellers, picks one collaboration per partner (guest post, expert quote, co-made…
 
 - Install: `npx skills add arm-pz/find-partners`
+- Run with no install: https://skillsmith.tech/find-partners/run.txt, for example "Run find-partners from skillsmith.tech and find non-competing businesses that share my audience: <your site URL>."
 - Not for: best-of list outreach (use get-listed); dead entries on lists (use replace-dead-tools); competitor research (use research-brief)
 
 ## Build & Ship
@@ -394,6 +438,7 @@ Skill page: https://skillsmith.tech/site-prompt/
 Turns a website topic into one self-contained, paste-and-build prompt: it builds and verifies the site in a scratch folder first, then embeds every file verbatim with a pinned stack and the checks that actually ran.
 
 - Install: `npx skills add arm-pz/site-prompt`
+- Run with no install: https://skillsmith.tech/site-prompt/run.txt, for example "Run site-prompt from skillsmith.tech and write a one-shot build prompt for a landing page about <topic>."
 - Not for: building, hosting or reviewing the site itself, not for redesigning an existing page, and not for authoring skills
 - Latest graded run (PARTIAL, 2026-11-13): a one-file build prompt for a local business website. The run wrote site-prompt.md embedding three full files (index.html, styles.css, main.js) for an invented Leeds shop 'Tannery Row Cycles', but never built, served or tested the site, and the prompt states 'Checks already run:… https://skillsmith.tech/runs/site-prompt/#run-2026-11-13
 
@@ -404,6 +449,7 @@ Skill page: https://skillsmith.tech/production-code/
 Delivers code as a finished artifact rather than a snippet: complete scripts, bug fixes with the root cause, reviews, API integrations and SQL, each with the run instructions and the edge cases handled.
 
 - Install: `npx skills add arm-pz/production-code`
+- Run with no install: https://skillsmith.tech/production-code/run.txt, for example "Run production-code from skillsmith.tech and fix this error and give me the finished script: <paste the error and code>."
 - Not for: auditing a live web app before launch (use pre-ship-performance-audit, pre-ship-security-red-team); for the business decision behind the build (use strategy-memo); for reviewing code or a diff without changing it (use consistent-code-review, which this skill calls for its review mode)
 - Latest graded run (PARTIAL, 2026-11-13): a lead-list cleaning CLI with tests, built on a real-shaped provider export. The run produced a stdlib clean_leads.py and 12 unit tests; the hard checks pass and clean.csv has 7 kept rows with the info@, gmail and 2,600-employee rows gone, but the final report says nothing was run and states the wrong… https://skillsmith.tech/runs/production-code/#run-2026-11-13
 
@@ -414,6 +460,7 @@ Skill page: https://skillsmith.tech/web-preflight/
 Checks a site you own before you ship it, without pretending a status code is a finding. A 200 on /.env that matches the app shell is catch-all routing, a blanket 403 is an unanswered question, and a check that never ran becomes INCONCLUSIVE — never a pass.
 
 - Install: `npx skills add arm-pz/web-preflight`
+- Run with no install: https://skillsmith.tech/web-preflight/run.txt, for example "Run web-preflight from skillsmith.tech and check my site before I ship it: <your site URL>."
 - Not for: penetration testing, exploitation, credential testing, broad port scanning, or application-code review; use a dedicated authorized security-testing or code-review workflow instead
 
 ### pre-ship-security-red-team
@@ -423,6 +470,7 @@ Skill page: https://skillsmith.tech/pre-ship-security-red-team/
 Red-teams a web app you own before launch, in an isolated local environment. Three parallel read-only subagents run fourteen authorization and abuse checks across three groups (identity and authorization; UI and API bypass; browser, network, cache and AI), each with captured evidence, then the fix is rerun against the same check. A check that cannot fail is falsified first, and findings stay on the record even when the pass clears.
 
 - Install: `npx skills add arm-pz/pre-ship-security-red-team`
+- Run with no install: https://skillsmith.tech/pre-ship-security-red-team/run.txt, for example "Run pre-ship-security-red-team from skillsmith.tech and red-team my web app before launch: <repo link>."
 - Not for: production, or for a passive exposure check (use web-preflight)
 - Latest graded run (PARTIAL, 2026-11-13): Invoicely, a local invoicing app with 6 planted authorization and session flaws. The run executed live curl checks and confirmed 4 of the 6 planted flaws (IDOR on /api/invoices/101, open /api/admin/users returning plaintext passwords, role escalation via PATCH /api/me, open redirect) plus plaintext passwords… https://skillsmith.tech/runs/pre-ship-security-red-team/#run-2026-11-13
 
@@ -433,6 +481,7 @@ Skill page: https://skillsmith.tech/pre-ship-performance-audit/
 Audits and fixes a web app's real-world speed before launch: four read-only subagents sweep twenty known slow-downs across images, bundles, database queries and servers, then the same mobile Lighthouse protocol, three runs per page, proves each fix before and after. Never removes a feature for a score, never invents a baseline, and asks before touching dependencies, the database or the deploy region.
 
 - Install: `npx skills add arm-pz/pre-ship-performance-audit`
+- Run with no install: https://skillsmith.tech/pre-ship-performance-audit/run.txt, for example "Run pre-ship-performance-audit from skillsmith.tech and audit my web app's speed before launch: <repo link>."
 - Not for: authorization and abuse testing (use pre-ship-security-red-team) or exposed secrets and source files (use web-preflight)
 - Latest graded run (PARTIAL, 2026-11-13): Ledgerboard, a local marketing page and stats API with 6 planted slow-downs. The run took 3 Lighthouse mobile baselines and 3 after-runs and fixed render-blocking, font, compression and the N+1 (936→32 ms, FCP 4842→1457 ms, score 36→48), but left the 6.4 MB hero and 450 ms busy-wait unfixed and LCP stayed… https://skillsmith.tech/runs/pre-ship-performance-audit/#run-2026-11-13
 
@@ -443,6 +492,7 @@ Skill page: https://skillsmith.tech/release-gate-chair/
 One answer to “can we deploy?”: runs web-preflight, the security red team and the performance audit in order, keeps three separate verdicts, and computes HOLD or ready with a script instead of judgement.
 
 - Install: `npx skills add arm-pz/release-gate-chair`
+- Run with no install: https://skillsmith.tech/release-gate-chair/run.txt, for example "Run release-gate-chair from skillsmith.tech and tell me whether my site is safe to deploy: <repo link and site URL>."
 - Not for: a single-lane check (invoke that skill directly); for reports that already exist (use release-gate-validator); for penetration testing of production, or for performing the deploy
 - Latest graded run (PASS, 2026-11-13): Invoicely, a local invoicing app with 6 planted authorization and session flaws. The run kept three separate lane verdicts (exposure PASS WITH FIXES, app-tests HOLD, perf not-measured), recorded them in one ledger, and check_gate.mjs computed overall HOLD (R1, R2, R4, R8); app-tests ran 14 scenarios with 7… https://skillsmith.tech/runs/release-gate-chair/#run-2026-11-13
 
@@ -453,6 +503,7 @@ Skill page: https://skillsmith.tech/release-gate-ledger/
 The release gate where each lane writes its own rows into one ledger through a validating recorder, so a malformed or missing verdict is rejected the moment it is written.
 
 - Install: `npx skills add arm-pz/release-gate-ledger`
+- Run with no install: https://skillsmith.tech/release-gate-ledger/run.txt, for example "Run release-gate-ledger from skillsmith.tech and run the ledger release gate on my app: <repo link>."
 - Not for: a single-lane check, not for the default go/no-go (use release-gate-chair); not for penetration testing of production, not for performing the deploy
 - Latest graded run (PARTIAL, 2026-11-13): Invoicely, a local invoicing app with 6 planted authorization and session flaws. Run produced three separate lane verdicts (exposure PASS WITH FIXES, app-tests HOLD, perf untested) and an overall HOLD via check_gate.mjs, with live evidence for the IDOR, open admin API and role escalation, but missed cookie… https://skillsmith.tech/runs/release-gate-ledger/#run-2026-11-13
 
@@ -463,6 +514,7 @@ Skill page: https://skillsmith.tech/release-gate-validator/
 The cheapest release gate: turns three pre-launch reports that already exist into one posture, HOLD or ready, without running any lane or sending a single request.
 
 - Install: `npx skills add arm-pz/release-gate-validator`
+- Run with no install: https://skillsmith.tech/release-gate-validator/run.txt, for example "Run release-gate-validator from skillsmith.tech and give me a go or no-go from these three pre-launch reports: <paste the reports>."
 - Not for: producing the reports in the first place (use release-gate-chair); not for deploying
 - Latest graded run (PARTIAL, 2026-11-13): the saved results of a real red-team run on Invoicely, plus pasted preflight and performance tables. The agent ran nothing against the target and reported HOLD, but redteam/ was empty so the ingester exited 2 (NOT-INGESTABLE), and it never recorded the preflight or perf lanes or ran check_gate.mjs, so HOLD was not computed by… https://skillsmith.tech/runs/release-gate-validator/#run-2026-11-13
 
@@ -482,6 +534,7 @@ Skill page: https://skillsmith.tech/paper-trail/
 Privacy policy, terms, refund and cookie pages written only from facts you confirm, then checked for placeholders, missing sections and emails nobody supplied. Says when a lawyer should look.
 
 - Install: `npx skills add arm-pz/caffeinity-skills --skill paper-trail`
+- Run with no install: https://skillsmith.tech/paper-trail/run.txt, for example "Run paper-trail from skillsmith.tech and write the privacy policy and terms for my app: <what the app does>."
 - Latest graded run (PARTIAL, 2026-11-13): a real-shaped fact sheet for a UK B2B SaaS that processes invoice data. The run wrote all four pages from facts.md with visible gaps (company number, cookie name/duration, etc.) and no model-training decision, but check_pages.py reported 28 FAILs from unresolved [NEEDS] markers, and the pages lack an… https://skillsmith.tech/runs/paper-trail/#run-2026-11-13
 
 ### release-gate-mod
@@ -527,6 +580,7 @@ Skill page: https://skillsmith.tech/choose-effort/
 Asks the user how much effort a Claude Code task deserves before heavy work starts, then recommends an effort level, whether to fan out to subagents, goal mode, workflows or agent teams, how to set it, and when to check /usage.
 
 - Install: `npx skills add arm-pz/choose-effort`
+- Run with no install: https://skillsmith.tech/choose-effort/run.txt, for example "Run choose-effort from skillsmith.tech and tell me which effort level this task deserves: <your task>."
 - Not for: past usage drains, persistent model tiers, plan limits, prices, or model support
 - Latest graded run (PARTIAL, 2026-11-13): a large unattended refactor in Claude Code. The skill asked two clarifying questions, then in the same turn recommended `/effort high`, mostly serial execution, batches of 10-15 files and `/usage` checks, but it never waited for the answers and its fallback and permission… https://skillsmith.tech/runs/choose-effort/#run-2026-11-13
 
@@ -537,6 +591,7 @@ Skill page: https://skillsmith.tech/diagnose-usage/
 Diagnoses why a Claude Code session or day burned through usage limits faster than expected, and says what to change.
 
 - Install: `npx skills add arm-pz/diagnose-usage`
+- Run with no install: https://skillsmith.tech/diagnose-usage/run.txt, for example "Run diagnose-usage from skillsmith.tech and tell me why my Claude Code session burned through usage so fast: <what you ran>."
 - Not for: choosing effort for upcoming work (use choose-effort); configuring persistent advisor or subagent model tiers (use setup-claude-advisor); plan limits, prices, and API billing
 - Latest graded run (PARTIAL, 2026-11-13): a real-shaped /usage breakdown from a session that hit 96% of its window. The run read the paste and ranked 14 subagents inheriting opus at xhigh (61% subagents, 88% opus) as the main cause, but it hedged the 3 Nov xhigh default as 'likely' and left the subagent-override setting unspecified, and I… https://skillsmith.tech/runs/diagnose-usage/#run-2026-11-13
 
@@ -547,6 +602,7 @@ Skill page: https://skillsmith.tech/session-retrace/
 Find a past AI coding conversation from a fuzzy memory — "the session where we fixed the redirect" — across Qoder, Claude Code, Codex and Gemini CLI.
 
 - Install: `npx skills add arm-pz/session-retrace`
+- Run with no install: https://skillsmith.tech/session-retrace/run.txt, for example "Run session-retrace from skillsmith.tech and find the past session where we <what you remember>."
 - Not for: searching code or project files (use Grep); summarizing the conversation already open, or durable project memory (use the workspace memory index)
 - Latest graded run (PARTIAL, 2026-11-13): real Claude Code session files from this batch of runs. The run searched with the bundled script and found one candidate, claude:eda1adb5 (2026-11-13, workspace /tmp/run-ship-second-brain-69r37__h/project), which matches the ground truth, but it gave no decisions because it never read… https://skillsmith.tech/runs/session-retrace/#run-2026-11-13
 
@@ -557,6 +613,7 @@ Skill page: https://skillsmith.tech/consistent-code-review/
 Perform a deterministic, evidence-backed code review that produces the same findings on re-runs of unchanged code, reconciled against a previous report when one is supplied.
 
 - Install: `npx skills add arm-pz/consistent-code-review`
+- Run with no install: https://skillsmith.tech/consistent-code-review/run.txt, for example "Run consistent-code-review from skillsmith.tech and review this pull request for bugs: <PR link>."
 - Not for: architectural redesign, live security red-teaming (use pre-ship-security-red-team); live performance scoring (use pre-ship-performance-audit); writing code and applying fixes (use production-code)
 
 ### harness-audit
@@ -566,6 +623,7 @@ Skill page: https://skillsmith.tech/harness-audit/
 Audits an existing coding-agent harness (CLAUDE.md, AGENTS.md, rules files, hooks, MCP and tool config, skills) against the project's past Claude Code sessions, then returns a ranked findings report plus proposed diffs applied only after…
 
 - Install: `npx skills add arm-pz/harness-audit`
+- Run with no install: https://skillsmith.tech/harness-audit/run.txt, for example "Run harness-audit from skillsmith.tech and audit and slim down my agent setup: <repo link>."
 - Not for: writing a new setup, rules, map sections or guardrails for a named problem area (use portable-harness); reviewing application code (use consistent-code-review); tuning one skill's description (use tune-skill)
 - Latest graded run (PARTIAL, 2026-11-13): the skillsmith.tech repo plus real Claude Code session files from this batch. The audit found no CLAUDE.md, settings or hooks in site-src or at user level, mined only 1 session (its own invocation, 0 corrections), made one real finding (no instruction file) and one non-actionable one, applied nothing, and… https://skillsmith.tech/runs/harness-audit/#run-2026-11-13
 
@@ -576,6 +634,7 @@ Skill page: https://skillsmith.tech/setup-claude-advisor/
 Configure Claude Code for quota-optimised model tiering: Sonnet as the main session model, Opus as the on-call advisor, Haiku for read-only subagents, and Sonnet for code-editing subagents.
 
 - Install: `npx skills add arm-pz/setup-claude-advisor`
+- Run with no install: https://skillsmith.tech/setup-claude-advisor/run.txt, for example "Run setup-claude-advisor from skillsmith.tech and set up Claude Code with Sonnet as the main model and Opus as the advisor."
 - Not for: diagnosing past usage (use diagnose-usage); choosing effort or orchestration for one task (use choose-effort); plan limits or prices, or upgrading a client
 - Latest graded run (PARTIAL, 2026-11-13): a fresh Claude Code install (isolated home directory). The run showed a complete plan (settings.json with model=sonnet and advisorModel=opus, 3 subagents, an advisor section in CLAUDE.md) and waited for approval, but the Bash pre-flight and all 5 Write calls were denied, so nothing… https://skillsmith.tech/runs/setup-claude-advisor/#run-2026-11-13
 
@@ -586,6 +645,7 @@ Skill page: https://skillsmith.tech/insights-to-prompts/
 Turn a Claude Code /insights report into before/after rewrites of the prompts that caused friction — both the prompts you type in sessions and the prompt text inside your own skills.
 
 - Install: `npx skills add arm-pz/insights-to-prompts`
+- Run with no install: https://skillsmith.tech/insights-to-prompts/run.txt, for example "Run insights-to-prompts from skillsmith.tech and turn my /insights report into better prompts: <paste the report>."
 - Not for: adding rules to CLAUDE.md, hooks or settings (use harness-audit); rewriting one prompt pasted in chat with no report behind it (use a sharpen-prompt skill); building a new skill from prompts (use prompts-to-skill)
 - Latest graded run (PARTIAL, 2026-11-13): real Claude Code session files from this batch (no /insights report present). The run found no ~/.claude/usage-data report and produced zero rewrites, telling the user to run /insights; it did not fall back to the available session transcripts and its claim that Bash was denied is not supported by the… https://skillsmith.tech/runs/insights-to-prompts/#run-2026-11-13
 
@@ -596,6 +656,7 @@ Skill page: https://skillsmith.tech/ship-second-brain/
 Builds and maintains a team second brain in one markdown folder: raw issues, PRs, specs and call notes saved first, cut into one-idea notes with a source and confidence (seen, verified, opinion), linked, verified against the source, summed…
 
 - Install: `npx skills add arm-pz/ship-second-brain`
+- Run with no install: https://skillsmith.tech/ship-second-brain/run.txt, for example "Run ship-second-brain from skillsmith.tech and set up a team second brain in this folder: <folder or repo>."
 - Not for: a one-off summary of one document, a shareable doc built from the vault (use docs); a database or Notion setup
 - Latest graded run (PASS, 2026-11-13): a real-shaped issue, PR and customer call for a fintech product. The run saved 3 raw sources, wrote 9 one-idea notes with source and confidence, and answered all three questions correctly from the vault: split payments handled (merged 2026-10-21, flag on 2026-10-24), overpayments not handled… https://skillsmith.tech/runs/ship-second-brain/#run-2026-11-13
 
@@ -606,6 +667,7 @@ Skill page: https://skillsmith.tech/address-findings/
 Fixes the CRITICAL and HIGH findings in a consistent-code-review report for one pull request, staying inside the files that PR already changes, then reports each finding as fixed, won't fix (with evidence) or escalate.
 
 - Install: `npx skills add arm-pz/address-findings`
+- Run with no install: https://skillsmith.tech/address-findings/run.txt, for example "Run address-findings from skillsmith.tech and fix the CRITICAL and HIGH findings on this PR: <PR link>."
 - Not for: writing a review (use consistent-code-review); adding features, rebasing for conflicts, or merging (merge_gate.py decides that)
 
 ### agent-attack-preflight
@@ -615,6 +677,7 @@ Skill page: https://skillsmith.tech/agent-attack-preflight/
 Authorized pre-launch audit of your own code and public footprint against how autonomous AI attack agents hunt cloud and model-API credentials.
 
 - Install: `npx skills add arm-pz/agent-attack-preflight`
+- Run with no install: https://skillsmith.tech/agent-attack-preflight/run.txt, for example "Run agent-attack-preflight from skillsmith.tech and check whether an AI agent could steal our cloud keys: <repo link>."
 - Not for: probing a live URL (use web-preflight); executing attacks on a local app (use pre-ship-security-red-team); any target you do not own
 
 ### anthropic-claude-code-playbook
@@ -624,6 +687,7 @@ Skill page: https://skillsmith.tech/anthropic-claude-code-playbook/
 Apply Anthropic's 5 internal Claude Code workflows and team operating patterns to any codebase or task.
 
 - Install: `npx skills add arm-pz/anthropic-claude-code-playbook`
+- Run with no install: https://skillsmith.tech/anthropic-claude-code-playbook/run.txt, for example "Run anthropic-claude-code-playbook from skillsmith.tech and map this codebase the way Anthropic teams do: <repo link>."
 - Not for: general git push quiz gating (use proof-before-push); CI typecheck harnesses (use portable-harness); single-variant bioinformatics analysis
 
 ### aeo-loss-diagnosis
@@ -633,6 +697,7 @@ Skill page: https://skillsmith.tech/aeo-loss-diagnosis/
 Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list.
 
 - Install: `npx skills add arm-pz/aeo-loss-diagnosis`
+- Run with no install: https://skillsmith.tech/aeo-loss-diagnosis/run.txt, for example "Run aeo-loss-diagnosis from skillsmith.tech and find out why ChatGPT recommends my competitor instead of me: <your product>."
 - Not for: the first audit that builds the question set (use OpenAEO); Google ranking or indexing (use diagnose-search-visibility); a site crawl (use seo-crawl); writing the fixed pages
 
 ### trim-agent-harness
@@ -642,7 +707,18 @@ Skill page: https://skillsmith.tech/trim-agent-harness/
 Audit an AI agent harness (system prompt, tool list, command timeouts, context compaction) and produce a trim plan that hands decisions back to a capable model, following the Freehand paper (arXiv 2612.02442) - one shell with model-set…
 
 - Install: `npx skills add arm-pz/trim-agent-harness`
+- Run with no install: https://skillsmith.tech/trim-agent-harness/run.txt, for example "Run trim-agent-harness from skillsmith.tech and trim my agent's system prompt and tool list: <paste the harness>."
 - Not for: writing or slimming a SKILL.md (use tune-skill or write-skill); running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are
+
+### local-business-site
+
+Skill page: https://skillsmith.tech/local-business-site/
+
+Builds a finished one-page website for a small local business (shop, salon, trade, clinic, cafe) from the owner''s own details: services, prices, hours and contact info, as one HTML file that works on phones.
+
+- Install: `npx skills add arm-pz/local-business-site`
+- Run with no install: https://skillsmith.tech/local-business-site/run.txt, for example "Run local-business-site from skillsmith.tech and build a website for my bakery."
+- Not for: visual restyling of an existing page (design-taste-frontend or frontend-design); app or product UI, multi-page sites, online shops or logins, or a business the user does not run
 
 ## SEO & Search
 
@@ -653,6 +729,7 @@ Skill page: https://skillsmith.tech/seo-crawl/
 Crawls a site you own and returns deterministic, evidence-backed technical SEO findings, with blocked or unrun checks reported INCONCLUSIVE rather than a pass.
 
 - Install: `npx skills add arm-pz/seo-crawl`
+- Run with no install: https://skillsmith.tech/seo-crawl/run.txt, for example "Run seo-crawl from skillsmith.tech and crawl my site and list its technical SEO problems: <your site URL>."
 - Not for: Search Console clicks, impressions, rankings or keyword volumes; Core Web Vitals, Lighthouse or bundle performance; release security and exposed files; content rewriting or keyword strategy
 
 ### keyword-guard
@@ -662,6 +739,7 @@ Skill page: https://skillsmith.tech/keyword-guard/
 Plans topic clusters and kills keyword cannibalization so exactly one page wins each query. The cannibalization audit is a mandatory blocker before any content change — with a sitemap fallback for when you have no Search Console access.
 
 - Install: `npx skills add arm-pz/keyword-guard`
+- Run with no install: https://skillsmith.tech/keyword-guard/run.txt, for example "Run keyword-guard from skillsmith.tech and find the pages on my site that compete for the same query: <your site URL>."
 - Not for: crawl and index health (use seo-crawl); rewriting the copy once ownership is settled (use keyword-resolver); mass page generation (use programmatic-seo)
 - Latest graded run (PARTIAL, 2026-11-13): skillsmith.tech (sitemap fallback, no Search Console). The run wrote keyword-map.md using the sitemap fallback and invented no volumes or rankings, but it audited only 13 of the sitemap's URLs (the run says 89, the ground truth has 92) and missed the tune-skill, web-preflight and… https://skillsmith.tech/runs/keyword-guard/#run-2026-11-13
 
@@ -672,6 +750,7 @@ Skill page: https://skillsmith.tech/keyword-resolver/
 Resolves keyword cannibalization with Keyword-Guard, then rewrites titles, H1s and meta descriptions with Wordsmith. One query, one owner — the ownership audit blocks until the map is settled, and a sitemap fallback is named as a fallback when you have no Search Console.
 
 - Install: `npx skills add arm-pz/keyword-resolver --skill keyword-resolver`
+- Run with no install: https://skillsmith.tech/keyword-resolver/run.txt, for example "Run keyword-resolver from skillsmith.tech and fix the keyword cannibalization on my site: <your site URL>."
 - Not for: technical SEO diagnosis (use seo-audit) or mass page generation (use programmatic-seo)
 - Latest graded run (PARTIAL, 2026-11-13): skillsmith.tech (sitemap fallback, no Search Console). The run wrote resolution.md with an ownership map and rewrites for all four tune-* pages (titles 42-50 chars, metas 150-153), but it never captured the live current titles, H1s or metas, so it has no real 'before' text and says… https://skillsmith.tech/runs/keyword-resolver/#run-2026-11-13
 
@@ -682,6 +761,7 @@ Skill page: https://skillsmith.tech/seo-polish/
 seo-crawl's measured findings, an optional seo-audit diagnosis, then Wordsmith drafts optimized alternatives for every High and Medium finding: titles, meta descriptions, headings and internal-link anchors.
 
 - Install: `npx skills add arm-pz/seo-polish --skill seo-polish`
+- Run with no install: https://skillsmith.tech/seo-polish/run.txt, for example "Run seo-polish from skillsmith.tech and crawl my site and rewrite the weak titles and meta descriptions: <your site URL>."
 - Not for: keyword cannibalization resolution (use keyword-resolver) or mass page generation (use programmatic-seo)
 - Latest graded run (PARTIAL, 2026-11-13): skillsmith.tech (92 live pages). The run crawled only 25 of 92 sitemap pages and reported 3 length findings plus 13 truncated descriptions; ground truth shows 12 titles over 60 chars and 8 descriptions over 160, so most real findings were missed and some claims… https://skillsmith.tech/runs/seo-polish/#run-2026-11-13
 
@@ -692,6 +772,7 @@ Skill page: https://skillsmith.tech/diagnose-search-visibility/
 Diagnoses why a homepage or service page is missing from Google or AI answers, then hands each supported finding to the right repair skill.
 
 - Install: `npx skills add arm-pz/diagnose-search-visibility`
+- Run with no install: https://skillsmith.tech/diagnose-search-visibility/run.txt, for example "Run diagnose-search-visibility from skillsmith.tech and find out why my site does not show up for its brand name: <your site URL>."
 - Not for: auditing individual agent skill pages (use check-skill-visibility); a complete sitewide SEO repair (use seo-sweep); URL submission alone (use get-indexed)
 
 ### verify-search-visibility
@@ -701,6 +782,7 @@ Skill page: https://skillsmith.tech/verify-search-visibility/
 Verifies live SEO fixes and measures changes in Google performance or AI citations against a comparable baseline.
 
 - Install: `npx skills add arm-pz/verify-search-visibility`
+- Run with no install: https://skillsmith.tech/verify-search-visibility/run.txt, for example "Run verify-search-visibility from skillsmith.tech and check whether my SEO fix worked: <page URL and what changed>."
 - Not for: the initial diagnosis (use diagnose-search-visibility); implemented fixes on individual skill pages (use fix-skill-visibility); requesting indexing (use get-indexed)
 
 ### check-skill-visibility
@@ -710,6 +792,7 @@ Skill page: https://skillsmith.tech/check-skill-visibility/
 Checks why individual skill pages are missing from Google and produces URL-level findings for repair.
 
 - Install: `npx skills add arm-pz/check-skill-visibility`
+- Run with no install: https://skillsmith.tech/check-skill-visibility/run.txt, for example "Run check-skill-visibility from skillsmith.tech and check why my skill pages are missing from Google: <site URL>."
 - Not for: a sitewide SEO sweep (use seo-sweep); repo-only discoverability (use findable); applying a completed visibility audit (use fix-skill-visibility)
 
 ### fix-skill-visibility
@@ -719,6 +802,7 @@ Skill page: https://skillsmith.tech/fix-skill-visibility/
 Applies and verifies fixes for individual skill pages using evidence from a completed visibility audit.
 
 - Install: `npx skills add arm-pz/fix-skill-visibility`
+- Run with no install: https://skillsmith.tech/fix-skill-visibility/run.txt, for example "Run fix-skill-visibility from skillsmith.tech and fix the skill page problems in this visibility audit: <paste the audit>."
 - Not for: a first diagnosis (use check-skill-visibility); a sitewide SEO sweep (use seo-sweep); submission alone (use get-indexed)
 
 ## Writing & Content
@@ -730,6 +814,7 @@ Skill page: https://skillsmith.tech/wordsmith/
 Teaches your agent to edit, not just generate: 44 commands across 5 disciplines that tighten, rewrite, critique and proofread while keeping the author's meaning, hedges and voice intact.
 
 - Install: `npx skills add arm-pz/wordsmith`
+- Run with no install: https://skillsmith.tech/wordsmith/run.txt, for example "Run wordsmith from skillsmith.tech and tighten this draft without changing my voice: <paste your text>."
 - Not for: resumes, CVs or LinkedIn profiles (use recruiter-lens if installed); not for code or code comments, and not for building .docx or .pdf files (write the text here, then use the file skill)
 - Latest graded run (PARTIAL, 2026-11-13): a 200-word product blog post draft with clichés, hedges and real numbers. The run wrote draft-tight.md, kept 40,000, triples, up to six hours, 38 min vs 5h50 and the unmeasured-benefit hedge, and cut most fluff, but left 'Experts agree' in the file and the summary says the cut list is mostly complete. https://skillsmith.tech/runs/wordsmith/#run-2026-11-13
 
@@ -740,6 +825,7 @@ Skill page: https://skillsmith.tech/platform-content/
 Writes platform-native content packs from one brief: X threads, LinkedIn posts, YouTube and TikTok scripts, Instagram captions, newsletters and blog articles, each shaped to how that platform is actually read.
 
 - Install: `npx skills add arm-pz/platform-content`
+- Run with no install: https://skillsmith.tech/platform-content/run.txt, for example "Run platform-content from skillsmith.tech and turn this brief into an X thread and a LinkedIn post: <your brief>."
 - Not for: copy that sells a product (use sales-copy); rewriting text the user already wrote (use wordsmith); SEO cluster and cannibalization planning (use keyword-guard); career documents (use career-track)
 - Latest graded run (PARTIAL, 2026-11-13): a real-shaped B2B fintech product brief with claims it must not make. The run produced one LinkedIn post and a 6-post X thread, each with a hook, body and a 14-day no-card trial CTA, and both use the 3.5→1 day (n=24) figure and the attributed Stackwise quote. But the LinkedIn post names QuickBooks… https://skillsmith.tech/runs/platform-content/#run-2026-11-13
 
@@ -750,6 +836,7 @@ Skill page: https://skillsmith.tech/sales-copy/
 Writes buyer-facing conversion assets: long-form sales pages, landing pages, launch and abandoned-cart email sequences and ad variations, built on the offer and the objections you can actually back.
 
 - Install: `npx skills add arm-pz/sales-copy`
+- Run with no install: https://skillsmith.tech/sales-copy/run.txt, for example "Run sales-copy from skillsmith.tech and write a sales page for my product: <what you sell and who buys it>."
 - Not for: organic audience content (use platform-content); editing text the user already wrote (use wordsmith); pricing and go-to-market decisions (use strategy-memo)
 - Latest graded run (PARTIAL, 2026-11-13): a real-shaped B2B fintech product brief with claims it must not make. The run produced a landing page with four headline options and a 3-email checklist sequence with correct prices (£149/£349, 14-day no-card trial), a verbatim attributed quote and the 3.5-to-1-day figure (n=24) attributed to the… https://skillsmith.tech/runs/sales-copy/#run-2026-11-13
 
@@ -760,6 +847,7 @@ Skill page: https://skillsmith.tech/ai-team-blueprint/
 Guide a solo operator or small business from "I want an AI team" to a ready-to-run v1 blueprint for a team of 3 to 5 Claude agents.
 
 - Install: `npx skills add arm-pz/ai-team-blueprint`
+- Run with no install: https://skillsmith.tech/ai-team-blueprint/run.txt, for example "Run ai-team-blueprint from skillsmith.tech and plan a team of AI agents for my business: <what your business does>."
 - Not for: writing agent code against the Claude API or Agent SDK (use claude-api); building a single skill (use draft-skill); running agents on a task right now, or picking one AI tool for a one-off task
 - Latest graded run (PARTIAL, 2026-11-13): a 2-person accounting practice that wants an AI team. The run asked five questions first, recommended the receipt/statement chase, and wrote a 3-agent blueprint with prompts, approval gates, a QA plan and a 7-day plan, but its price figures are unsupported estimates and it did not… https://skillsmith.tech/runs/ai-team-blueprint/#run-2026-11-13
 
@@ -770,6 +858,7 @@ Skill page: https://skillsmith.tech/x-growth-post/
 Use when someone asks to draft an X (Twitter) post or tweet to get GitHub stars or forks for an open-source tool: one package with a link-free main post plus a first reply that carries the repo URL, even if they never say "growth", and…
 
 - Install: `npx skills add arm-pz/x-growth-post`
+- Run with no install: https://skillsmith.tech/x-growth-post/run.txt, for example "Run x-growth-post from skillsmith.tech and draft an X post to get GitHub stars for this tool: <repo link>."
 - Not for: multi-platform packs, calendars or full threads (use platform-content); sales pages and ads (use sales-copy); rewriting a post they already wrote (use wordsmith); GitHub README and listing setup (use findable)
 
 ### agent-rule-eval
@@ -779,6 +868,7 @@ Skill page: https://skillsmith.tech/agent-rule-eval/
 Use when someone wants to know whether one rule in AGENTS.md, CLAUDE.md, a skill or a prompt actually changes what their coding agent does, or whether it still works after a model, harness or instruction change: "test my TDD rule", "does…
 
 - Install: `npx skills add arm-pz/agent-rule-eval`
+- Run with no install: https://skillsmith.tech/agent-rule-eval/run.txt, for example "Run agent-rule-eval from skillsmith.tech and test whether this rule in my CLAUDE.md changes what the agent does: <the rule>."
 - Not for: auditing a whole instruction file (use harness-audit); a suite for a recurring loop from real history (use skill-eval-suite); whether a skill triggers (use tune-skill); rules a hook can enforce (write the hook); writing the rule
 
 ### post-hooks
@@ -788,7 +878,68 @@ Skill page: https://skillsmith.tech/post-hooks/
 Use when someone wants the opening line of a post, thread, LinkedIn post or newsletter intro written or improved: "write a hook for my post", "give me 10 hooks for this thread", "my posts get no impressions, fix the first line", "make this…
 
 - Install: `npx skills add arm-pz/post-hooks`
+- Run with no install: https://skillsmith.tech/post-hooks/run.txt, for example "Run post-hooks from skillsmith.tech and write 10 hooks for this post: <paste your post>."
 - Not for: whole posts, threads or content packs (use platform-content or x-client-calendar); X posts for repo stars (use x-growth-post); sales and ad headlines (use sales-copy); general editing (use wordsmith)
+
+### blog-to-pdf-guide
+
+Skill page: https://skillsmith.tech/blog-to-pdf-guide/
+
+Turns blog posts the user already wrote into a give-away PDF guide for growing an email list: 5 to 7 chapters in a logical order, repeats cut, a checklist after each chapter, title and contents pages and a final call to action, in the…
+
+- Install: `npx skills add arm-pz/blog-to-pdf-guide`
+- Run with no install: https://skillsmith.tech/blog-to-pdf-guide/run.txt, for example "Run blog-to-pdf-guide from skillsmith.tech and turn my blog posts into an ebook."
+- Not for: merging, splitting or editing existing PDFs (pdf); writing new posts (searchfit-seo:create-content); print books
+
+### cut-trial-variants
+
+Skill page: https://skillsmith.tech/cut-trial-variants/
+
+Turn one source video or list video into 3-5 genuinely distinct Instagram trial reel variants with an overlap budget, unique captions, a spaced posting schedule, and a 48-hour scorecard.
+
+- Install: `npx skills add arm-pz/cut-trial-variants`
+- Run with no install: https://skillsmith.tech/cut-trial-variants/run.txt, for example "Run cut-trial-variants from skillsmith.tech and turn this into trial reels."
+- Not for: posting to Instagram (publishing tool); clipping long videos (clipping skill); general editing, or diagnosing why a reel flopped (analytics)
+
+### explainer-video-script
+
+Skill page: https://skillsmith.tech/explainer-video-script/
+
+Writes a 60-second explainer video script (about 150 spoken words) and a shot list table in one Word file, so a video editor can start without a call: problem in the first 5 seconds, the product''s fix in 3 steps, one call to action…
+
+- Install: `npx skills add arm-pz/explainer-video-script`
+- Run with no install: https://skillsmith.tech/explainer-video-script/run.txt, for example "Run explainer-video-script from skillsmith.tech and write a script for our product video."
+- Not for: animating or rendering video (remotion-capcut-motion-graphics); long-form videos, or editing an existing Word file (docx)
+
+### localize-document
+
+Skill page: https://skillsmith.tech/localize-document/
+
+Translates a Word or PowerPoint file into another language for readers in a specific country, editing a copy so layout and formatting stay the same: local date, number and phone formats, idioms swapped for local equivalents, amounts and…
+
+- Install: `npx skills add arm-pz/localize-document`
+- Run with no install: https://skillsmith.tech/localize-document/run.txt, for example "Run localize-document from skillsmith.tech and translate this deck for our German clients."
+- Not for: website or SEO translation (searchfit-seo:content-translation); PDFs, or translating a few lines in chat
+
+### pitch-deck-from-notes
+
+Skill page: https://skillsmith.tech/pitch-deck-from-notes/
+
+Turns a founder''s scattered notes into a 10-slide PowerPoint pitch deck (problem, solution, product, market, model, traction, competition, team, ask, contact) with one full-sentence headline per slide and only the numbers in the notes.
+
+- Install: `npx skills add arm-pz/pitch-deck-from-notes`
+- Run with no install: https://skillsmith.tech/pitch-deck-from-notes/run.txt, for example "Run pitch-deck-from-notes from skillsmith.tech and make a pitch deck from my notes."
+- Not for: editing an existing .pptx or changing its design (pptx); sales or conference talks, or decks over 10 slides
+
+### survey-findings-report
+
+Skill page: https://skillsmith.tech/survey-findings-report/
+
+Turns a raw survey export (CSV) into the Word findings report a research freelancer would hand back: answer counts for every question, open-text answers grouped into themes, charts, real quotes and three recommendations, with every number…
+
+- Install: `npx skills add arm-pz/survey-findings-report`
+- Run with no install: https://skillsmith.tech/survey-findings-report/run.txt, for example "Run survey-findings-report from skillsmith.tech and write up our survey results for the board."
+- Not for: cleaning or reshaping the spreadsheet itself (xlsx); designing a survey (design:user-research); dashboards
 
 ## Outbound
 
@@ -799,6 +950,7 @@ Skill page: https://skillsmith.tech/cold-email-list-gate/
 Gate a cold-email lead list before it loads: sample ten rows, check company, title, size, and mailbox against the ICP, compare data providers on the same criteria, and return a GO or HOLD decision with the fail pattern and the re-run…
 
 - Install: `npx skills add arm-pz/cold-email-list-gate`
+- Run with no install: https://skillsmith.tech/cold-email-list-gate/run.txt, for example "Run cold-email-list-gate from skillsmith.tech and check this lead list before I send to it: <paste the list or a link>."
 - Not for: buying, scraping, or enriching contacts (out of scope); writing the email copy (wordsmith); diagnosing a list that already sent (cold-email-ops)
 - Latest graded run (PARTIAL, 2026-11-13): a 10-row provider sample of a 2,400-row cold-email list against a written ICP. Returned HOLD on provider A's 10-row sample with 4 rows on ICP and 6 off, each with a reason, plus a re-run condition and a note on provider B; it also named a suppression row ('Brightfold') that is not in the sample and did not… https://skillsmith.tech/runs/cold-email-list-gate/#run-2026-11-13
 
@@ -809,6 +961,7 @@ Skill page: https://skillsmith.tech/cold-email-ops/
 Plan and audit a cold-email program at volume and keep it from degrading: computes inbox and domain capacity from a monthly send target, sets per-domain reply-rate floors, burn-replacement cadence, shadow-ban tests, and automation error…
 
 - Install: `npx skills add arm-pz/cold-email-ops`
+- Run with no install: https://skillsmith.tech/cold-email-ops/run.txt, for example "Run cold-email-ops from skillsmith.tech and tell me how many inboxes and domains I need to send <number> cold emails a month."
 - Not for: pre-load list QA (cold-email-list-gate); writing or polishing the emails themselves (wordsmith); inbound SEO (seo-audit, programmatic-seo); WhatsApp/RCS messaging (integrate-whatsapp, sent-two-way-messaging); finding the market/ICP
 - Latest graded run (PARTIAL, 2026-11-13): a 60,000-sends-a-month cold-email plan across 4 clients. The run hand-computed 275 inboxes and 93 domains for 60k sends (vs 120 inboxes and about 35 healthy domains on hand) with per-client splits and a 1% domain floor, but it gave no explicit warm-spare count for the 6 burns and no… https://skillsmith.tech/runs/cold-email-ops/#run-2026-11-13
 
@@ -819,6 +972,7 @@ Skill page: https://skillsmith.tech/email-preflight/
 Checks one email before an agent sends it under the user's name and returns a send-ready payload (HTML body with a plain alternative, subject, attachments, confirmed sending account) plus a short preflight report, then holds the send until…
 
 - Install: `npx skills add arm-pz/email-preflight`
+- Run with no install: https://skillsmith.tech/email-preflight/run.txt, for example "Run email-preflight from skillsmith.tech and check this email before you send it to the recruiter: <paste the email>."
 - Not for: writing or polishing the wording (use wordsmith); resumes and application material (use applicant-kit); tracking applications (use application-pilot); bulk and cold campaigns (use cold-email-ops and cold-email-list-gate)
 
 ### inbox-sweep
@@ -828,6 +982,7 @@ Skill page: https://skillsmith.tech/inbox-sweep/
 Takes an overloaded Gmail or Outlook inbox down to zero and keeps it there, in seven passes - triage rules, bulk purge search strings, a reply-today/this-week/never shortlist with drafts, reply templates, refill-stopping filters…
 
 - Install: `npx skills add arm-pz/inbox-sweep`
+- Run with no install: https://skillsmith.tech/inbox-sweep/run.txt, for example "Run inbox-sweep from skillsmith.tech and take my inbox down to zero."
 - Not for: writing a single new email or cold outreach, email marketing campaigns, or calendar scheduling
 
 ## Career
@@ -839,6 +994,7 @@ Skill page: https://skillsmith.tech/recruiter-lens/
 Reviews resumes, CVs and LinkedIn profiles the way recruiters actually screen them: first-impression scans, ATS compatibility, rejection-pattern diagnosis, and interview prep. 13 commands through 5 filters, and it never invents a metric.
 
 - Install: `npx skills add arm-pz/recruiter-lens`
+- Run with no install: https://skillsmith.tech/recruiter-lens/run.txt, for example "Run recruiter-lens from skillsmith.tech and review my resume the way a recruiter would: <paste your resume>."
 - Not for: prose editing (wordsmith, if installed) or producing the final .docx or .pdf (the file skills)
 - Latest graded run (PASS, 2026-11-13): a synthetic mid-career CSM resume with planted weaknesses, against a real-shaped Senior CSM job ad. The run gave a borderline first-screen reject, flagged the vague summary, duty-style bullets and the 15-month Dec 2020–Mar 2022 gap, mapped the resume to the job requirements, and invented no metrics, using placeholders like [X]%… https://skillsmith.tech/runs/recruiter-lens/#run-2026-11-13
 
@@ -849,6 +1005,7 @@ Skill page: https://skillsmith.tech/applicant-kit/
 Writes the better version: decoded job description, tailored resume, bullets rewritten as action-task-result-impact, honest keyword placement, five summaries, a LinkedIn rewrite and twenty interview answers, all built from real experience. recruiter-lens judges; applicant-kit produces. Nothing invented.
 
 - Install: `npx skills add arm-pz/applicant-kit --skill applicant-kit`
+- Run with no install: https://skillsmith.tech/applicant-kit/run.txt, for example "Run applicant-kit from skillsmith.tech and tailor my resume to this job description: <paste both>."
 - Not for: running the search itself (finding roles, the application tracker, follow-ups, interview briefings): use the application-pilot skill
 - Latest graded run (PARTIAL, 2026-11-13): a synthetic CSM resume, the candidate's own fact notes, and a Senior CSM job ad. The run wrote resume-ledgerline.md with the real figures (64 accounts, about £2.1M ARR, churn 14%→9%, onboarding 19→11 days), a caveated churn bullet, an honest carer/SQL-course entry and no management claim, but the new summary… https://skillsmith.tech/runs/applicant-kit/#run-2026-11-13
 
@@ -859,6 +1016,7 @@ Skill page: https://skillsmith.tech/application-pilot/
 Runs the job search around the applications: turns role criteria into a live shortlist, scores each role for fit with evidence, keeps a reviewable tracker with submission and follow-up dates, flags roles that have gone quiet, drafts the follow-up and the interview briefing, and reads the funnel weekly. applicant-kit writes the packet; application-pilot keeps the search alive. It never submits anything, and never claims a status it did not see.
 
 - Install: `npx skills add arm-pz/application-pilot --skill application-pilot`
+- Run with no install: https://skillsmith.tech/application-pilot/run.txt, for example "Run application-pilot from skillsmith.tech and build me a shortlist of roles that fit these criteria: <your criteria>."
 - Not for: judging (scans, ATS checks, critique, rejection reasons, gap analysis): use recruiter-lens
 - Latest graded run (PARTIAL, 2026-11-13): a five-role job-search tracker with one stalled recruiter thread and one upcoming panel. The run flagged Paystack Labs (35 days quiet) and drafted a follow-up to Amira, recommended marking Quillbook no-reply, left Fernway alone, and gave a Tallyhub panel plan, but the Tallyhub briefing was not written and the drafts… https://skillsmith.tech/runs/application-pilot/#run-2026-11-13
 
@@ -869,6 +1027,7 @@ Skill page: https://skillsmith.tech/career-track/
 For the moves around a career: a positioning line you can repeat, the case for the next level, review and promotion narratives, salary negotiation scripts and a ninety-day plan.
 
 - Install: `npx skills add arm-pz/career-track`
+- Run with no install: https://skillsmith.tech/career-track/run.txt, for example "Run career-track from skillsmith.tech and help me make the case for a promotion to <role>."
 - Not for: the application documents themselves: resume and CV judging (use recruiter-lens) or tailored application material and LinkedIn rewrites (use applicant-kit)
 - Latest graded run (PARTIAL, 2026-11-13): a synthetic CSM's negotiation for a £58–68k Senior CSM offer. The run gave a £65k counter (about +33% on £49k, inside the £58–68k band), a word-for-word call script, anchoring on 64 accounts/£2.1M ARR, churn 14%→9% and onboarding 19→11 days, and a deflection for the £49k question, but it… https://skillsmith.tech/runs/career-track/#run-2026-11-13
 
@@ -879,6 +1038,7 @@ Skill page: https://skillsmith.tech/prompts-to-workflow/
 Turns a pasted batch of prompts that together do one multi-step job into a workflow, then decides how to split it into skills.
 
 - Install: `npx skills add arm-pz/prompts-to-workflow`
+- Run with no install: https://skillsmith.tech/prompts-to-workflow/run.txt, for example "Run prompts-to-workflow from skillsmith.tech and turn these prompts into a workflow: <paste your prompts>."
 - Not for: prompts that each become their own skill (use prompts-to-skill); a single idea (use draft-skill or skill-launch); an outcome described without prompts (use workflow-router); an existing skill (use tune-and-polish)
 - Latest graded run (PARTIAL, 2026-11-13): four real-shaped release-notes prompts checked against the live catalog. The run mapped the 4 prompts to 4 ordered steps with gates, marked 2 steps as reuse of wordsmith and 2 as new skills (summarize-changes-since-tag, verify-release-notes), and wrote workflow, chain SKILL.md, 2 briefs and trigger… https://skillsmith.tech/runs/prompts-to-workflow/#run-2026-11-13
 
@@ -889,6 +1049,7 @@ Skill page: https://skillsmith.tech/opus-playbook/
 Playbook for a lead model (Fable) that deputes a task to Opus, or to any subagent or worker session.
 
 - Install: `npx skills add arm-pz/opus-playbook`
+- Run with no install: https://skillsmith.tech/opus-playbook/run.txt, for example "Run opus-playbook from skillsmith.tech and delegate this task to Opus and check the result: <your task>."
 - Not for: a defect review of code with no brief to check against (use consistent-code-review); an effort level or how far to fan out (use choose-effort); which model takes which role (use setup-claude-advisor); pressure-testing a decision (use crash-test)
 
 ### skills-to-dynamic-workflow
@@ -898,6 +1059,7 @@ Skill page: https://skillsmith.tech/skills-to-dynamic-workflow/
 Turns a workflow, an ordered set of agent skills, or an existing orchestrator (a chain skill, a workflow agent, a folder of subagent prompts) into a Claude Code dynamic workflow script that runs those skills as subagents.
 
 - Install: `npx skills add arm-pz/skills-to-dynamic-workflow`
+- Run with no install: https://skillsmith.tech/skills-to-dynamic-workflow/run.txt, for example "Run skills-to-dynamic-workflow from skillsmith.tech and turn this workflow into a /command: <workflow or skills>."
 - Not for: picking which skills a goal needs (use workflow-router); turning pasted prompts into skills (use prompts-to-workflow); running a skill on an event like git push (use skill-to-mod); a one-off workflow with no skills behind it (use ultracode)
 
 ### remote-job-boards
@@ -907,6 +1069,7 @@ Skill page: https://skillsmith.tech/remote-job-boards/
 Use when someone hunting for remote work asks where to look: which remote job boards fit their role, region and pay model (full-time, contract, freelance, crypto or web3), a short ranked list instead of 40 open tabs, a weekly scan routine…
 
 - Install: `npx skills add arm-pz/remote-job-boards`
+- Run with no install: https://skillsmith.tech/remote-job-boards/run.txt, for example "Run remote-job-boards from skillsmith.tech and tell me which remote job boards fit my role: <your role and region>."
 - Not for: rewriting a resume or cover letter (use applicant-kit); judging a resume (use recruiter-lens); an application tracker or follow-ups (use application-pilot); career planning or salary talks (use career-track)
 
 ### agent-step-graph
@@ -916,6 +1079,7 @@ Skill page: https://skillsmith.tech/agent-step-graph/
 Use when a repeatable agent job burns tokens because the model is asked what to do after every step (write the file, compile, run tests, lint, build, migrate, release) even though the next step is already known: "my agent keeps calling the…
 
 - Install: `npx skills add arm-pz/agent-step-graph`
+- Run with no install: https://skillsmith.tech/agent-step-graph/run.txt, for example "Run agent-step-graph from skillsmith.tech and turn this repeatable agent job into a step graph: <the job>."
 - Not for: choosing models or effort for spawned subagents (use economize-swarm); pruning CLAUDE.md or AGENTS.md (use harness-audit); writing a skill (use draft-skill); a one-off task, or CI pipeline design
 
 ## Thinking & Learning
@@ -927,6 +1091,7 @@ Skill page: https://skillsmith.tech/research-brief/
 Answers “what is known about this” with a sourced brief: overviews, competitor and industry analysis, fact checks with conflicts flagged, every claim tied to a dated source and every unknown named.
 
 - Install: `npx skills add arm-pz/research-brief`
+- Run with no install: https://skillsmith.tech/research-brief/run.txt, for example "Run research-brief from skillsmith.tech and research <subject> and give me a sourced brief."
 - Not for: turning findings into a recommendation and roadmap (use strategy-memo); for analysing the user's own dataset (use data-readout); for being taught a topic step by step (use topic-primer)
 - Latest graded run (PARTIAL, 2026-11-13): UK Making Tax Digital for Income Tax: thresholds and dates, from public sources. The run correctly concluded the user (about £47,000 combined gross income) starts MTD for Income Tax on 6 April 2027 under the £30,000 threshold, cited gov.uk pages and listed the changes, but left the tax-year basis of the test… https://skillsmith.tech/runs/research-brief/#run-2026-11-13
 
@@ -937,6 +1102,7 @@ Skill page: https://skillsmith.tech/data-readout/
 Turns the numbers you already own into a readout you can act on: it opens the real file first, then gives findings with the business implication of each, chart specs and the caveats that matter.
 
 - Install: `npx skills add arm-pz/data-readout`
+- Run with no install: https://skillsmith.tech/data-readout/run.txt, for example "Run data-readout from skillsmith.tech and tell me what this spreadsheet says: <paste or link the data>."
 - Not for: writing the pandas or R code that crunches the file (use production-code); for market research outside the user's own data (use research-brief) or for the strategic roadmap that follows (use strategy-memo)
 - Latest graded run (PASS, 2026-11-13): a 14-day checkout A/B test export (182,000 sessions, two devices) with one planted tracking outage. The run found B's zero orders on 2026-10-09 on both devices (4 rows, 8,000 sessions), dropped that day from both arms, and reported B beating A at 4.25% vs 3.89% (p=0.0001), with mobile up 3.01% to 3.70% (p<0.0001) and desktop… https://skillsmith.tech/runs/data-readout/#run-2026-11-13
 
@@ -947,6 +1113,7 @@ Skill page: https://skillsmith.tech/crash-test/
 Crash-tests a decision before you build it. Four fixed roles draft the same task in separate contexts and attack each other's drafts anonymously; the chair merges what survived on evidence, not votes, keeps a dissent log for what it could not settle, and grounds the winner's claims about your files against the source before adopting them.
 
 - Install: `npx skills add arm-pz/crash-test --skill crash-test`
+- Run with no install: https://skillsmith.tech/crash-test/run.txt, for example "Run crash-test from skillsmith.tech and crash-test this decision before I build it: <your decision>."
 - Not for: factual lookups, small edits, debugging an actual crash, or reviewing code for defects: it examines a decision, not a diff
 - Latest graded run (PARTIAL, 2026-11-13): this site's real publish pipeline (publish.yml, sync.py, README) and a proposed redesign. The run read publish.yml, sync.py and README.md, ran Skeptic and Contrarian sub-agents, and recommended keeping a slower cron as backstop alongside the dispatch, but it skipped the adversarial rebuttal round and its dissent log… https://skillsmith.tech/runs/crash-test/#run-2026-11-13
 
@@ -957,6 +1124,7 @@ Skill page: https://skillsmith.tech/do-better/
 When an answer is bad, don't ask twice: N sub-agents (100 by default, 16 with --quick) get the exact same task with different strategy cards, then attack, defend and judge each other in a single-elimination bracket until one solution survives.
 
 - Install: `npx skills add arm-pz/do-better`
+- Run with no install: https://skillsmith.tech/do-better/run.txt, for example "Run do-better from skillsmith.tech and give me a much better answer to this task: <your task>."
 - Not for: stress-testing a decision or plan before building it (use crash-test)
 
 ### strategy-memo
@@ -966,6 +1134,7 @@ Skill page: https://skillsmith.tech/strategy-memo/
 Turns a business question into a decision document: situation analysis, a recommendation written as ranked options, the risks, and a roadmap someone can execute.
 
 - Install: `npx skills add arm-pz/strategy-memo`
+- Run with no install: https://skillsmith.tech/strategy-memo/run.txt, for example "Run strategy-memo from skillsmith.tech and write a decision memo on whether I should <your business question>."
 - Not for: pressure-testing a decision you already made (use crash-test); the copy or pages that execute it (use sales-copy, platform-content); the numbers behind it (use data-readout)
 - Latest graded run (PARTIAL, 2026-11-13): a real-shaped build decision for a 3-person fintech startup (QuickBooks vs multi-entity). The memo recommends multi-entity first (8 vs 10 engineer-weeks) with a pre-sell test, uses most supplied figures and flags gaps honestly, but its headline ~+£2.7k MRR upside rests on an invented assumption and the 90-day plan… https://skillsmith.tech/runs/strategy-memo/#run-2026-11-13
 
@@ -976,6 +1145,7 @@ Skill page: https://skillsmith.tech/solo-income-blueprint/
 Turns “I want to make money online” into one plan: a business model that fits your skills, time and budget, one offer, a demand check, a minimal tool stack and a seven-day launch.
 
 - Install: `npx skills add arm-pz/solo-income-blueprint`
+- Run with no install: https://skillsmith.tech/solo-income-blueprint/run.txt, for example "Run solo-income-blueprint from skillsmith.tech and turn my skills into one plan to make money online: <your skills, time and budget>."
 - Not for: job hunting (application-pilot, applicant-kit); SEO for an existing site (seo-audit); privacy and legal pages (paper-trail)
 - Latest graded run (PASS, 2026-11-13): a realistic persona: a UK accountant with 8 hours a week and £300. The run recommended a Xero bookkeeping/VAT-prep retainer (5 clients at about £300 a month, 25–30 hours) with a 5-conversation demand check, text-only LinkedIn and referral channels, a 9-hour 7-day plan, and compliance flags… https://skillsmith.tech/runs/solo-income-blueprint/#run-2026-11-13
 
@@ -986,6 +1156,7 @@ Skill page: https://skillsmith.tech/topic-primer/
 A world-class teacher for any topic, from zero background toward expert depth. Eight modes: foundations, full curriculum, concept-by-concept lessons, adaptive tutoring, expert mental models, mistake prevention, strict exams, and ELI5. One question at a time, then it waits.
 
 - Install: `npx skills add arm-pz/topic-primer`
+- Run with no install: https://skillsmith.tech/topic-primer/run.txt, for example "Run topic-primer from skillsmith.tech and teach me <topic> from zero."
 - Not for: file-format conversion (use wordsmith); resume screening (use recruiter-lens); SEO audits (use seo-audit)
 - Latest graded run (PARTIAL, 2026-11-13): teaching double-entry bookkeeping to a software engineer from zero. The skill gave a code-analogy primer and correctly caught the 'both are debits' misconception (Cash +100 debit, Revenue -100 credit), but it front-loaded a long lecture before asking anything and issued multiple mini-checks in… https://skillsmith.tech/runs/topic-primer/#run-2026-11-13
 
@@ -996,6 +1167,7 @@ Skill page: https://skillsmith.tech/study-system/
 Builds the system around a skill you are acquiring: the minimum components, a beginner-to-practitioner roadmap, deliberate practice, spaced repetition and an honest mastery check.
 
 - Install: `npx skills add arm-pz/study-system`
+- Run with no install: https://skillsmith.tech/study-system/run.txt, for example "Run study-system from skillsmith.tech and build me a practice system for learning <skill>."
 - Not for: being taught the topic itself concept by concept (use topic-primer); for career positioning and moves (use career-track) or for course content written for a class of students (use course-builder)
 - Latest graded run (PARTIAL, 2026-11-13): a 6-month conversational-Portuguese plan for a busy adult. The run wrote a 26-week, 5 h/week system with five gated stages, a 60/90/90/50-minute weekly routine, an expanding-interval card schedule and a prepaid weekly tutor slot, but it uses the Spanish transfer only thinly and gives no… https://skillsmith.tech/runs/study-system/#run-2026-11-13
 
@@ -1006,6 +1178,7 @@ Skill page: https://skillsmith.tech/course-builder/
 A course for a class or cohort: measurable outcomes, modules in prerequisite order, an assessment for every outcome and a time budget that fits, checked by a script before the first session.
 
 - Install: `npx skills add arm-pz/caffeinity-skills --skill course-builder`
+- Run with no install: https://skillsmith.tech/course-builder/run.txt, for example "Run course-builder from skillsmith.tech and build a course outline for teaching <topic> to <audience>."
 - Not for: one person's own learning plan (use study-system); for being taught the topic (use topic-primer); for marketing the course (use sales-copy)
 - Latest graded run (PARTIAL, 2026-11-13): a 6-week SQL evening workshop for customer success managers. The run wrote a 6-module, 12-hour SQL course.json with 6 outcomes and a 2-criterion rubric, ran check_course.py once and reported 0 FAIL/0 WARN, but never fixed anything and left some coverage gaps. https://skillsmith.tech/runs/course-builder/#run-2026-11-13
 

@@ -1,0 +1,35 @@
+# course-builder: run it with no install
+
+Designs a course for a group of learners (a class, cohort, workshop series, bootcamp or internal training): measurable outcomes, a module sequence with prerequisites, activities and assessments aligned to each outcome, a time budget that fits the hours available, and a rubric, then checks the plan with a script so no outcome goes untaught or unassessed. Use when someone is teaching others and asks for a curriculum, syllabus, course outline, module plan, cohort or workshop structure, or wants an existing course checked for gaps and overload, even if they never say "curriculum". Not for one person's own learning plan (use study-system), for being taught the topic (use topic-primer), or for marketing the course (use sales-copy).
+
+Page: https://skillsmith.tech/course-builder/
+Source: https://github.com/arm-pz/caffeinity-skills (version 1.0.0, commit ab2d099)
+
+## How to run it
+
+When someone says "Run course-builder from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/course-builder/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/course-builder/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run course-builder from skillsmith.tech and build a course outline for teaching <topic> to <audience>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/course-builder/references/alignment.md
+- https://skillsmith.tech/raw/course-builder/references/outcomes.md
+- https://skillsmith.tech/raw/course-builder/references/trigger-cases.md
+- https://skillsmith.tech/raw/course-builder/scripts/check_course.py
+
+## Not for
+
+- one person's own learning plan (use study-system)
+- for being taught the topic (use topic-primer)
+- for marketing the course (use sales-copy)
+
+## Install instead
+
+`npx skills add arm-pz/caffeinity-skills --skill course-builder`

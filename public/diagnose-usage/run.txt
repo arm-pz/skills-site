@@ -1,0 +1,34 @@
+# diagnose-usage: run it with no install
+
+Diagnoses why a completed Codex or Claude Code run used more quota or credits than expected. Use when a session, automation, or day drained usage fast, the user hit a limit sooner than expected, or they want help interpreting usage evidence for work that already ran. Compares run evidence with account usage and gives up to three supported causes, each with a change to verify. Not for choosing effort for upcoming work (use choose-effort), configuring persistent advisor or subagent model tiers (use setup-claude-advisor), or plan limits, prices, and API billing.
+
+Page: https://skillsmith.tech/diagnose-usage/
+Source: https://github.com/arm-pz/diagnose-usage (version 1.1.0, commit a95ab4d)
+
+## How to run it
+
+When someone says "Run diagnose-usage from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/diagnose-usage/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/diagnose-usage/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run diagnose-usage from skillsmith.tech and tell me why my Claude Code session burned through usage so fast: <what you ran>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/diagnose-usage/references/burn-sources.md
+- https://skillsmith.tech/raw/diagnose-usage/references/codex-usage.md
+- https://skillsmith.tech/raw/diagnose-usage/references/trigger-cases.md
+
+## Not for
+
+- choosing effort for upcoming work (use choose-effort)
+- configuring persistent advisor or subagent model tiers (use setup-claude-advisor)
+- plan limits, prices, and API billing
+
+## Install instead
+
+`npx skills add arm-pz/diagnose-usage`

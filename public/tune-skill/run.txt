@@ -1,0 +1,40 @@
+# tune-skill: run it with no install
+
+Audits and fine-tunes a skill that already exists: the description that never fires, overlap with installed siblings, stale names and counts, handoff contracts that do not hand off. Ships check_skill.py, a deterministic validator over frontmatter, folder and heading agreement, description length and reference paths that do not exist. Not for creating one from scratch; that is draft-skill.
+
+Page: https://skillsmith.tech/tune-skill/
+Source: https://github.com/arm-pz/tune-skill (version 1.0.0, commit afef3e4)
+
+## How to run it
+
+When someone says "Run tune-skill from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/tune-skill/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/tune-skill/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run tune-skill from skillsmith.tech and audit this SKILL.md and fix why it never triggers: <paste the SKILL.md or a repo link>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/tune-skill/references/audit-checklist.md
+- https://skillsmith.tech/raw/tune-skill/references/test-cases.md
+- https://skillsmith.tech/raw/tune-skill/references/trigger-cases.md
+- https://skillsmith.tech/raw/tune-skill/scripts/check_skill.py
+- https://skillsmith.tech/raw/tune-skill/scripts/regress.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/tune-skill/scripts/test_check_skill.py
+- https://skillsmith.tech/raw/tune-skill/scripts/test_regress.py
+
+## Not for
+
+- creating a skill from scratch (use draft-skill) or from a list of prompts (use prompts-to-skill)
+- for making a skill run automatically at a moment such as before git push (use skill-to-mod)
+
+## Install instead
+
+`npx skills add arm-pz/tune-skill`

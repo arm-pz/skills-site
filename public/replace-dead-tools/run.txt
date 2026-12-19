@@ -1,0 +1,41 @@
+# replace-dead-tools: run it with no install
+
+Checks every tool named on best-of and alternatives lists for shutdowns, parked domains, acquisitions and abandonment, confirms each verdict with evidence a person can open, and drafts a "replace the dead entry with us" pitch per affected list. Use whenever someone wants the dead, discontinued or acquired tools still sitting on roundup articles so they can pitch themselves as the replacement, asks which listed tools no longer exist, or wants a broken-entry angle for list outreach, even if they never say dead link building. Step 2 of a three-step handover: reads get-listed's files, or a list of article URLs, and hands over to find-partners. Not for finding the lists or their authors (use get-listed), broken links on your own site (use seo-crawl), or partner and link-swap outreach (use find-partners).
+
+Page: https://skillsmith.tech/replace-dead-tools/
+Source: https://github.com/arm-pz/replace-dead-tools (version 1.0.0, commit 4096c58)
+
+## How to run it
+
+When someone says "Run replace-dead-tools from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/replace-dead-tools/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/replace-dead-tools/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run replace-dead-tools from skillsmith.tech and find dead tools on roundup lists that my product could replace: <your product>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/replace-dead-tools/references/confirm.md
+- https://skillsmith.tech/raw/replace-dead-tools/references/handover.md
+- https://skillsmith.tech/raw/replace-dead-tools/references/replace-pitch.md
+- https://skillsmith.tech/raw/replace-dead-tools/scripts/check_tools.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/replace-dead-tools/evals/evals.json
+- https://skillsmith.tech/raw/replace-dead-tools/evals/trigger-cases.md
+- https://skillsmith.tech/raw/replace-dead-tools/scripts/test_check_tools.py
+
+## Not for
+
+- finding the lists or their authors (use get-listed)
+- broken links on your own site (use seo-crawl)
+- partner and link-swap outreach (use find-partners)
+
+## Install instead
+
+`npx skills add arm-pz/replace-dead-tools`

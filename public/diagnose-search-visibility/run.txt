@@ -1,0 +1,32 @@
+# diagnose-search-visibility: run it with no install
+
+Diagnose why a website, brand, or service page is missing from Google results or rarely cited in AI search answers. Compare expected URLs with observed results, distinguish crawl and indexing issues from brand ambiguity, query mismatch and citation gaps, and produce evidence-backed findings with repair owners and repeatable checks. Use when a site appears for its domain but not its brand, a service page is missing for its target query, or AI answers cite competing sources. Not for auditing individual agent skill pages (use check-skill-visibility), a complete sitewide SEO repair (use seo-sweep), or URL submission alone (use get-indexed).
+
+Page: https://skillsmith.tech/diagnose-search-visibility/
+Source: https://github.com/arm-pz/diagnose-search-visibility (version 0.1.0, commit cbaa0e1)
+
+## How to run it
+
+When someone says "Run diagnose-search-visibility from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/diagnose-search-visibility/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/diagnose-search-visibility/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run diagnose-search-visibility from skillsmith.tech and find out why my site does not show up for its brand name: <your site URL>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/diagnose-search-visibility/references/measurement-and-handoff.md
+
+## Not for
+
+- auditing individual agent skill pages (use check-skill-visibility)
+- a complete sitewide SEO repair (use seo-sweep)
+- URL submission alone (use get-indexed)
+
+## Install instead
+
+`npx skills add arm-pz/diagnose-search-visibility`

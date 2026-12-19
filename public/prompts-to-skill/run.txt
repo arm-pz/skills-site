@@ -1,0 +1,34 @@
+# prompts-to-skill: run it with no install
+
+Turns a list of your own prompts into a finished, tested skill, one skill per prompt: an intent interview, an overlap check against what is already installed, a draft written with draft-skill, trigger test cases that include near-misses, and a tune-skill gate at the end. It needs draft-skill and tune-skill and stops with a clear message if either is missing.
+
+Page: https://skillsmith.tech/prompts-to-skill/
+Source: https://github.com/arm-pz/prompts-to-skill (version 1.0.0, commit 4e5697e)
+
+## How to run it
+
+When someone says "Run prompts-to-skill from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/prompts-to-skill/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/prompts-to-skill/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run prompts-to-skill from skillsmith.tech and turn these prompts into tested skills: <paste your prompts>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/prompts-to-skill/references/gates.md
+- https://skillsmith.tech/raw/prompts-to-skill/references/pipeline.md
+- https://skillsmith.tech/raw/prompts-to-skill/references/trigger-cases.md
+
+## Not for
+
+- editing an existing skill (use tune-skill)
+- creating a skill from a plain description with no prompts (use draft-skill)
+- finding existing skills for a task
+
+## Install instead
+
+`npx skills add arm-pz/prompts-to-skill`

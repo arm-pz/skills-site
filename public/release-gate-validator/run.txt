@@ -1,0 +1,38 @@
+# release-gate-validator: run it with no install
+
+Turns three pre-launch reports that already exist into one release posture (HOLD or ready) without running any of them. Ingests the security red team's on-disk results table mechanically, takes the preflight and performance tables as verbatim pastes, and computes the posture with a script. Use when the lanes were run earlier or by someone else, or when a deploy decision is needed now from those reports and re-running three skills is not affordable. Runs no attacks, no probes, no measurements, no subagents. A lane's pass never covers another lane, and an absent lane is reported absent. Not for producing the reports in the first place (use release-gate-chair), and not for deploying.
+
+Page: https://skillsmith.tech/release-gate-validator/
+Source: https://github.com/arm-pz/release-gate-validator (version 0.1.0, commit 1b4c4c3)
+
+## How to run it
+
+When someone says "Run release-gate-validator from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/release-gate-validator/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/release-gate-validator/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run release-gate-validator from skillsmith.tech and give me a go or no-go from these three pre-launch reports: <paste the reports>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/release-gate-validator/references/ledger.md
+- https://skillsmith.tech/raw/release-gate-validator/scripts/check_gate.mjs
+- https://skillsmith.tech/raw/release-gate-validator/scripts/gate_ingest.mjs
+- https://skillsmith.tech/raw/release-gate-validator/scripts/gate_record.mjs
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/release-gate-validator/.gitignore
+
+## Not for
+
+- producing the reports in the first place (use release-gate-chair)
+- not for deploying
+
+## Install instead
+
+`npx skills add arm-pz/release-gate-validator`

@@ -1,0 +1,33 @@
+# data-readout: run it with no install
+
+Raw numbers turned into a decision: dataset interpretation, statistics with the business implication of each finding, chart specifications, pattern and anomaly detection, forecasts built on stated assumptions, segmentation, A/B test significance, dashboard metric selection and report templates, output as an executive summary, findings ranked by impact and the specific actions they support. Use whenever someone brings data, a spreadsheet, a CSV, an analytics export, an A/B result or an unexpected number and asks what it means, what to chart, whether the test won or which metrics to track, even if they never say analysis. Not for writing the pandas or R code that crunches the file (use production-code), for market research outside the user's own data (use research-brief) or for the strategic roadmap that follows (use strategy-memo).
+
+Page: https://skillsmith.tech/data-readout/
+Source: https://github.com/arm-pz/data-readout (version 1.0.0, commit a304c34)
+
+## How to run it
+
+When someone says "Run data-readout from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/data-readout/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/data-readout/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run data-readout from skillsmith.tech and tell me what this spreadsheet says: <paste or link the data>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/data-readout/references/analysis-playbook.md
+- https://skillsmith.tech/raw/data-readout/references/report-format.md
+- https://skillsmith.tech/raw/data-readout/references/statistical-checks.md
+
+## Not for
+
+- writing the pandas or R code that crunches the file (use production-code)
+- for market research outside the user's own data (use research-brief) or for the strategic roadmap that follows (use strategy-memo)
+
+## Install instead
+
+`npx skills add arm-pz/data-readout`

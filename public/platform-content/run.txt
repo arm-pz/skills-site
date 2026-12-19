@@ -1,0 +1,34 @@
+# platform-content: run it with no install
+
+Platform-native content packs: Twitter/X threads, LinkedIn posts, YouTube and TikTok scripts, Instagram captions, newsletter issues, blog articles, podcast outlines, 30-day calendars and repurposing chains, each with hook, body and call to action, built from a brief about your platform, niche, audience and goal. Use whenever someone asks for social or audience content: write me a thread about X, a LinkedIn post that brings leads, turn this into ten posts, plan next month of content, a YouTube script people actually finish, or they bring a blog, newsletter or podcast idea that needs an asset per platform, even if they never say content strategy. Not for copy that sells a product (use sales-copy), rewriting text the user already wrote (use wordsmith), SEO cluster and cannibalization planning (use keyword-guard), or career documents (use career-track).
+
+Page: https://skillsmith.tech/platform-content/
+Source: https://github.com/arm-pz/platform-content (version 1.0.0, commit ad89265)
+
+## How to run it
+
+When someone says "Run platform-content from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/platform-content/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/platform-content/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run platform-content from skillsmith.tech and turn this brief into an X thread and a LinkedIn post: <your brief>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/platform-content/references/calendar-repurposing.md
+- https://skillsmith.tech/raw/platform-content/references/formats.md
+
+## Not for
+
+- copy that sells a product (use sales-copy)
+- rewriting text the user already wrote (use wordsmith)
+- SEO cluster and cannibalization planning (use keyword-guard)
+- career documents (use career-track)
+
+## Install instead
+
+`npx skills add arm-pz/platform-content`

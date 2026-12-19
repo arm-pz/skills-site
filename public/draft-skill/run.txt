@@ -1,0 +1,33 @@
+# draft-skill: run it with no install
+
+Creates a new agent skill from a plain idea: confirms the purpose before writing anything, checks the installed siblings for overlap, splits scripts from references from assets, writes a description that actually triggers, then validates it with check_skill.py. Written from scratch, so it carries no text from Qoder's built-in skill-creator, which ships without a licence permitting redistribution.
+
+Page: https://skillsmith.tech/draft-skill/
+Source: https://github.com/arm-pz/draft-skill (version 1.0.0, commit adc7ca0)
+
+## How to run it
+
+When someone says "Run draft-skill from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/draft-skill/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/draft-skill/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run draft-skill from skillsmith.tech and turn this idea into a new agent skill: <your idea>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/draft-skill/references/structure.md
+- https://skillsmith.tech/raw/draft-skill/references/trigger-cases.md
+
+## Not for
+
+- turning a batch of existing prompts into a skill (use prompts-to-skill)
+- tightening a skill that already exists (use tune-skill)
+- releasing a finished one (use prompts-to-skill-release)
+
+## Install instead
+
+`npx skills add arm-pz/draft-skill`

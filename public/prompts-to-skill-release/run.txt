@@ -1,0 +1,34 @@
+# prompts-to-skill-release: run it with no install
+
+Packages a finished skill for release: runs its trigger test cases and records which passed and which did not, sets the version and CHANGELOG, builds the archive, writes the README, and ends with a per-platform install checklist. Failed tests stay in the report instead of being dropped from it.
+
+Page: https://skillsmith.tech/prompts-to-skill-release/
+Source: https://github.com/arm-pz/prompts-to-skill-release (version 1.0.0, commit dd0dd57)
+
+## How to run it
+
+When someone says "Run prompts-to-skill-release from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/prompts-to-skill-release/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/prompts-to-skill-release/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run prompts-to-skill-release from skillsmith.tech and package this finished skill for release: <repo link>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/prompts-to-skill-release/references/readme-template.md
+- https://skillsmith.tech/raw/prompts-to-skill-release/references/release-steps.md
+- https://skillsmith.tech/raw/prompts-to-skill-release/references/trigger-cases.md
+
+## Not for
+
+- drafting or tuning a skill (use prompts-to-skill or tune-skill)
+- for repo discoverability copy (use findable)
+- for pushing existing clones (use upstream-check)
+
+## Install instead
+
+`npx skills add arm-pz/prompts-to-skill-release`

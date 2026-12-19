@@ -1,0 +1,32 @@
+# applicant-kit: run it with no install
+
+Writes the better version: decoded job description, tailored resume, bullets rewritten as action-task-result-impact, honest keyword placement, five summaries, a LinkedIn rewrite and twenty interview answers, all built from real experience. recruiter-lens judges; applicant-kit produces. Nothing invented.
+
+Page: https://skillsmith.tech/applicant-kit/
+Source: https://github.com/arm-pz/applicant-kit (version 1.0.0, commit 83d6cb0)
+
+## How to run it
+
+When someone says "Run applicant-kit from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/applicant-kit/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/applicant-kit/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run applicant-kit from skillsmith.tech and tailor my resume to this job description: <paste both>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/applicant-kit/references/github-mcp.md
+- https://skillsmith.tech/raw/applicant-kit/references/modes.md
+- https://skillsmith.tech/raw/applicant-kit/references/recruiter-lens-skill.md
+
+## Not for
+
+- running the search itself (finding roles, the application tracker, follow-ups, interview briefings): use the application-pilot skill
+
+## Install instead
+
+`npx skills add arm-pz/applicant-kit --skill applicant-kit`

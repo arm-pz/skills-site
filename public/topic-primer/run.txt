@@ -1,0 +1,32 @@
+# topic-primer: run it with no install
+
+A world-class teacher for any topic, from zero background toward expert depth. Eight modes: foundations, full curriculum, concept-by-concept lessons, adaptive tutoring, expert mental models, mistake prevention, strict exams, and ELI5. One question at a time, then it waits.
+
+Page: https://skillsmith.tech/topic-primer/
+Source: https://github.com/arm-pz/topic-primer (version 1.0.0, commit 9335f32)
+
+## How to run it
+
+When someone says "Run topic-primer from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/topic-primer/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/topic-primer/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run topic-primer from skillsmith.tech and teach me <topic> from zero.
+
+## Files the skill uses
+
+- none besides SKILL.md
+
+## Not for
+
+- file-format conversion (use wordsmith)
+- resume screening (use recruiter-lens)
+- SEO audits (use seo-audit)
+
+## Install instead
+
+`npx skills add arm-pz/topic-primer`

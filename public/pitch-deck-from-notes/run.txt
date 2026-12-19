@@ -1,0 +1,31 @@
+# pitch-deck-from-notes: run it with no install
+
+Turns a founder''s scattered notes into a 10-slide PowerPoint pitch deck (problem, solution, product, market, model, traction, competition, team, ask, contact) with one full-sentence headline per slide and only the numbers in the notes. Asks clarifying questions before building. Use whenever someone wants a pitch, funding or loan deck built from their own notes, e.g. "make a pitch deck from my notes", "I need slides for the investor meeting", "build a deck for the bank loan", even if they never say "PowerPoint". This skill decides the content; pptx builds the file. Not for editing an existing .pptx or changing its design (pptx), sales or conference talks, or decks over 10 slides.
+
+Page: https://skillsmith.tech/pitch-deck-from-notes/
+Source: https://github.com/arm-pz/pitch-deck-from-notes (version 0.1.0, commit bbe485c)
+
+## How to run it
+
+When someone says "Run pitch-deck-from-notes from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/pitch-deck-from-notes/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/pitch-deck-from-notes/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run pitch-deck-from-notes from skillsmith.tech and make a pitch deck from my notes.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/pitch-deck-from-notes/TEST-CASES.md
+
+## Not for
+
+- editing an existing .pptx or changing its design (pptx)
+- sales or conference talks, or decks over 10 slides
+
+## Install instead
+
+`npx skills add arm-pz/pitch-deck-from-notes`

@@ -1,0 +1,33 @@
+# session-retrace: run it with no install
+
+Find a past AI coding conversation from a fuzzy memory — "the session where we fixed the redirect" — across Qoder, Claude Code, Codex and Gemini CLI. Searches the transcript files those tools already keep on disk, ranks sessions with verbatim evidence and a session ID, then prints the chosen chat. Use when the user cannot find an earlier session, asks which chat covered something, asks to search past sessions or conversation history, or wants to reopen a conversation from a rough recollection. Not for searching code or project files (use Grep), summarizing the conversation already open, or durable project memory (use the workspace memory index).
+
+Page: https://skillsmith.tech/session-retrace/
+Source: https://github.com/arm-pz/session-retrace (version 1.0.0, commit d65a19e)
+
+## How to run it
+
+When someone says "Run session-retrace from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/session-retrace/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/session-retrace/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run session-retrace from skillsmith.tech and find the past session where we <what you remember>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/session-retrace/references/test-cases.md
+- https://skillsmith.tech/raw/session-retrace/references/transcript-format.md
+- https://skillsmith.tech/raw/session-retrace/scripts/session_retrace.py
+
+## Not for
+
+- searching code or project files (use Grep)
+- summarizing the conversation already open, or durable project memory (use the workspace memory index)
+
+## Install instead
+
+`npx skills add arm-pz/session-retrace`

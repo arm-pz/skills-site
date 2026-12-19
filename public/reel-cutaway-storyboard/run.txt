@@ -1,0 +1,31 @@
+# reel-cutaway-storyboard: run it with no install
+
+Turn an uploaded reel, video file, or playable link into a visual editing storyboard with timed B-roll cutaways. Use when the user asks where to cut away, what insert to show, or how to storyboard an existing short video. Not for a new story from a topic alone.
+
+Page: https://skillsmith.tech/reel-cutaway-storyboard/
+Source: https://github.com/arm-pz/reel-cutaway-storyboard (version 0.1.0, commit b78ee40)
+
+## How to run it
+
+When someone says "Run reel-cutaway-storyboard from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/reel-cutaway-storyboard/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/reel-cutaway-storyboard/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run reel-cutaway-storyboard from skillsmith.tech and storyboard the cutaways for this reel: <video link>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/reel-cutaway-storyboard/CHECKS.md
+- https://skillsmith.tech/raw/reel-cutaway-storyboard/scripts/render_board.py
+
+## Not for
+
+- a new story from a topic alone
+
+## Install instead
+
+`npx skills add arm-pz/reel-cutaway-storyboard`

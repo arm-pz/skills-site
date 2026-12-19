@@ -1,0 +1,34 @@
+# upstream-polish: run it with no install
+
+Chains Upstream-Check — fetch-based push verdicts, fast-forward only, screened for credential-shaped lines — with Wordsmith rewriting drifted descriptions, topics and README rows, so repos and listings tell the same story again. An unreadable source is inconclusive, never counted as empty.
+
+Page: https://skillsmith.tech/upstream-polish/
+Source: https://github.com/arm-pz/upstream-polish (version 1.0.0, commit bba5853)
+
+## How to run it
+
+When someone says "Run upstream-polish from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/upstream-polish/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/upstream-polish/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run upstream-polish from skillsmith.tech and check what is not pushed and fix the drifted descriptions in <folder>.
+
+## Files the skill uses
+
+- none besides SKILL.md
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/upstream-polish/.gitignore
+
+## Not for
+
+- creating skills from scratch (use draft-skill) or tuning trigger language only (use tune-skill)
+
+## Install instead
+
+`npx skills add arm-pz/upstream-polish --skill upstream-polish`

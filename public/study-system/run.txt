@@ -1,0 +1,32 @@
+# study-system: run it with no install
+
+A personal system for acquiring a skill: decomposition into the minimum viable components, a beginner-to-practitioner roadmap, the mental models that unlock a subject, Feynman-level explanations, deliberate-practice routines, knowledge-gap audits that surface wrong assumptions, spaced-repetition schedules, application exercises and honest mastery assessments of where the learner actually is. Use whenever someone has a skill already in progress and needs the structure around it, asks how to practise, how long a skill takes, what they are missing, for a study plan or revision schedule, or says they keep forgetting what they read, even if they never say curriculum. Not for being taught the topic itself concept by concept (use topic-primer), for career positioning and moves (use career-track) or for course content written for a class of students (use course-builder).
+
+Page: https://skillsmith.tech/study-system/
+Source: https://github.com/arm-pz/study-system (version 1.0.0, commit 74e14a3)
+
+## How to run it
+
+When someone says "Run study-system from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/study-system/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/study-system/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run study-system from skillsmith.tech and build me a practice system for learning <skill>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/study-system/references/assessment.md
+- https://skillsmith.tech/raw/study-system/references/system-design.md
+
+## Not for
+
+- being taught the topic itself concept by concept (use topic-primer)
+- for career positioning and moves (use career-track) or for course content written for a class of students (use course-builder)
+
+## Install instead
+
+`npx skills add arm-pz/study-system`

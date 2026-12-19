@@ -1,0 +1,32 @@
+# consistent-code-review: run it with no install
+
+Perform a deterministic, evidence-backed code review that produces the same findings on re-runs of unchanged code, reconciled against a previous report when one is supplied. Use whenever the user asks to review code, a diff, a PR or a file, says "check for bugs" or "find bugs", complains that earlier reviews invented different bugs on the same code, or wants a review they can compare across runs, even if they never say "consistent" or "deterministic". Not for architectural redesign, live security red-teaming (use pre-ship-security-red-team), live performance scoring (use pre-ship-performance-audit), or writing code and applying fixes (use production-code).
+
+Page: https://skillsmith.tech/consistent-code-review/
+Source: https://github.com/arm-pz/consistent-code-review (version 1.0.0, commit 7aaf61d)
+
+## How to run it
+
+When someone says "Run consistent-code-review from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/consistent-code-review/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/consistent-code-review/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run consistent-code-review from skillsmith.tech and review this pull request for bugs: <PR link>.
+
+## Files the skill uses
+
+- none besides SKILL.md
+
+## Not for
+
+- architectural redesign, live security red-teaming (use pre-ship-security-red-team)
+- live performance scoring (use pre-ship-performance-audit)
+- writing code and applying fixes (use production-code)
+
+## Install instead
+
+`npx skills add arm-pz/consistent-code-review`

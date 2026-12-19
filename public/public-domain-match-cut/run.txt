@@ -1,0 +1,44 @@
+# public-domain-match-cut: run it with no install
+
+Make a short match-cut video (a 3-10 second loop of fast cuts where one shape, like a circle, stays in the same spot while the picture changes) using only public-domain or CC0 images pulled from museum and archive libraries, then render it to mp4 with a credits file. Use when someone asks for a match cut, a shape-morph or "everything is a circle" montage, a rapid-cut video from free or copyright-safe images, or says "make me a video of round things from Wikimedia, the Met and NASA" with no stock fees or editing skills. Not for editing footage the user already shot (use their video editor), for a storyboard of an existing reel (use reel-cutaway-storyboard), for AI-generated video or images, or for general stock-photo sourcing with no video.
+
+Page: https://skillsmith.tech/public-domain-match-cut/
+Source: https://github.com/arm-pz/public-domain-match-cut (version 0.1.1, commit 3202e0f)
+
+## How to run it
+
+When someone says "Run public-domain-match-cut from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/public-domain-match-cut/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/public-domain-match-cut/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run public-domain-match-cut from skillsmith.tech and make me a match-cut video of everything that is a circle.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/public-domain-match-cut/.github-meta.md
+- https://skillsmith.tech/raw/public-domain-match-cut/references/alignment.md
+- https://skillsmith.tech/raw/public-domain-match-cut/references/sources.md
+- https://skillsmith.tech/raw/public-domain-match-cut/scripts/build_match_cut.py
+- https://skillsmith.tech/raw/public-domain-match-cut/scripts/preview_anchor.py
+- https://skillsmith.tech/raw/public-domain-match-cut/site-page.md
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/public-domain-match-cut/.gitignore
+- https://skillsmith.tech/raw/public-domain-match-cut/evals/evals.json
+- https://skillsmith.tech/raw/public-domain-match-cut/evals/trigger-cases.md
+- https://skillsmith.tech/raw/public-domain-match-cut/scripts/test_build_match_cut.py
+
+## Not for
+
+- editing footage the user already shot (use their video editor)
+- for a storyboard of an existing reel (use reel-cutaway-storyboard)
+- for AI-generated video or images, or for general stock-photo sourcing with no video
+
+## Install instead
+
+`npx skills add arm-pz/public-domain-match-cut`

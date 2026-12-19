@@ -1,0 +1,37 @@
+# release-gate-chair: run it with no install
+
+Runs the three pre-launch passes in order — web-preflight for external exposure, pre-ship-security-red-team for application behaviour in an isolated environment, pre-ship-performance-audit for measured speed — records each lane's own verdict and findings into one ledger, and computes a single release posture (HOLD or ready) with a script rather than judgement. Use when someone asks "is this safe to launch", "ready to ship", "should we deploy", "give me a go/no-go", or before any deploy of a site or client app you own or are authorized to test. Three verdicts stay separate; a pass in one lane never covers another. Variant: this fork runs the lanes itself and copies their finding tables verbatim; it is the default release gate. Not for a single-lane check (invoke that skill directly), for reports that already exist (use release-gate-validator), for penetration testing of production, or for performing the deploy.
+
+Page: https://skillsmith.tech/release-gate-chair/
+Source: https://github.com/arm-pz/release-gate-chair (version 0.1.0, commit 6dbcbf7)
+
+## How to run it
+
+When someone says "Run release-gate-chair from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/release-gate-chair/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/release-gate-chair/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run release-gate-chair from skillsmith.tech and tell me whether my site is safe to deploy: <repo link and site URL>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/release-gate-chair/references/ledger.md
+- https://skillsmith.tech/raw/release-gate-chair/scripts/check_gate.mjs
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/release-gate-chair/.gitignore
+
+## Not for
+
+- a single-lane check (invoke that skill directly)
+- for reports that already exist (use release-gate-validator)
+- for penetration testing of production, or for performing the deploy
+
+## Install instead
+
+`npx skills add arm-pz/release-gate-chair`

@@ -1,0 +1,30 @@
+# pre-ship-performance-audit: run it with no install
+
+Audits and fixes a web app's real-world speed before launch: four read-only subagents sweep twenty known slow-downs across images, bundles, database queries and servers, then the same mobile Lighthouse protocol, three runs per page, proves each fix before and after. Never removes a feature for a score, never invents a baseline, and asks before touching dependencies, the database or the deploy region.
+
+Page: https://skillsmith.tech/pre-ship-performance-audit/
+Source: https://github.com/arm-pz/pre-ship-performance-audit (version 1.0.0, commit 2104d5e)
+
+## How to run it
+
+When someone says "Run pre-ship-performance-audit from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/pre-ship-performance-audit/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/pre-ship-performance-audit/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run pre-ship-performance-audit from skillsmith.tech and audit my web app's speed before launch: <repo link>.
+
+## Files the skill uses
+
+- none besides SKILL.md
+
+## Not for
+
+- authorization and abuse testing (use pre-ship-security-red-team) or exposed secrets and source files (use web-preflight)
+
+## Install instead
+
+`npx skills add arm-pz/pre-ship-performance-audit`

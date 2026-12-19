@@ -1,0 +1,30 @@
+# paper-trail: run it with no install
+
+Drafts the policy pages a small product needs before it takes money or data (privacy policy, terms of service, refund policy, cookie notice) from a fact sheet about what the product actually collects, stores, shares and charges, then checks the drafts for placeholders, missing sections and facts nobody supplied. Use when someone needs a privacy policy, terms, refund or cookie page for a site, app, SaaS, newsletter or digital product, asks what legal pages they need before launch, or wants existing policy pages checked against what the product really does, even if they never say "legal". Not legal advice and not for contracts, NDAs or employment documents (use a lawyer), and not for the launch plan itself (use solo-income-blueprint) or the site build (use site-prompt).
+
+Page: https://skillsmith.tech/paper-trail/
+Source: https://github.com/arm-pz/caffeinity-skills (version 1.0.0, commit ab2d099)
+
+## How to run it
+
+When someone says "Run paper-trail from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/paper-trail/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/paper-trail/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run paper-trail from skillsmith.tech and write the privacy policy and terms for my app: <what the app does>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/paper-trail/references/facts.md
+- https://skillsmith.tech/raw/paper-trail/references/jurisdictions.md
+- https://skillsmith.tech/raw/paper-trail/references/pages.md
+- https://skillsmith.tech/raw/paper-trail/references/trigger-cases.md
+- https://skillsmith.tech/raw/paper-trail/scripts/check_pages.py
+
+## Install instead
+
+`npx skills add arm-pz/caffeinity-skills --skill paper-trail`

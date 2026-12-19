@@ -1,0 +1,34 @@
+# travel-poster-storyboard: run it with no install
+
+Paint one wordless six-panel storyboard sheet in a mid-century Indian travel-poster style. Use when someone wants a small event, ritual, or process in a particular place told through six connected landscape illustrations. Not for single travel posters or product journey maps.
+
+Page: https://skillsmith.tech/travel-poster-storyboard/
+Source: https://github.com/arm-pz/travel-poster-storyboard (version 0.1.0, commit fbb2c36)
+
+## How to run it
+
+When someone says "Run travel-poster-storyboard from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/travel-poster-storyboard/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/travel-poster-storyboard/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run travel-poster-storyboard from skillsmith.tech and paint a six-panel travel-poster storyboard of <an event and a place>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/travel-poster-storyboard/CHECKS.md
+
+## Not served as text (binary)
+
+- examples/amsterdam-lock.png: in the archive https://skillsmith.tech/agent-skills/travel-poster-storyboard.tar.gz
+
+## Not for
+
+- single travel posters or product journey maps
+
+## Install instead
+
+`npx skills add arm-pz/travel-poster-storyboard`

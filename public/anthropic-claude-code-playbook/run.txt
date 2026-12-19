@@ -1,0 +1,37 @@
+# anthropic-claude-code-playbook: run it with no install
+
+Apply Anthropic's 5 internal Claude Code workflows and team operating patterns to any codebase or task. Includes codebase onboarding & architecture mapping via CLAUDE.md, visual/stacktrace incident debugging with cloud console walkthroughs, cross-functional plain-text automation for finance/marketing/ops, autonomous prototyping with the 33% one-shot/auto-accept loop, and session wrap-up continuous CLAUDE.md updates. Use when the user asks to adopt Anthropic's internal Claude Code workflows, map an unfamiliar codebase like Anthropic teams do, debug incidents using dashboard screenshots or terminal logs, run plain-text non-engineering task pipelines, or set up self-updating repository documentation. Not for general git push quiz gating (use proof-before-push), CI typecheck harnesses (use portable-harness), or single-variant bioinformatics analysis.
+
+Page: https://skillsmith.tech/anthropic-claude-code-playbook/
+Source: https://github.com/arm-pz/anthropic-claude-code-playbook (version 1.0.0, commit 3e060dc)
+
+## How to run it
+
+When someone says "Run anthropic-claude-code-playbook from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/anthropic-claude-code-playbook/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/anthropic-claude-code-playbook/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run anthropic-claude-code-playbook from skillsmith.tech and map this codebase the way Anthropic teams do: <repo link>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/anthropic-claude-code-playbook/references/anthropic-internal-practices.md
+- https://skillsmith.tech/raw/anthropic-claude-code-playbook/scripts/update-claude-md.js
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/anthropic-claude-code-playbook/evals/evals.json
+
+## Not for
+
+- general git push quiz gating (use proof-before-push)
+- CI typecheck harnesses (use portable-harness)
+- single-variant bioinformatics analysis
+
+## Install instead
+
+`npx skills add arm-pz/anthropic-claude-code-playbook`

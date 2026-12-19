@@ -1,0 +1,39 @@
+# opus-playbook: run it with no install
+
+Playbook for a lead model (Fable) that deputes a task to Opus, or to any subagent or worker session. Decides whether the task is safe to hand off, writes a checkable brief, enforces its terms (scope, tools, tests, stop rules), checks what comes back with a diff-inventory script, and gives a go or no-go with evidence. Use whenever the user wants to delegate to Opus and be sure of the result, asks "is Opus doing its job", "did the subagent actually do it", "how will you check the worker", "what is your go/no-go", or when a subagent has just reported back and its result is about to be relayed or shipped, even if they never say "verify". Not for a defect review of code with no brief to check against (use consistent-code-review), an effort level or how far to fan out (use choose-effort), which model takes which role (use setup-claude-advisor), or pressure-testing a decision (use crash-test).
+
+Page: https://skillsmith.tech/opus-playbook/
+Source: https://github.com/arm-pz/opus-playbook (version 0.2.1, commit ca82759)
+
+## How to run it
+
+When someone says "Run opus-playbook from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/opus-playbook/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/opus-playbook/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run opus-playbook from skillsmith.tech and delegate this task to Opus and check the result: <your task>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/opus-playbook/references/trigger-cases.md
+- https://skillsmith.tech/raw/opus-playbook/runs/2026-11-17-first-hand-off.md
+- https://skillsmith.tech/raw/opus-playbook/scripts/worker_diff.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/opus-playbook/.gitignore
+
+## Not for
+
+- a defect review of code with no brief to check against (use consistent-code-review)
+- an effort level or how far to fan out (use choose-effort)
+- which model takes which role (use setup-claude-advisor)
+- pressure-testing a decision (use crash-test)
+
+## Install instead
+
+`npx skills add arm-pz/opus-playbook`

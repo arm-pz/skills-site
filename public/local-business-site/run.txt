@@ -1,0 +1,31 @@
+# local-business-site: run it with no install
+
+Builds a finished one-page website for a small local business (shop, salon, trade, clinic, cafe) from the owner''s own details: services, prices, hours and contact info, as one HTML file that works on phones. Asks clarifying questions before building. Use whenever someone wants a simple site or landing page for their own local business, e.g. "build a website for my bakery", "my plumbing business needs somewhere online with our prices", "make a page for my barbershop with hours", "turn this flyer into a website", even if they never say "one-page". Not for visual restyling of an existing page (design-taste-frontend or frontend-design), app or product UI, multi-page sites, online shops or logins, or a business the user does not run.
+
+Page: https://skillsmith.tech/local-business-site/
+Source: https://github.com/arm-pz/local-business-site (version 0.1.0, commit 9152482)
+
+## How to run it
+
+When someone says "Run local-business-site from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/local-business-site/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/local-business-site/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run local-business-site from skillsmith.tech and build a website for my bakery.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/local-business-site/TEST-CASES.md
+
+## Not for
+
+- visual restyling of an existing page (design-taste-frontend or frontend-design)
+- app or product UI, multi-page sites, online shops or logins, or a business the user does not run
+
+## Install instead
+
+`npx skills add arm-pz/local-business-site`

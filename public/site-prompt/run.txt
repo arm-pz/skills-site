@@ -1,0 +1,34 @@
+# site-prompt: run it with no install
+
+Writes one self-contained, paste-and-build prompt for a website from a topic. Narrows the topic to a concrete subject, derives the concept from that subject's world, builds and verifies the site in a scratch folder, then embeds every file verbatim with a pinned stack, final copy, code-native visuals and the checks that were actually run. Use when the user asks for a website prompt, one-shot build prompt, mega-prompt or SELENE-style prompt for a new site, landing page or one-pager. Not for building, hosting or reviewing the site itself, not for redesigning an existing page, and not for authoring skills.
+
+Page: https://skillsmith.tech/site-prompt/
+Source: https://github.com/arm-pz/site-prompt (version 1.0.0, commit 3527941)
+
+## How to run it
+
+When someone says "Run site-prompt from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/site-prompt/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/site-prompt/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run site-prompt from skillsmith.tech and write a one-shot build prompt for a landing page about <topic>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/site-prompt/references/prompt-format.md
+- https://skillsmith.tech/raw/site-prompt/references/stack-presets.md
+- https://skillsmith.tech/raw/site-prompt/references/subject-brief.md
+- https://skillsmith.tech/raw/site-prompt/references/verification.md
+- https://skillsmith.tech/raw/site-prompt/scripts/replay-prompt.mjs
+
+## Not for
+
+- building, hosting or reviewing the site itself, not for redesigning an existing page, and not for authoring skills
+
+## Install instead
+
+`npx skills add arm-pz/site-prompt`

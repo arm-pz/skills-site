@@ -1,0 +1,31 @@
+# inbox-sweep: run it with no install
+
+Takes an overloaded Gmail or Outlook inbox down to zero and keeps it there, in seven passes - triage rules, bulk purge search strings, a reply-today/this-week/never shortlist with drafts, reply templates, refill-stopping filters, long-thread summaries, and a 15-minute Friday reset. Reads mail through a connected Gmail account or from pasted messages, and never deletes, archives or sends on its own. Use when someone says their inbox is out of control, has thousands of unread emails, wants to declare email bankruptcy, asks which emails actually need a reply, wants Gmail or Outlook searches to bulk-clear newsletters and notifications, wants a long email thread summarized into who owes what, or wants a weekly routine so the inbox stays clean. Not for writing a single new email or cold outreach, email marketing campaigns, or calendar scheduling.
+
+Page: https://skillsmith.tech/inbox-sweep/
+Source: https://github.com/arm-pz/inbox-sweep (commit 2572bbc)
+
+## How to run it
+
+When someone says "Run inbox-sweep from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/inbox-sweep/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/inbox-sweep/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run inbox-sweep from skillsmith.tech and take my inbox down to zero.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/inbox-sweep/references/passes.md
+- https://skillsmith.tech/raw/inbox-sweep/references/search-syntax.md
+
+## Not for
+
+- writing a single new email or cold outreach, email marketing campaigns, or calendar scheduling
+
+## Install instead
+
+`npx skills add arm-pz/inbox-sweep`

@@ -1,0 +1,45 @@
+# post-hooks: run it with no install
+
+Use when someone wants the opening line of a post, thread, LinkedIn post or newsletter intro written or improved: "write a hook for my post", "give me 10 hooks for this thread", "my posts get no impressions, fix the first line", "make this opening scroll-stopping", "score this hook", even if they never say "hook". Writes about 10 hook variants, scores each on five checks drawn from attention research (mirror the reader, let them half-guess, one surprise, exact numbers, readable in one breath), and picks the one that passes all five, with a scorecard. Never invents numbers or stories, and never posts. Not for whole posts, threads or content packs (use platform-content or x-client-calendar), X posts for repo stars (use x-growth-post), sales and ad headlines (use sales-copy), or general editing (use wordsmith).
+
+Page: https://skillsmith.tech/post-hooks/
+Source: https://github.com/arm-pz/post-hooks (version 0.1.0, commit 4a4b912)
+
+## How to run it
+
+When someone says "Run post-hooks from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/post-hooks/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/post-hooks/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run post-hooks from skillsmith.tech and write 10 hooks for this post: <paste your post>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/post-hooks/.about.txt
+- https://skillsmith.tech/raw/post-hooks/.github-meta.md
+- https://skillsmith.tech/raw/post-hooks/references/examples.md
+- https://skillsmith.tech/raw/post-hooks/references/five-checks.md
+- https://skillsmith.tech/raw/post-hooks/references/source-notes.md
+- https://skillsmith.tech/raw/post-hooks/references/trigger-cases.md
+- https://skillsmith.tech/raw/post-hooks/scripts/hook_check.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/post-hooks/.gitignore
+- https://skillsmith.tech/raw/post-hooks/evals/evals.json
+- https://skillsmith.tech/raw/post-hooks/scripts/test_hook_check.py
+
+## Not for
+
+- whole posts, threads or content packs (use platform-content or x-client-calendar)
+- X posts for repo stars (use x-growth-post)
+- sales and ad headlines (use sales-copy)
+- general editing (use wordsmith)
+
+## Install instead
+
+`npx skills add arm-pz/post-hooks`

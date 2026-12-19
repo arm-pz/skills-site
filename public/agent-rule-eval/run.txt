@@ -1,0 +1,56 @@
+# agent-rule-eval: run it with no install
+
+Use when someone wants to know whether one rule in AGENTS.md, CLAUDE.md, a skill or a prompt actually changes what their coding agent does, or whether it still works after a model, harness or instruction change: "test my TDD rule", "does this rule do anything?", "write an eval for this instruction", "did my AGENTS.md edit cause a regression?", "is this rule dead weight on the new model?", even if they never say "eval". Builds one eval per rule: a realistic task that never states the rule, a fresh repo copy per run, versions with and without the rule, scripted outcome and order graders, 5 runs each, pass rates and a baseline to compare after changes. Not for auditing a whole instruction file (use harness-audit), a suite for a recurring loop from real history (use skill-eval-suite), whether a skill triggers (use tune-skill), rules a hook can enforce (write the hook), or writing the rule. Never runs the agent without a yes to the cost.
+
+Page: https://skillsmith.tech/agent-rule-eval/
+Source: https://github.com/arm-pz/agent-rule-eval (version 0.1.0, commit f1a2671)
+
+## How to run it
+
+When someone says "Run agent-rule-eval from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/agent-rule-eval/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/agent-rule-eval/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run agent-rule-eval from skillsmith.tech and test whether this rule in my CLAUDE.md changes what the agent does: <the rule>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/agent-rule-eval/.about.txt
+- https://skillsmith.tech/raw/agent-rule-eval/.github-meta.md
+- https://skillsmith.tech/raw/agent-rule-eval/examples/tdd-bug-fix/README.md
+- https://skillsmith.tech/raw/agent-rule-eval/examples/tdd-bug-fix/checks/outcome.py
+- https://skillsmith.tech/raw/agent-rule-eval/examples/tdd-bug-fix/eval.json
+- https://skillsmith.tech/raw/agent-rule-eval/examples/tdd-bug-fix/fake_agent.py
+- https://skillsmith.tech/raw/agent-rule-eval/examples/tdd-bug-fix/fixture/repo/shop/__init__.py
+- https://skillsmith.tech/raw/agent-rule-eval/examples/tdd-bug-fix/fixture/repo/shop/cart.py
+- https://skillsmith.tech/raw/agent-rule-eval/examples/tdd-bug-fix/fixture/repo/tests/__init__.py
+- https://skillsmith.tech/raw/agent-rule-eval/examples/tdd-bug-fix/prompt.txt
+- https://skillsmith.tech/raw/agent-rule-eval/examples/tdd-bug-fix/versions/rule.md
+- https://skillsmith.tech/raw/agent-rule-eval/examples/tdd-bug-fix/versions/short.md
+- https://skillsmith.tech/raw/agent-rule-eval/references/eval-design.md
+- https://skillsmith.tech/raw/agent-rule-eval/references/eval-json.md
+- https://skillsmith.tech/raw/agent-rule-eval/references/trigger-cases.md
+- https://skillsmith.tech/raw/agent-rule-eval/scripts/rule_eval.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/agent-rule-eval/.gitignore
+- https://skillsmith.tech/raw/agent-rule-eval/evals/evals.json
+- https://skillsmith.tech/raw/agent-rule-eval/examples/tdd-bug-fix/fixture/repo/tests/test_cart.py
+- https://skillsmith.tech/raw/agent-rule-eval/scripts/test_rule_eval.py
+
+## Not for
+
+- auditing a whole instruction file (use harness-audit)
+- a suite for a recurring loop from real history (use skill-eval-suite)
+- whether a skill triggers (use tune-skill)
+- rules a hook can enforce (write the hook)
+- writing the rule
+
+## Install instead
+
+`npx skills add arm-pz/agent-rule-eval`

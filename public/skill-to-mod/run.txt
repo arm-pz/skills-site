@@ -1,0 +1,46 @@
+# skill-to-mod: run it with no install
+
+Checks whether a skill should become a Claude Code mod, then builds the plugin with your skill unchanged and a thin trigger, validates and tests it, and lists what it can touch. Says no when a skill should stay a skill.
+
+Page: https://skillsmith.tech/skill-to-mod/
+Source: https://github.com/arm-pz/skill-to-mod (version 1.0.0, commit 8d9b99f)
+
+## How to run it
+
+When someone says "Run skill-to-mod from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/skill-to-mod/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/skill-to-mod/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run skill-to-mod from skillsmith.tech and check whether this skill should become a Claude Code mod: <repo link>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/skill-to-mod/references/mod-contract.md
+- https://skillsmith.tech/raw/skill-to-mod/references/mod-spec.md
+- https://skillsmith.tech/raw/skill-to-mod/references/patterns.md
+- https://skillsmith.tech/raw/skill-to-mod/references/suitability.md
+- https://skillsmith.tech/raw/skill-to-mod/scripts/_common.py
+- https://skillsmith.tech/raw/skill-to-mod/scripts/check_skill.py
+- https://skillsmith.tech/raw/skill-to-mod/scripts/scaffold_mod.py
+- https://skillsmith.tech/raw/skill-to-mod/scripts/verify_mod.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/skill-to-mod/evals/evals.json
+- https://skillsmith.tech/raw/skill-to-mod/evals/trigger-cases.md
+- https://skillsmith.tech/raw/skill-to-mod/scripts/test_check_skill.py
+
+## Not for
+
+- writing a brand-new mod with no source skill (use plugin-authoring)
+- writing a new skill (use draft-skill)
+- improving a skill's wording or triggering (use tune-skill)
+- plain skill packaging (use skill-creator)
+
+## Install instead
+
+`npx skills add arm-pz/skill-to-mod --skill skill-to-mod`

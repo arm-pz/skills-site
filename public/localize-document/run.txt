@@ -1,0 +1,31 @@
+# localize-document: run it with no install
+
+Translates a Word or PowerPoint file into another language for readers in a specific country, editing a copy so layout and formatting stay the same: local date, number and phone formats, idioms swapped for local equivalents, amounts and brand names untouched, plus a list of every adapted phrase. Asks clarifying questions before building. Use whenever someone attaches a .docx or .pptx and wants a version for another market, e.g. "translate this deck for our German clients", "localize this Word doc for Mexico", "French-Canadian version of this brochure", even if they never say "localize". Not for website or SEO translation (searchfit-seo:content-translation), PDFs, or translating a few lines in chat.
+
+Page: https://skillsmith.tech/localize-document/
+Source: https://github.com/arm-pz/localize-document (version 0.1.0, commit 458ea3e)
+
+## How to run it
+
+When someone says "Run localize-document from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/localize-document/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/localize-document/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run localize-document from skillsmith.tech and translate this deck for our German clients.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/localize-document/TEST-CASES.md
+
+## Not for
+
+- website or SEO translation (searchfit-seo:content-translation)
+- PDFs, or translating a few lines in chat
+
+## Install instead
+
+`npx skills add arm-pz/localize-document`

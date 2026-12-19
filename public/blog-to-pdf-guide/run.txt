@@ -1,0 +1,32 @@
+# blog-to-pdf-guide: run it with no install
+
+Turns blog posts the user already wrote into a give-away PDF guide for growing an email list: 5 to 7 chapters in a logical order, repeats cut, a checklist after each chapter, title and contents pages and a final call to action, in the author''s voice. Asks clarifying questions before building. Use whenever someone wants to repackage their own posts or articles, e.g. "turn my blog posts into an ebook", "make a lead magnet from my articles", "compile these posts into a free guide", even if they never say "PDF". This skill decides the content; pdf builds the file. Not for merging, splitting or editing existing PDFs (pdf), writing new posts (searchfit-seo:create-content), or print books.
+
+Page: https://skillsmith.tech/blog-to-pdf-guide/
+Source: https://github.com/arm-pz/blog-to-pdf-guide (version 0.1.0, commit 90a3c1f)
+
+## How to run it
+
+When someone says "Run blog-to-pdf-guide from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/blog-to-pdf-guide/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/blog-to-pdf-guide/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run blog-to-pdf-guide from skillsmith.tech and turn my blog posts into an ebook.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/blog-to-pdf-guide/TEST-CASES.md
+
+## Not for
+
+- merging, splitting or editing existing PDFs (pdf)
+- writing new posts (searchfit-seo:create-content)
+- print books
+
+## Install instead
+
+`npx skills add arm-pz/blog-to-pdf-guide`

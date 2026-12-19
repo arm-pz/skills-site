@@ -1,0 +1,33 @@
+# workflow-router: run it with no install
+
+Picks which caffeinity skills to run, in what order, for a goal that spans more than one of them, and says what each step hands the next: build and publish a skill, get a project found, pass a release gate, grow organic search traffic, run a job search, make a decision, learn a skill, run cold outbound, launch a one-person product, set up a coding agent for a repo, or set up and keep the skills themselves healthy. Checks which of those skills are installed and names the missing ones instead of improvising their work. Use whenever someone asks which skill to use, what to run first, how the skills fit together, or describes a multi-step outcome such as "take this idea to a published skill" or "get my site ready to ship and ranking", even if they never name a skill. Not for a request one skill already owns (load that skill directly), and not for doing a step's work itself: the named skill does it.
+
+Page: https://skillsmith.tech/workflow-router/
+Source: https://github.com/arm-pz/caffeinity-skills (version 1.1.0, commit ab2d099)
+
+## How to run it
+
+When someone says "Run workflow-router from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/workflow-router/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/workflow-router/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run workflow-router from skillsmith.tech and tell me which skills to run to take my idea to a published skill.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/workflow-router/references/trigger-cases.md
+- https://skillsmith.tech/raw/workflow-router/references/workflows.md
+- https://skillsmith.tech/raw/workflow-router/scripts/route_check.py
+
+## Not for
+
+- a request one skill already owns (load that skill directly)
+- not for doing a step's work itself: the named skill does it
+
+## Install instead
+
+`npx skills add arm-pz/caffeinity-skills --skill workflow-router`

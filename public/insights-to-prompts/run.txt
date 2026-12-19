@@ -1,0 +1,35 @@
+# insights-to-prompts: run it with no install
+
+Turn a Claude Code /insights report into before/after rewrites of the prompts that caused friction — both the prompts you type in sessions and the prompt text inside your own skills. Reads ~/.claude/usage-data (report.html, cached facets) plus session transcripts with a bundled script, ranks friction that better wording could have prevented, and rewrites the worst offenders. Use when the user says "improve my prompts from insights", "what am I prompting badly", "turn my insights report into better prompts", "coach my Claude Code prompting", or "why does Claude keep misreading me". Not for adding rules to CLAUDE.md, hooks or settings (use harness-audit), rewriting one prompt pasted in chat with no report behind it (use a sharpen-prompt skill), or building a new skill from prompts (use prompts-to-skill).
+
+Page: https://skillsmith.tech/insights-to-prompts/
+Source: https://github.com/arm-pz/insights-to-prompts (commit 432793c)
+
+## How to run it
+
+When someone says "Run insights-to-prompts from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/insights-to-prompts/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/insights-to-prompts/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run insights-to-prompts from skillsmith.tech and turn my /insights report into better prompts: <paste the report>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/insights-to-prompts/references/digest-format.md
+- https://skillsmith.tech/raw/insights-to-prompts/references/rewrite-rules.md
+- https://skillsmith.tech/raw/insights-to-prompts/references/skill-prompts.md
+- https://skillsmith.tech/raw/insights-to-prompts/scripts/extract_insights.py
+
+## Not for
+
+- adding rules to CLAUDE.md, hooks or settings (use harness-audit)
+- rewriting one prompt pasted in chat with no report behind it (use a sharpen-prompt skill)
+- building a new skill from prompts (use prompts-to-skill)
+
+## Install instead
+
+`npx skills add arm-pz/insights-to-prompts`

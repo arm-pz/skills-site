@@ -1,0 +1,38 @@
+# skills-to-dynamic-workflow: run it with no install
+
+Turns a workflow, an ordered set of agent skills, or an existing orchestrator (a chain skill, a workflow agent, a folder of subagent prompts) into a Claude Code dynamic workflow script that runs those skills as subagents. Maps each step's input, output and gate, turns approvals, pushes and deploys into resume points because a workflow cannot ask mid-run, picks Sonnet or Opus per step, writes the script from a tested preamble, and proves it with a no-token dry run. Use whenever someone wants a workflow, brew or set of skills to run as a /command, a Claude Code workflow, an ultracode script or a .claude/workflows file, or asks to automate a chain of skills, even if they never say "dynamic workflow". Not for picking which skills a goal needs (use workflow-router), turning pasted prompts into skills (use prompts-to-workflow), running a skill on an event like git push (use skill-to-mod), or a one-off workflow with no skills behind it (use ultracode).
+
+Page: https://skillsmith.tech/skills-to-dynamic-workflow/
+Source: https://github.com/arm-pz/skills-to-dynamic-workflow (version 0.1.0, commit 96e7f56)
+
+## How to run it
+
+When someone says "Run skills-to-dynamic-workflow from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/skills-to-dynamic-workflow/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/skills-to-dynamic-workflow/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run skills-to-dynamic-workflow from skillsmith.tech and turn this workflow into a /command: <workflow or skills>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/skills-to-dynamic-workflow/assets/workflow-template.js
+- https://skillsmith.tech/raw/skills-to-dynamic-workflow/references/examples/review-a-pull-request.js
+- https://skillsmith.tech/raw/skills-to-dynamic-workflow/references/rules.md
+- https://skillsmith.tech/raw/skills-to-dynamic-workflow/references/shapes.md
+- https://skillsmith.tech/raw/skills-to-dynamic-workflow/references/trigger-cases.md
+- https://skillsmith.tech/raw/skills-to-dynamic-workflow/scripts/check_workflow.mjs
+
+## Not for
+
+- picking which skills a goal needs (use workflow-router)
+- turning pasted prompts into skills (use prompts-to-workflow)
+- running a skill on an event like git push (use skill-to-mod)
+- a one-off workflow with no skills behind it (use ultracode)
+
+## Install instead
+
+`npx skills add arm-pz/skills-to-dynamic-workflow`

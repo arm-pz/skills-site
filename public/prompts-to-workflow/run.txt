@@ -1,0 +1,40 @@
+# prompts-to-workflow: run it with no install
+
+Turns a pasted batch of prompts that together do one multi-step job into a workflow, then decides how to split it into skills. Maps the prompts to ordered steps with inputs, outputs and gates, checks every step against the live skillsmith.tech catalog and its brews, reuses existing skills such as tune-and-polish, wordsmith or findable where they fit, drafts a thin chain skill that runs the steps, and writes a brief for each new skill only where nothing covers a step. Use whenever the user pastes prompts or a prompt log and asks to make it a workflow or a brew, split it into skills, work out which skills they already have, or stop doing these steps by hand, even if they never say "workflow". Not for prompts that each become their own skill (use prompts-to-skill), a single idea (use draft-skill or skill-launch), an outcome described without prompts (use workflow-router), or an existing skill (use tune-and-polish).
+
+Page: https://skillsmith.tech/prompts-to-workflow/
+Source: https://github.com/arm-pz/prompts-to-workflow (version 0.1.1, commit 7645fed)
+
+## How to run it
+
+When someone says "Run prompts-to-workflow from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/prompts-to-workflow/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/prompts-to-workflow/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run prompts-to-workflow from skillsmith.tech and turn these prompts into a workflow: <paste your prompts>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/prompts-to-workflow/references/split-rules.md
+- https://skillsmith.tech/raw/prompts-to-workflow/references/trigger-cases.md
+- https://skillsmith.tech/raw/prompts-to-workflow/references/workflow-map.md
+- https://skillsmith.tech/raw/prompts-to-workflow/scripts/catalog.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/prompts-to-workflow/evals/evals.json
+
+## Not for
+
+- prompts that each become their own skill (use prompts-to-skill)
+- a single idea (use draft-skill or skill-launch)
+- an outcome described without prompts (use workflow-router)
+- an existing skill (use tune-and-polish)
+
+## Install instead
+
+`npx skills add arm-pz/prompts-to-workflow`

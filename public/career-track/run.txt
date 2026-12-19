@@ -1,0 +1,31 @@
+# career-track: run it with no install
+
+Career positioning and the moves around it: personal brand and function-level visibility, promotion and performance-review narratives, executive presence, salary negotiation scripts, career pivots, networking that reaches opportunities before they are posted, interview preparation for the rooms you are already in, and a plan with immediate actions and ninety-day milestones. Use whenever someone wants to move up or across: how do I get promoted, negotiate a raise, am I ready for senior, pivot out of this role, prep for a promotion panel, people do not notice my work, even if they never say career plan. Not for the application documents themselves: resume and CV judging (use recruiter-lens) or tailored application material and LinkedIn rewrites (use applicant-kit).
+
+Page: https://skillsmith.tech/career-track/
+Source: https://github.com/arm-pz/career-track (version 1.0.0, commit e34aa37)
+
+## How to run it
+
+When someone says "Run career-track from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/career-track/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/career-track/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run career-track from skillsmith.tech and help me make the case for a promotion to <role>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/career-track/references/negotiation.md
+- https://skillsmith.tech/raw/career-track/references/planning.md
+
+## Not for
+
+- the application documents themselves: resume and CV judging (use recruiter-lens) or tailored application material and LinkedIn rewrites (use applicant-kit)
+
+## Install instead
+
+`npx skills add arm-pz/career-track`

@@ -1,0 +1,36 @@
+# recruiter-lens: run it with no install
+
+Reviews resumes, CVs and LinkedIn profiles the way recruiters actually screen them: first-impression scans, ATS compatibility, rejection-pattern diagnosis, and interview prep. 13 commands through 5 filters, and it never invents a metric.
+
+Page: https://skillsmith.tech/recruiter-lens/
+Source: https://github.com/arm-pz/recruiter-lens (version 1.0.0, commit 5be8412)
+
+## How to run it
+
+When someone says "Run recruiter-lens from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/recruiter-lens/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/recruiter-lens/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run recruiter-lens from skillsmith.tech and review my resume the way a recruiter would: <paste your resume>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/recruiter-lens/examples/example.md
+- https://skillsmith.tech/raw/recruiter-lens/references/ats-specs.md
+- https://skillsmith.tech/raw/recruiter-lens/references/commands.md
+- https://skillsmith.tech/raw/recruiter-lens/references/output-formats.md
+- https://skillsmith.tech/raw/recruiter-lens/references/quality-checklist.md
+- https://skillsmith.tech/raw/recruiter-lens/references/recruiter-criteria.md
+- https://skillsmith.tech/raw/recruiter-lens/references/rejection-patterns.md
+
+## Not for
+
+- prose editing (wordsmith, if installed) or producing the final .docx or .pdf (the file skills)
+
+## Install instead
+
+`npx skills add arm-pz/recruiter-lens`

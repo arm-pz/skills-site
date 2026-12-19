@@ -1,0 +1,44 @@
+# x-growth-post: run it with no install
+
+Use when someone asks to draft an X (Twitter) post or tweet to get GitHub stars or forks for an open-source tool: one package with a link-free main post plus a first reply that carries the repo URL, even if they never say "growth", and they will press Post themselves. Not for multi-platform packs, calendars or full threads (use platform-content), sales pages and ads (use sales-copy), rewriting a post they already wrote (use wordsmith), or GitHub README and listing setup (use findable). Only drafts: it never posts, replies, likes, follows or mass-replies.
+
+Page: https://skillsmith.tech/x-growth-post/
+Source: https://github.com/arm-pz/x-growth-post (version 0.1.0, commit 79db0da)
+
+## How to run it
+
+When someone says "Run x-growth-post from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/x-growth-post/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/x-growth-post/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run x-growth-post from skillsmith.tech and draft an X post to get GitHub stars for this tool: <repo link>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/x-growth-post/.about.txt
+- https://skillsmith.tech/raw/x-growth-post/.github-meta.md
+- https://skillsmith.tech/raw/x-growth-post/references/examples.md
+- https://skillsmith.tech/raw/x-growth-post/references/trigger-cases.md
+- https://skillsmith.tech/raw/x-growth-post/scripts/check_package.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/x-growth-post/.gitignore
+- https://skillsmith.tech/raw/x-growth-post/evals/evals.json
+- https://skillsmith.tech/raw/x-growth-post/evals/trigger-cases.md
+- https://skillsmith.tech/raw/x-growth-post/scripts/test_check_package.py
+
+## Not for
+
+- multi-platform packs, calendars or full threads (use platform-content)
+- sales pages and ads (use sales-copy)
+- rewriting a post they already wrote (use wordsmith)
+- GitHub README and listing setup (use findable)
+
+## Install instead
+
+`npx skills add arm-pz/x-growth-post`

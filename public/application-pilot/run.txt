@@ -1,0 +1,33 @@
+# application-pilot: run it with no install
+
+Runs the job search around the applications: turns role criteria into a live shortlist, scores each role for fit with evidence, keeps a reviewable tracker with submission and follow-up dates, flags roles that have gone quiet, drafts the follow-up and the interview briefing, and reads the funnel weekly. applicant-kit writes the packet; application-pilot keeps the search alive. It never submits anything, and never claims a status it did not see.
+
+Page: https://skillsmith.tech/application-pilot/
+Source: https://github.com/arm-pz/application-pilot (version 1.0.1, commit 2350dfb)
+
+## How to run it
+
+When someone says "Run application-pilot from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/application-pilot/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/application-pilot/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run application-pilot from skillsmith.tech and build me a shortlist of roles that fit these criteria: <your criteria>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/application-pilot/references/modes.md
+- https://skillsmith.tech/raw/application-pilot/references/siblings.md
+- https://skillsmith.tech/raw/application-pilot/references/sources.md
+- https://skillsmith.tech/raw/application-pilot/references/tracker.md
+
+## Not for
+
+- judging (scans, ATS checks, critique, rejection reasons, gap analysis): use recruiter-lens
+
+## Install instead
+
+`npx skills add arm-pz/application-pilot --skill application-pilot`

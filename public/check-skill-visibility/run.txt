@@ -1,0 +1,32 @@
+# check-skill-visibility: run it with no install
+
+Diagnose why individual agent skill pages are missing from Google Search even when their catalog or homepage appears. Compare exact-name and task queries with the expected landing pages, verify index status when Search Console is available, and produce page-level findings a companion skill can fix. Use when someone sees only the domain, finds a competitor or GitHub page instead of their skill, or can find a skill by name but cannot find it by what it does. Not for a sitewide SEO sweep (use seo-sweep), repo-only discoverability (use findable), or applying a completed visibility audit (use fix-skill-visibility).
+
+Page: https://skillsmith.tech/check-skill-visibility/
+Source: https://github.com/arm-pz/check-skill-visibility (commit 793413b)
+
+## How to run it
+
+When someone says "Run check-skill-visibility from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/check-skill-visibility/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/check-skill-visibility/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run check-skill-visibility from skillsmith.tech and check why my skill pages are missing from Google: <site URL>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/check-skill-visibility/references/handoff.md
+
+## Not for
+
+- a sitewide SEO sweep (use seo-sweep)
+- repo-only discoverability (use findable)
+- applying a completed visibility audit (use fix-skill-visibility)
+
+## Install instead
+
+`npx skills add arm-pz/check-skill-visibility`

@@ -1,0 +1,32 @@
+# survey-findings-report: run it with no install
+
+Turns a raw survey export (CSV) into the Word findings report a research freelancer would hand back: answer counts for every question, open-text answers grouped into themes, charts, real quotes and three recommendations, with every number rechecked against the file. Asks clarifying questions before building. Use whenever someone has survey or feedback-form results and wants them written up, e.g. "write up our survey results for the board", "what did customers say in this survey CSV", "turn these Google Form responses into a report", even if they never say "findings report". Not for cleaning or reshaping the spreadsheet itself (xlsx), designing a survey (design:user-research), or dashboards.
+
+Page: https://skillsmith.tech/survey-findings-report/
+Source: https://github.com/arm-pz/survey-findings-report (version 0.1.0, commit af27e44)
+
+## How to run it
+
+When someone says "Run survey-findings-report from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/survey-findings-report/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/survey-findings-report/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run survey-findings-report from skillsmith.tech and write up our survey results for the board.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/survey-findings-report/TEST-CASES.md
+
+## Not for
+
+- cleaning or reshaping the spreadsheet itself (xlsx)
+- designing a survey (design:user-research)
+- dashboards
+
+## Install instead
+
+`npx skills add arm-pz/survey-findings-report`

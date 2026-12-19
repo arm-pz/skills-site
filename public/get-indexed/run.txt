@@ -1,0 +1,34 @@
+# get-indexed: run it with no install
+
+Tells search engines about a site's new and changed pages through every channel that has an API, and lists the few steps that still need a person. Sends live pages that are new since the last run to IndexNow (Bing, Yandex, Seznam, Naver), resubmits the sitemap to Google Search Console, reads Google's index status, and ends with a short hand-submit list for Google's Request indexing button and Brave's form, which have no API. Use when the user asks to "submit my URLs", "get my site indexed", "ping search engines", "automate URL submission", "set up IndexNow", "my pages are discovered but not indexed", or "why isn't Google or Brave showing my new pages", even if they never mention IndexNow or sitemaps. Not for pages that cannot be indexed because of noindex, robots, redirects or broken links (use seo-crawl), ranking or brand-search problems (use findable or seo-sweep), or writing page copy (use wordsmith).
+
+Page: https://skillsmith.tech/get-indexed/
+Source: https://github.com/arm-pz/get-indexed (version 1.0.0, commit a68bb45)
+
+## How to run it
+
+When someone says "Run get-indexed from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/get-indexed/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/get-indexed/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run get-indexed from skillsmith.tech and tell search engines about my new pages: <your site URL>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/get-indexed/package.json
+- https://skillsmith.tech/raw/get-indexed/references/setup.md
+- https://skillsmith.tech/raw/get-indexed/scripts/get-indexed.mjs
+
+## Not for
+
+- pages that cannot be indexed because of noindex, robots, redirects or broken links (use seo-crawl)
+- ranking or brand-search problems (use findable or seo-sweep)
+- writing page copy (use wordsmith)
+
+## Install instead
+
+`npx skills add arm-pz/get-indexed`

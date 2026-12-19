@@ -1,0 +1,40 @@
+# release-gate-ledger: run it with no install
+
+Runs the three pre-launch passes in order and has each lane write its own rows into one release-gate ledger through a validating recorder, instead of a chair copying tables after the fact. Produces three separate verdicts and one release posture (HOLD or ready) computed by script. Use when the three lane skills carry the ledger patches below, or when someone asks for the ledger variant of the release gate, for a site or client app you own or are authorized to test; a plain go/no-go belongs to release-gate-chair. Ships the three upstream patches that teach web-preflight, pre-ship-security-red-team and pre-ship-performance-audit to append their own rows — unapplied, because those are published skills. A pass in one lane never covers another. Not for a single-lane check, not for the default go/no-go (use release-gate-chair), not for penetration testing of production, not for performing the deploy.
+
+Page: https://skillsmith.tech/release-gate-ledger/
+Source: https://github.com/arm-pz/release-gate-ledger (version 0.1.0, commit 8e84d64)
+
+## How to run it
+
+When someone says "Run release-gate-ledger from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/release-gate-ledger/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/release-gate-ledger/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run release-gate-ledger from skillsmith.tech and run the ledger release gate on my app: <repo link>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/release-gate-ledger/patches/pre-ship-performance-audit-ledger-handoff.patch
+- https://skillsmith.tech/raw/release-gate-ledger/patches/pre-ship-security-red-team-ledger-handoff.patch
+- https://skillsmith.tech/raw/release-gate-ledger/patches/web-preflight-ledger-handoff.patch
+- https://skillsmith.tech/raw/release-gate-ledger/references/ledger.md
+- https://skillsmith.tech/raw/release-gate-ledger/scripts/check_gate.mjs
+- https://skillsmith.tech/raw/release-gate-ledger/scripts/gate_record.mjs
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/release-gate-ledger/.gitignore
+
+## Not for
+
+- a single-lane check, not for the default go/no-go (use release-gate-chair)
+- not for penetration testing of production, not for performing the deploy
+
+## Install instead
+
+`npx skills add arm-pz/release-gate-ledger`

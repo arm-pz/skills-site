@@ -1,0 +1,38 @@
+# ai-team-blueprint: run it with no install
+
+Guide a solo operator or small business from "I want an AI team" to a ready-to-run v1 blueprint for a team of 3 to 5 Claude agents. Asks five sharp questions, recommends one starting use case, then delivers the team structure, a production prompt per agent, the handoff workflow, a lean tool stack, a QA plan and a 7-day launch plan ending in START HERE FIRST. Use whenever someone wants to set up their first AI agents or multi-agent team, asks which agents they need, how to split work between agents, how to get Claude to take a recurring chunk of their work off their plate, or how to use AI agents for content, lead generation, support, research or operations, even if they never say "blueprint" or "team". Not for writing agent code against the Claude API or Agent SDK (use claude-api), building a single skill (use draft-skill), running agents on a task right now, or picking one AI tool for a one-off task.
+
+Page: https://skillsmith.tech/ai-team-blueprint/
+Source: https://github.com/arm-pz/ai-team-blueprint (version 1.0.0, commit 4f0245c)
+
+## How to run it
+
+When someone says "Run ai-team-blueprint from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/ai-team-blueprint/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/ai-team-blueprint/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run ai-team-blueprint from skillsmith.tech and plan a team of AI agents for my business: <what your business does>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/ai-team-blueprint/references/blueprint-template.md
+- https://skillsmith.tech/raw/ai-team-blueprint/references/use-cases.md
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/ai-team-blueprint/evals/evals.json
+- https://skillsmith.tech/raw/ai-team-blueprint/evals/test-cases.md
+
+## Not for
+
+- writing agent code against the Claude API or Agent SDK (use claude-api)
+- building a single skill (use draft-skill)
+- running agents on a task right now, or picking one AI tool for a one-off task
+
+## Install instead
+
+`npx skills add arm-pz/ai-team-blueprint`

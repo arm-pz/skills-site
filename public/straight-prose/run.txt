@@ -1,0 +1,40 @@
+# straight-prose: run it with no install
+
+Writes and edits prose so it reads like a specific person wrote it and carries no stock AI patterns such as inflated significance, promotional wording, vague attribution, negative parallelisms, forced threes, em dashes, chatbot pleasantries and over-formatting. Applies the rules while drafting, edits existing text without changing the author's voice or dialect, or audits a draft and lists each pattern with its line, using a scanner script for the mechanical ones. Use whenever the user asks to remove AI slop or de-slop a draft, asks "does this sound like AI" or "why does this read like ChatGPT", wants writing "in my voice" or "less like a chatbot", or pastes anti-slop style rules to apply, even if they never say "slop". Not for general editing such as tone changes, shortening, proofreading or fact-checking (use wordsmith), for resumes and CVs (use recruiter-lens or applicant-kit), or for getting text past an AI detector.
+
+Page: https://skillsmith.tech/straight-prose/
+Source: https://github.com/arm-pz/straight-prose (version 0.1.0, commit 216bf85)
+
+## How to run it
+
+When someone says "Run straight-prose from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/straight-prose/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/straight-prose/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run straight-prose from skillsmith.tech and rewrite this in my voice: <paste your text>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/straight-prose/references/sourcing.md
+- https://skillsmith.tech/raw/straight-prose/scripts/slop_scan.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/straight-prose/.gitignore
+- https://skillsmith.tech/raw/straight-prose/evals/evals.json
+- https://skillsmith.tech/raw/straight-prose/evals/trigger-cases.md
+- https://skillsmith.tech/raw/straight-prose/scripts/test_slop_scan.py
+
+## Not for
+
+- general editing such as tone changes, shortening, proofreading or fact-checking (use wordsmith)
+- for resumes and CVs (use recruiter-lens or applicant-kit)
+- for getting text past an AI detector
+
+## Install instead
+
+`npx skills add arm-pz/straight-prose`

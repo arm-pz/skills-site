@@ -1,0 +1,36 @@
+# cold-email-ops: run it with no install
+
+Plan and audit a cold-email program at volume and keep it from degrading: computes inbox and domain capacity from a monthly send target, sets per-domain reply-rate floors, burn-replacement cadence, shadow-ban tests, and automation error budgets, and reports prospects-to-lead with per-client averages. Use when someone is scaling outbound, asks how many inboxes or domains they need, why reply rates are falling or a domain might be shadow banned, or reviews an AI outbound stack for failure points. Not for pre-load list QA (cold-email-list-gate), writing or polishing the emails themselves (wordsmith), inbound SEO (seo-audit, programmatic-seo), WhatsApp/RCS messaging (integrate-whatsapp, sent-two-way-messaging), or finding the market/ICP.
+
+Page: https://skillsmith.tech/cold-email-ops/
+Source: https://github.com/arm-pz/cold-email-ops (version 1.0.0, commit 4f41071)
+
+## How to run it
+
+When someone says "Run cold-email-ops from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/cold-email-ops/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/cold-email-ops/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run cold-email-ops from skillsmith.tech and tell me how many inboxes and domains I need to send <number> cold emails a month.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/cold-email-ops/references/benchmarks.md
+- https://skillsmith.tech/raw/cold-email-ops/references/report-format.md
+- https://skillsmith.tech/raw/cold-email-ops/scripts/cold_email_math.py
+
+## Not for
+
+- pre-load list QA (cold-email-list-gate)
+- writing or polishing the emails themselves (wordsmith)
+- inbound SEO (seo-audit, programmatic-seo)
+- WhatsApp/RCS messaging (integrate-whatsapp, sent-two-way-messaging)
+- finding the market/ICP
+
+## Install instead
+
+`npx skills add arm-pz/cold-email-ops`

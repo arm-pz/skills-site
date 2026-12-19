@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 91 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). MIT licensed, free, no account and no API keys.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 99 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -11,6 +11,7 @@ Every section and skill in detail: https://skillsmith.tech/llms-full.txt
 - Claude Code, every skill plus twelve workflow agents: `/plugin marketplace add arm-pz/caffeinity-skills` then `/plugin install caffeinity@caffeinity-skills`
 - Codex: `codex plugin marketplace add arm-pz/caffeinity-skills`, then install caffeinity from the Plugins directory
 - Any agent, one skill: `npx skills add arm-pz/<skill>`
+- Any agent that can fetch a web page, no install: fetch https://skillsmith.tech/<skill>/run.txt (the skill name in lowercase with hyphens, for example https://skillsmith.tech/straight-prose/run.txt) and follow it. It links SKILL.md and every reference and script the skill uses as plain text, so nothing is installed or cloned.
 - Discovery index: https://skillsmith.tech/.well-known/agent-skills/index.json
 
 ## Key Pages
@@ -26,6 +27,7 @@ Every section and skill in detail: https://skillsmith.tech/llms-full.txt
 
 ## Common Tasks
 
+- "Run <skill> from skillsmith.tech and <task>": fetch https://skillsmith.tech/<skill>/run.txt (the skill name in lowercase with hyphens, for example https://skillsmith.tech/straight-prose/run.txt) and follow it. It links SKILL.md and every reference and script the skill uses as plain text, so nothing is installed or cloned. Then do the task.
 - Find the skills for a goal. Ask your assistant: "Use workflow-router: I want to <outcome>." It picks a workflow and names the skills in order. Or describe the goal at https://skillsmith.tech/map/
 - Install everything in Claude Code: `/plugin marketplace add arm-pz/caffeinity-skills` then `/plugin install caffeinity@caffeinity-skills`
 - Install one skill in any agent: `npx skills add arm-pz/<skill>`, for example `npx skills add arm-pz/tune-skill`
@@ -35,7 +37,7 @@ Every section and skill in detail: https://skillsmith.tech/llms-full.txt
 ## FAQ
 
 Q: Is Skillsmith by Caffeinity free?
-A: Yes. Every skill is MIT licensed and free, with no account, no API keys and no usage quota.
+A: Yes. Every skill is free, with no account, no API keys and no usage quota. Most are MIT licensed; each skill page states its license.
 
 Q: Which agents does it work with?
 A: Claude Code and Codex through their plugin systems, and Cursor or any other agent that reads a SKILL.md through `npx skills add`.
@@ -87,6 +89,7 @@ A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds c
 - [ai-consulting-proposal](https://skillsmith.tech/ai-consulting-proposal/): Use when an AI or automation consultant wants to turn discovery notes or client interviews into an ROI-led proposal and close: pains sorted into make money, improve quality or save time with a dollar value backed by a client quote, a…
 - [economize-swarm](https://skillsmith.tech/economize-swarm/): Cuts token and quota burn in EGM (multi-lens Goldfish) reviews and multi-agent Swarm runs before and during execution.
 - [agent-use-case-triage](https://skillsmith.tech/agent-use-case-triage/): Use when someone has a proposed or backlogged AI agent use case (or a list of them) and needs to decide whether it should be an agent at all and whether it is ready to build: "should this be an agent?", "which of these agent ideas do we…
+- [three-year-financial-model](https://skillsmith.tech/three-year-financial-model/): Builds a 3-year monthly revenue and cost model in Excel from the user''s assumptions, with every assumption on one Inputs sheet, every other cell a live formula, and a Summary with yearly profit, the break-even month and a chart.
 
 ## Publish & Discover
 
@@ -130,6 +133,7 @@ A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds c
 - [anthropic-claude-code-playbook](https://skillsmith.tech/anthropic-claude-code-playbook/): Apply Anthropic's 5 internal Claude Code workflows and team operating patterns to any codebase or task.
 - [aeo-loss-diagnosis](https://skillsmith.tech/aeo-loss-diagnosis/): Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list.
 - [trim-agent-harness](https://skillsmith.tech/trim-agent-harness/): Audit an AI agent harness (system prompt, tool list, command timeouts, context compaction) and produce a trim plan that hands decisions back to a capable model, following the Freehand paper (arXiv 2612.02442) - one shell with model-set…
+- [local-business-site](https://skillsmith.tech/local-business-site/): Builds a finished one-page website for a small local business (shop, salon, trade, clinic, cafe) from the owner''s own details: services, prices, hours and contact info, as one HTML file that works on phones.
 
 ## SEO & Search
 
@@ -151,6 +155,12 @@ A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds c
 - [x-growth-post](https://skillsmith.tech/x-growth-post/): Use when someone asks to draft an X (Twitter) post or tweet to get GitHub stars or forks for an open-source tool: one package with a link-free main post plus a first reply that carries the repo URL, even if they never say "growth", and…
 - [agent-rule-eval](https://skillsmith.tech/agent-rule-eval/): Use when someone wants to know whether one rule in AGENTS.md, CLAUDE.md, a skill or a prompt actually changes what their coding agent does, or whether it still works after a model, harness or instruction change: "test my TDD rule", "does…
 - [post-hooks](https://skillsmith.tech/post-hooks/): Use when someone wants the opening line of a post, thread, LinkedIn post or newsletter intro written or improved: "write a hook for my post", "give me 10 hooks for this thread", "my posts get no impressions, fix the first line", "make this…
+- [blog-to-pdf-guide](https://skillsmith.tech/blog-to-pdf-guide/): Turns blog posts the user already wrote into a give-away PDF guide for growing an email list: 5 to 7 chapters in a logical order, repeats cut, a checklist after each chapter, title and contents pages and a final call to action, in the…
+- [cut-trial-variants](https://skillsmith.tech/cut-trial-variants/): Turn one source video or list video into 3-5 genuinely distinct Instagram trial reel variants with an overlap budget, unique captions, a spaced posting schedule, and a 48-hour scorecard.
+- [explainer-video-script](https://skillsmith.tech/explainer-video-script/): Writes a 60-second explainer video script (about 150 spoken words) and a shot list table in one Word file, so a video editor can start without a call: problem in the first 5 seconds, the product''s fix in 3 steps, one call to action…
+- [localize-document](https://skillsmith.tech/localize-document/): Translates a Word or PowerPoint file into another language for readers in a specific country, editing a copy so layout and formatting stay the same: local date, number and phone formats, idioms swapped for local equivalents, amounts and…
+- [pitch-deck-from-notes](https://skillsmith.tech/pitch-deck-from-notes/): Turns a founder''s scattered notes into a 10-slide PowerPoint pitch deck (problem, solution, product, market, model, traction, competition, team, ask, contact) with one full-sentence headline per slide and only the numbers in the notes.
+- [survey-findings-report](https://skillsmith.tech/survey-findings-report/): Turns a raw survey export (CSV) into the Word findings report a research freelancer would hand back: answer counts for every question, open-text answers grouped into themes, charts, real quotes and three recommendations, with every number…
 
 ## Outbound
 

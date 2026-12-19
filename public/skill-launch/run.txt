@@ -1,0 +1,35 @@
+# skill-launch: run it with no install
+
+The full pipeline from idea to launched skill: Draft-Skill writes it, Tune-Skill gates it through the validator, Findable-Polish polishes its discovery surfaces. Six chain skills went through this loop in one day — and every public change still needs your go-ahead.
+
+Page: https://skillsmith.tech/skill-launch/
+Source: https://github.com/arm-pz/skill-launch (version 0.1.0, commit 1e181b9)
+
+## How to run it
+
+When someone says "Run skill-launch from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/skill-launch/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/skill-launch/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run skill-launch from skillsmith.tech and take this skill idea all the way to launch: <your idea>.
+
+## Files the skill uses
+
+- none besides SKILL.md
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/skill-launch/.gitignore
+
+## Not for
+
+- editing existing skills (use tune-and-polish)
+- not for a batch of prompts the user already wrote (use prompts-to-skill)
+
+## Install instead
+
+`npx skills add arm-pz/skill-launch --skill skill-launch`

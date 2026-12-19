@@ -1,0 +1,34 @@
+# keyword-resolver: run it with no install
+
+Resolves keyword cannibalization with Keyword-Guard, then rewrites titles, H1s and meta descriptions with Wordsmith. One query, one owner — the ownership audit blocks until the map is settled, and a sitemap fallback is named as a fallback when you have no Search Console.
+
+Page: https://skillsmith.tech/keyword-resolver/
+Source: https://github.com/arm-pz/keyword-resolver (version 1.0.0, commit 525a0b4)
+
+## How to run it
+
+When someone says "Run keyword-resolver from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/keyword-resolver/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/keyword-resolver/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run keyword-resolver from skillsmith.tech and fix the keyword cannibalization on my site: <your site URL>.
+
+## Files the skill uses
+
+- none besides SKILL.md
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/keyword-resolver/.gitignore
+
+## Not for
+
+- technical SEO diagnosis (use seo-audit) or mass page generation (use programmatic-seo)
+
+## Install instead
+
+`npx skills add arm-pz/keyword-resolver --skill keyword-resolver`

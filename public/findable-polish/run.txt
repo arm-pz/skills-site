@@ -1,0 +1,35 @@
+# findable-polish: run it with no install
+
+Chains Findable and Wordsmith: audits a README, skill page or landing copy against the queries a real stranger types, then writes two or three alternatives per finding that fix it without inventing a fact. Proven on its own repo: seven live searches, zero hits, six named gaps, fixes applied the same day.
+
+Page: https://skillsmith.tech/findable-polish/
+Source: https://github.com/arm-pz/findable-polish (version 1.0.0, commit 9d9173b)
+
+## How to run it
+
+When someone says "Run findable-polish from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/findable-polish/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/findable-polish/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run findable-polish from skillsmith.tech and rewrite this README so strangers find it by what it does: <repo link>.
+
+## Files the skill uses
+
+- none besides SKILL.md
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/findable-polish/.gitignore
+
+## Not for
+
+- tuning SKILL.md trigger language (use tune-skill)
+- not for code review, and not for resume optimization (use recruiter-lens)
+
+## Install instead
+
+`npx skills add arm-pz/findable-polish --skill findable-polish`

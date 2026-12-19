@@ -1,0 +1,42 @@
+# get-listed: run it with no install
+
+Finds the best-of, top-X and alternatives articles, and the GitHub awesome-lists, that name your competitors but leave you out, finds each one's author or submission rules, and drafts a pitch, pull request or issue-form answer per list with a ready-to-paste entry, written to a targets CSV and one pitch file per list. Use whenever someone wants onto the roundups their competitors are on: why am I not on these best-of lists, which listicles or awesome lists mention my competitors and not me, get us into the top tools articles, find list placements for backlinks, pitch editors to add us, even if they never say listicle or outreach. Step 1 of a three-step handover; next is replace-dead-tools. Not for spotting dead tools on those lists (use replace-dead-tools), finding collaboration partners or link swaps (use find-partners), general competitor research (use research-brief), or sending email at volume (use cold-email-ops).
+
+Page: https://skillsmith.tech/get-listed/
+Source: https://github.com/arm-pz/get-listed (version 1.0.0, commit 7e04f4c)
+
+## How to run it
+
+When someone says "Run get-listed from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/get-listed/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/get-listed/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run get-listed from skillsmith.tech and find the best-of lists that name my competitors but not me: <your product>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/get-listed/references/handover.md
+- https://skillsmith.tech/raw/get-listed/references/pitch.md
+- https://skillsmith.tech/raw/get-listed/references/queries.md
+- https://skillsmith.tech/raw/get-listed/scripts/scan_mentions.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/get-listed/evals/evals.json
+- https://skillsmith.tech/raw/get-listed/evals/trigger-cases.md
+- https://skillsmith.tech/raw/get-listed/scripts/test_scan_mentions.py
+
+## Not for
+
+- spotting dead tools on those lists (use replace-dead-tools)
+- finding collaboration partners or link swaps (use find-partners)
+- general competitor research (use research-brief)
+- sending email at volume (use cold-email-ops)
+
+## Install instead
+
+`npx skills add arm-pz/get-listed`
