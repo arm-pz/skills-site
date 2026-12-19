@@ -151,7 +151,7 @@ def measure(repo, files, path):
     selected = skilllib.select_skill_files(files, path)
     blob = skilllib.pack(selected)
     commit = json.loads(gh("api", f"repos/{OWNER}/{repo}/commits/HEAD"))["sha"]
-    # No LICENSE no longer keeps a skill off the site; its page says the author keeps all rights.
+    # No LICENSE no longer keeps a skill off the site; its page says no license file yet.
     license_text = next((files[n] for n in ("LICENSE", "LICENSE.md", "LICENSE.txt") if n in files), None)
     license_id = (gen_page.detect_license(license_text.decode("utf-8", "replace"))
                   if license_text is not None else "none")

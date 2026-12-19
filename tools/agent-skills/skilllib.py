@@ -381,7 +381,7 @@ def has_license(files):
 
 def shape_warnings(files):
     """What a person may want to fix, but that never keeps a skill off the site."""
-    return [] if has_license(files) else ["no LICENSE at root; the page says the author keeps all rights"]
+    return [] if has_license(files) else ["no LICENSE at root; the page says no license file yet"]
 
 
 def shape_failures(repo, files, denied=frozenset(), is_fork=False):
@@ -723,7 +723,9 @@ def runbook_txt(entry, mirrored, packed=()):
     nots = quality.get("notFor") or []
     if nots:
         out += ["## Not for", ""] + [f"- {n}" for n in nots] + [""]
-    out += ["## Install instead", "", f"`{entry.get('install') or 'npx skills add ' + entry['repo']}`", ""]
+    out += ["## Optional: install it", "",
+            "Not needed for the steps above. Only if you want the skill kept in your agent for later:", "",
+            f"`{entry.get('install') or 'npx skills add ' + entry['repo']}`", ""]
     return "\n".join(out)
 
 

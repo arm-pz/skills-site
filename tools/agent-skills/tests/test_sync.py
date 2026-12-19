@@ -120,7 +120,7 @@ class SyncTest(unittest.TestCase):
         bare = next(s for s in self.manifest["skills"] if s["name"] == "bare")
         self.assertEqual(bare["pageSource"]["license"], "none")
         self.assertEqual(bare["quality"]["commit"], bare["pageSource"]["commit"][:7])
-        self.assertIn("author keeps all rights", gen_page.render_page(bare, self.manifest))
+        self.assertIn("no license file yet", gen_page.render_page(bare, self.manifest))
         self.assertTrue(any("no LICENSE" in n for n in notes))
 
     def test_attention_lists_fixable_holds_but_not_structural_ones(self):
