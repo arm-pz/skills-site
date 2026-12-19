@@ -36,6 +36,12 @@ cp out/sitemap.xml dist/sitemap.xml
 cp out/_redirects dist/_redirects
 cp out/llms.txt dist/llms.txt
 cp out/llms-full.txt dist/llms-full.txt
+# Each skill's files as plain text, and a runbook per skill, for agents that run a skill without
+# installing it (build.py writes both).
+if [ -d out/raw ]; then
+  mkdir -p dist/raw
+  cp -r out/raw/. dist/raw/
+fi
 
 for name in $(cd tools/agent-skills && python -c "import skilllib; print(*skilllib.STATIC_PAGES)" | tr -d '\r'); do
   mkdir -p "dist/$name"
@@ -49,6 +55,9 @@ python tools/agent-skills/gen_page.py --list | tr -d '\r' | while read -r name; 
   [ -n "$name" ] || continue
   mkdir -p "dist/$name"
   cp "$name/index.html" "dist/$name/index.html"
+  if [ -f "out/run/$name.txt" ]; then
+    cp "out/run/$name.txt" "dist/$name/run.txt"
+  fi
 done
 
 # One hash over every file, so CI can tell whether the live site already matches this build.

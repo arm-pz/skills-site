@@ -76,7 +76,21 @@ class AssignmentTest(unittest.TestCase):
                  b'{"name": "gate-mod", "version": "0.3.0", "description": "Holds deploys."}'}
         self.assertEqual(discover.quality(files, "mods/gate-mod", "d" * 40, "2026-10-25"),
                          {"version": "0.3.0", "commit": "ddddddd", "updated": "2026-10-25",
-                          "notFor": []})
+                          "notFor": [], "files": [".claude-plugin/plugin.json"]})
+
+    def test_run_example_comes_from_the_trigger_wording(self):
+        self.assertEqual(discover.derive_run_example(
+            "Plans reels. Use whenever the user says turn this into trial reels, make versions."),
+            "turn this into trial reels")
+        self.assertEqual(discover.derive_run_example(
+            'Writes hooks. Use when someone asks "write a hook for my post" or similar.'),
+            "write a hook for my post")
+        self.assertIsNone(discover.derive_run_example("Does a thing."))
+
+    def test_video_skills_group_with_content(self):
+        self.assertEqual(discover.assign_group("cut-trial-variants",
+                         "Turn one source video into distinct Instagram trial reel variants."),
+                         "writing-growth")
 
 
 if __name__ == "__main__":
