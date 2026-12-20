@@ -29,7 +29,6 @@
   "url": "https://skillsmith.tech/choose-effort/",
   "description": "Recommends reasoning effort and an execution mode before heavy work in Claude Code or Codex, with setup instructions and a usage checkpoint. Use when the user asks which effort level to use, what the orchestrator level is, when to use Ultra, how to use less going forward, or how to set up a long run with subagents, goal mode, workflows, or agent teams. Not for past usage drains, persistent model tiers, plan limits, prices, or model support. Use diagnose-usage for past drains, setup-claude-advisor for persistent model tiers, and product-self-knowledge in Claude Code or official Codex docs for plan limits, prices, or model support.",
   "codeRepository": "https://github.com/arm-pz/choose-effort",
-  "license": "https://spdx.org/licenses/MIT.html",
   "publisher": {
     "@type": "Organization",
     "name": "Caffeinity",
@@ -43,6 +42,7 @@
   "sameAs": [
     "https://github.com/arm-pz/choose-effort"
   ],
+  "license": "https://spdx.org/licenses/MIT.html",
   "softwareVersion": "1.1.0",
   "offers": {
     "@type": "Offer",
@@ -96,6 +96,14 @@
     <p class="crumbs"><a href="/skills/">Skills</a><span>choose-effort</span></p>
     <h1>Choose Effort</h1>
     <p class="lead">Asks the user how much effort a Claude Code task deserves before heavy work starts, then recommends an effort level, whether to fan out to subagents, goal mode, workflows or agent teams, how to set it, and when to check /usage.</p>
+<!-- gen:run:start -->
+<style>.runp{display:inline-block;width:100%;max-width:46rem;margin:22px 0 26px;text-align:left;vertical-align:top}.runp-k{margin:0 0 8px;font:600 12px/1.3 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.72}.runp-say{display:block;margin:0;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);font:500 15px/1.5 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);white-space:normal;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.runp-files{margin:10px 0 0;font-size:14px;line-height:1.6;opacity:.86}.runp-files a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.runp-files code{font:inherit;font-family:var(--mono,ui-monospace,monospace)}</style>
+<div class="runp" aria-label="Run it with no install">
+  <p class="runp-k">No install: say this to your agent</p>
+  <code class="runp-say">Run choose-effort from skillsmith.tech and tell me which effort level this task deserves: &lt;your task&gt;.</code>
+  <p class="runp-files">Any agent that can open a web page follows <a href="/choose-effort/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/choose-effort/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/choose-effort/references/trigger-cases.md"><code>references/trigger-cases.md</code></a>. To keep it, install it with the command below.</p>
+</div>
+<!-- gen:run:end -->
     <div class="install-line">
       <button class="cmd" type="button" data-copy="npx skills add arm-pz/choose-effort" aria-label="Copy the install command"><span id="cmd">npx skills add arm-pz/choose-effort</span><span class="copy" aria-hidden="true">Copy</span></button>
     </div>

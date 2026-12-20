@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Skillsmith by Caffeinity: make a skill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--soft:light-dark(#f3f4f1,#1b1e22);--card:light-dark(#ffffff,#22262b);--line:light-dark(#e3e5df,#30353b);
+--ink:light-dark(#14171a,#eef0ec);--mut:light-dark(#5b6168,#a7adb4);--acc:#ff5a2a;--acc-ink:#ffffff;--acc-soft:light-dark(#fff0ea,#3a221a);
+--ok:light-dark(#0f8a4b,#4fd18b);--sans:'Instrument Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,60px);line-height:1.04;letter-spacing:-.025em;font-weight:700;max-width:17ch}
+h2{font-size:clamp(28px,3.4vw,42px);line-height:1.08;letter-spacing:-.02em;font-weight:700;max-width:22ch}
+h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.sub{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:58ch;margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(5vw,16px)}
+.brand{font-weight:700;font-size:18px}.brand b{color:var(--acc)}.brand span{color:var(--mut);font-weight:500}
+button{font:600 16px var(--sans);min-height:48px;padding:0 22px;border-radius:12px;border:0;cursor:pointer}
+.go{background:var(--acc);color:var(--acc-ink)}
+.alt{background:var(--soft);color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+/* the machine */
+.machine{margin-top:clamp(28px,4vw,48px);background:var(--soft);border-radius:24px;padding:clamp(16px,2.6vw,32px);position:relative}
+.lane{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1.15fr) 56px minmax(0,1fr);align-items:center;gap:0}
+.pipe{height:4px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
+.pipe i{position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .6s ease}
+.pipe.on i{transform:scaleX(1)}
+.cap{font-size:14px;color:var(--mut);margin-bottom:8px;font-weight:600}
+.post,.box,.pkg{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line)}
+.post .who{display:flex;gap:10px;align-items:center}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ffb199,#ff5a2a);flex:none}
+.post .nm{font-weight:600;font-size:15px;line-height:1.2}.post .hd{color:var(--mut);font-size:14px}
+.xl{margin-left:auto;font-weight:700;font-size:18px}
+.post p{margin-top:10px;font-size:15px;line-height:1.45}
+.post ol{margin:8px 0 0 18px;font-size:14px;color:var(--mut);line-height:1.5}
+.post ol li.keep{color:var(--ink);font-weight:500}
+.post ol li.drop{text-decoration:line-through;opacity:.55}
+.post{transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .7s}
+.post.gone{transform:translateX(30px) scale(.92);opacity:.35}
+.box{border:2px solid var(--acc);box-shadow:none;text-align:left;position:relative;overflow:hidden}
+.box .bt{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.box .bt i{width:30px;height:30px;border-radius:9px;background:var(--acc);display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
+.box .doing{margin-top:14px;font-size:20px;font-weight:600;line-height:1.25;min-height:2.5em}
+.box .why{font-size:15px;color:var(--mut);margin-top:6px;min-height:4.4em}
+.box .why b{color:var(--ink);font-weight:600}
+.meter{height:8px;border-radius:4px;background:var(--soft);margin-top:14px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--acc);border-radius:4px;transition:width .8s ease}
+.box.busy .meter i{background-image:linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 100%);background-size:60px 100%;animation:shine 1s linear infinite}
+@keyframes shine{from{background-position:-60px 0}to{background-position:260px 0}}
+.clock{font-family:var(--mono);font-size:14px;color:var(--mut);margin-top:10px}
+.pkg{opacity:.4;transform:translateX(-24px);transition:all .7s cubic-bezier(.2,.7,.2,1)}
+.pkg.out{opacity:1;transform:none}
+.pkg .zip{display:flex;gap:12px;align-items:center}
+.zipi{width:44px;height:52px;border-radius:8px;background:var(--acc-soft);position:relative;flex:none}
+.zipi::after{content:"ZIP";position:absolute;bottom:7px;left:0;right:0;text-align:center;font:700 11px var(--sans);color:var(--acc)}
+.zipi::before{content:"";position:absolute;left:19px;top:6px;width:6px;height:18px;background:repeating-linear-gradient(var(--acc) 0 3px,transparent 3px 6px)}
+.pkg .zn{font-weight:600;font-size:16px;line-height:1.2}.pkg .zs{color:var(--mut);font-size:14px}
+.pkg ul{list-style:none;margin-top:12px;display:grid;gap:6px;font-size:14.5px}
+.pkg li{display:flex;gap:8px;align-items:flex-start}
+.pkg li::before{content:"";width:16px;height:16px;border-radius:50%;flex:none;margin-top:3px;background:var(--line)}
+.pkg.out li::before{background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='white' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.flyer{position:absolute;left:0;top:0;width:46px;height:56px;border-radius:8px;background:var(--card);box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none;opacity:0;z-index:2;display:grid;place-items:center}
+.flyer::after{content:"";width:24px;height:3px;background:var(--mut);box-shadow:0 6px 0 var(--mut),0 12px 0 var(--mut),0 -6px 0 var(--mut);border-radius:2px}
+.flyer.z{background:var(--acc-soft)}.flyer.z::after{background:var(--acc);box-shadow:0 6px 0 var(--acc),0 12px 0 var(--acc),0 -6px 0 var(--acc)}
+/* tracker */
+ol.track{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:20px}
+.track li{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14.5px;font-weight:600;color:var(--mut);display:flex;gap:8px;align-items:center;transition:all .3s;box-shadow:0 0 0 1px var(--line)}
+.track li span{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;background:var(--soft);color:var(--mut)}
+.track li.done{color:var(--ink)}.track li.done span{background:var(--ok);color:#fff}
+.track li.cur{background:var(--acc);color:var(--acc-ink);box-shadow:none;transform:translateY(-2px)}
+.track li.cur span{background:#fff;color:var(--acc)}
+.track li.wait{box-shadow:0 0 0 2px var(--acc);color:var(--ink)}
+.tag{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--card);color:var(--mut);box-shadow:0 0 0 1px var(--line)}
+.tag.rec{background:var(--acc-soft);color:var(--acc);box-shadow:none}
+/* own post */
+details.own{margin-top:18px}
+details.own summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;min-height:110px;margin-top:8px;font:16px/1.5 var(--sans);color:var(--ink);background:var(--card);border:0;border-radius:12px;padding:12px 14px;box-shadow:0 0 0 1px var(--line);resize:vertical}
+textarea:focus{outline:2px solid var(--acc)}
+/* lower */
+.soft{background:var(--soft)}
+.res{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,44px);margin-top:28px}
+.mut{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:11px 12px;vertical-align:top;border-top:1px solid var(--line)}
+thead th{border-top:0;font-size:14px;color:var(--mut)}
+td.pass{font-weight:600;color:var(--ok);white-space:nowrap}
+.tree{font:14.5px/1.75 var(--mono);background:var(--card);border-radius:14px;padding:16px 18px;white-space:pre;overflow-x:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.two div{background:var(--card);border-radius:14px;padding:16px 18px}
+.two ul{padding-left:18px;color:var(--mut);font-size:15.5px;display:grid;gap:4px}
+.code{position:relative;background:#14171a;color:#eef0ec;border-radius:14px;padding:16px 18px;margin-top:12px;font:13.5px/1.65 var(--mono)}
+.code pre{overflow-x:auto;padding-right:70px}
+.code button{position:absolute;top:8px;right:8px;min-height:38px;padding:0 14px;font-size:14px;background:#2b3036;color:#eef0ec;border-radius:8px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.modes article{border-radius:18px;padding:clamp(20px,3vw,32px);background:var(--soft)}
+.modes article.b{background:var(--acc);color:#fff}
+.modes .who{font-size:14px;font-weight:700;color:var(--acc)}.modes .b .who{color:#fff;opacity:.85}
+.modes h3{font-size:clamp(22px,2.2vw,28px);margin:6px 0 10px;line-height:1.15}
+.modes p{max-width:46ch}.modes .a p{color:var(--mut)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.figs div{background:var(--card);border-radius:16px;padding:20px}
+.figs b{display:block;font-size:clamp(38px,4.6vw,64px);font-weight:700;line-height:1;letter-spacing:-.03em}
+.figs div:first-child b{color:var(--acc)}
+.figs span{display:block;font-size:15.5px;color:var(--mut);margin-top:8px}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:26px}
+.learn div{border-left:3px solid var(--acc);padding:4px 0 4px 14px}
+.learn b{display:block;margin-bottom:4px}
+.learn p{color:var(--mut);font-size:15.5px}
+footer{padding:24px max(5vw,16px);font-size:14.5px;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:900px){.lane{grid-template-columns:1fr;gap:0}.pipe{width:4px;height:28px;margin:0 auto}.pipe i{transform:scaleY(0);transform-origin:top}.pipe.on i{transform:scaleY(1)}.post.gone{transform:translateY(12px) scale(.96)}.pkg{transform:translateY(-14px)}
+ ol.track{grid-template-columns:repeat(3,minmax(0,1fr))}.res{grid-template-columns:1fr}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.two,.modes{grid-template-columns:1fr}.track li{font-size:13px;padding:8px}.track li span{width:20px;height:20px}
+ .stack thead{display:none}.stack tr{display:grid;padding:8px 12px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:5.5em}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mut);font-size:13px;font-weight:400}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+label{font-weight:600;font-size:15px;display:block;margin-top:24px}
+.key input{flex:1 1 260px;min-height:48px;font:16px var(--sans);color:var(--ink);background:var(--card);border:0;border-radius:12px;padding:0 14px;box-shadow:0 0 0 1px var(--line)}
+.key input:focus{outline:2px solid var(--acc)}
+.small{font-size:14.5px;margin-top:8px}
+.err{color:#c0392b;font-weight:600;margin-top:10px;min-height:1px}
+.sm{min-height:40px;padding:0 14px;font-size:14px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;text-decoration:none;font-weight:600}
+td.fail{font-weight:600;color:#c0392b;white-space:nowrap}
+.pkg.out li.no::before{background:#c0392b}
+.post p{white-space:pre-line}
+</style>
+</head>
+<body>
+<div class="top"><div class="brand"><b>/</b>skillsmith <span>by caffeinity</span></div><button class="alt sm" type="button" id="out" hidden>Sign out</button></div>
+
+<section class="band" style="padding-top:clamp(16px,3vw,40px)"><div class="in">
+ <h1>Paste a post. Get a tested AI skill in about 5 minutes.</h1>
+ <p class="sub">This is the live Skillsmith. It reads your post, writes the skill, tests it and hands you the files with a report on what passed.</p>
+
+ <form class="key" id="signin" novalidate>
+  <label for="ak">Access key</label>
+  <div class="cta" style="margin-top:6px"><input type="password" id="ak" autocomplete="current-password" required placeholder="Paste your access key"><button class="go" type="submit">Sign in</button></div>
+  <p class="mut small">Runs are invite-only while the pilot is small. The key stays in this browser tab.</p>
+ </form>
+
+ <form id="f" novalidate hidden>
+  <label for="src">Your post</label>
+  <textarea id="src" placeholder="Paste a link, or better, the post's text. X posts need the text." spellcheck="false"></textarea>
+  <div class="cta" style="margin-top:10px"><button class="go" type="submit" id="go">Make my skill</button></div>
+ </form>
+ <p class="err" id="err" role="alert"></p>
+
+ <div class="machine" id="machine" aria-live="polite">
+  <div class="lane">
+   <div><div class="cap">1. The post goes in</div>
+    <article class="post" id="post">
+     <div class="who"><span class="av"></span><div><div class="nm">Your post</div><div class="hd" id="ph">Waiting for a post</div></div></div>
+     <p id="pt" class="mut">Paste a post above and press Make my skill.</p>
+    </article>
+   </div>
+   <div class="pipe" id="p1"><i></i></div>
+   <div><div class="cap">2. Skillsmith works on it</div>
+    <div class="box" id="box">
+     <div class="bt"><i>/</i>Skillsmith</div>
+     <div class="doing" id="doing">Sign in to start.</div>
+     <div class="why" id="why">A run takes about 5 minutes. You can watch every step here.</div>
+     <div class="meter"><i id="meter"></i></div>
+     <div class="clock" id="clock"></div>
+    </div>
+   </div>
+   <div class="pipe" id="p2"><i></i></div>
+   <div><div class="cap">3. A tested skill comes out</div>
+    <div class="pkg" id="pkg">
+     <div class="zip"><span class="zipi"></span><div><div class="zn" id="zn">your-skill.zip</div><div class="zs" id="zs">Comes out here when the tests are done</div></div></div>
+     <ul id="zl"><li>Skill checker</li><li>Scripts run on test files</li><li>Credits the original post</li><li>No passwords or keys inside</li></ul>
+    </div>
+   </div>
+  </div>
+  <ol class="track" id="track"><li><span>1</span>Paste</li><li><span>2</span>Read the post</li><li><span>3</span>Draft the skill</li><li><span>4</span>Test it</li><li><span>5</span>Package</li><li><span>6</span>Ready</li></ol>
+  <span class="tag" id="tag">Not signed in</span>
+  <div class="flyer" id="fly"></div>
+ </div>
+</div></section>
+
+<section class="band soft" id="result" hidden><div class="in">
+ <h2 id="vh"></h2>
+ <p class="sub" id="vs"></p>
+ <div class="cta"><button class="go" type="button" id="dl">Download the skill</button><a class="alt btn" id="log" href="#" target="_blank" rel="noopener">See the full run</a></div>
+ <div class="res">
+  <div><h3>The test report</h3><div class="scroll"><table class="stack"><thead><tr><th>Check</th><th>Result</th><th>Detail</th></tr></thead><tbody id="checks"></tbody></table></div></div>
+  <div><h3>Keep it in your own GitHub</h3>
+   <div class="code"><button type="button" id="cp">Copy</button><pre id="cmd"></pre></div>
+   <div class="two" style="grid-template-columns:1fr"><div><h3>Choices Skillsmith made for you</h3><ul id="defs"></ul></div></div>
+  </div>
+ </div>
+</div></section>
+
+<footer>Skillsmith by Caffeinity. Your access key stays in this browser tab and goes only to this site. The engine's GitHub key never leaves the server.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const items=[...$('track').querySelectorAll('li')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=-1;
+function fly(from,to,zip){
+ if(reduce)return;const m=$('machine').getBoundingClientRect(),a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),f=$('fly');
+ f.className='flyer'+(zip?' z':'');
+ const x0=a.left-m.left+a.width/2-23,y0=a.top-m.top+a.height/2-28,x1=b.left-m.left+b.width/2-23,y1=b.top-m.top+b.height/2-28;
+ f.animate([{transform:`translate(${x0}px,${y0}px) scale(.8)`,opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.85},{transform:`translate(${x1}px,${y1}px) scale(.6)`,opacity:0}],{duration:900,easing:'cubic-bezier(.5,0,.2,1)'});
+}
+function stage(i){
+ if(i===cur)return;const prev=cur;cur=i;
+ items.forEach((li,k)=>li.className=k<i||i===5&&k===5?'done':k===i?'cur':'');
+ $('p1').classList.toggle('on',i>=1);$('p2').classList.toggle('on',i>=5);
+ $('post').classList.toggle('gone',i>=2);
+ $('box').classList.toggle('busy',i>=1&&i<5);
+ $('meter').style.width=(i<=0?0:i>=5?100:i*20)+'%';
+ $('pkg').classList.toggle('out',i>=5);
+ if(i===1&&prev<1)fly($('post'),$('box'));
+ if(i===5&&prev<5)fly($('box'),$('pkg'),true);
+}
+function say(h,p,tag){$('doing').textContent=h;$('why').textContent=p;if(tag!=null)$('tag').textContent=tag}
+stage(0);
+let key='';try{key=sessionStorage.getItem('ak')||''}catch(e){}
+const api=(path,init={})=>fetch(path,{...init,headers:{authorization:'Bearer '+key,'content-type':'application/json'}});
+function signedIn(on){$('signin').hidden=on;$('f').hidden=!on;$('out').hidden=!on;
+ if(on){say('Ready for a post.','Paste its link or its text above. The text gives Skillsmith more to read, and X posts need it.','Signed in');$('tag').className='tag'}
+ else say('Sign in to start.','A run takes about 5 minutes. You can watch every step here.','Not signed in')}
+async function check(){const r=await api('/api/check');return r.ok}
+if(key)check().then(ok=>signedIn(ok)).catch(()=>{});
+$('signin').addEventListener('submit',async e=>{e.preventDefault();$('err').textContent='';key=$('ak').value.trim();
+ if(!key)return;const ok=await check().catch(()=>false);
+ if(!ok){$('err').textContent='That key did not work.';key='';return}
+ try{sessionStorage.setItem('ak',key)}catch(x){}signedIn(true)});
+$('out').addEventListener('click',()=>{key='';try{sessionStorage.removeItem('ak')}catch(x){}signedIn(false)});
+function showPost(raw,isLink){
+ $('ph').textContent=isLink?'A link':'Pasted text';
+ const p=$('pt');p.className='';p.textContent=raw.length>220?raw.slice(0,220)+'…':raw;
+ $('post').classList.remove('gone');$('pkg').classList.remove('out');$('zn').textContent='your-skill.zip';$('zs').textContent='Comes out here when the tests are done';
+}
+let poll=null,runId='';
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();$('err').textContent='';$('result').hidden=true;
+ const raw=$('src').value.trim();if(!raw){$('err').textContent='Paste a post first.';return}
+ const isLink=/^https?:\/\/\S+$/.test(raw);
+ $('go').disabled=true;cur=-1;stage(0);showPost(raw,isLink);
+ $('machine').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+ stage(1);say('Sending your post to Skillsmith.','This takes a few seconds.','Starting');$('tag').className='tag rec';
+ const r=await api('/api/run',{method:'POST',body:JSON.stringify(isLink?{source_url:raw}:{source_text:raw})}).catch(()=>null);
+ const d=r?await r.json().catch(()=>({})):{};
+ if(!r||r.status!==202){$('go').disabled=false;stage(0);$('err').textContent=d.error||'Skillsmith did not answer. Try again in a minute.';say('Not started.','Nothing was sent to a run.','Stopped');return}
+ runId=d.id;const t0=Date.now();
+ const tick=async()=>{
+  const s=await api('/api/run/'+runId).then(x=>x.json()).catch(()=>null);
+  const sec=Math.floor((Date.now()-t0)/1000);$('clock').textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} so far`;
+  if(!s)return;
+  if(s.stage===-1){clearInterval(poll);$('go').disabled=false;$('box').classList.remove('busy');say('The run stopped before it finished.','Nothing was made. Try again, or paste the post as text.','Stopped');if(s.log)showLog(s.log);return}
+  stage(Math.max(1,s.stage));
+  if(s.stage<5){say(['','Reading your post.','Drafting the skill.','Testing it.','Packaging it.'][s.stage],s.now||'','Running');return}
+  clearInterval(poll);$('go').disabled=false;done(s);
+ };
+ poll=setInterval(tick,4000);tick();
+});
+function showLog(u){$('log').href=u;$('vh').textContent='The run stopped.';$('vs').textContent='';$('dl').hidden=true;$('checks').replaceChildren();$('result').hidden=false}
+function done(s){
+ const rep=s.report||{};const res=rep.result||{};const checks=rep.checks||[];
+ const ready=rep.status==='ready'||rep.status==='needs_fix';
+ const n=res.skill_name||'my-skill';
+ say(ready?'Done. Your skill is ready.':'Finished.',rep.headline||'The run finished.','Ready');$('tag').className='tag';
+ $('zn').textContent=n+'.zip';$('zs').textContent=checks.length?`${checks.filter(c=>c.ok).length} of ${checks.length} checks passed`:'See the report below';
+ $('zl').replaceChildren(...checks.slice(0,5).map(c=>{const li=document.createElement('li');li.textContent=c.check;if(!c.ok)li.className='no';return li}));
+ $('vh').textContent=rep.headline||'The run finished without a report.';
+ $('vs').textContent=res.summary||res.why||'';
+ $('dl').hidden=!s.zip;
+ $('checks').replaceChildren(...checks.map(c=>{const tr=document.createElement('tr');[c.check,c.ok?'Pass':'Needs a fix',c.detail].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v||'';if(i===1)td.className=c.ok?'pass':'fail';tr.append(td)});return tr}));
+ $('cmd').textContent=`unzip ${n}.zip && cd ${n}\ngit init && git add . && git commit -m "Add ${n}"\ngh repo create ${n} --private --source . --push`;
+ $('defs').replaceChildren(...(res.assumptions||['None listed']).map(a=>{const li=document.createElement('li');li.textContent=a;return li}));
+ if(s.log)$('log').href=s.log;
+ setTimeout(()=>{$('result').hidden=false},reduce?0:900);
+}
+$('dl').addEventListener('click',async()=>{
+ const r=await api('/api/run/'+runId+'/zip');if(!r.ok){$('err').textContent='The download is not ready.';return}
+ const b=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);
+ a.download=(/filename="([^"]+)"/.exec(r.headers.get('content-disposition')||'')||[])[1]||'skill.zip';a.click();
+});
+$('cp').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('cmd').textContent);b.textContent='Copied'}catch(x){b.textContent='Select it'}setTimeout(()=>b.textContent='Copy',1800)});
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>

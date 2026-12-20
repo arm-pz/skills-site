@@ -101,9 +101,19 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(fetched, ["arm-pz/demo"])
         self.assertFalse((root / "out" / "watch.tar.gz").exists())
 
-    def test_empty_about_fails(self):
-        with self.assertRaises(SystemExit):
-            self.run_build(about=lambda repo: "")
+    def test_empty_about_falls_back_to_the_skill_description(self):
+        entries = self.run_build(about=lambda repo: "")
+        demo = next(e for e in entries if e["name"] == "demo")
+        self.assertTrue(demo["description"].strip())
+
+    def test_skill_files_are_served_as_text_with_a_runbook(self):
+        self.run_build()
+        out = Path(self.tmp.name) / "out"
+        self.assertTrue((out / "raw" / "demo" / "SKILL.md").is_file())
+        runbook = (out / "run" / "demo.txt").read_text(encoding="utf-8")
+        self.assertIn("https://skillsmith.tech/raw/demo/SKILL.md", runbook)
+        self.assertIn("Run demo from skillsmith.tech and", runbook)
+        self.assertFalse((out / "run" / "legacy.txt").exists())
 
     def test_legacy_digest_mismatch_fails(self):
         self.manifest["skills"][1]["legacy"]["sha256"] = "0" * 64

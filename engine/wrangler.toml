@@ -1,0 +1,13 @@
+# Not deployed. See engine/README.md before running `wrangler deploy`.
+name = "skillsmith-engine"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = false }]
+
+[vars]
+REPO = "arm-pz/caffeinity-skills"
+WORKFLOW = "skill-pilot.yml"
+REF = "main"
+DAILY_CAP = "20"

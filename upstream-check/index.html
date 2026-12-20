@@ -29,7 +29,6 @@
   "url": "https://skillsmith.tech/upstream-check/",
   "description": "Find local work that never reached its remote and push only what is safe, then check whether published listings agree with the repos. Fetches a folder of git clones, classifies every repo as push-ready, level, behind, diverged, no-upstream or no-remote, screens the outgoing diff for credential-shaped lines, and with --push fast-forwards only the clean ones and never forces, uses --no-verify, or touches a diverged repo. A second checker counts a catalogue wherever it is published (site index, homepage, marketplace, READMEs) against the repos that ship a SKILL.md, and names what drifted. Use when the user asks what has not been pushed, whether clones are behind upstream, to push a batch, or why a site and a README list different numbers than GitHub. Not for writing or tuning a skill (use draft-skill or tune-skill), making a repo discoverable (use findable), or deciding whether a build is safe to deploy (use release-gate-chair).",
   "codeRepository": "https://github.com/arm-pz/upstream-check",
-  "license": "https://spdx.org/licenses/MIT.html",
   "publisher": {
     "@type": "Organization",
     "name": "Caffeinity",
@@ -43,6 +42,7 @@
   "sameAs": [
     "https://github.com/arm-pz/upstream-check"
   ],
+  "license": "https://spdx.org/licenses/MIT.html",
   "softwareVersion": "1.0.0",
   "offers": {
     "@type": "Offer",
@@ -96,6 +96,14 @@
     <p class="crumbs"><a href="/skills/">Skills</a><span>upstream-check</span></p>
     <h1>Upstream Check</h1>
     <p class="lead">Finds local commits that never reached GitHub, pushes only clean fast-forwards after a secret screen, then checks that the site index, the homepage, the marketplace and the READMEs agree with the repos that actually ship a SKILL.md.</p>
+<!-- gen:run:start -->
+<style>.runp{display:inline-block;width:100%;max-width:46rem;margin:22px 0 26px;text-align:left;vertical-align:top}.runp-k{margin:0 0 8px;font:600 12px/1.3 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.72}.runp-say{display:block;margin:0;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);font:500 15px/1.5 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);white-space:normal;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.runp-files{margin:10px 0 0;font-size:14px;line-height:1.6;opacity:.86}.runp-files a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.runp-files code{font:inherit;font-family:var(--mono,ui-monospace,monospace)}</style>
+<div class="runp" aria-label="Run it with no install">
+  <p class="runp-k">No install: say this to your agent</p>
+  <code class="runp-say">Run upstream-check from skillsmith.tech and tell me which local commits never reached GitHub in &lt;folder&gt;.</code>
+  <p class="runp-files">Any agent that can open a web page follows <a href="/upstream-check/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/upstream-check/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/upstream-check/scripts/drift_check.mjs"><code>scripts/drift_check.mjs</code></a> and <a href="/raw/upstream-check/scripts/upstream_check.mjs"><code>scripts/upstream_check.mjs</code></a>. To keep it, install it with the command below.</p>
+</div>
+<!-- gen:run:end -->
     <div class="install-line">
       <button class="cmd" type="button" data-copy="npx skills add arm-pz/upstream-check" aria-label="Copy the install command"><span id="cmd">npx skills add arm-pz/upstream-check</span><span class="copy" aria-hidden="true">Copy</span></button>
     </div>

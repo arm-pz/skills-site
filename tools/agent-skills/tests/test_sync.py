@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import discover
+import gen_page
 import skilllib
 import sync
 
@@ -101,14 +102,35 @@ class SyncTest(unittest.TestCase):
         added = self.manifest["skills"][-1]
         self.assertEqual((added["name"], added["page"], added["group"]), ("fresh-seo", "generated", "seo-search"))
 
-    def test_empty_about_and_bad_shape_are_held_not_published(self):
+    def test_empty_about_publishes_with_a_warning_and_bad_shape_is_held(self):
         gh = FakeGitHub({"keeper": "About.", "no-about": "", "two-skills": "About."},
                         {"keeper": skill_files("keeper"), "no-about": skill_files("no-about"),
                          "two-skills": {**skill_files("a", folder="a"), **skill_files("b", folder="b")}})
         actions, notes = self.run_sync(gh)
-        self.assertEqual(actions, {("hold", "no-about"), ("hold", "two-skills")})
-        self.assertEqual(self.names(), ["keeper"])
+        self.assertEqual(actions, {("add", "no-about"), ("warn", "no-about"), ("hold", "two-skills")})
+        self.assertEqual(sorted(self.names()), ["keeper", "no-about"])
         self.assertTrue(any("About is empty" in n for n in notes))
+
+    def test_missing_license_still_publishes_and_says_so(self):
+        files = {k: v for k, v in skill_files("bare").items() if k != "LICENSE"}
+        gh = FakeGitHub({"keeper": "About.", "bare": "About."},
+                        {"keeper": skill_files("keeper"), "bare": files})
+        actions, notes = self.run_sync(gh)
+        self.assertEqual(actions, {("add", "bare"), ("warn", "bare")})
+        bare = next(s for s in self.manifest["skills"] if s["name"] == "bare")
+        self.assertEqual(bare["pageSource"]["license"], "none")
+        self.assertEqual(bare["quality"]["commit"], bare["pageSource"]["commit"][:7])
+        self.assertIn("no license file yet", gen_page.render_page(bare, self.manifest))
+        self.assertTrue(any("no LICENSE" in n for n in notes))
+
+    def test_attention_lists_fixable_holds_but_not_structural_ones(self):
+        md = sync.attention_md([("hold", "site", "clause 1: expected exactly one SKILL.md"),
+                                ("hold", "odd", "clause 5: frontmatter name 'x' must equal folder"),
+                                ("warn", "bare", "no LICENSE at root"), ("add", "bare", {})])
+        self.assertIn("[odd]", md)
+        self.assertNotIn("[bare]", md)
+        self.assertNotIn("[site]", md)
+        self.assertEqual(sync.attention_md([("hold", "site", "clause 1: x")]), "")
 
     def test_denied_repo_never_publishes(self):
         gh = FakeGitHub({"keeper": "About.", "bad-agent": "About."},
@@ -191,7 +213,7 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(actions, {("quality", "keeper")})
         self.assertEqual(self.manifest["skills"][0]["quality"],
                          {"version": "1.4.0", "commit": "ccccccc", "updated": "2026-10-24",
-                          "notFor": ["poems", "essays"]})
+                          "notFor": ["poems", "essays"], "files": ["SKILL.md"]})
         self.assertEqual(self.run_sync(gh)[0], set())
 
 
