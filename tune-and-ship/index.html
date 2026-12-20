@@ -29,7 +29,6 @@
   "url": "https://skillsmith.tech/tune-and-ship/",
   "description": "Takes one published skill at a time from as-is to tuned, fact-checked, released and live, then moves to the next one in the catalog. Each run tunes the skill with tune-skill, checks every version number, flag, price and command it states against the primary source, re-reads its siblings' real SKILL.md files, polishes the listing with findable-polish, writes the version and release notes, opens one PR, and after the merge confirms the site page and marketplace copy are live. Use whenever the user wants to fine-tune their other skills, work through the catalog, give a published skill the full treatment, fact-check a skill's claims, or ship a tune instead of drafting it, even if they never say \"ship\". Not for a tune with no release (use tune-skill), drafts with nothing pushed (use tune-and-polish), a new skill (use skill-launch), regressions from the nightly health check (use workflow-router's maintain-skills workflow), or a whole collection (use skill-estate).",
   "codeRepository": "https://github.com/arm-pz/caffeinity-skills",
-  "license": "https://spdx.org/licenses/MIT.html",
   "publisher": {
     "@type": "Organization",
     "name": "Caffeinity",
@@ -43,6 +42,7 @@
   "sameAs": [
     "https://github.com/arm-pz/caffeinity-skills"
   ],
+  "license": "https://spdx.org/licenses/MIT.html",
   "softwareVersion": "0.1.0",
   "offers": {
     "@type": "Offer",
@@ -96,10 +96,18 @@
     <p class="crumbs"><a href="/skills/">Skills</a><span>tune-and-ship</span></p>
     <h1>Tune And Ship</h1>
     <p class="lead">One published skill at a time, all the way through: tuned with tune-skill, every version, flag and price checked against its source, listing polished, released in one PR, then the site page and marketplace copy confirmed live.</p>
+<!-- gen:run:start -->
+<style>.runp{display:inline-block;width:100%;max-width:46rem;margin:22px 0 26px;text-align:left;vertical-align:top}.runp-k{margin:0 0 8px;font:600 12px/1.3 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.72}.runp-say{display:block;margin:0;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);font:500 15px/1.5 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);white-space:normal;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.runp-files{margin:10px 0 0;font-size:14px;line-height:1.6;opacity:.86}.runp-files a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.runp-files code{font:inherit;font-family:var(--mono,ui-monospace,monospace)}</style>
+<div class="runp" aria-label="Run it with no install">
+  <p class="runp-k">No install: say this to your agent</p>
+  <code class="runp-say">Run tune-and-ship from skillsmith.tech and give this published skill the full treatment: &lt;repo link&gt;.</code>
+  <p class="runp-files">Any agent that can open a web page follows <a href="/tune-and-ship/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/tune-and-ship/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/tune-and-ship/references/fact-check.md"><code>references/fact-check.md</code></a>, <a href="/raw/tune-and-ship/references/first-run.md"><code>references/first-run.md</code></a>, <a href="/raw/tune-and-ship/references/refresh.md"><code>references/refresh.md</code></a>, <a href="/raw/tune-and-ship/references/trigger-cases.md"><code>references/trigger-cases.md</code></a> and <a href="/raw/tune-and-ship/scripts/queue.py"><code>scripts/queue.py</code></a>. To keep it, install it with the command below.</p>
+</div>
+<!-- gen:run:end -->
     <div class="install-line">
       <button class="cmd" type="button" data-copy="npx skills add arm-pz/caffeinity-skills --skill tune-and-ship" aria-label="Copy the install command"><span id="cmd">npx skills add arm-pz/caffeinity-skills --skill tune-and-ship</span><span class="copy" aria-hidden="true">Copy</span></button>
     </div>
-    <p class="facts">6 files and 416 lines, free under MIT. Built from <a href="https://github.com/arm-pz/caffeinity-skills" target="_blank" rel="noopener">arm-pz/caffeinity-skills</a> at <code>94e4603</code>.</p>
+    <p class="facts">6 files and 416 lines, free under MIT. Built from <a href="https://github.com/arm-pz/caffeinity-skills" target="_blank" rel="noopener">arm-pz/caffeinity-skills</a> at <code>bea786c</code>.</p>
   </div>
 </header>
 
@@ -122,8 +130,8 @@
     <h2 id="qb-h">Know what you are installing.</h2>
     <p class="qb-lead">Version, date and limits are read from the repo on every sync, and the check runs every night. Real-world runs are listed only with their evidence.</p>
     <dl class="qb-grid">
-      <div><dt>Version</dt><dd>0.1.0<small>commit 94e4603</small></dd></div>
-      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/caffeinity-skills/commits" target="_blank" rel="noopener">15 Dec 2026</a><small>last commit to the repo</small></dd></div>
+      <div><dt>Version</dt><dd>0.1.0<small>commit bea786c</small></dd></div>
+      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/caffeinity-skills/commits" target="_blank" rel="noopener">19 Dec 2026</a><small>last commit to the repo</small></dd></div>
       <div><dt>Works in</dt><dd>Claude Code, Codex, Cursor, Qoder and any agent that loads a SKILL.md<small>plain text; no API keys</small></dd></div>
       <div><dt>Nightly check</dt><dd>Passing<small>1 warning, no failures. <a href="https://github.com/arm-pz/skills-site/blob/main/.github/workflows/health.yml" target="_blank" rel="noopener">How it is checked</a></small></dd></div>
       <div><dt>Last real-world run</dt><dd><strong>PARTIAL</strong> · 13 Nov 2026, on a clone of arm-pz/choose-effort (tuned and fact-checked locally; release steps not run)<small>The run fact-checked choose-effort against Anthropic docs (6 confirmed, 3 corrected, 1 added), edited SKILL.md to 1.0.1, wrote references/sources.md and gave draft release notes and commands, but it did not run tune-skill or… <a href="/runs/tune-and-ship/#run-2026-11-13">See the run</a></small></dd></div>
@@ -136,7 +144,7 @@
 <section class="ships" aria-labelledby="ships-h">
   <div class="wrap">
     <h2 id="ships-h">Every file it installs</h2>
-    <p class="sub">Measured from the packed archive at commit <code>94e4603</code>. A skill is plain text your agent reads, so this list is all of it.</p>
+    <p class="sub">Measured from the packed archive at commit <code>bea786c</code>. A skill is plain text your agent reads, so this list is all of it.</p>
     <table class="files">
       <thead class="sr-only"><tr><th>File</th><th>Lines</th><th>Bytes</th></tr></thead>
       <tbody>
