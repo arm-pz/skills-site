@@ -29,7 +29,6 @@
   "url": "https://skillsmith.tech/paper-trail/",
   "description": "Drafts the policy pages a small product needs before it takes money or data (privacy policy, terms of service, refund policy, cookie notice) from a fact sheet about what the product actually collects, stores, shares and charges, then checks the drafts for placeholders, missing sections and facts nobody supplied. Use when someone needs a privacy policy, terms, refund or cookie page for a site, app, SaaS, newsletter or digital product, asks what legal pages they need before launch, or wants existing policy pages checked against what the product really does, even if they never say \"legal\". Not legal advice and not for contracts, NDAs or employment documents (use a lawyer), and not for the launch plan itself (use solo-income-blueprint) or the site build (use site-prompt).",
   "codeRepository": "https://github.com/arm-pz/caffeinity-skills",
-  "license": "https://spdx.org/licenses/MIT.html",
   "publisher": {
     "@type": "Organization",
     "name": "Caffeinity",
@@ -43,6 +42,7 @@
   "sameAs": [
     "https://github.com/arm-pz/caffeinity-skills"
   ],
+  "license": "https://spdx.org/licenses/MIT.html",
   "softwareVersion": "1.0.0",
   "offers": {
     "@type": "Offer",
@@ -96,10 +96,18 @@
     <p class="crumbs"><a href="/skills/">Skills</a><span>paper-trail</span></p>
     <h1>Paper Trail</h1>
     <p class="lead">Privacy policy, terms, refund and cookie pages written only from facts you confirm, then checked for placeholders, missing sections and emails nobody supplied. Says when a lawyer should look.</p>
+<!-- gen:run:start -->
+<style>.runp{display:inline-block;width:100%;max-width:46rem;margin:22px 0 26px;text-align:left;vertical-align:top}.runp-k{margin:0 0 8px;font:600 12px/1.3 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.72}.runp-say{display:block;margin:0;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);font:500 15px/1.5 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);white-space:normal;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.runp-files{margin:10px 0 0;font-size:14px;line-height:1.6;opacity:.86}.runp-files a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.runp-files code{font:inherit;font-family:var(--mono,ui-monospace,monospace)}</style>
+<div class="runp" aria-label="Run it with no install">
+  <p class="runp-k">No install: say this to your agent</p>
+  <code class="runp-say">Run paper-trail from skillsmith.tech and write the privacy policy and terms for my app: &lt;what the app does&gt;.</code>
+  <p class="runp-files">Any agent that can open a web page follows <a href="/paper-trail/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/paper-trail/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/paper-trail/references/facts.md"><code>references/facts.md</code></a>, <a href="/raw/paper-trail/references/jurisdictions.md"><code>references/jurisdictions.md</code></a>, <a href="/raw/paper-trail/references/pages.md"><code>references/pages.md</code></a>, <a href="/raw/paper-trail/references/trigger-cases.md"><code>references/trigger-cases.md</code></a> and <a href="/raw/paper-trail/scripts/check_pages.py"><code>scripts/check_pages.py</code></a>. To keep it, install it with the command below.</p>
+</div>
+<!-- gen:run:end -->
     <div class="install-line">
       <button class="cmd" type="button" data-copy="npx skills add arm-pz/caffeinity-skills --skill paper-trail" aria-label="Copy the install command"><span id="cmd">npx skills add arm-pz/caffeinity-skills --skill paper-trail</span><span class="copy" aria-hidden="true">Copy</span></button>
     </div>
-    <p class="facts">6 files and 382 lines, free under MIT. Built from <a href="https://github.com/arm-pz/caffeinity-skills" target="_blank" rel="noopener">arm-pz/caffeinity-skills</a> at <code>118d718</code>.</p>
+    <p class="facts">6 files and 382 lines, free under MIT. Built from <a href="https://github.com/arm-pz/caffeinity-skills" target="_blank" rel="noopener">arm-pz/caffeinity-skills</a> at <code>bea786c</code>.</p>
   </div>
 </header>
 
@@ -122,8 +130,8 @@
     <h2 id="qb-h">Know what you are installing.</h2>
     <p class="qb-lead">Version, date and limits are read from the repo on every sync, and the check runs every night. Real-world runs are listed only with their evidence.</p>
     <dl class="qb-grid">
-      <div><dt>Version</dt><dd>1.0.0<small>commit 118d718</small></dd></div>
-      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/caffeinity-skills/commits" target="_blank" rel="noopener">9 Dec 2026</a><small>last commit to the repo</small></dd></div>
+      <div><dt>Version</dt><dd>1.0.0<small>commit bea786c</small></dd></div>
+      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/caffeinity-skills/commits" target="_blank" rel="noopener">19 Dec 2026</a><small>last commit to the repo</small></dd></div>
       <div><dt>Works in</dt><dd>Claude Code, Codex, Cursor, Qoder and any agent that loads a SKILL.md<small>plain text; no API keys</small></dd></div>
       <div><dt>Nightly check</dt><dd>Passing<small>No failures or warnings. <a href="https://github.com/arm-pz/skills-site/blob/main/.github/workflows/health.yml" target="_blank" rel="noopener">How it is checked</a></small></dd></div>
       <div><dt>Last real-world run</dt><dd><strong>PARTIAL</strong> · 13 Nov 2026, on a real-shaped fact sheet for a UK B2B SaaS that processes invoice data<small>The run wrote all four pages from facts.md with visible gaps (company number, cookie name/duration, etc.) and no model-training decision, but check_pages.py reported 28 FAILs from unresolved [NEEDS] markers, and the pages lack an… <a href="/runs/paper-trail/#run-2026-11-13">See the run</a></small></dd></div>
@@ -136,7 +144,7 @@
 <section class="ships" aria-labelledby="ships-h">
   <div class="wrap">
     <h2 id="ships-h">Every file it installs</h2>
-    <p class="sub">Measured from the packed archive at commit <code>118d718</code>. A skill is plain text your agent reads, so this list is all of it.</p>
+    <p class="sub">Measured from the packed archive at commit <code>bea786c</code>. A skill is plain text your agent reads, so this list is all of it.</p>
     <table class="files">
       <thead class="sr-only"><tr><th>File</th><th>Lines</th><th>Bytes</th></tr></thead>
       <tbody>

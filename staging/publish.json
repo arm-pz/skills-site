@@ -1,0 +1,15 @@
+{
+  "_note": "Skills in staging/ to publish as public repos skill-smith/<name>. The publish-staged workflow acts on each entry when this lands on main; folders not listed here stay drafts.",
+  "skills": [
+    {
+      "name": "check-skill-overlap",
+      "about": "Agent skill that checks a proposed skill against Skillsmith, Anthropic, OpenAI and Gemini CLI skill catalogs and returns new, overlaps or duplicate as JSON, before anyone drafts it. Free, offline scoring.",
+      "topics": ["deduplication", "skill-catalog"]
+    },
+    {
+      "name": "job-feed",
+      "about": "Agent skill that pulls live job postings from the Firecrawl feed, dedupes them, filters by your lanes, location and readability, drops ones you've seen, then hands the shortlist to recruiter-lens and applicant-kit for tailored drafts. Stops before anything is applied or sent.",
+      "topics": ["job-search", "firecrawl", "recruiter-lens", "applicant-kit", "ai-agents"]
+    }
+  ]
+}

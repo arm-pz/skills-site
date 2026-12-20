@@ -278,6 +278,14 @@
       <span class="final">Ship what <em>survives</em> the crash.</span>
     </h1>
     <p class="hero-sub">One install gives your agent a <b>fixed four-role panel</b>: Pragmatist, Skeptic, Specialist and Contrarian each draft the same task in separate contexts, review the other three anonymously as Draft A/B/C, and then the chair merges what survived instead of counting votes — keeping a log of the disagreements it could not resolve, and checking the winner's claims against your source before adopting them.</p>
+<!-- gen:run:start -->
+<style>.runp{display:inline-block;width:100%;max-width:46rem;margin:22px 0 26px;text-align:left;vertical-align:top}.runp-k{margin:0 0 8px;font:600 12px/1.3 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.72}.runp-say{display:block;margin:0;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);font:500 15px/1.5 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);white-space:normal;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.runp-files{margin:10px 0 0;font-size:14px;line-height:1.6;opacity:.86}.runp-files a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.runp-files code{font:inherit;font-family:var(--mono,ui-monospace,monospace)}</style>
+<div class="runp" aria-label="Run it with no install">
+  <p class="runp-k">No install: say this to your agent</p>
+  <code class="runp-say">Run crash-test from skillsmith.tech and crash-test this decision before I build it: &lt;your decision&gt;.</code>
+  <p class="runp-files">Any agent that can open a web page follows <a href="/crash-test/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/crash-test/SKILL.md"><code>SKILL.md</code></a>. To keep it, install it with the command below.</p>
+</div>
+<!-- gen:run:end -->
     <div class="stats">
       <span><b>4</b> fixed roles</span>
       <span><b>~9</b> calls, no server</span>
@@ -331,8 +339,8 @@
     <h2 id="qb-h">Know what you are installing.</h2>
     <p class="qb-lead">Version, date and limits are read from the repo on every sync, and the check runs every night. Real-world runs are listed only with their evidence.</p>
     <dl class="qb-grid">
-      <div><dt>Version</dt><dd>1.0.0<small>commit 666c379</small></dd></div>
-      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/crash-test/commits" target="_blank" rel="noopener">20 Nov 2026</a><small>last commit to the repo</small></dd></div>
+      <div><dt>Version</dt><dd>1.0.0<small>commit c52bd4e</small></dd></div>
+      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/crash-test/commits" target="_blank" rel="noopener">13 Dec 2026</a><small>last commit to the repo</small></dd></div>
       <div><dt>Works in</dt><dd>Claude Code, Codex, Cursor, Qoder and any agent that loads a SKILL.md<small>plain text; no API keys</small></dd></div>
       <div><dt>Nightly check</dt><dd>Passing<small>No failures or warnings. <a href="https://github.com/arm-pz/skills-site/blob/main/.github/workflows/health.yml" target="_blank" rel="noopener">How it is checked</a></small></dd></div>
       <div><dt>Last real-world run</dt><dd><strong>PARTIAL</strong> · 13 Nov 2026, on this site&#x27;s real publish pipeline (publish.yml, sync.py, README) and a proposed redesign<small>The run read publish.yml, sync.py and README.md, ran Skeptic and Contrarian sub-agents, and recommended keeping a slower cron as backstop alongside the dispatch, but it skipped the adversarial rebuttal round and its dissent log… <a href="/runs/crash-test/#run-2026-11-13">See the run</a></small></dd></div>

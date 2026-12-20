@@ -29,7 +29,6 @@
   "url": "https://skillsmith.tech/aeo-loss-diagnosis/",
   "description": "Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list. For each lost question it opens every cited URL, records who owns the page, classifies the loss as one of six causes (missing information, weak positioning, missing third-party coverage, wrong facts, technical access, not a fit), and proposes one fix naming the exact page, source or fact. A script validates the evidence ledger, renders aeo/losses.md, and for Claude Code captures the searches Claude runs before it recommends anyone. Use when someone says \"why does ChatGPT recommend my competitor\", \"why am I not recommended by AI\", \"diagnose my AEO losses\", \"what does Claude search before recommending us\", or hands over saved AI answers. Not for the first audit that builds the question set (use OpenAEO), Google ranking or indexing (use diagnose-search-visibility), a site crawl (use seo-crawl), or writing the fixed pages.",
   "codeRepository": "https://github.com/arm-pz/aeo-loss-diagnosis",
-  "license": "https://spdx.org/licenses/MIT.html",
   "publisher": {
     "@type": "Organization",
     "name": "Caffeinity",
@@ -43,6 +42,7 @@
   "sameAs": [
     "https://github.com/arm-pz/aeo-loss-diagnosis"
   ],
+  "license": "https://spdx.org/licenses/MIT.html",
   "softwareVersion": "0.1.0",
   "offers": {
     "@type": "Offer",
@@ -96,10 +96,18 @@
     <p class="crumbs"><a href="/skills/">Skills</a><span>aeo-loss-diagnosis</span></p>
     <h1>Aeo Loss Diagnosis</h1>
     <p class="lead">Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list.</p>
+<!-- gen:run:start -->
+<style>.runp{display:inline-block;width:100%;max-width:46rem;margin:22px 0 26px;text-align:left;vertical-align:top}.runp-k{margin:0 0 8px;font:600 12px/1.3 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.72}.runp-say{display:block;margin:0;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);font:500 15px/1.5 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);white-space:normal;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.runp-files{margin:10px 0 0;font-size:14px;line-height:1.6;opacity:.86}.runp-files a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.runp-files code{font:inherit;font-family:var(--mono,ui-monospace,monospace)}</style>
+<div class="runp" aria-label="Run it with no install">
+  <p class="runp-k">No install: say this to your agent</p>
+  <code class="runp-say">Run aeo-loss-diagnosis from skillsmith.tech and find out why ChatGPT recommends my competitor instead of me: &lt;your product&gt;.</code>
+  <p class="runp-files">Any agent that can open a web page follows <a href="/aeo-loss-diagnosis/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/aeo-loss-diagnosis/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/aeo-loss-diagnosis/.about.txt"><code>.about.txt</code></a>, <a href="/raw/aeo-loss-diagnosis/examples/ledger.example.json"><code>examples/ledger.example.json</code></a>, <a href="/raw/aeo-loss-diagnosis/references/ledger.md"><code>references/ledger.md</code></a>, <a href="/raw/aeo-loss-diagnosis/references/loss-classes.md"><code>references/loss-classes.md</code></a>, <a href="/raw/aeo-loss-diagnosis/references/search-capture.md"><code>references/search-capture.md</code></a> and <a href="/raw/aeo-loss-diagnosis/scripts/loss_ledger.py"><code>scripts/loss_ledger.py</code></a>. To keep it, install it with the command below.</p>
+</div>
+<!-- gen:run:end -->
     <div class="install-line">
       <button class="cmd" type="button" data-copy="npx skills add arm-pz/aeo-loss-diagnosis" aria-label="Copy the install command"><span id="cmd">npx skills add arm-pz/aeo-loss-diagnosis</span><span class="copy" aria-hidden="true">Copy</span></button>
     </div>
-    <p class="facts">11 files and 721 lines, free under MIT. Built from <a href="https://github.com/arm-pz/aeo-loss-diagnosis" target="_blank" rel="noopener">arm-pz/aeo-loss-diagnosis</a> at <code>8a214bf</code>.</p>
+    <p class="facts">11 files and 721 lines, free under MIT. Built from <a href="https://github.com/arm-pz/aeo-loss-diagnosis" target="_blank" rel="noopener">arm-pz/aeo-loss-diagnosis</a> at <code>8140e2e</code>.</p>
   </div>
 </header>
 
@@ -126,8 +134,8 @@
     <h2 id="qb-h">Know what you are installing.</h2>
     <p class="qb-lead">Version, date and limits are read from the repo on every sync, and the check runs every night. Real-world runs are listed only with their evidence.</p>
     <dl class="qb-grid">
-      <div><dt>Version</dt><dd>0.1.0<small>commit 8a214bf</small></dd></div>
-      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/aeo-loss-diagnosis/commits" target="_blank" rel="noopener">5 Dec 2026</a><small>last commit to the repo</small></dd></div>
+      <div><dt>Version</dt><dd>0.1.0<small>commit 8140e2e</small></dd></div>
+      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/aeo-loss-diagnosis/commits" target="_blank" rel="noopener">13 Dec 2026</a><small>last commit to the repo</small></dd></div>
       <div><dt>Works in</dt><dd>Claude Code, Codex, Cursor, Qoder and any agent that loads a SKILL.md<small>plain text; no API keys</small></dd></div>
       <div><dt>Nightly check</dt><dd>Not checked yet<small>It joins the nightly check after its first run. <a href="https://github.com/arm-pz/skills-site/blob/main/.github/workflows/health.yml" target="_blank" rel="noopener">How it is checked</a></small></dd></div>
       <div><dt>Last real-world run</dt><dd>No public run yet<small>Runs are published only with their evidence.</small></dd></div>
@@ -140,7 +148,7 @@
 <section class="ships" aria-labelledby="ships-h">
   <div class="wrap">
     <h2 id="ships-h">Every file it installs</h2>
-    <p class="sub">Measured from the packed archive at commit <code>8a214bf</code>. A skill is plain text your agent reads, so this list is all of it.</p>
+    <p class="sub">Measured from the packed archive at commit <code>8140e2e</code>. A skill is plain text your agent reads, so this list is all of it.</p>
     <table class="files">
       <thead class="sr-only"><tr><th>File</th><th>Lines</th><th>Bytes</th></tr></thead>
       <tbody>

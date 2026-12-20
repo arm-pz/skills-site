@@ -40,6 +40,36 @@ def check_about(repo, description):
     return description
 
 
+def is_text(data):
+    if b"\0" in data:
+        return False
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    return True
+
+
+def write_raw(out_dir, skill, files):
+    """Serve the skill's text files at /raw/<name>/<path> and a runbook at /<name>/run.txt, so an
+    agent with only web fetch can run it: "Run <name> from skillsmith.tech and <task>"."""
+    name = skill["name"]
+    base = Path(out_dir) / "raw" / name
+    mirrored = []
+    for rel, data in sorted(files.items()):
+        if not skilllib.text_path(rel) or not is_text(data):
+            continue
+        target = base / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        mirrored.append(rel)
+    run_dir = Path(out_dir) / "run"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / f"{name}.txt").write_text(skilllib.runbook_txt(skill, mirrored, list(files)), encoding="utf-8",
+                                         newline="\n")
+    return mirrored
+
+
 def build(manifest, out_dir, tarball_fetch, about_fetch, legacy_dir):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -74,7 +104,12 @@ def build(manifest, out_dir, tarball_fetch, about_fetch, legacy_dir):
             blob = skilllib.pack(files)
             digest = skilllib.sha256_hex(blob)
             about = fm["description"] if skill["repo"] in shared else about_fetch(skill["repo"])
+            if not (about or "").strip():
+                # An empty About used to stop the build; the SKILL.md description says the same thing.
+                about = fm["description"]
             description = check_about(skill["repo"], about)
+            if skilllib.runs_without_install(skill):
+                write_raw(out_dir, skill, files)
         with open(out_dir / f"{name}.tar.gz", "wb") as fh:
             fh.write(blob)
         entries.append({

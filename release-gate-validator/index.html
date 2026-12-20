@@ -29,7 +29,6 @@
   "url": "https://skillsmith.tech/release-gate-validator/",
   "description": "Turns three pre-launch reports that already exist into one release posture (HOLD or ready) without running any of them. Ingests the security red team's on-disk results table mechanically, takes the preflight and performance tables as verbatim pastes, and computes the posture with a script. Use when the lanes were run earlier or by someone else, or when a deploy decision is needed now from those reports and re-running three skills is not affordable. Runs no attacks, no probes, no measurements, no subagents. A lane's pass never covers another lane, and an absent lane is reported absent. Not for producing the reports in the first place (use release-gate-chair), and not for deploying.",
   "codeRepository": "https://github.com/arm-pz/release-gate-validator",
-  "license": "https://spdx.org/licenses/MIT.html",
   "publisher": {
     "@type": "Organization",
     "name": "Caffeinity",
@@ -43,6 +42,7 @@
   "sameAs": [
     "https://github.com/arm-pz/release-gate-validator"
   ],
+  "license": "https://spdx.org/licenses/MIT.html",
   "softwareVersion": "0.1.0",
   "offers": {
     "@type": "Offer",
@@ -96,6 +96,14 @@
     <p class="crumbs"><a href="/skills/">Skills</a><span>release-gate-validator</span></p>
     <h1>Release Gate · Validator</h1>
     <p class="lead">The cheapest release gate: turns three pre-launch reports that already exist into one posture, HOLD or ready, without running any lane or sending a single request.</p>
+<!-- gen:run:start -->
+<style>.runp{display:inline-block;width:100%;max-width:46rem;margin:22px 0 26px;text-align:left;vertical-align:top}.runp-k{margin:0 0 8px;font:600 12px/1.3 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.72}.runp-say{display:block;margin:0;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);font:500 15px/1.5 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);white-space:normal;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.runp-files{margin:10px 0 0;font-size:14px;line-height:1.6;opacity:.86}.runp-files a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.runp-files code{font:inherit;font-family:var(--mono,ui-monospace,monospace)}</style>
+<div class="runp" aria-label="Run it with no install">
+  <p class="runp-k">No install: say this to your agent</p>
+  <code class="runp-say">Run release-gate-validator from skillsmith.tech and give me a go or no-go from these three pre-launch reports: &lt;paste the reports&gt;.</code>
+  <p class="runp-files">Any agent that can open a web page follows <a href="/release-gate-validator/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/release-gate-validator/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/release-gate-validator/references/ledger.md"><code>references/ledger.md</code></a>, <a href="/raw/release-gate-validator/scripts/check_gate.mjs"><code>scripts/check_gate.mjs</code></a>, <a href="/raw/release-gate-validator/scripts/gate_ingest.mjs"><code>scripts/gate_ingest.mjs</code></a> and <a href="/raw/release-gate-validator/scripts/gate_record.mjs"><code>scripts/gate_record.mjs</code></a>. To keep it, install it with the command below.</p>
+</div>
+<!-- gen:run:end -->
     <div class="install-line">
       <button class="cmd" type="button" data-copy="npx skills add arm-pz/release-gate-validator" aria-label="Copy the install command"><span id="cmd">npx skills add arm-pz/release-gate-validator</span><span class="copy" aria-hidden="true">Copy</span></button>
     </div>

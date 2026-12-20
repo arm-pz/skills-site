@@ -29,7 +29,6 @@
   "url": "https://skillsmith.tech/diagnose-usage/",
   "description": "Diagnoses why a completed Codex or Claude Code run used more quota or credits than expected. Use when a session, automation, or day drained usage fast, the user hit a limit sooner than expected, or they want help interpreting usage evidence for work that already ran. Compares run evidence with account usage and gives up to three supported causes, each with a change to verify. Not for choosing effort for upcoming work (use choose-effort), configuring persistent advisor or subagent model tiers (use setup-claude-advisor), or plan limits, prices, and API billing.",
   "codeRepository": "https://github.com/arm-pz/diagnose-usage",
-  "license": "https://spdx.org/licenses/MIT.html",
   "publisher": {
     "@type": "Organization",
     "name": "Caffeinity",
@@ -43,6 +42,7 @@
   "sameAs": [
     "https://github.com/arm-pz/diagnose-usage"
   ],
+  "license": "https://spdx.org/licenses/MIT.html",
   "softwareVersion": "1.1.0",
   "offers": {
     "@type": "Offer",
@@ -96,6 +96,14 @@
     <p class="crumbs"><a href="/skills/">Skills</a><span>diagnose-usage</span></p>
     <h1>Diagnose Usage</h1>
     <p class="lead">Diagnoses why a Claude Code session or day burned through usage limits faster than expected, and says what to change.</p>
+<!-- gen:run:start -->
+<style>.runp{display:inline-block;width:100%;max-width:46rem;margin:22px 0 26px;text-align:left;vertical-align:top}.runp-k{margin:0 0 8px;font:600 12px/1.3 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.72}.runp-say{display:block;margin:0;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);font:500 15px/1.5 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);white-space:normal;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.runp-files{margin:10px 0 0;font-size:14px;line-height:1.6;opacity:.86}.runp-files a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.runp-files code{font:inherit;font-family:var(--mono,ui-monospace,monospace)}</style>
+<div class="runp" aria-label="Run it with no install">
+  <p class="runp-k">No install: say this to your agent</p>
+  <code class="runp-say">Run diagnose-usage from skillsmith.tech and tell me why my Claude Code session burned through usage so fast: &lt;what you ran&gt;.</code>
+  <p class="runp-files">Any agent that can open a web page follows <a href="/diagnose-usage/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/diagnose-usage/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/diagnose-usage/references/burn-sources.md"><code>references/burn-sources.md</code></a>, <a href="/raw/diagnose-usage/references/codex-usage.md"><code>references/codex-usage.md</code></a> and <a href="/raw/diagnose-usage/references/trigger-cases.md"><code>references/trigger-cases.md</code></a>. To keep it, install it with the command below.</p>
+</div>
+<!-- gen:run:end -->
     <div class="install-line">
       <button class="cmd" type="button" data-copy="npx skills add arm-pz/diagnose-usage" aria-label="Copy the install command"><span id="cmd">npx skills add arm-pz/diagnose-usage</span><span class="copy" aria-hidden="true">Copy</span></button>
     </div>
