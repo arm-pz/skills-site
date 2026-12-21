@@ -3,7 +3,7 @@
 Picks which caffeinity skills to run, in what order, for a goal that spans more than one of them, and says what each step hands the next: build and publish a skill, get a project found, pass a release gate, grow organic search traffic, run a job search, make a decision, learn a skill, run cold outbound, launch a one-person product, set up a coding agent for a repo, or set up and keep the skills themselves healthy. Checks which of those skills are installed and names the missing ones instead of improvising their work. Use whenever someone asks which skill to use, what to run first, how the skills fit together, or describes a multi-step outcome such as "take this idea to a published skill" or "get my site ready to ship and ranking", even if they never name a skill. Not for a request one skill already owns (load that skill directly), and not for doing a step's work itself: the named skill does it.
 
 Page: https://skillsmith.tech/workflow-router/
-Source: https://github.com/arm-pz/caffeinity-skills (version 1.1.0, commit bea786c)
+Source: https://github.com/arm-pz/caffeinity-skills (version 1.1.0, commit 406e188)
 
 ## How to run it
 
