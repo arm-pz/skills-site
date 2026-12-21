@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCP Connector | Skillsmith by Caffeinity</title>
+<meta name="description" content="Public documentation for the Skillsmith by Caffeinity remote MCP connector: Streamable HTTP, no authentication, read-only tools for the skill catalog.">
+<link rel="canonical" href="https://skillsmith.tech/mcp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skillsmith by Caffeinity">
+<meta property="og:title" content="MCP Connector | Skillsmith by Caffeinity">
+<meta property="og:description" content="How to connect the Skillsmith by Caffeinity remote MCP connector in Claude, ChatGPT, Codex, and local MCP clients.">
+<meta property="og:url" content="https://skillsmith.tech/mcp/">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="preload" href="/fonts/files/cY9AfjOCX1hbuyalUrK4397yjA.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/files/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="/"><b>/</b>skillsmith <span class="brand-by">by caffeinity</span></a>
+    <div class="nav-links">
+      <a href="/skills/">Skills</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/mods/">Mods</a>
+      <a href="/story/">Story</a>
+      <a href="/notes/">Notes</a>
+      <a href="/mcp/" aria-current="page">MCP</a>
+      <a href="/work/">Work with us</a>
+    </div>
+    <div class="nav-cta">
+      <a class="gh" href="https://github.com/arm-pz/caffeinity-skills" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-accent btn-sm" href="/workflow-router/">Start here</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="wrap">
+    <h1>Remote MCP connector.</h1>
+    <p class="lead">Skillsmith by Caffeinity publishes a public, read-only MCP server so Claude, ChatGPT, Codex, and other clients can search the catalog, read a skill, and return install commands. No account. No writes.</p>
+    <div class="cta">
+      <a class="btn btn-accent" href="#connect">How to connect</a>
+      <a class="btn btn-quiet" href="#tools">Tool reference</a>
+    </div>
+  </div>
+</header>
+
+<section class="doc" aria-label="MCP connector documentation">
+  <div class="wrap">
+    <article class="doc-body">
+
+      <h2>Overview</h2>
+      <p>The remote connector lives at <code>https://mcp.skillsmith.tech/mcp</code>. It speaks Streamable HTTP. It does not use authentication. Every v1 tool is read-only: it searches or reads the public Skillsmith by Caffeinity catalog that this site already publishes.</p>
+      <p>Use it when a client can call MCP tools but cannot install skills with <code>npx skills add</code>. The connector can find a skill, return its text, and give the install command. It does not run the skill on our servers, and it cannot see files on your machine.</p>
+      <button class="cmd" type="button" data-copy="https://mcp.skillsmith.tech/mcp" aria-label="Copy the MCP connector URL"><span>https://mcp.skillsmith.tech/mcp</span><span class="copy" aria-hidden="true">Copy</span></button>
+      <p>Skillsmith by Caffeinity is not affiliated with other products named SkillSmith. Privacy, terms, and support for this connector are on <a href="/privacy/">/privacy/</a>, <a href="/terms/">/terms/</a>, and <a href="/support/">/support/</a>.</p>
+
+      <h2 id="connect">How to connect</h2>
+
+      <h3>Claude</h3>
+      <p>On a plan that allows custom connectors, open Claude’s connectors page, choose Add, then Add custom connector. Enter <code>https://mcp.skillsmith.tech/mcp</code>. Set sign-in to No sign-in. After it is listed in the Claude Connectors Directory, you can also add it from that directory listing.</p>
+      <p>Claude reaches a remote connector from Anthropic’s cloud, so the URL must stay publicly reachable over HTTPS on port 443.</p>
+
+      <h3>ChatGPT and Codex</h3>
+      <p>In ChatGPT, open Plugins, choose the plus button, then Add custom MCP server. Enter a name and the same URL, <code>https://mcp.skillsmith.tech/mcp</code>. Choose no authentication, accept the risk warning, and create the plugin. After the listing is published, it appears in the Plugins directory shared by ChatGPT and Codex.</p>
+      <p>In Codex you can also add the remote server from the CLI:</p>
+      <button class="cmd" type="button" data-copy="codex mcp add skillsmith --url https://mcp.skillsmith.tech/mcp" aria-label="Copy the Codex MCP add command"><span>codex mcp add skillsmith --url https://mcp.skillsmith.tech/mcp</span><span class="copy" aria-hidden="true">Copy</span></button>
+
+      <h3>Local MCP clients</h3>
+      <p>Any client that can add a remote Streamable HTTP server can use the same URL. For Claude Code:</p>
+      <button class="cmd" type="button" data-copy="claude mcp add --transport http skillsmith https://mcp.skillsmith.tech/mcp" aria-label="Copy the Claude Code MCP add command"><span>claude mcp add --transport http skillsmith https://mcp.skillsmith.tech/mcp</span><span class="copy" aria-hidden="true">Copy</span></button>
+      <p>A separate local server already exists for people who want MCP on their own machine: <a href="https://github.com/arm-pz/caffeinity-skills/tree/main/mcp">skillsmith-mcp in arm-pz/caffeinity-skills</a>. That local server speaks stdio, with optional streamable HTTP, and implements the MCP Skills extension. The hosted connector is the remote, no-auth catalog described on this page. The local server’s <code>harness_inventory</code> tool reads the machine it runs on and is not part of this remote v1 surface.</p>
+
+      <h2 id="tools">v1 tool reference</h2>
+      <p>Every tool is read-only. Names are the v1 surface for directory listing.</p>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th scope="col">Tool</th><th scope="col">Inputs</th><th scope="col">Returns</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tool">search_skills</td>
+              <td><code>query</code> (string). Optional <code>workflow</code> (slug). Optional <code>limit</code> (default 5, max 10).</td>
+              <td>Ranked matches: name, one-line description, workflow, page URL, and install command.</td>
+            </tr>
+            <tr>
+              <td class="tool">get_skill</td>
+              <td><code>name</code></td>
+              <td>Full description, use and don’t-use boundaries, workflows it belongs to, page URL, repo URL, license, archive digest, no-install <code>run.txt</code> URL, and install commands.</td>
+            </tr>
+            <tr>
+              <td class="tool">read_skill</td>
+              <td><code>name</code>. Optional <code>file</code> (default <code>SKILL.md</code>).</td>
+              <td>The skill’s text from <code>/raw/&lt;skill&gt;/...</code>, capped at about 20,000 characters, with a pointer to the rest. This is what lets ChatGPT and Claude follow a skill when they do not install from <code>npx</code>.</td>
+            </tr>
+            <tr>
+              <td class="tool">list_workflows</td>
+              <td>Optional <code>goal</code> (free text).</td>
+              <td>The twelve workflows. With a <code>goal</code>, the best-matching workflows and their ordered steps.</td>
+            </tr>
+            <tr>
+              <td class="tool">get_workflow</td>
+              <td><code>slug</code> or number.</td>
+              <td>Goal, ordered steps with what each receives and hands on, and install commands for each step.</td>
+            </tr>
+            <tr>
+              <td class="tool">get_install_command</td>
+              <td><code>target</code> (skill, workflow, or <code>all</code>). <code>platform</code> (<code>claude-code</code>, <code>codex</code>, <code>npx</code>, <code>no-install</code>).</td>
+              <td>The exact command or commands as published in <a href="/llms.txt">/llms.txt</a>.</td>
+            </tr>
+            <tr>
+              <td class="tool">list_mods</td>
+              <td>None.</td>
+              <td>The published mods, with page URLs and what each automates.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Related</h2>
+      <ul>
+        <li><a href="/privacy/">Privacy policy</a></li>
+        <li><a href="/terms/">Terms of service</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="https://github.com/arm-pz/caffeinity-skills/tree/main/mcp">Local skillsmith-mcp server</a></li>
+        <li><a href="/.well-known/agent-skills/index.json">Discovery index</a> and <a href="/llms.txt">/llms.txt</a></li>
+      </ul>
+
+    </article>
+  </div>
+</section>
+
+<footer class="roast">
+  <div class="wrap">
+    <div class="meta">
+      <span>Skillsmith by <a href="https://caffeinity.com/">Caffeinity</a>: open agent skills by Abdul Rahman P Z.</span>
+      <a href="/mcp/" aria-current="page">MCP connector</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/support/">Support</a>
+      <a href="https://github.com/arm-pz" target="_blank" rel="noopener">github.com/arm-pz</a>
+    </div>
+    <p class="kural"><span lang="ta">யாம் பெற்ற இன்பம் பெறுக இவ்வையகம்</span><span>“May this world attain the same bliss that I have attained.”</span></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

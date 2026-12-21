@@ -24,6 +24,10 @@ Every section and skill in detail: https://skillsmith.tech/llms-full.txt
 - [Workflow Map](https://skillsmith.tech/map/): describe a goal and see the matching workflow as a graph with install commands
 - [Free checks](https://skillsmith.tech/checks/): validate a SKILL.md, page HTML, prose, a resume or a lead list in the browser, no sign-up
 - [Custom work](https://skillsmith.tech/work/): custom agent skills for teams, built by Caffeinity
+- [MCP connector](https://skillsmith.tech/mcp/): public read-only remote MCP server for the catalog, with no authentication
+- [Privacy](https://skillsmith.tech/privacy/): what skillsmith.tech and the MCP connector collect, and what they do not
+- [Terms](https://skillsmith.tech/terms/): license, acceptable use and warranty for the catalog and the MCP connector
+- [Support](https://skillsmith.tech/support/): how to report a broken skill or MCP connector issue
 
 ## Common Tasks
 
