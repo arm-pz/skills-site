@@ -205,6 +205,13 @@
       "digest": "sha256:5a02231c1c8d2919de37438e0f22c697c4c543ab13c7c25b97a61f21396bdb4f"
     },
     {
+      "name": "exercise-to-animation",
+      "description": "Agent skill that turns a 12-pose exercise sheet into a looping GIF and a 9-second vertical MP4 on a white background. Includes Arnold press and shoulder press examples. Offline Python and FFmpeg renderer.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/exercise-to-animation.tar.gz",
+      "digest": "sha256:436ec24e2305a3de47a3880b1e2c55cf0fda0f7f4b5ac281160c5bffb9dfc468"
+    },
+    {
       "name": "explainer-video-script",
       "description": "Writes a 60-second explainer video script (about 150 spoken words) and a shot list table in one Word file, so a video editor can start without a call: problem in the first 5 seconds, the product''s fix in 3 steps, one call to action, timings that add up to 60 seconds. Asks clarifying questions before building. Use whenever someone wants a short product or promo video written, e.g. \"write a script for our product video\", \"I need a 1-minute explainer\", \"script and shot list for an ad\", even if they never say \"shot list\". Not for animating or rendering video (remotion-capcut-motion-graphics), long-form videos, or editing an existing Word file (docx).",
       "type": "archive",

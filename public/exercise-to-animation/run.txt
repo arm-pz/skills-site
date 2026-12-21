@@ -1,0 +1,48 @@
+# exercise-to-animation: run it with no install
+
+Create or reuse a 12-pose exercise sheet and export a looping GIF and a nine-second vertical MP4. Use when someone asks for an animated gym exercise, a white-background Ironsmith demonstration, a catalogue exercise reel, or says “animate this exercise sheet” or “do Arnold press on white” in a workout illustration context. Not for training advice, general video editing, rigging a 3D model, analyzing existing footage, or planning B-roll for a reel (use reel-cutaway-storyboard).
+
+Page: https://skillsmith.tech/exercise-to-animation/
+Source: https://github.com/arm-pz/exercise-to-animation (commit 6d56763)
+
+## How to run it
+
+When someone says "Run exercise-to-animation from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/exercise-to-animation/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/exercise-to-animation/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run exercise-to-animation from skillsmith.tech and help me with <your task>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/exercise-to-animation/assets/0405.json
+- https://skillsmith.tech/raw/exercise-to-animation/assets/2137.json
+- https://skillsmith.tech/raw/exercise-to-animation/references/arnold-prompt.txt
+- https://skillsmith.tech/raw/exercise-to-animation/references/art-direction.md
+- https://skillsmith.tech/raw/exercise-to-animation/references/layout.md
+- https://skillsmith.tech/raw/exercise-to-animation/scripts/render.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/exercise-to-animation/evals/cases.md
+
+## Not served as text (binary)
+
+- assets/0405.png: in the archive https://skillsmith.tech/agent-skills/exercise-to-animation.tar.gz
+- assets/2137.png: in the archive https://skillsmith.tech/agent-skills/exercise-to-animation.tar.gz
+- references/02-motion.png: in the archive https://skillsmith.tech/agent-skills/exercise-to-animation.tar.gz
+- references/03-endpoints.png: in the archive https://skillsmith.tech/agent-skills/exercise-to-animation.tar.gz
+
+## Not for
+
+- training advice, general video editing, rigging a 3D model, analyzing existing footage, or planning B-roll for a reel (use reel-cutaway-storyboard)
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add arm-pz/exercise-to-animation`

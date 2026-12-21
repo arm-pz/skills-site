@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 99 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 100 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -319,6 +319,16 @@ Builds a 3-year monthly revenue and cost model in Excel from the user''s assumpt
 - Install: `npx skills add arm-pz/three-year-financial-model`
 - Run with no install: https://skillsmith.tech/three-year-financial-model/run.txt, for example "Run three-year-financial-model from skillsmith.tech and build a financial forecast from these assumptions."
 - Not for: fixing or cleaning an existing spreadsheet (xlsx); bookkeeping, tax, or company valuation
+
+### exercise-to-animation
+
+Skill page: https://skillsmith.tech/exercise-to-animation/
+
+Create or reuse a 12-pose exercise sheet and export a looping GIF and a nine-second vertical MP4.
+
+- Install: `npx skills add arm-pz/exercise-to-animation`
+- Run with no install: https://skillsmith.tech/exercise-to-animation/run.txt, for example "Run exercise-to-animation from skillsmith.tech and help me with <your task>."
+- Not for: training advice, general video editing, rigging a 3D model, analyzing existing footage, or planning B-roll for a reel (use reel-cutaway-storyboard)
 
 ## Publish & Discover
 
