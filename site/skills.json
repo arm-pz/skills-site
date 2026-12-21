@@ -6906,6 +6906,113 @@
           "TEST-CASES.md"
         ]
       }
+    },
+    {
+      "name": "exercise-to-animation",
+      "repo": "arm-pz/exercise-to-animation",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Exercise To Animation",
+      "pageTitle": "Exercise To Animation — AI Agent Skill for Claude Code",
+      "blurb": "Create or reuse a 12-pose exercise sheet and export a looping GIF and a nine-second vertical MP4.",
+      "stats": "12 files · 20,998 lines · 6029 KB",
+      "install": "npx skills add arm-pz/exercise-to-animation",
+      "page": "generated",
+      "order": 963,
+      "pageSource": {
+        "description": "Create or reuse a 12-pose exercise sheet and export a looping GIF and a nine-second vertical MP4. Use when someone asks for an animated gym exercise, a white-background Ironsmith demonstration, a catalogue exercise reel, or says “animate this exercise sheet” or “do Arnold press on white” in a workout illustration context. Not for training advice, general video editing, rigging a 3D model, analyzing existing footage, or planning B-roll for a reel (use reel-cutaway-storyboard).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 46,
+            "bytes": 4033
+          },
+          {
+            "path": "assets/0405.json",
+            "lines": 1,
+            "bytes": 152
+          },
+          {
+            "path": "assets/0405.png",
+            "lines": 3020,
+            "bytes": 1523063
+          },
+          {
+            "path": "assets/2137.json",
+            "lines": 1,
+            "bytes": 170
+          },
+          {
+            "path": "assets/2137.png",
+            "lines": 2793,
+            "bytes": 1365481
+          },
+          {
+            "path": "evals/cases.md",
+            "lines": 18,
+            "bytes": 1785
+          },
+          {
+            "path": "references/02-motion.png",
+            "lines": 7560,
+            "bytes": 1977663
+          },
+          {
+            "path": "references/03-endpoints.png",
+            "lines": 7429,
+            "bytes": 1895594
+          },
+          {
+            "path": "references/arnold-prompt.txt",
+            "lines": 4,
+            "bytes": 2115
+          },
+          {
+            "path": "references/art-direction.md",
+            "lines": 15,
+            "bytes": 2423
+          },
+          {
+            "path": "references/layout.md",
+            "lines": 22,
+            "bytes": 1947
+          },
+          {
+            "path": "scripts/render.py",
+            "lines": 89,
+            "bytes": 4641
+          }
+        ],
+        "fileCount": 12,
+        "lines": 20998,
+        "bytes": 6173215,
+        "license": "MIT",
+        "commit": "6d5676343960e32fc6ec7def05de61e04c04c28c",
+        "sha256": "436ec24e2305a3de47a3880b1e2c55cf0fda0f7f4b5ac281160c5bffb9dfc468"
+      },
+      "quality": {
+        "version": null,
+        "commit": "6d56763",
+        "updated": "2026-12-21",
+        "notFor": [
+          "training advice, general video editing, rigging a 3D model, analyzing existing footage, or planning B-roll for a reel (use reel-cutaway-storyboard)"
+        ],
+        "files": [
+          "SKILL.md",
+          "assets/0405.json",
+          "assets/0405.png",
+          "assets/2137.json",
+          "assets/2137.png",
+          "evals/cases.md",
+          "references/02-motion.png",
+          "references/03-endpoints.png",
+          "references/arnold-prompt.txt",
+          "references/art-direction.md",
+          "references/layout.md",
+          "scripts/render.py"
+        ]
+      }
     }
   ],
   "workflows": [
