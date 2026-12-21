@@ -259,7 +259,7 @@ class ManifestTest(unittest.TestCase):
                 skilllib.validate_manifest(data)
 
     def test_section_names_are_reserved(self):
-        for name in ("skills", "subagents", "harnesses"):
+        for name in ("skills", "subagents", "harnesses", "privacy", "terms", "support", "mcp"):
             data = self.manifest()
             data["skills"][0]["name"] = name
             with self.assertRaises(skilllib.ManifestError):
