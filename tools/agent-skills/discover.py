@@ -29,7 +29,8 @@ KEYWORDS = {
     "ship-checks": ["release", "ship", "deploy", "security", "red-team", "preflight",
                     "audit", "performance", "verify", "code", "website"],
     "writing-growth": ["content", "copy", "edit", "write", "wordsmith", "newsletter",
-                       "thread", "post"],
+                       "thread", "post", "video", "reel", "reels", "caption", "captions",
+                       "instagram", "tiktok", "youtube", "storyboard"],
     "thinking-learning": ["teach", "learn", "study", "tutor", "explain", "decision",
                           "debate", "brainstorm", "research", "strategy", "data"],
 }
@@ -150,8 +151,10 @@ def measure(repo, files, path):
     selected = skilllib.select_skill_files(files, path)
     blob = skilllib.pack(selected)
     commit = json.loads(gh("api", f"repos/{OWNER}/{repo}/commits/HEAD"))["sha"]
-    license_id = gen_page.detect_license(
-        files.get("LICENSE", b"").decode("utf-8", "replace"))
+    # No LICENSE no longer keeps a skill off the site; its page says no license file yet.
+    license_text = next((files[n] for n in ("LICENSE", "LICENSE.md", "LICENSE.txt") if n in files), None)
+    license_id = (gen_page.detect_license(license_text.decode("utf-8", "replace"))
+                  if license_text is not None else "none")
     return {
         "description": " ".join(description.split()),
         "files": [{"path": name,
@@ -179,7 +182,29 @@ def quality(files, path, sha, date):
         description = skilllib.parse_frontmatter(text).get("description", "") if text else ""
     _, _, _, nots = gen_page.split_description(description)
     return {"version": str(version) if version else None, "commit": sha[:7],
-            "updated": date, "notFor": nots}
+            "updated": date, "notFor": nots,
+            "files": sorted(skilllib.select_skill_files(files, path))}
+
+
+VERBISH = re.compile(r"^(?:turn|make|write|rewrite|fix|find|plan|check|review|build|draft|run|give|tell|"
+                     r"help|create|audit|explain|teach|cut|edit|summarize|clean|set|test|compare|score|"
+                     r"remove|de-slop|improve|get|show|map|list|track|prepare|design|translate)\b", re.I)
+
+
+def derive_run_example(description):
+    """The task in "Run <skill> from skillsmith.tech and <task>", read from the description's own
+    trigger wording. None when nothing reads as a task; the page then shows a placeholder."""
+    text = " ".join((description or "").split())
+    candidates = []
+    for pattern in (r"\bsays?,? [\"\u201c]?([a-zA-Z][^,;.\"\u201d?]{6,80})",
+                    r"\basks? (?:you |Claude |the agent )?to ([a-z][^,;.\"]{6,80})",
+                    r"[\"\u201c]([a-z][^\"\u201d]{6,80})[\"\u201d]"):
+        candidates += [m.group(1).strip() for m in re.finditer(pattern, text)]
+    for phrase in candidates:
+        phrase = re.sub(r"\s+(?:or|and)$", "", phrase).strip()
+        if VERBISH.match(phrase):
+            return phrase[:1].lower() + phrase[1:]
+    return None
 
 
 def stats_line(source):
@@ -204,6 +229,7 @@ def candidate_entry(name, path, group, tag, source, order):
         "page": "generated",
         "order": order,
         "pageSource": source,
+        **({"runExample": example} if (example := derive_run_example(source["description"])) else {}),
     }
 
 

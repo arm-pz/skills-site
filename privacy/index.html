@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy | Skillsmith by Caffeinity</title>
+<meta name="description" content="How Skillsmith by Caffeinity handles data on skillsmith.tech and the remote MCP connector at mcp.skillsmith.tech. No accounts, no stored prompts, and no sale of user data.">
+<link rel="canonical" href="https://skillsmith.tech/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skillsmith by Caffeinity">
+<meta property="og:title" content="Privacy Policy | Skillsmith by Caffeinity">
+<meta property="og:description" content="How Skillsmith by Caffeinity handles data on skillsmith.tech and the remote MCP connector at mcp.skillsmith.tech.">
+<meta property="og:url" content="https://skillsmith.tech/privacy/">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="preload" href="/fonts/files/cY9AfjOCX1hbuyalUrK4397yjA.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/files/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="/"><b>/</b>skillsmith <span class="brand-by">by caffeinity</span></a>
+    <div class="nav-links">
+      <a href="/skills/">Skills</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/mods/">Mods</a>
+      <a href="/story/">Story</a>
+      <a href="/notes/">Notes</a>
+      <a href="/mcp/">MCP</a>
+      <a href="/work/">Work with us</a>
+    </div>
+    <div class="nav-cta">
+      <a class="gh" href="https://github.com/arm-pz/caffeinity-skills" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-accent btn-sm" href="/workflow-router/">Start here</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="wrap">
+    <h1>Privacy policy.</h1>
+    <p class="lead">This policy covers <a href="https://skillsmith.tech/">skillsmith.tech</a> and the remote MCP connector at <code>https://mcp.skillsmith.tech/mcp</code>. It describes what those services actually do with data.</p>
+    <p class="doc-meta">Effective December 2026. Operator: Abdul Rahman P Z (Skillsmith by Caffeinity).</p>
+  </div>
+</header>
+
+<section class="doc" aria-label="Privacy policy">
+  <div class="wrap">
+    <article class="doc-body">
+
+      <h2>Who operates these services</h2>
+      <p>Skillsmith by Caffeinity is operated by Abdul Rahman P Z. Questions about this policy, or requests about data, go to <!--email_off--><a href="mailto:founder@skillsmith.tech">founder@skillsmith.tech</a><!--/email_off-->.</p>
+      <p>Skillsmith by Caffeinity is not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, or any other product named SkillSmith.</p>
+
+      <h2>What we do not collect</h2>
+      <p>The website and the remote MCP connector are public and read-only. They do not offer accounts, sign-in, or authentication. They do not log request bodies. They do not store prompts, queries, skill searches, or chat content. They do not sell user data, and they do not share user data with advertisers or data brokers.</p>
+      <p>The site itself sets no cookies. Fonts and scripts used by the pages are served from skillsmith.tech. The site does not run a first-party analytics product, advertising pixel, or third-party tag manager.</p>
+
+      <h2>What is collected</h2>
+      <p>Cloudflare hosts skillsmith.tech and sits in front of the remote MCP connector as the edge and Pages provider. Like any host, Cloudflare processes standard infrastructure logs needed to deliver the request and to protect the service. Those logs can include IP address, timestamp, HTTP status, and request path. They are retained according to Cloudflare’s default operational retention. Skillsmith by Caffeinity does not keep a separate copy of those logs, and does not add request-body logging on top of them.</p>
+      <p>Cloudflare may also apply its usual edge features on skillsmith.tech, including email-address obfuscation on pages that show an address, and Network Error Logging reports that browsers can send to Cloudflare. Those features are part of the hosting setup. They are not an account or profile on Skillsmith by Caffeinity.</p>
+
+      <h2>Why data is processed</h2>
+      <p>The only purposes are to serve the public catalog and skill files, to answer read-only MCP tool calls, and to provide basic abuse protection at the edge. There is no marketing list, no personalization profile, and no sale of usage data.</p>
+
+      <h2>Who receives data</h2>
+      <p>Cloudflare is the hosting and edge provider for skillsmith.tech and mcp.skillsmith.tech. No other processor is used to store visitor accounts or MCP prompts, because those records are not kept.</p>
+      <p>Some pages cause your browser to talk to other public services, without sending that traffic through a server operated by Skillsmith by Caffeinity:</p>
+      <ul>
+        <li><a href="/check/">Skill Check</a> can fetch a public SKILL.md from GitHub’s API, with jsDelivr and raw.githubusercontent.com as fallbacks when the anonymous GitHub limit is used up. Pasted skill text stays in the browser.</li>
+        <li>Some hand-written skill pages ask GitHub’s public API for a star count.</li>
+        <li>Links to GitHub, caffeinity.com, and similar sites leave this domain when you follow them.</li>
+      </ul>
+      <p>Those third-party requests are made by your browser to those services. Their own privacy policies apply to that traffic.</p>
+
+      <h2>The remote MCP connector</h2>
+      <p>The connector at <code>https://mcp.skillsmith.tech/mcp</code> is a public, no-auth, read-only MCP server. Tool calls read the published catalog, workflow list, and skill text. The connector does not require an account, does not write to your machine, and does not store the prompts or tool arguments you send. Cloudflare’s standard edge logs for that hostname follow the same rule as the website: IP, timestamp, HTTP status, and path, retained per Cloudflare’s default operational retention.</p>
+      <p>Claude, ChatGPT, Codex, or another MCP client that you connect will process the conversation on that client’s side, under that product’s own terms. This policy covers the servers for Skillsmith by Caffeinity, not the client you choose.</p>
+
+      <h2>Retention</h2>
+      <p>Skillsmith by Caffeinity does not keep a user database, prompt archive, or query log for these services. Cloudflare retains operational logs for its default period. Public catalog files stay published for as long as the skill or page remains on the site.</p>
+
+      <h2>Your controls and requests</h2>
+      <p>Because there is no account, there is no profile to download or delete. If you want to ask what Cloudflare-held operational data may relate to a request, or to raise any other privacy question, write to <!--email_off--><a href="mailto:founder@skillsmith.tech">founder@skillsmith.tech</a><!--/email_off-->. Include the approximate time and the path or MCP tool involved if you have them. We will answer as a solo open-source maintainer can.</p>
+      <p>You can stop using the website or disconnect the MCP connector in the client where you added it.</p>
+
+      <h2>Changes</h2>
+      <p>If this policy changes, the new text will be published on this page with an updated effective date.</p>
+      <p>Related: <a href="/terms/">Terms of Service</a>, <a href="/support/">Support</a>, <a href="/mcp/">MCP connector documentation</a>.</p>
+
+    </article>
+  </div>
+</section>
+
+<footer class="roast">
+  <div class="wrap">
+    <div class="meta">
+      <span>Skillsmith by <a href="https://caffeinity.com/">Caffeinity</a>: open agent skills by Abdul Rahman P Z.</span>
+      <a href="/mcp/">MCP connector</a>
+      <a href="/privacy/" aria-current="page">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/support/">Support</a>
+      <a href="https://github.com/arm-pz" target="_blank" rel="noopener">github.com/arm-pz</a>
+    </div>
+    <p class="kural"><span lang="ta">யாம் பெற்ற இன்பம் பெறுக இவ்வையகம்</span><span>“May this world attain the same bliss that I have attained.”</span></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

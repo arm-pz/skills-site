@@ -10,6 +10,16 @@
       "name": "eval-agent-docs",
       "about": "Evaluate whether coding agents can finish an SDK, CLI or API task from your developer docs. Compare before and after, grade the output, and record what was actually read.",
       "topics": ["documentation", "agent-evals"]
+    },
+    {
+      "name": "job-feed",
+      "about": "Agent skill that pulls live job postings from the Firecrawl feed, dedupes them, filters by your lanes, location and readability, drops ones you've seen, then hands the shortlist to recruiter-lens and applicant-kit for tailored drafts. Stops before anything is applied or sent.",
+      "topics": ["job-search", "firecrawl", "recruiter-lens", "applicant-kit", "ai-agents"]
+    },
+    {
+      "name": "eval-hillclimb",
+      "about": "Agent skill that builds an eval for an LLM feature on any provider and hill-climbs a prompt, model or effort setting against it, with a held-out test set and a keep-or-revert rule that catches overfitting.",
+      "topics": ["evals", "llm-evaluation", "prompt-engineering", "hill-climbing"]
     }
   ]
 }

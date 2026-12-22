@@ -74,6 +74,10 @@ class CheckDistTest(unittest.TestCase):
             '<url><loc>https://skillsmith.tech/list/</loc></url>'
             '<url><loc>https://skillsmith.tech/runs/</loc></url>'
             '<url><loc>https://skillsmith.tech/make/</loc></url>'
+            '<url><loc>https://skillsmith.tech/privacy/</loc></url>'
+            '<url><loc>https://skillsmith.tech/terms/</loc></url>'
+            '<url><loc>https://skillsmith.tech/support/</loc></url>'
+            '<url><loc>https://skillsmith.tech/mcp/</loc></url>'
             '<url><loc>https://skillsmith.tech/alpha/</loc></url>'
             '<url><loc>https://skillsmith.tech/beta/</loc></url>'
             "</urlset>")
@@ -105,7 +109,8 @@ class CheckDistTest(unittest.TestCase):
         (self.root / "dist/check/index.html").write_text("<title>check</title>")
         (self.root / "dist/prose").mkdir()
         (self.root / "dist/prose/index.html").write_text("<title>prose</title>")
-        for name in ("checks", "map", "seo-check", "resume", "list", "runs", "make"):
+        for name in ("checks", "map", "seo-check", "resume", "list", "runs", "make",
+                     "privacy", "terms", "support", "mcp"):
             (self.root / "dist" / name).mkdir()
             (self.root / "dist" / name / "index.html").write_text(f"<title>{name}</title>")
         for name in ("404.html", "_headers"):

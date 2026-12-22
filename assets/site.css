@@ -674,3 +674,24 @@ body:has(> .sk-hero) .uses h3{border-bottom-color:var(--ink)}
 .star-cta p{max-width:60ch;font-size:15px;color:var(--muted)}
 .star-cta b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 .star-cta .star-btn{white-space:nowrap}
+
+/* legal and connector docs: /privacy/, /terms/, /support/, /mcp/ */
+.doc{padding:clamp(8px,2vw,24px) 0 var(--section)}
+.doc-body{max-width:68ch}
+.doc-body h2{font-size:clamp(28px,3vw,40px);line-height:1.08;margin:clamp(48px,6vw,80px) 0 18px}
+.doc-body h2:first-child{margin-top:0}
+.doc-body h3{font-size:clamp(22px,2vw,26px);margin:32px 0 12px}
+.doc-body p,.doc-body li{font-size:clamp(17px,1.3vw,19px);line-height:1.65}
+.doc-body p+p,.doc-body p+ul,.doc-body p+ol,.doc-body ul+p,.doc-body ol+p{margin-top:1.05em}
+.doc-body ul,.doc-body ol{padding-left:1.2em}
+.doc-body li+li{margin-top:.45em}
+.doc-body a{font-weight:600}
+.doc-body code{font-size:.9em}
+.doc-meta{margin-top:22px;color:var(--muted);font-size:15px}
+.doc-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.doc-table-wrap{overflow-x:auto;margin-top:18px}
+.doc-table{border-collapse:collapse;width:100%;min-width:640px;font-size:15.5px}
+.doc-table th,.doc-table td{text-align:left;padding:12px 14px 12px 0;border-top:1px solid var(--line);vertical-align:top}
+.doc-table th{font-size:13.5px;font-weight:600;color:var(--muted);border-top:2px solid currentColor}
+.doc-table td.tool{font-family:var(--mono);font-size:14px;white-space:nowrap}
+.doc-body .cmd{margin-top:14px}
