@@ -7013,6 +7013,107 @@
           "scripts/render.py"
         ]
       }
+    },
+    {
+      "name": "deeper-not-bigger",
+      "repo": "arm-pz/deeper-not-bigger",
+      "path": ".",
+      "group": "thinking-learning",
+      "tag": "research",
+      "title": "Deeper Not Bigger",
+      "pageTitle": "Deeper Not Bigger — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Rewrites a task at three levels, does the deeper version without adding deliverables, and tests it against an outside check locked before the work starts.",
+      "stats": "9 files · 490 lines · 10 KB",
+      "install": "npx skills add arm-pz/deeper-not-bigger",
+      "page": "generated",
+      "order": 964,
+      "pageSource": {
+        "description": "Take a task the user is about to hand over, rewrite it at three levels (altitude, depth, range), then do the deeper version and test it against an outside check that was fixed before the work started. Keeps the deliverable the same size, starts from raw material, borrows working methods from other fields, and reports \"unproven\" when no outside check could run. Use whenever the user says \"deeper, not bigger\", \"be more ambitious with this\", \"rewrite my request at three levels\", \"what would a top expert do that I'm not asking for\", \"most ambitious version that is still verifiable\", or wants one task done to expert standard with proof, even if they never name the levels. Not for retrying a bad answer with competing agents (use do-better), stress-testing a decision or plan (use crash-test), fixing prompts from an /insights report (use insights-to-prompts), or packaging prompts as a skill (use prompts-to-skill).",
+        "files": [
+          {
+            "path": ".gitignore",
+            "lines": 2,
+            "bytes": 19
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 96,
+            "bytes": 6822
+          },
+          {
+            "path": "evals/cases.md",
+            "lines": 19,
+            "bytes": 1367
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 16,
+            "bytes": 1579
+          },
+          {
+            "path": "evidence/2026-12-22-own-release.md",
+            "lines": 68,
+            "bytes": 3008
+          },
+          {
+            "path": "references/evidence.md",
+            "lines": 17,
+            "bytes": 1648
+          },
+          {
+            "path": "references/judges.md",
+            "lines": 28,
+            "bytes": 2065
+          },
+          {
+            "path": "scripts/brief.py",
+            "lines": 144,
+            "bytes": 6221
+          },
+          {
+            "path": "scripts/test_brief.py",
+            "lines": 100,
+            "bytes": 3980
+          }
+        ],
+        "fileCount": 9,
+        "lines": 490,
+        "bytes": 10587,
+        "license": "MIT",
+        "commit": "95eea1396ce642c01c7f8523dbd9fbd6445250c0",
+        "sha256": "7b6724cf560c740717158c240892ea4fe2b611b8cabf5e7ce81de790b935ba6c"
+      },
+      "runExample": "do a deeper version of this task, not a bigger one: <your task>",
+      "reading": [
+        {
+          "title": "How to be more ambitious: a tutorial for humans with models",
+          "url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
+          "by": "Felix Rieseberg",
+          "for": "the altitude, depth and range framework this skill is built on"
+        }
+      ],
+      "quality": {
+        "version": "0.1.0",
+        "commit": "95eea13",
+        "updated": "2026-12-22",
+        "notFor": [
+          "retrying a bad answer with competing agents (use do-better)",
+          "stress-testing a decision or plan (use crash-test)",
+          "fixing prompts from an /insights report (use insights-to-prompts)",
+          "packaging prompts as a skill (use prompts-to-skill)"
+        ],
+        "files": [
+          ".gitignore",
+          "SKILL.md",
+          "evals/cases.md",
+          "evals/evals.json",
+          "evidence/2026-12-22-own-release.md",
+          "references/evidence.md",
+          "references/judges.md",
+          "scripts/brief.py",
+          "scripts/test_brief.py"
+        ]
+      }
     }
   ],
   "workflows": [
