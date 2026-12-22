@@ -101,14 +101,14 @@
         "lines": 434,
         "bytes": 11453,
         "license": "MIT",
-        "commit": "bea786c382cbaf0b3a64911d3c0506f7c4b8da22",
+        "commit": "dd3970204fcb4291ae7a35c737cbdcfee6c6c986",
         "sha256": "081a4ba783b3536104646b4ddfef447d87d57c64233d96e9d62b1e56d3f4253c"
       },
       "order": 101,
       "quality": {
         "version": "1.1.0",
-        "commit": "bea786c",
-        "updated": "2026-12-19",
+        "commit": "dd39702",
+        "updated": "2026-12-22",
         "notFor": [
           "a request one skill already owns (load that skill directly)",
           "not for doing a step's work itself: the named skill does it"
@@ -519,14 +519,14 @@
         "lines": 1288,
         "bytes": 20897,
         "license": "MIT",
-        "commit": "bea786c382cbaf0b3a64911d3c0506f7c4b8da22",
+        "commit": "dd3970204fcb4291ae7a35c737cbdcfee6c6c986",
         "sha256": "e79c3f9cbd44fd97b950ca333c4a51b40f644416361a221b0754d0fa31e31a28"
       },
       "order": 208,
       "quality": {
         "version": "0.1.0",
-        "commit": "bea786c",
-        "updated": "2026-12-19",
+        "commit": "dd39702",
+        "updated": "2026-12-22",
         "notFor": [],
         "files": [
           ".claude-plugin/plugin.json",
@@ -636,14 +636,14 @@
         "lines": 627,
         "bytes": 10387,
         "license": "MIT",
-        "commit": "bea786c382cbaf0b3a64911d3c0506f7c4b8da22",
+        "commit": "dd3970204fcb4291ae7a35c737cbdcfee6c6c986",
         "sha256": "0261e8afac9fd1c1a6bc03685149f45eae4a09c0c0b6f48f1e61b1ca60093aa9"
       },
       "order": 209,
       "quality": {
         "version": "0.1.0",
-        "commit": "bea786c",
-        "updated": "2026-12-19",
+        "commit": "dd39702",
+        "updated": "2026-12-22",
         "notFor": [],
         "files": [
           ".claude-plugin/plugin.json",
@@ -724,14 +724,14 @@
         "lines": 416,
         "bytes": 8798,
         "license": "MIT",
-        "commit": "bea786c382cbaf0b3a64911d3c0506f7c4b8da22",
+        "commit": "dd3970204fcb4291ae7a35c737cbdcfee6c6c986",
         "sha256": "e251bd35aaa98277f1890c428168174b5a4b51b8a5cb046e19e9e42f648dacf7"
       },
       "order": 210,
       "quality": {
         "version": "0.1.0",
-        "commit": "bea786c",
-        "updated": "2026-12-19",
+        "commit": "dd39702",
+        "updated": "2026-12-22",
         "notFor": [
           "a tune with no release (use tune-skill)",
           "drafts with nothing pushed (use tune-and-polish)",
@@ -1078,14 +1078,14 @@
         "lines": 176,
         "bytes": 5507,
         "license": "MIT",
-        "commit": "bea786c382cbaf0b3a64911d3c0506f7c4b8da22",
+        "commit": "dd3970204fcb4291ae7a35c737cbdcfee6c6c986",
         "sha256": "9c89d697ab94bea11318f4cefa8ead4660af982732721e17b410e459d8400570"
       },
       "order": 307,
       "quality": {
         "version": "1.0.0",
-        "commit": "bea786c",
-        "updated": "2026-12-19",
+        "commit": "dd39702",
+        "updated": "2026-12-22",
         "notFor": [
           "one skill (use tune-skill)",
           "one listing (use findable)",
@@ -1675,14 +1675,14 @@
         "lines": 382,
         "bytes": 8599,
         "license": "MIT",
-        "commit": "bea786c382cbaf0b3a64911d3c0506f7c4b8da22",
+        "commit": "dd3970204fcb4291ae7a35c737cbdcfee6c6c986",
         "sha256": "aa899229f4acf3958153101b486761c1a158737941d2a0cbfb143ff18ebb0572"
       },
       "order": 411,
       "quality": {
         "version": "1.0.0",
-        "commit": "bea786c",
-        "updated": "2026-12-19",
+        "commit": "dd39702",
+        "updated": "2026-12-22",
         "notFor": [],
         "files": [
           "SKILL.md",
@@ -1788,14 +1788,14 @@
         "lines": 950,
         "bytes": 15781,
         "license": "MIT",
-        "commit": "bea786c382cbaf0b3a64911d3c0506f7c4b8da22",
+        "commit": "dd3970204fcb4291ae7a35c737cbdcfee6c6c986",
         "sha256": "483f9eaa604c13a11140d9ee8ba44deaf5ae46289fd23c277f366014f623312e"
       },
       "order": 412,
       "quality": {
         "version": "0.1.0",
-        "commit": "bea786c",
-        "updated": "2026-12-19",
+        "commit": "dd39702",
+        "updated": "2026-12-22",
         "notFor": [],
         "files": [
           ".claude-plugin/plugin.json",
@@ -1903,14 +1903,14 @@
         "lines": 872,
         "bytes": 15078,
         "license": "MIT",
-        "commit": "bea786c382cbaf0b3a64911d3c0506f7c4b8da22",
+        "commit": "dd3970204fcb4291ae7a35c737cbdcfee6c6c986",
         "sha256": "adba47438bba3c1f43fd30aa8492bdc79bc2a956b812292dc9ab09277f7c1667"
       },
       "order": 413,
       "quality": {
         "version": "0.1.0",
-        "commit": "bea786c",
-        "updated": "2026-12-19",
+        "commit": "dd39702",
+        "updated": "2026-12-22",
         "notFor": [],
         "files": [
           ".claude-plugin/plugin.json",
@@ -2046,14 +2046,14 @@
         "lines": 1588,
         "bytes": 30959,
         "license": "MIT",
-        "commit": "bea786c382cbaf0b3a64911d3c0506f7c4b8da22",
+        "commit": "dd3970204fcb4291ae7a35c737cbdcfee6c6c986",
         "sha256": "9fa3a48b71b2026a6d834903d0a2322ebf5dcc7cf065e441ef8041cf4184a711"
       },
       "order": 414,
       "quality": {
         "version": "0.1.0",
-        "commit": "bea786c",
-        "updated": "2026-12-19",
+        "commit": "dd39702",
+        "updated": "2026-12-22",
         "notFor": [],
         "files": [
           ".claude-plugin/plugin.json",
@@ -2155,14 +2155,14 @@
         "lines": 597,
         "bytes": 11489,
         "license": "MIT",
-        "commit": "bea786c382cbaf0b3a64911d3c0506f7c4b8da22",
+        "commit": "dd3970204fcb4291ae7a35c737cbdcfee6c6c986",
         "sha256": "c7c6f2ea1d16245d3a4c154d259877fbe004ea186bc701eac3027c58972e6ed0"
       },
       "order": 415,
       "quality": {
         "version": "0.1.0",
-        "commit": "bea786c",
-        "updated": "2026-12-19",
+        "commit": "dd39702",
+        "updated": "2026-12-22",
         "notFor": [],
         "files": [
           ".claude-plugin/plugin.json",
@@ -3350,14 +3350,14 @@
         "lines": 302,
         "bytes": 6084,
         "license": "MIT",
-        "commit": "bea786c382cbaf0b3a64911d3c0506f7c4b8da22",
+        "commit": "dd3970204fcb4291ae7a35c737cbdcfee6c6c986",
         "sha256": "1e8dfe3ceb472fd5ceab966ed884b027cd7e84f669755fb5a85695facc6efe87"
       },
       "order": 909,
       "quality": {
         "version": "1.0.0",
-        "commit": "bea786c",
-        "updated": "2026-12-19",
+        "commit": "dd39702",
+        "updated": "2026-12-22",
         "notFor": [
           "one person's own learning plan (use study-system)",
           "for being taught the topic (use topic-primer)",
@@ -6904,6 +6904,214 @@
         "files": [
           "SKILL.md",
           "TEST-CASES.md"
+        ]
+      }
+    },
+    {
+      "name": "exercise-to-animation",
+      "repo": "arm-pz/exercise-to-animation",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Exercise To Animation",
+      "pageTitle": "Exercise To Animation — AI Agent Skill for Claude Code",
+      "blurb": "Create or reuse a 12-pose exercise sheet and export a looping GIF and a nine-second vertical MP4.",
+      "stats": "12 files · 20,998 lines · 6029 KB",
+      "install": "npx skills add arm-pz/exercise-to-animation",
+      "page": "generated",
+      "order": 963,
+      "pageSource": {
+        "description": "Create or reuse a 12-pose exercise sheet and export a looping GIF and a nine-second vertical MP4. Use when someone asks for an animated gym exercise, a white-background Ironsmith demonstration, a catalogue exercise reel, or says “animate this exercise sheet” or “do Arnold press on white” in a workout illustration context. Not for training advice, general video editing, rigging a 3D model, analyzing existing footage, or planning B-roll for a reel (use reel-cutaway-storyboard).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 46,
+            "bytes": 4033
+          },
+          {
+            "path": "assets/0405.json",
+            "lines": 1,
+            "bytes": 152
+          },
+          {
+            "path": "assets/0405.png",
+            "lines": 3020,
+            "bytes": 1523063
+          },
+          {
+            "path": "assets/2137.json",
+            "lines": 1,
+            "bytes": 170
+          },
+          {
+            "path": "assets/2137.png",
+            "lines": 2793,
+            "bytes": 1365481
+          },
+          {
+            "path": "evals/cases.md",
+            "lines": 18,
+            "bytes": 1785
+          },
+          {
+            "path": "references/02-motion.png",
+            "lines": 7560,
+            "bytes": 1977663
+          },
+          {
+            "path": "references/03-endpoints.png",
+            "lines": 7429,
+            "bytes": 1895594
+          },
+          {
+            "path": "references/arnold-prompt.txt",
+            "lines": 4,
+            "bytes": 2115
+          },
+          {
+            "path": "references/art-direction.md",
+            "lines": 15,
+            "bytes": 2423
+          },
+          {
+            "path": "references/layout.md",
+            "lines": 22,
+            "bytes": 1947
+          },
+          {
+            "path": "scripts/render.py",
+            "lines": 89,
+            "bytes": 4641
+          }
+        ],
+        "fileCount": 12,
+        "lines": 20998,
+        "bytes": 6173215,
+        "license": "MIT",
+        "commit": "6d5676343960e32fc6ec7def05de61e04c04c28c",
+        "sha256": "436ec24e2305a3de47a3880b1e2c55cf0fda0f7f4b5ac281160c5bffb9dfc468"
+      },
+      "quality": {
+        "version": null,
+        "commit": "6d56763",
+        "updated": "2026-12-21",
+        "notFor": [
+          "training advice, general video editing, rigging a 3D model, analyzing existing footage, or planning B-roll for a reel (use reel-cutaway-storyboard)"
+        ],
+        "files": [
+          "SKILL.md",
+          "assets/0405.json",
+          "assets/0405.png",
+          "assets/2137.json",
+          "assets/2137.png",
+          "evals/cases.md",
+          "references/02-motion.png",
+          "references/03-endpoints.png",
+          "references/arnold-prompt.txt",
+          "references/art-direction.md",
+          "references/layout.md",
+          "scripts/render.py"
+        ]
+      }
+    },
+    {
+      "name": "deeper-not-bigger",
+      "repo": "arm-pz/deeper-not-bigger",
+      "path": ".",
+      "group": "thinking-learning",
+      "tag": "research",
+      "title": "Deeper Not Bigger",
+      "pageTitle": "Deeper Not Bigger — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Rewrites a task at three levels, does the deeper version without adding deliverables, and tests it against an outside check locked before the work starts.",
+      "stats": "9 files · 490 lines · 10 KB",
+      "install": "npx skills add arm-pz/deeper-not-bigger",
+      "page": "generated",
+      "order": 964,
+      "pageSource": {
+        "description": "Take a task the user is about to hand over, rewrite it at three levels (altitude, depth, range), then do the deeper version and test it against an outside check that was fixed before the work started. Keeps the deliverable the same size, starts from raw material, borrows working methods from other fields, and reports \"unproven\" when no outside check could run. Use whenever the user says \"deeper, not bigger\", \"be more ambitious with this\", \"rewrite my request at three levels\", \"what would a top expert do that I'm not asking for\", \"most ambitious version that is still verifiable\", or wants one task done to expert standard with proof, even if they never name the levels. Not for retrying a bad answer with competing agents (use do-better), stress-testing a decision or plan (use crash-test), fixing prompts from an /insights report (use insights-to-prompts), or packaging prompts as a skill (use prompts-to-skill).",
+        "files": [
+          {
+            "path": ".gitignore",
+            "lines": 2,
+            "bytes": 19
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 96,
+            "bytes": 6822
+          },
+          {
+            "path": "evals/cases.md",
+            "lines": 19,
+            "bytes": 1367
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 16,
+            "bytes": 1579
+          },
+          {
+            "path": "evidence/2026-12-22-own-release.md",
+            "lines": 68,
+            "bytes": 3008
+          },
+          {
+            "path": "references/evidence.md",
+            "lines": 17,
+            "bytes": 1648
+          },
+          {
+            "path": "references/judges.md",
+            "lines": 28,
+            "bytes": 2065
+          },
+          {
+            "path": "scripts/brief.py",
+            "lines": 144,
+            "bytes": 6221
+          },
+          {
+            "path": "scripts/test_brief.py",
+            "lines": 100,
+            "bytes": 3980
+          }
+        ],
+        "fileCount": 9,
+        "lines": 490,
+        "bytes": 10587,
+        "license": "MIT",
+        "commit": "95eea1396ce642c01c7f8523dbd9fbd6445250c0",
+        "sha256": "7b6724cf560c740717158c240892ea4fe2b611b8cabf5e7ce81de790b935ba6c"
+      },
+      "runExample": "do a deeper version of this task, not a bigger one: <your task>",
+      "reading": [
+        {
+          "title": "How to be more ambitious: a tutorial for humans with models",
+          "url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
+          "by": "Felix Rieseberg",
+          "for": "the altitude, depth and range framework this skill is built on"
+        }
+      ],
+      "quality": {
+        "version": "0.1.0",
+        "commit": "95eea13",
+        "updated": "2026-12-22",
+        "notFor": [
+          "retrying a bad answer with competing agents (use do-better)",
+          "stress-testing a decision or plan (use crash-test)",
+          "fixing prompts from an /insights report (use insights-to-prompts)",
+          "packaging prompts as a skill (use prompts-to-skill)"
+        ],
+        "files": [
+          ".gitignore",
+          "SKILL.md",
+          "evals/cases.md",
+          "evals/evals.json",
+          "evidence/2026-12-22-own-release.md",
+          "references/evidence.md",
+          "references/judges.md",
+          "scripts/brief.py",
+          "scripts/test_brief.py"
         ]
       }
     }

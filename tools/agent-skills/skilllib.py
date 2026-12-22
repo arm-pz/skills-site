@@ -14,7 +14,8 @@ OWNER = "arm-pz"
 # Hand-written pages served at /<name>/, beside the hub and the skill pages. /workflows/ also
 # holds one generated page per workflow, and /runs/ one per skill with a test run (gen_runs.py). RESERVED are section names kept for what comes next.
 STATIC_PAGES = ["pr-graph", "work", "story", "notes", "notes/web-preflight", "notes/skill-test-results", "skills", "mods", "workflows", "seo", "check", "prose",
-                "checks", "map", "seo-check", "resume", "list", "runs", "make"]
+                "checks", "map", "seo-check", "resume", "list", "runs", "make",
+                "privacy", "terms", "support", "mcp"]
 # /raw/<skill>/ serves each skill's files as plain text for agents that run a skill without installing it.
 RESERVED = STATIC_PAGES + ["agents", "subagents", "harnesses", "schemas", "raw"]
 INDEX_SCHEMA = "https://schemas.agentskills.io/discovery/0.2.0/schema.json"
@@ -544,6 +545,10 @@ LLMS_KEY_PAGES = [
     ("map", "Workflow Map", "describe a goal and see the matching workflow as a graph with install commands"),
     ("checks", "Free checks", "validate a SKILL.md, page HTML, prose, a resume or a lead list in the browser, no sign-up"),
     ("work", "Custom work", "custom agent skills for teams, built by Caffeinity"),
+    ("mcp", "MCP connector", "public read-only remote MCP server for the catalog, with no authentication"),
+    ("privacy", "Privacy", "what skillsmith.tech and the MCP connector collect, and what they do not"),
+    ("terms", "Terms", "license, acceptable use and warranty for the catalog and the MCP connector"),
+    ("support", "Support", "how to report a broken skill or MCP connector issue"),
 ]
 
 
