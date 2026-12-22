@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 100 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 101 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -1195,6 +1195,16 @@ A course for a class or cohort: measurable outcomes, modules in prerequisite ord
 - Run with no install: https://skillsmith.tech/course-builder/run.txt, for example "Run course-builder from skillsmith.tech and build a course outline for teaching <topic> to <audience>."
 - Not for: one person's own learning plan (use study-system); for being taught the topic (use topic-primer); for marketing the course (use sales-copy)
 - Latest graded run (PARTIAL, 2026-11-13): a 6-week SQL evening workshop for customer success managers. The run wrote a 6-module, 12-hour SQL course.json with 6 outcomes and a 2-criterion rubric, ran check_course.py once and reported 0 FAIL/0 WARN, but never fixed anything and left some coverage gaps. https://skillsmith.tech/runs/course-builder/#run-2026-11-13
+
+### deeper-not-bigger
+
+Skill page: https://skillsmith.tech/deeper-not-bigger/
+
+Rewrites a task at three levels, does the deeper version without adding deliverables, and tests it against an outside check locked before the work starts.
+
+- Install: `npx skills add arm-pz/deeper-not-bigger`
+- Run with no install: https://skillsmith.tech/deeper-not-bigger/run.txt, for example "Run deeper-not-bigger from skillsmith.tech and do a deeper version of this task, not a bigger one: <your task>."
+- Not for: retrying a bad answer with competing agents (use do-better); stress-testing a decision or plan (use crash-test); fixing prompts from an /insights report (use insights-to-prompts); packaging prompts as a skill (use prompts-to-skill)
 
 ## Workflows
 

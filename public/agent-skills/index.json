@@ -163,6 +163,13 @@
       "digest": "sha256:f56313444cf01ea0a6a4e87335ea7d67f18d339ea43e1861f91824d7bf611951"
     },
     {
+      "name": "deeper-not-bigger",
+      "description": "Agent skill that makes AI do a task like a top expert: rewrites your request at three levels (altitude, depth, range), does the deeper version, and tests it against an outside check locked before the work. No self-grading. For Claude Code, Cursor and SKILL.md agents.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/deeper-not-bigger.tar.gz",
+      "digest": "sha256:892646728ba6e8ad476892f3e32f9d76d70bce24a297201b98cd4e8238618fcd"
+    },
+    {
       "name": "diagnose-search-visibility",
       "description": "Find why a homepage or service page is missing from Google or AI answers. Compare brand and task queries, check index evidence, and hand each supported finding to the right repair skill. Part of Skillsmith by Caffeinity.",
       "type": "archive",

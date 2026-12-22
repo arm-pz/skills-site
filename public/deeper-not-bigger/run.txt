@@ -1,0 +1,45 @@
+# deeper-not-bigger: run it with no install
+
+Take a task the user is about to hand over, rewrite it at three levels (altitude, depth, range), then do the deeper version and test it against an outside check that was fixed before the work started. Keeps the deliverable the same size, starts from raw material, borrows working methods from other fields, and reports "unproven" when no outside check could run. Use whenever the user says "deeper, not bigger", "be more ambitious with this", "rewrite my request at three levels", "what would a top expert do that I'm not asking for", "most ambitious version that is still verifiable", or wants one task done to expert standard with proof, even if they never name the levels. Not for retrying a bad answer with competing agents (use do-better), stress-testing a decision or plan (use crash-test), fixing prompts from an /insights report (use insights-to-prompts), or packaging prompts as a skill (use prompts-to-skill).
+
+Page: https://skillsmith.tech/deeper-not-bigger/
+Source: https://github.com/arm-pz/deeper-not-bigger (version 0.1.0, commit 95eea13)
+
+## How to run it
+
+When someone says "Run deeper-not-bigger from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/deeper-not-bigger/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/deeper-not-bigger/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run deeper-not-bigger from skillsmith.tech and do a deeper version of this task, not a bigger one: <your task>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/deeper-not-bigger/evidence/2026-12-22-own-release.md
+- https://skillsmith.tech/raw/deeper-not-bigger/references/evidence.md
+- https://skillsmith.tech/raw/deeper-not-bigger/references/judges.md
+- https://skillsmith.tech/raw/deeper-not-bigger/scripts/brief.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/deeper-not-bigger/.gitignore
+- https://skillsmith.tech/raw/deeper-not-bigger/evals/cases.md
+- https://skillsmith.tech/raw/deeper-not-bigger/evals/evals.json
+- https://skillsmith.tech/raw/deeper-not-bigger/scripts/test_brief.py
+
+## Not for
+
+- retrying a bad answer with competing agents (use do-better)
+- stress-testing a decision or plan (use crash-test)
+- fixing prompts from an /insights report (use insights-to-prompts)
+- packaging prompts as a skill (use prompts-to-skill)
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add arm-pz/deeper-not-bigger`
