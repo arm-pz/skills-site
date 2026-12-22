@@ -15,7 +15,9 @@ Example: ask an agent to export provided rows for use in a spreadsheet using a m
 
 Run log:
 
-| Trial | Docs snapshot | Runner | Docs observed | Output/check | Outcome | Finding |
-| --- | --- | --- | --- | --- | --- | --- |
-| A1 | baseline | pinned | path or unknown | evidence link or absent | PASS / FAIL / NOT RUN | exact reason |
-| B1 | changed | same as A1 | path or unknown | evidence link or absent | PASS / FAIL / NOT RUN | exact reason |
+| Trial | Docs snapshot | Runner | Docs observed | Output/check | Outcome | Failure class | Finding | Next docs change |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A1 | baseline | pinned | path or unknown | evidence link or absent | PASS / FAIL / NOT RUN | class or n/a | exact reason | one edit or none |
+| B1 | changed | same as A1 | path or unknown | evidence link or absent | PASS / FAIL / NOT RUN | class or n/a | exact reason | one edit or none |
+
+Failure class is one of: not found, found but not followed, incorrect execution, insufficient evidence.
