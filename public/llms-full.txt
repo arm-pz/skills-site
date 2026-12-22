@@ -722,7 +722,7 @@ Audit an AI agent harness (system prompt, tool list, command timeouts, context c
 
 - Install: `npx skills add arm-pz/trim-agent-harness`
 - Run with no install: https://skillsmith.tech/trim-agent-harness/run.txt, for example "Run trim-agent-harness from skillsmith.tech and trim my agent's system prompt and tool list: <paste the harness>."
-- Not for: writing or slimming a SKILL.md (use tune-skill or write-skill); running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are
+- Not for: writing or slimming a SKILL.md (use draft-skill or tune-skill); running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are
 
 ### local-business-site
 
