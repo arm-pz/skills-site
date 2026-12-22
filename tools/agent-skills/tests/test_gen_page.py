@@ -94,9 +94,21 @@ class QualityBlockTest(unittest.TestCase):
         self.assertEqual(out.count(gen_page.QUALITY_START), 1)
         self.assertEqual(out.count(gen_page.QUALITY_CSS_START), 1)
 
+    def test_generated_page_leads_with_the_run_prompt(self):
+        out = gen_page.render_page(dict(ENTRY, quality=QUALITY, runExample="tidy this: <text>"))
+        self.assertIn("Run demo from skillsmith.tech and tidy this: &lt;text&gt;.", out)
+        self.assertLess(out.index(gen_page.RUN_START), out.index('class="install-line"'))
+        self.assertIn('href="/demo/run.txt"', out)
+        self.assertIn('href="/raw/demo/SKILL.md"', out)
+
+    def test_mod_page_has_no_run_prompt(self):
+        out = gen_page.run_html(dict(ENTRY, kind="mod"))
+        self.assertNotIn("skillsmith.tech and", out)
+
     def test_bespoke_page_only_its_regions_change(self):
         page = ("<head><title>x</title>" + gen_page.QUALITY_CSS_START + "old" + gen_page.QUALITY_CSS_END
-                + "</head><p>hand-written</p>" + gen_page.QUALITY_START + "old" + gen_page.QUALITY_END
+                + "</head><p>hand-written</p>" + gen_page.RUN_START + "old" + gen_page.RUN_END
+                + gen_page.QUALITY_START + "old" + gen_page.QUALITY_END
                 + "<footer>kept</footer>")
         out = gen_page.render_bespoke(dict(ENTRY, page="bespoke", quality=QUALITY), page)
         self.assertNotIn("old", out)
@@ -113,6 +125,7 @@ class QualityBlockTest(unittest.TestCase):
             (root / "demo").mkdir()
             page = gen_page.render_bespoke(
                 entry, gen_page.QUALITY_CSS_START + gen_page.QUALITY_CSS_END
+                + gen_page.RUN_START + gen_page.RUN_END
                 + gen_page.QUALITY_START + gen_page.QUALITY_END)
             (root / "demo/index.html").write_text(page, encoding="utf-8")
             manifest = {"skills": [entry]}
