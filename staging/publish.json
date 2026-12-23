@@ -15,6 +15,11 @@
       "name": "eval-hillclimb",
       "about": "Agent skill that builds an eval for an LLM feature on any provider and hill-climbs a prompt, model or effort setting against it, with a held-out test set and a keep-or-revert rule that catches overfitting.",
       "topics": ["evals", "llm-evaluation", "prompt-engineering", "hill-climbing"]
+    },
+    {
+      "name": "voice-to-brief",
+      "about": "Agent skill that turns a rough spoken or typed request, corrections and screen context included, into one paste-ready prompt for another app or agent. Keeps exact names, numbers and anything to leave alone, checks the result with a script, and stops before anything runs.",
+      "topics": ["prompt-engineering", "voice", "dictation", "prompts", "ai-agents"]
     }
   ]
 }
