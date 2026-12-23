@@ -7119,6 +7119,91 @@
           "scripts/test_brief.py"
         ]
       }
+    },
+    {
+      "name": "build-scroll-page",
+      "repo": "arm-pz/build-scroll-page",
+      "path": ".",
+      "group": "writing-growth",
+      "tag": "content",
+      "title": "Build Scroll Page",
+      "pageTitle": "Build Scroll Page — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Builds a scroll-driven landing page, hero, portfolio or storefront with one scroll moment (camera move, layers parting, route drawing itself, frame-sequence film, sideways reel), starting from an original pattern, rebranding it, and…",
+      "stats": "8 files · 463 lines · 9 KB",
+      "install": "npx skills add arm-pz/build-scroll-page",
+      "page": "generated",
+      "order": 965,
+      "pageSource": {
+        "description": "Builds a scroll-driven landing page, hero, portfolio or storefront with one scroll moment (camera move, layers parting, route drawing itself, frame-sequence film, sideways reel), starting from an original pattern, rebranding it, and checking screenshots at 0, 25, 50, 75 and 100 percent on desktop and phone. Also writes a full-source handoff prompt for Lovable, Bolt, v0 or Cursor. Use whenever the user asks for a landing page where scrolling moves a scene, a hero that feels less like a template, scrollytelling, parallax, or a scroll animation, even if they never say scroll. Not for general site prompts (site-prompt), local business detail pages (local-business-site), or copy only (sales-copy).",
+        "files": [
+          {
+            "path": "RELEASE-REPORT.md",
+            "lines": 42,
+            "bytes": 2004
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 75,
+            "bytes": 6396
+          },
+          {
+            "path": "evals.json",
+            "lines": 72,
+            "bytes": 2157
+          },
+          {
+            "path": "references/checks.md",
+            "lines": 39,
+            "bytes": 1508
+          },
+          {
+            "path": "references/handoff.md",
+            "lines": 18,
+            "bytes": 1026
+          },
+          {
+            "path": "references/house-style.md",
+            "lines": 35,
+            "bytes": 1734
+          },
+          {
+            "path": "references/patterns-index.md",
+            "lines": 91,
+            "bytes": 3689
+          },
+          {
+            "path": "scripts/scrollshot.mjs",
+            "lines": 91,
+            "bytes": 3833
+          }
+        ],
+        "fileCount": 8,
+        "lines": 463,
+        "bytes": 8912,
+        "license": "MIT",
+        "commit": "47abcad5c620b0afc0420183e25c53e13e92cda0",
+        "sha256": "e4fd5e96ed8ae00520f6a2a350d7eef88e464ffbfcc263d80426060670a9cc15"
+      },
+      "quality": {
+        "version": null,
+        "commit": "47abcad",
+        "updated": "2026-12-23",
+        "notFor": [
+          "general site prompts (site-prompt)",
+          "local business detail pages (local-business-site)",
+          "copy only (sales-copy)"
+        ],
+        "files": [
+          "RELEASE-REPORT.md",
+          "SKILL.md",
+          "evals.json",
+          "references/checks.md",
+          "references/handoff.md",
+          "references/house-style.md",
+          "references/patterns-index.md",
+          "scripts/scrollshot.mjs"
+        ]
+      }
     }
   ],
   "workflows": [

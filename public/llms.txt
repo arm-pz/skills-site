@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 101 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 102 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -166,6 +166,7 @@ A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds c
 - [localize-document](https://skillsmith.tech/localize-document/): Translates a Word or PowerPoint file into another language for readers in a specific country, editing a copy so layout and formatting stay the same: local date, number and phone formats, idioms swapped for local equivalents, amounts and…
 - [pitch-deck-from-notes](https://skillsmith.tech/pitch-deck-from-notes/): Turns a founder''s scattered notes into a 10-slide PowerPoint pitch deck (problem, solution, product, market, model, traction, competition, team, ask, contact) with one full-sentence headline per slide and only the numbers in the notes.
 - [survey-findings-report](https://skillsmith.tech/survey-findings-report/): Turns a raw survey export (CSV) into the Word findings report a research freelancer would hand back: answer counts for every question, open-text answers grouped into themes, charts, real quotes and three recommendations, with every number…
+- [build-scroll-page](https://skillsmith.tech/build-scroll-page/): Builds a scroll-driven landing page, hero, portfolio or storefront with one scroll moment (camera move, layers parting, route drawing itself, frame-sequence film, sideways reel), starting from an original pattern, rebranding it, and…
 
 ## Outbound
 

@@ -1,0 +1,40 @@
+# build-scroll-page: run it with no install
+
+Builds a scroll-driven landing page, hero, portfolio or storefront with one scroll moment (camera move, layers parting, route drawing itself, frame-sequence film, sideways reel), starting from an original pattern, rebranding it, and checking screenshots at 0, 25, 50, 75 and 100 percent on desktop and phone. Also writes a full-source handoff prompt for Lovable, Bolt, v0 or Cursor. Use whenever the user asks for a landing page where scrolling moves a scene, a hero that feels less like a template, scrollytelling, parallax, or a scroll animation, even if they never say scroll. Not for general site prompts (site-prompt), local business detail pages (local-business-site), or copy only (sales-copy).
+
+Page: https://skillsmith.tech/build-scroll-page/
+Source: https://github.com/arm-pz/build-scroll-page (commit 47abcad)
+
+## How to run it
+
+When someone says "Run build-scroll-page from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/build-scroll-page/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/build-scroll-page/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run build-scroll-page from skillsmith.tech and help me with <your task>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/build-scroll-page/RELEASE-REPORT.md
+- https://skillsmith.tech/raw/build-scroll-page/evals.json
+- https://skillsmith.tech/raw/build-scroll-page/references/checks.md
+- https://skillsmith.tech/raw/build-scroll-page/references/handoff.md
+- https://skillsmith.tech/raw/build-scroll-page/references/house-style.md
+- https://skillsmith.tech/raw/build-scroll-page/references/patterns-index.md
+- https://skillsmith.tech/raw/build-scroll-page/scripts/scrollshot.mjs
+
+## Not for
+
+- general site prompts (site-prompt)
+- local business detail pages (local-business-site)
+- copy only (sales-copy)
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add arm-pz/build-scroll-page`

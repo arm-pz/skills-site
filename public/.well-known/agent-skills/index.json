@@ -93,6 +93,13 @@
       "digest": "sha256:e78e6e37eb5039d59854d8f6f945b0221eb076126394e655de471581d1b3606b"
     },
     {
+      "name": "build-scroll-page",
+      "description": "Agent skill that builds scroll-driven landing pages: one scroll moment, original patterns, checkpoint screenshots on desktop and phone. For Claude Code, Codex and Cursor.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/build-scroll-page.tar.gz",
+      "digest": "sha256:e4fd5e96ed8ae00520f6a2a350d7eef88e464ffbfcc263d80426060670a9cc15"
+    },
+    {
       "name": "career-track",
       "description": "Agent skill for the moves around a career: a positioning line, the promotion case, review self-assessments, salary scripts, a pivot path, executive presence, a dated network map and ninety-day milestones. Missing numbers stay labelled gaps, never invented.",
       "type": "archive",
