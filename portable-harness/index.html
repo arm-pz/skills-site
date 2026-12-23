@@ -29,7 +29,6 @@
   "url": "https://skillsmith.tech/portable-harness/",
   "description": "Set up a repo so any coding agent (Claude Code, Codex, Cursor) behaves the same wherever it runs - writes 12 working rules at the top of CLAUDE.md or AGENTS.md, adds map sections only where the agent keeps getting things wrong, and installs guardrails it cannot talk past - a type check that fails only on new errors, live-service tests that run only on request, and tests plus type check before every deploy from main. Use when someone wants agent rules for a repo, a better CLAUDE.md or AGENTS.md, says the agent keeps ignoring conventions, hiding behind old type errors or calling real services in tests, or wants their setup to move between harnesses, even if they never say harness. Not for pruning or auditing a setup that already exists (use harness-audit), reviewing code (use consistent-code-review), writing features or fixes (use production-code), or turning a skill into a Claude Code plugin (use skill-to-mod).",
   "codeRepository": "https://github.com/arm-pz/portable-harness",
-  "license": "https://spdx.org/licenses/MIT.html",
   "publisher": {
     "@type": "Organization",
     "name": "Caffeinity",
@@ -43,6 +42,7 @@
   "sameAs": [
     "https://github.com/arm-pz/portable-harness"
   ],
+  "license": "https://spdx.org/licenses/MIT.html",
   "softwareVersion": "1.0.0",
   "offers": {
     "@type": "Offer",
@@ -82,6 +82,7 @@
       <a href="/mods/">Mods</a>
       <a href="/story/">Story</a>
       <a href="/notes/">Notes</a>
+      <a href="/mcp/">MCP</a>
       <a href="/work/">Work with us</a>
     </div>
     <div class="nav-cta">
@@ -96,6 +97,14 @@
     <p class="crumbs"><a href="/skills/">Skills</a><span>portable-harness</span></p>
     <h1>Portable Harness</h1>
     <p class="lead">Set up a repo so any coding agent (Claude Code, Codex, Cursor) behaves the same wherever it runs - writes 12 working rules at the top of CLAUDE.md or AGENTS.md, adds map sections only where the agent keeps getting things wrong, and…</p>
+<!-- gen:run:start -->
+<style>.runp{display:inline-block;width:100%;max-width:46rem;margin:22px 0 26px;text-align:left;vertical-align:top}.runp-k{margin:0 0 8px;font:600 12px/1.3 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.72}.runp-say{display:block;margin:0;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);font:500 15px/1.5 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);white-space:normal;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.runp-files{margin:10px 0 0;font-size:14px;line-height:1.6;opacity:.86}.runp-files a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.runp-files code{font:inherit;font-family:var(--mono,ui-monospace,monospace)}</style>
+<div class="runp" aria-label="Run it with no install">
+  <p class="runp-k">No install: say this to your agent</p>
+  <code class="runp-say">Run portable-harness from skillsmith.tech and set up agent rules for this repo: &lt;repo link&gt;.</code>
+  <p class="runp-files">Any agent that can open a web page follows <a href="/portable-harness/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/portable-harness/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/portable-harness/references/guardrails.md"><code>references/guardrails.md</code></a>, <a href="/raw/portable-harness/references/rules.md"><code>references/rules.md</code></a> and <a href="/raw/portable-harness/scripts/typecheck_gate.py"><code>scripts/typecheck_gate.py</code></a>. To keep it, install it with the command below.</p>
+</div>
+<!-- gen:run:end -->
     <div class="install-line">
       <button class="cmd" type="button" data-copy="npx skills add arm-pz/portable-harness" aria-label="Copy the install command"><span id="cmd">npx skills add arm-pz/portable-harness</span><span class="copy" aria-hidden="true">Copy</span></button>
     </div>
@@ -175,6 +184,10 @@
     <div class="meta">
       <span>Portable Harness is an open agent skill on <a href="/">Skillsmith by Caffeinity</a>, from <a href="https://github.com/arm-pz/portable-harness" target="_blank" rel="noopener">arm-pz/portable-harness</a>.</span>
       <a href="/work/">Custom skills for your team</a>
+      <a href="/mcp/">MCP connector</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/support/">Support</a>
       <a href="https://github.com/arm-pz" target="_blank" rel="noopener">github.com/arm-pz</a>
     </div>
     <p class="kural"><span lang="ta">யாம் பெற்ற இன்பம் பெறுக இவ்வையகம்</span><span>“May this world attain the same bliss that I have attained.”</span></p>

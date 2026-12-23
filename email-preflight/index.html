@@ -29,7 +29,6 @@
   "url": "https://skillsmith.tech/email-preflight/",
   "description": "Checks one email before an agent sends it under the user's name and returns a send-ready payload (HTML body with a plain alternative, subject, attachments, confirmed sending account) plus a short preflight report, then holds the send until the user approves that exact message. Catches bare text such as ASP.NET or linkedin.com/in/name that mail clients turn into mangled links, the wrong connected mailbox, leftover placeholders or Markdown, and a missing or stale attachment. Use when the user says \"send this to the recruiter\", \"email my CV to\", \"apply by email\", \"reply to them for me\", \"follow up with\", or asks why a sent email looked broken, even if they never say \"check\". Not for writing or polishing the wording (use wordsmith), resumes and application material (use applicant-kit), tracking applications (use application-pilot), or bulk and cold campaigns (use cold-email-ops and cold-email-list-gate).",
   "codeRepository": "https://github.com/arm-pz/email-preflight",
-  "license": "https://spdx.org/licenses/MIT.html",
   "publisher": {
     "@type": "Organization",
     "name": "Caffeinity",
@@ -43,6 +42,7 @@
   "sameAs": [
     "https://github.com/arm-pz/email-preflight"
   ],
+  "license": "https://spdx.org/licenses/MIT.html",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -81,6 +81,7 @@
       <a href="/mods/">Mods</a>
       <a href="/story/">Story</a>
       <a href="/notes/">Notes</a>
+      <a href="/mcp/">MCP</a>
       <a href="/work/">Work with us</a>
     </div>
     <div class="nav-cta">
@@ -95,6 +96,14 @@
     <p class="crumbs"><a href="/skills/">Skills</a><span>email-preflight</span></p>
     <h1>Email Preflight</h1>
     <p class="lead">Checks one email before an agent sends it under the user&#x27;s name and returns a send-ready payload (HTML body with a plain alternative, subject, attachments, confirmed sending account) plus a short preflight report, then holds the send until…</p>
+<!-- gen:run:start -->
+<style>.runp{display:inline-block;width:100%;max-width:46rem;margin:22px 0 26px;text-align:left;vertical-align:top}.runp-k{margin:0 0 8px;font:600 12px/1.3 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.72}.runp-say{display:block;margin:0;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);font:500 15px/1.5 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);white-space:normal;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.runp-files{margin:10px 0 0;font-size:14px;line-height:1.6;opacity:.86}.runp-files a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.runp-files code{font:inherit;font-family:var(--mono,ui-monospace,monospace)}</style>
+<div class="runp" aria-label="Run it with no install">
+  <p class="runp-k">No install: say this to your agent</p>
+  <code class="runp-say">Run email-preflight from skillsmith.tech and check this email before you send it to the recruiter: &lt;paste the email&gt;.</code>
+  <p class="runp-files">Any agent that can open a web page follows <a href="/email-preflight/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/email-preflight/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/email-preflight/references/html-email.md"><code>references/html-email.md</code></a> and <a href="/raw/email-preflight/scripts/lint_email.py"><code>scripts/lint_email.py</code></a>. To keep it, install it with the command below.</p>
+</div>
+<!-- gen:run:end -->
     <div class="install-line">
       <button class="cmd" type="button" data-copy="npx skills add arm-pz/email-preflight" aria-label="Copy the install command"><span id="cmd">npx skills add arm-pz/email-preflight</span><span class="copy" aria-hidden="true">Copy</span></button>
     </div>
@@ -173,6 +182,10 @@
     <div class="meta">
       <span>Email Preflight is an open agent skill on <a href="/">Skillsmith by Caffeinity</a>, from <a href="https://github.com/arm-pz/email-preflight" target="_blank" rel="noopener">arm-pz/email-preflight</a>.</span>
       <a href="/work/">Custom skills for your team</a>
+      <a href="/mcp/">MCP connector</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/support/">Support</a>
       <a href="https://github.com/arm-pz" target="_blank" rel="noopener">github.com/arm-pz</a>
     </div>
     <p class="kural"><span lang="ta">யாம் பெற்ற இன்பம் பெறுக இவ்வையகம்</span><span>“May this world attain the same bliss that I have attained.”</span></p>

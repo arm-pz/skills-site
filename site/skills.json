@@ -70,7 +70,7 @@
       "title": "Workflow Router",
       "pageTitle": "Workflow Router — AI Agent Skill for Claude Code",
       "blurb": "Start here. Tell it the outcome you want and it picks one of twelve workflows, lists the skills in order with what each hands the next, and names the ones you have not installed instead of improvising their work.",
-      "stats": "4 files · 432 lines · 11 KB",
+      "stats": "4 files · 434 lines · 11 KB",
       "install": "npx skills add arm-pz/caffeinity-skills --skill workflow-router",
       "page": "generated",
       "pageSource": {
@@ -79,7 +79,7 @@
           {
             "path": "SKILL.md",
             "lines": 90,
-            "bytes": 7004
+            "bytes": 7074
           },
           {
             "path": "references/trigger-cases.md",
@@ -88,8 +88,8 @@
           },
           {
             "path": "references/workflows.md",
-            "lines": 154,
-            "bytes": 14203
+            "lines": 156,
+            "bytes": 14609
           },
           {
             "path": "scripts/route_check.py",
@@ -98,20 +98,26 @@
           }
         ],
         "fileCount": 4,
-        "lines": 432,
-        "bytes": 11343,
+        "lines": 434,
+        "bytes": 11462,
         "license": "MIT",
-        "commit": "94e46037aefce725e862290972b63c0c999c512c",
-        "sha256": "21f853a16f6a080db09396fefb1514a896d1ce6e3de27d10439296346013022b"
+        "commit": "f18911a129ab4025a39a46b5e503bb2e2dcb62d1",
+        "sha256": "997e34e3e75d09fc505b2a973b85420b8d19f4513696a69a482651aa3936d77b"
       },
       "order": 101,
       "quality": {
         "version": "1.1.0",
-        "commit": "94e4603",
-        "updated": "2026-12-15",
+        "commit": "f18911a",
+        "updated": "2026-12-22",
         "notFor": [
           "a request one skill already owns (load that skill directly)",
           "not for doing a step's work itself: the named skill does it"
+        ],
+        "files": [
+          "SKILL.md",
+          "references/trigger-cases.md",
+          "references/workflows.md",
+          "scripts/route_check.py"
         ]
       },
       "tested": {
@@ -126,7 +132,8 @@
         "result": "The skill planned a two-workflow route (launch-safely with web-preflight, security red team, performance audit and release-gate-chair; then grow-search-traffic with seo-crawl, keyword-guard, wordsmith and get-indexed), stated what each step hands…",
         "evidence": "/runs/caffeinity-routing/#run-2026-11-13",
         "verdict": "PASS"
-      }
+      },
+      "runExample": "tell me which skills to run to take my idea to a published skill"
     },
     {
       "name": "draft-skill",
@@ -154,6 +161,11 @@
           "turning a batch of existing prompts into a skill (use prompts-to-skill)",
           "tightening a skill that already exists (use tune-skill)",
           "releasing a finished one (use prompts-to-skill-release)"
+        ],
+        "files": [
+          "SKILL.md",
+          "references/structure.md",
+          "references/trigger-cases.md"
         ]
       },
       "tested": {
@@ -161,7 +173,8 @@
         "target": "caffeinity-routing",
         "result": "Drafted the missing routing skill five others pointed at; it passed tune-skill's validator with 0 failures.",
         "evidence": "/#proof"
-      }
+      },
+      "runExample": "turn this idea into a new agent skill: <your idea>"
     },
     {
       "name": "prompts-to-skill",
@@ -183,6 +196,12 @@
           "editing an existing skill (use tune-skill)",
           "creating a skill from a plain description with no prompts (use draft-skill)",
           "finding existing skills for a task"
+        ],
+        "files": [
+          "SKILL.md",
+          "references/gates.md",
+          "references/pipeline.md",
+          "references/trigger-cases.md"
         ]
       },
       "tested": {
@@ -197,7 +216,8 @@
         "result": "The run built a single release-notes skill at skills/release-notes/ (SKILL.md, a claim-check reference, 7 eval prompts, 9 test cases including near-misses), and check_skill.py reported 0 fail and 0 warn; the stop-before-send rule…",
         "evidence": "/runs/prompts-to-skill/#run-2026-11-13",
         "verdict": "PASS"
-      }
+      },
+      "runExample": "turn these prompts into tested skills: <paste your prompts>"
     },
     {
       "name": "tune-skill",
@@ -218,6 +238,16 @@
         "notFor": [
           "creating a skill from scratch (use draft-skill) or from a list of prompts (use prompts-to-skill)",
           "for making a skill run automatically at a moment such as before git push (use skill-to-mod)"
+        ],
+        "files": [
+          "SKILL.md",
+          "references/audit-checklist.md",
+          "references/test-cases.md",
+          "references/trigger-cases.md",
+          "scripts/check_skill.py",
+          "scripts/regress.py",
+          "scripts/test_check_skill.py",
+          "scripts/test_regress.py"
         ]
       },
       "tested": {
@@ -226,7 +256,8 @@
         "result": "Caught one skill that strict installers could not load; fixed in that skill and in tune-skill.",
         "evidence": "/#proof"
       },
-      "featured": 3
+      "featured": 3,
+      "runExample": "audit this SKILL.md and fix why it never triggers: <paste the SKILL.md or a repo link>"
     },
     {
       "name": "prompts-to-skill-release",
@@ -248,6 +279,12 @@
           "drafting or tuning a skill (use prompts-to-skill or tune-skill)",
           "for repo discoverability copy (use findable)",
           "for pushing existing clones (use upstream-check)"
+        ],
+        "files": [
+          "SKILL.md",
+          "references/readme-template.md",
+          "references/release-steps.md",
+          "references/trigger-cases.md"
         ]
       },
       "latestRun": {
@@ -256,7 +293,8 @@
         "result": "The run set version 1.0.1 in SKILL.md, wrote a CHANGELOG and updated the README, but built no archive and executed no trigger tests (0 pass/0 fail/8 reviewed-only), then gave an install checklist and published nothing.",
         "evidence": "/runs/prompts-to-skill-release/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "package this finished skill for release: <repo link>"
     },
     {
       "name": "skill-to-mod",
@@ -279,6 +317,20 @@
           "writing a new skill (use draft-skill)",
           "improving a skill's wording or triggering (use tune-skill)",
           "plain skill packaging (use skill-creator)"
+        ],
+        "files": [
+          "SKILL.md",
+          "evals/evals.json",
+          "evals/trigger-cases.md",
+          "references/mod-contract.md",
+          "references/mod-spec.md",
+          "references/patterns.md",
+          "references/suitability.md",
+          "scripts/_common.py",
+          "scripts/check_skill.py",
+          "scripts/scaffold_mod.py",
+          "scripts/test_check_skill.py",
+          "scripts/verify_mod.py"
         ]
       },
       "tested": {
@@ -293,7 +345,8 @@
         "result": "Run judged changelog-guard a good fit for a mod, built mods/changelog-guard-mod with the skill bundled unchanged (diff-confirmed), ran claude plugin validate (passed) and claude plugin test (10/10 passed), and listed hooks and…",
         "evidence": "/runs/skill-to-mod/#run-2026-11-13",
         "verdict": "PASS"
-      }
+      },
+      "runExample": "check whether this skill should become a Claude Code mod: <repo link>"
     },
     {
       "name": "skill-launch",
@@ -315,6 +368,10 @@
         "notFor": [
           "editing existing skills (use tune-and-polish)",
           "not for a batch of prompts the user already wrote (use prompts-to-skill)"
+        ],
+        "files": [
+          ".gitignore",
+          "SKILL.md"
         ]
       },
       "latestRun": {
@@ -323,7 +380,8 @@
         "result": "The run wrote a changelog-to-release-notes skill (SKILL.md, 3 references, README, LISTING.md, .gitignore) and published nothing, but it never ran check_skill.py or tune-skill's validator and did not use draft-skill…",
         "evidence": "/runs/skill-launch/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "take this skill idea all the way to launch: <your idea>"
     },
     {
       "name": "tune-and-polish",
@@ -345,6 +403,10 @@
         "notFor": [
           "creating skills from scratch (use draft-skill)",
           "not for a triggering-only or listing-only request, which belong to tune-skill and findable-polish alone"
+        ],
+        "files": [
+          ".gitignore",
+          "SKILL.md"
         ]
       },
       "latestRun": {
@@ -353,7 +415,8 @@
         "result": "The run rewrote the SKILL.md description, added two boundary owners, and reworked the README opening, but the tool list shows a Bash call to check_skill.py yet the final output says it never ran, so the zero-FAIL gate was not…",
         "evidence": "/runs/tune-and-polish/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "fix the triggering and the listing copy of this skill: <repo link>"
     },
     {
       "name": "tune-skill-mod",
@@ -456,15 +519,33 @@
         "lines": 1288,
         "bytes": 20897,
         "license": "MIT",
-        "commit": "94e46037aefce725e862290972b63c0c999c512c",
+        "commit": "f18911a129ab4025a39a46b5e503bb2e2dcb62d1",
         "sha256": "e79c3f9cbd44fd97b950ca333c4a51b40f644416361a221b0754d0fa31e31a28"
       },
       "order": 208,
       "quality": {
         "version": "0.1.0",
-        "commit": "94e4603",
-        "updated": "2026-12-15",
-        "notFor": []
+        "commit": "f18911a",
+        "updated": "2026-12-22",
+        "notFor": [],
+        "files": [
+          ".claude-plugin/plugin.json",
+          "README.md",
+          "hooks/hooks.json",
+          "hooks/register.js",
+          "skills/tune-skill/.claude-plugin/plugin.json",
+          "skills/tune-skill/LICENSE",
+          "skills/tune-skill/README.md",
+          "skills/tune-skill/SKILL.md",
+          "skills/tune-skill/references/audit-checklist.md",
+          "skills/tune-skill/references/test-cases.md",
+          "skills/tune-skill/references/trigger-cases.md",
+          "skills/tune-skill/scripts/check_skill.py",
+          "skills/tune-skill/scripts/regress.py",
+          "skills/tune-skill/scripts/test_check_skill.py",
+          "skills/tune-skill/scripts/test_regress.py",
+          "tests/tune-skill-mod.test.ts"
+        ]
       },
       "latestRun": {
         "date": "2026-11-13",
@@ -555,15 +636,29 @@
         "lines": 627,
         "bytes": 10387,
         "license": "MIT",
-        "commit": "94e46037aefce725e862290972b63c0c999c512c",
+        "commit": "f18911a129ab4025a39a46b5e503bb2e2dcb62d1",
         "sha256": "0261e8afac9fd1c1a6bc03685149f45eae4a09c0c0b6f48f1e61b1ca60093aa9"
       },
       "order": 209,
       "quality": {
         "version": "0.1.0",
-        "commit": "94e4603",
-        "updated": "2026-12-15",
-        "notFor": []
+        "commit": "f18911a",
+        "updated": "2026-12-22",
+        "notFor": [],
+        "files": [
+          ".claude-plugin/plugin.json",
+          "README.md",
+          "hooks/hooks.json",
+          "hooks/register.js",
+          "skills/prompts-to-skill-release/.claude-plugin/plugin.json",
+          "skills/prompts-to-skill-release/LICENSE",
+          "skills/prompts-to-skill-release/README.md",
+          "skills/prompts-to-skill-release/SKILL.md",
+          "skills/prompts-to-skill-release/references/readme-template.md",
+          "skills/prompts-to-skill-release/references/release-steps.md",
+          "skills/prompts-to-skill-release/references/trigger-cases.md",
+          "tests/skill-release-mod.test.ts"
+        ]
       },
       "tested": {
         "date": "2026-11-13",
@@ -629,20 +724,28 @@
         "lines": 416,
         "bytes": 8798,
         "license": "MIT",
-        "commit": "94e46037aefce725e862290972b63c0c999c512c",
+        "commit": "f18911a129ab4025a39a46b5e503bb2e2dcb62d1",
         "sha256": "e251bd35aaa98277f1890c428168174b5a4b51b8a5cb046e19e9e42f648dacf7"
       },
       "order": 210,
       "quality": {
         "version": "0.1.0",
-        "commit": "94e4603",
-        "updated": "2026-12-15",
+        "commit": "f18911a",
+        "updated": "2026-12-22",
         "notFor": [
           "a tune with no release (use tune-skill)",
           "drafts with nothing pushed (use tune-and-polish)",
           "a new skill (use skill-launch)",
           "regressions from the nightly health check (use workflow-router's maintain-skills workflow)",
           "a whole collection (use skill-estate)"
+        ],
+        "files": [
+          "SKILL.md",
+          "references/fact-check.md",
+          "references/first-run.md",
+          "references/refresh.md",
+          "references/trigger-cases.md",
+          "scripts/queue.py"
         ]
       },
       "latestRun": {
@@ -651,7 +754,8 @@
         "result": "The run fact-checked choose-effort against Anthropic docs (6 confirmed, 3 corrected, 1 added), edited SKILL.md to 1.0.1, wrote references/sources.md and gave draft release notes and commands, but it did not run tune-skill or…",
         "evidence": "/runs/tune-and-ship/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "give this published skill the full treatment: <repo link>"
     },
     {
       "name": "findable",
@@ -671,6 +775,14 @@
         "updated": "2026-11-06",
         "notFor": [
           "authoring a new skill (use draft-skill) or tuning a SKILL.md description so an agent triggers it better (use tune-skill)"
+        ],
+        "files": [
+          "SKILL.md",
+          "references/audit.md",
+          "references/distribution.md",
+          "references/listing.md",
+          "references/site-page.md",
+          "scripts/check_listing.py"
         ]
       },
       "tested": {
@@ -692,7 +804,8 @@
           "by": "Skills Directory",
           "for": "a side-by-side of curated, security-scanned catalogs and crawled leaderboards."
         }
-      ]
+      ],
+      "runExample": "make this repo show up for what it does: <repo link>"
     },
     {
       "name": "publish-pipeline",
@@ -780,7 +893,8 @@
         "result": "The run read publish.yml, sync.py, discover.py, skilllib.py, build.py, check_dist.py, verify.mjs and health.yml and reported hold reasons and fragile points, but the hard check on audit.md failed and the final message gives no…",
         "evidence": "/runs/publish-pipeline/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "make new skill repos appear on my skills site with their own page: <site and repos>"
     },
     {
       "name": "upstream-check",
@@ -836,7 +950,8 @@
         "target": "this site's listings",
         "result": "Found three skills installable but not listed; all are listed now.",
         "evidence": "/#proof"
-      }
+      },
+      "runExample": "tell me which local commits never reached GitHub in <folder>"
     },
     {
       "name": "findable-polish",
@@ -858,6 +973,10 @@
         "notFor": [
           "tuning SKILL.md trigger language (use tune-skill)",
           "not for code review, and not for resume optimization (use recruiter-lens)"
+        ],
+        "files": [
+          ".gitignore",
+          "SKILL.md"
         ]
       },
       "latestRun": {
@@ -866,7 +985,8 @@
         "result": "The run read the README and SKILL.md and wrote a 7-problem findability report with 2-3 rewrite options each, but it ran zero live searches, so it never checked where the repo appears; the query table is guesses.",
         "evidence": "/runs/findable-polish/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "rewrite this README so strangers find it by what it does: <repo link>"
     },
     {
       "name": "upstream-polish",
@@ -887,6 +1007,10 @@
         "updated": "2026-11-22",
         "notFor": [
           "creating skills from scratch (use draft-skill) or tuning trigger language only (use tune-skill)"
+        ],
+        "files": [
+          ".gitignore",
+          "SKILL.md"
         ]
       },
       "latestRun": {
@@ -895,7 +1019,8 @@
         "result": "The run read local refs for three repos (all matching origin at last fetch), found drift in keyword-guard README and the seo-polish index entry, and drafted rewrites, but never fetched upstream, never read the real…",
         "evidence": "/runs/upstream-polish/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "check what is not pushed and fix the drifted descriptions in <folder>"
     },
     {
       "name": "publish-release-gate",
@@ -941,7 +1066,7 @@
           {
             "path": "references/phases.md",
             "lines": 43,
-            "bytes": 4159
+            "bytes": 4155
           },
           {
             "path": "references/trigger-cases.md",
@@ -953,19 +1078,25 @@
         "lines": 176,
         "bytes": 5502,
         "license": "MIT",
-        "commit": "94e46037aefce725e862290972b63c0c999c512c",
-        "sha256": "abfbc87173233388ad673f65e9f5f93398ee4be7467e9fde41a19f4f8eaea93c"
+        "commit": "f18911a129ab4025a39a46b5e503bb2e2dcb62d1",
+        "sha256": "9778951bb164178e7b7d30edf16ea10bdbdf9f533d2264b008597de9c4f90e7c"
       },
       "order": 307,
       "quality": {
         "version": "1.0.0",
-        "commit": "94e4603",
-        "updated": "2026-12-15",
+        "commit": "f18911a",
+        "updated": "2026-12-22",
         "notFor": [
           "one skill (use tune-skill)",
           "one listing (use findable)",
           "the site pipeline alone (use publish-pipeline)",
           "weekly upkeep (use workflow-router's maintain-skills workflow)"
+        ],
+        "files": [
+          "SKILL.md",
+          "references/brief.md",
+          "references/phases.md",
+          "references/trigger-cases.md"
         ]
       },
       "latestRun": {
@@ -974,7 +1105,8 @@
         "result": "The run inventoried all 7 repos and matched them to the 62-entry live listing without changing anything public, but it never read the straight-prose or wordsmith files it reported on, left out versions and licenses, and said Bash…",
         "evidence": "/runs/skill-estate/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "audit all my skill repos against my skills site: <site and GitHub account>"
     },
     {
       "name": "site-prompt",
@@ -1054,7 +1186,8 @@
         "result": "The run wrote site-prompt.md embedding three full files (index.html, styles.css, main.js) for an invented Leeds shop 'Tannery Row Cycles', but never built, served or tested the site, and the prompt states 'Checks already run:…",
         "evidence": "/runs/site-prompt/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "write a one-shot build prompt for a landing page about <topic>"
     },
     {
       "name": "production-code",
@@ -1116,7 +1249,8 @@
         "result": "The run produced a stdlib clean_leads.py and 12 unit tests; the hard checks pass and clean.csv has 7 kept rows with the info@, gmail and 2,600-employee rows gone, but the final report says nothing was run and states the wrong…",
         "evidence": "/runs/production-code/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "fix this error and give me the finished script: <paste the error and code>"
     },
     {
       "name": "web-preflight",
@@ -1137,6 +1271,11 @@
         "notFor": [
           "penetration testing, exploitation, credential testing, broad port scanning, or application-code review",
           "use a dedicated authorized security-testing or code-review workflow instead"
+        ],
+        "files": [
+          "SKILL.md",
+          "examples/sample-report-spa.md",
+          "tests.md"
         ]
       },
       "tested": {
@@ -1145,7 +1284,8 @@
         "result": "Probed 19 sensitive paths; nothing exposed and every security header in place: PASS.",
         "evidence": "/#proof"
       },
-      "featured": 1
+      "featured": 1,
+      "runExample": "check my site before I ship it: <your site URL>"
     },
     {
       "name": "pre-ship-security-red-team",
@@ -1165,6 +1305,17 @@
         "updated": "2026-11-06",
         "notFor": [
           "production, or for a passive exposure check (use web-preflight)"
+        ],
+        "files": [
+          "SKILL.md",
+          "assets/brief-template.md",
+          "assets/negative-control.mjs",
+          "assets/results-table.md",
+          "references/attacks.md",
+          "references/guardrails.md",
+          "scripts/check_results.mjs",
+          "scripts/scaffold_run.mjs",
+          "scripts/shared.mjs"
         ]
       },
       "latestRun": {
@@ -1173,7 +1324,8 @@
         "result": "The run executed live curl checks and confirmed 4 of the 6 planted flaws (IDOR on /api/invoices/101, open /api/admin/users returning plaintext passwords, role escalation via PATCH /api/me, open redirect) plus plaintext passwords…",
         "evidence": "/runs/pre-ship-security-red-team/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "red-team my web app before launch: <repo link>"
     },
     {
       "name": "pre-ship-performance-audit",
@@ -1193,6 +1345,9 @@
         "updated": "2026-12-13",
         "notFor": [
           "authorization and abuse testing (use pre-ship-security-red-team) or exposed secrets and source files (use web-preflight)"
+        ],
+        "files": [
+          "SKILL.md"
         ]
       },
       "latestRun": {
@@ -1201,7 +1356,8 @@
         "result": "The run took 3 Lighthouse mobile baselines and 3 after-runs and fixed render-blocking, font, compression and the N+1 (936→32 ms, FCP 4842→1457 ms, score 36→48), but left the 6.4 MB hero and 450 ms busy-wait unfixed and LCP stayed…",
         "evidence": "/runs/pre-ship-performance-audit/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "audit my web app's speed before launch: <repo link>"
     },
     {
       "name": "release-gate-chair",
@@ -1269,7 +1425,8 @@
         "result": "The run kept three separate lane verdicts (exposure PASS WITH FIXES, app-tests HOLD, perf not-measured), recorded them in one ledger, and check_gate.mjs computed overall HOLD (R1, R2, R4, R8); app-tests ran 14 scenarios with 7…",
         "evidence": "/runs/release-gate-chair/#run-2026-11-13",
         "verdict": "PASS"
-      }
+      },
+      "runExample": "tell me whether my site is safe to deploy: <repo link and site URL>"
     },
     {
       "name": "release-gate-ledger",
@@ -1350,7 +1507,8 @@
         "result": "Run produced three separate lane verdicts (exposure PASS WITH FIXES, app-tests HOLD, perf untested) and an overall HOLD via check_gate.mjs, with live evidence for the IDOR, open admin API and role escalation, but missed cookie…",
         "evidence": "/runs/release-gate-ledger/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "run the ledger release gate on my app: <repo link>"
     },
     {
       "name": "release-gate-validator",
@@ -1421,7 +1579,8 @@
         "result": "The agent ran nothing against the target and reported HOLD, but redteam/ was empty so the ingester exited 2 (NOT-INGESTABLE), and it never recorded the preflight or perf lanes or ran check_gate.mjs, so HOLD was not computed by…",
         "evidence": "/runs/release-gate-validator/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "give me a go or no-go from these three pre-launch reports: <paste the reports>"
     },
     {
       "name": "ship-sentinel",
@@ -1516,15 +1675,23 @@
         "lines": 382,
         "bytes": 8599,
         "license": "MIT",
-        "commit": "94e46037aefce725e862290972b63c0c999c512c",
+        "commit": "f18911a129ab4025a39a46b5e503bb2e2dcb62d1",
         "sha256": "aa899229f4acf3958153101b486761c1a158737941d2a0cbfb143ff18ebb0572"
       },
       "order": 411,
       "quality": {
         "version": "1.0.0",
-        "commit": "94e4603",
-        "updated": "2026-12-15",
-        "notFor": []
+        "commit": "f18911a",
+        "updated": "2026-12-22",
+        "notFor": [],
+        "files": [
+          "SKILL.md",
+          "references/facts.md",
+          "references/jurisdictions.md",
+          "references/pages.md",
+          "references/trigger-cases.md",
+          "scripts/check_pages.py"
+        ]
       },
       "latestRun": {
         "date": "2026-11-13",
@@ -1532,7 +1699,8 @@
         "result": "The run wrote all four pages from facts.md with visible gaps (company number, cookie name/duration, etc.) and no model-training decision, but check_pages.py reported 28 FAILs from unresolved [NEEDS] markers, and the pages lack an…",
         "evidence": "/runs/paper-trail/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "write the privacy policy and terms for my app: <what the app does>"
     },
     {
       "name": "release-gate-mod",
@@ -1620,15 +1788,30 @@
         "lines": 950,
         "bytes": 15781,
         "license": "MIT",
-        "commit": "94e46037aefce725e862290972b63c0c999c512c",
+        "commit": "f18911a129ab4025a39a46b5e503bb2e2dcb62d1",
         "sha256": "483f9eaa604c13a11140d9ee8ba44deaf5ae46289fd23c277f366014f623312e"
       },
       "order": 412,
       "quality": {
         "version": "0.1.0",
-        "commit": "94e4603",
-        "updated": "2026-12-15",
-        "notFor": []
+        "commit": "f18911a",
+        "updated": "2026-12-22",
+        "notFor": [],
+        "files": [
+          ".claude-plugin/plugin.json",
+          "README.md",
+          "hooks/hooks.json",
+          "hooks/register.js",
+          "skills/release-gate-chair/.claude-plugin/plugin.json",
+          "skills/release-gate-chair/.gitignore",
+          "skills/release-gate-chair/LICENSE",
+          "skills/release-gate-chair/README.md",
+          "skills/release-gate-chair/SKILL.md",
+          "skills/release-gate-chair/references/ledger.md",
+          "skills/release-gate-chair/scripts/check_gate.mjs",
+          "skills/release-gate-chair/tests/posture.mjs",
+          "tests/release-gate-mod.test.ts"
+        ]
       },
       "tested": {
         "date": "2026-11-13",
@@ -1720,15 +1903,28 @@
         "lines": 872,
         "bytes": 15078,
         "license": "MIT",
-        "commit": "94e46037aefce725e862290972b63c0c999c512c",
+        "commit": "f18911a129ab4025a39a46b5e503bb2e2dcb62d1",
         "sha256": "adba47438bba3c1f43fd30aa8492bdc79bc2a956b812292dc9ab09277f7c1667"
       },
       "order": 413,
       "quality": {
         "version": "0.1.0",
-        "commit": "94e4603",
-        "updated": "2026-12-15",
-        "notFor": []
+        "commit": "f18911a",
+        "updated": "2026-12-22",
+        "notFor": [],
+        "files": [
+          ".claude-plugin/plugin.json",
+          "README.md",
+          "hooks/hooks.json",
+          "hooks/register.js",
+          "skills/web-preflight/.claude-plugin/plugin.json",
+          "skills/web-preflight/LICENSE",
+          "skills/web-preflight/README.md",
+          "skills/web-preflight/SKILL.md",
+          "skills/web-preflight/examples/sample-report-spa.md",
+          "skills/web-preflight/tests.md",
+          "tests/web-preflight-mod.test.ts"
+        ]
       },
       "tested": {
         "date": "2026-11-13",
@@ -1850,15 +2046,34 @@
         "lines": 1588,
         "bytes": 30959,
         "license": "MIT",
-        "commit": "94e46037aefce725e862290972b63c0c999c512c",
+        "commit": "f18911a129ab4025a39a46b5e503bb2e2dcb62d1",
         "sha256": "9fa3a48b71b2026a6d834903d0a2322ebf5dcc7cf065e441ef8041cf4184a711"
       },
       "order": 414,
       "quality": {
         "version": "0.1.0",
-        "commit": "94e4603",
-        "updated": "2026-12-15",
-        "notFor": []
+        "commit": "f18911a",
+        "updated": "2026-12-22",
+        "notFor": [],
+        "files": [
+          ".claude-plugin/plugin.json",
+          "README.md",
+          "hooks/hooks.json",
+          "hooks/register.js",
+          "skills/pre-ship-security-red-team/.claude-plugin/plugin.json",
+          "skills/pre-ship-security-red-team/LICENSE",
+          "skills/pre-ship-security-red-team/README.md",
+          "skills/pre-ship-security-red-team/SKILL.md",
+          "skills/pre-ship-security-red-team/assets/brief-template.md",
+          "skills/pre-ship-security-red-team/assets/negative-control.mjs",
+          "skills/pre-ship-security-red-team/assets/results-table.md",
+          "skills/pre-ship-security-red-team/references/attacks.md",
+          "skills/pre-ship-security-red-team/references/guardrails.md",
+          "skills/pre-ship-security-red-team/scripts/check_results.mjs",
+          "skills/pre-ship-security-red-team/scripts/scaffold_run.mjs",
+          "skills/pre-ship-security-red-team/scripts/shared.mjs",
+          "tests/pre-ship-security-red-team-mod.test.ts"
+        ]
       },
       "tested": {
         "date": "2026-11-13",
@@ -1940,15 +2155,26 @@
         "lines": 597,
         "bytes": 11489,
         "license": "MIT",
-        "commit": "94e46037aefce725e862290972b63c0c999c512c",
+        "commit": "f18911a129ab4025a39a46b5e503bb2e2dcb62d1",
         "sha256": "c7c6f2ea1d16245d3a4c154d259877fbe004ea186bc701eac3027c58972e6ed0"
       },
       "order": 415,
       "quality": {
         "version": "0.1.0",
-        "commit": "94e4603",
-        "updated": "2026-12-15",
-        "notFor": []
+        "commit": "f18911a",
+        "updated": "2026-12-22",
+        "notFor": [],
+        "files": [
+          ".claude-plugin/plugin.json",
+          "README.md",
+          "hooks/hooks.json",
+          "hooks/register.js",
+          "skills/pre-ship-performance-audit/.claude-plugin/plugin.json",
+          "skills/pre-ship-performance-audit/LICENSE",
+          "skills/pre-ship-performance-audit/README.md",
+          "skills/pre-ship-performance-audit/SKILL.md",
+          "tests/pre-ship-performance-audit-mod.test.ts"
+        ]
       },
       "tested": {
         "date": "2026-11-13",
@@ -2089,7 +2315,8 @@
           "for": "pages that only render their content with JavaScript, fetched in a headless browser before you crawl them.",
           "needs": "Hosted service; needs a Firecrawl account and API key."
         }
-      ]
+      ],
+      "runExample": "crawl my site and list its technical SEO problems: <your site URL>"
     },
     {
       "name": "keyword-guard",
@@ -2111,6 +2338,12 @@
           "crawl and index health (use seo-crawl)",
           "rewriting the copy once ownership is settled (use keyword-resolver)",
           "mass page generation (use programmatic-seo)"
+        ],
+        "files": [
+          "SKILL.md",
+          "references/cannibalization-audit.md",
+          "references/link-authority.md",
+          "references/on-page-checklist.md"
         ]
       },
       "pairsWith": [
@@ -2127,7 +2360,8 @@
         "result": "The run wrote keyword-map.md using the sitemap fallback and invented no volumes or rankings, but it audited only 13 of the sitemap's URLs (the run says 89, the ground truth has 92) and missed the tune-skill, web-preflight and…",
         "evidence": "/runs/keyword-guard/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "find the pages on my site that compete for the same query: <your site URL>"
     },
     {
       "name": "keyword-resolver",
@@ -2148,6 +2382,10 @@
         "updated": "2026-10-24",
         "notFor": [
           "technical SEO diagnosis (use seo-audit) or mass page generation (use programmatic-seo)"
+        ],
+        "files": [
+          ".gitignore",
+          "SKILL.md"
         ]
       },
       "latestRun": {
@@ -2156,7 +2394,8 @@
         "result": "The run wrote resolution.md with an ownership map and rewrites for all four tune-* pages (titles 42-50 chars, metas 150-153), but it never captured the live current titles, H1s or metas, so it has no real 'before' text and says…",
         "evidence": "/runs/keyword-resolver/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "fix the keyword cannibalization on my site: <your site URL>"
     },
     {
       "name": "seo-polish",
@@ -2177,6 +2416,10 @@
         "updated": "2026-10-24",
         "notFor": [
           "keyword cannibalization resolution (use keyword-resolver) or mass page generation (use programmatic-seo)"
+        ],
+        "files": [
+          ".gitignore",
+          "SKILL.md"
         ]
       },
       "latestRun": {
@@ -2185,7 +2428,8 @@
         "result": "The run crawled only 25 of 92 sitemap pages and reported 3 length findings plus 13 truncated descriptions; ground truth shows 12 titles over 60 chars and 8 descriptions over 160, so most real findings were missed and some claims…",
         "evidence": "/runs/seo-polish/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "crawl my site and rewrite the weak titles and meta descriptions: <your site URL>"
     },
     {
       "name": "wordsmith",
@@ -2206,6 +2450,13 @@
         "notFor": [
           "resumes, CVs or LinkedIn profiles (use recruiter-lens if installed)",
           "not for code or code comments, and not for building .docx or .pdf files (write the text here, then use the file skill)"
+        ],
+        "files": [
+          "SKILL.md",
+          "examples/example.md",
+          "references/commands.md",
+          "references/output-formats.md",
+          "references/quality-checklist.md"
         ]
       },
       "latestRun": {
@@ -2214,7 +2465,8 @@
         "result": "The run wrote draft-tight.md, kept 40,000, triples, up to six hours, 38 min vs 5h50 and the unmeasured-benefit hedge, and cut most fluff, but left 'Experts agree' in the file and the summary says the cut list is mostly complete.",
         "evidence": "/runs/wordsmith/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "tighten this draft without changing my voice: <paste your text>"
     },
     {
       "name": "platform-content",
@@ -2272,7 +2524,8 @@
         "result": "The run produced one LinkedIn post and a 6-post X thread, each with a hook, body and a 14-day no-card trial CTA, and both use the 3.5→1 day (n=24) figure and the attributed Stackwise quote. But the LinkedIn post names QuickBooks…",
         "evidence": "/runs/platform-content/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "turn this brief into an X thread and a LinkedIn post: <your brief>"
     },
     {
       "name": "sales-copy",
@@ -2329,7 +2582,8 @@
         "result": "The run produced a landing page with four headline options and a 3-email checklist sequence with correct prices (£149/£349, 14-day no-card trial), a verbatim attributed quote and the 3.5-to-1-day figure (n=24) attributed to the…",
         "evidence": "/runs/sales-copy/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "write a sales page for my product: <what you sell and who buys it>"
     },
     {
       "name": "cold-email-list-gate",
@@ -2381,7 +2635,8 @@
         "result": "Returned HOLD on provider A's 10-row sample with 4 rows on ICP and 6 off, each with a reason, plus a re-run condition and a note on provider B; it also named a suppression row ('Brightfold') that is not in the sample and did not…",
         "evidence": "/runs/cold-email-list-gate/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "check this lead list before I send to it: <paste the list or a link>"
     },
     {
       "name": "cold-email-ops",
@@ -2445,7 +2700,8 @@
         "result": "The run hand-computed 275 inboxes and 93 domains for 60k sends (vs 120 inboxes and about 35 healthy domains on hand) with per-client splits and a 1% domain floor, but it gave no explicit warm-spare count for the 6 burns and no…",
         "evidence": "/runs/cold-email-ops/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "tell me how many inboxes and domains I need to send <number> cold emails a month"
     },
     {
       "name": "recruiter-lens",
@@ -2465,6 +2721,16 @@
         "updated": "2026-10-18",
         "notFor": [
           "prose editing (wordsmith, if installed) or producing the final .docx or .pdf (the file skills)"
+        ],
+        "files": [
+          "SKILL.md",
+          "examples/example.md",
+          "references/ats-specs.md",
+          "references/commands.md",
+          "references/output-formats.md",
+          "references/quality-checklist.md",
+          "references/recruiter-criteria.md",
+          "references/rejection-patterns.md"
         ]
       },
       "tested": {
@@ -2479,7 +2745,8 @@
         "result": "The run gave a borderline first-screen reject, flagged the vague summary, duty-style bullets and the 15-month Dec 2020–Mar 2022 gap, mapped the resume to the job requirements, and invented no metrics, using placeholders like [X]%…",
         "evidence": "/runs/recruiter-lens/#run-2026-11-13",
         "verdict": "PASS"
-      }
+      },
+      "runExample": "review my resume the way a recruiter would: <paste your resume>"
     },
     {
       "name": "applicant-kit",
@@ -2499,6 +2766,12 @@
         "updated": "2026-11-06",
         "notFor": [
           "running the search itself (finding roles, the application tracker, follow-ups, interview briefings): use the application-pilot skill"
+        ],
+        "files": [
+          "SKILL.md",
+          "references/github-mcp.md",
+          "references/modes.md",
+          "references/recruiter-lens-skill.md"
         ]
       },
       "latestRun": {
@@ -2513,7 +2786,8 @@
         "target": "a 10-year .NET/AWS resume against a Big Four AI consulting role",
         "result": "Wrote the tailored resume, five summaries and a 20-question answer pack; Python, RAG and ML frameworks stayed named gaps and were never added.",
         "evidence": "/#pane-land-a-job"
-      }
+      },
+      "runExample": "tailor my resume to this job description: <paste both>"
     },
     {
       "name": "application-pilot",
@@ -2533,6 +2807,13 @@
         "updated": "2026-10-19",
         "notFor": [
           "judging (scans, ATS checks, critique, rejection reasons, gap analysis): use recruiter-lens"
+        ],
+        "files": [
+          "SKILL.md",
+          "references/modes.md",
+          "references/siblings.md",
+          "references/sources.md",
+          "references/tracker.md"
         ]
       },
       "latestRun": {
@@ -2547,7 +2828,8 @@
         "target": "a 10-year .NET/AWS resume against a Big Four AI consulting role",
         "result": "Scored fit at 49/100 with evidence (apply with gaps named) and held the tracker row at ready, never marking it submitted.",
         "evidence": "/#pane-land-a-job"
-      }
+      },
+      "runExample": "build me a shortlist of roles that fit these criteria: <your criteria>"
     },
     {
       "name": "career-track",
@@ -2602,7 +2884,8 @@
         "result": "The run gave a £65k counter (about +33% on £49k, inside the £58–68k band), a word-for-word call script, anchoring on 64 accounts/£2.1M ARR, churn 14%→9% and onboarding 19→11 days, and a deflection for the £49k question, but it…",
         "evidence": "/runs/career-track/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "help me make the case for a promotion to <role>"
     },
     {
       "name": "research-brief",
@@ -2664,7 +2947,8 @@
         "result": "The run correctly concluded the user (about £47,000 combined gross income) starts MTD for Income Tax on 6 April 2027 under the £30,000 threshold, cited gov.uk pages and listed the changes, but left the tax-year basis of the test…",
         "evidence": "/runs/research-brief/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "research <subject> and give me a sourced brief"
     },
     {
       "name": "data-readout",
@@ -2739,7 +3023,8 @@
           "for": "live warehouse numbers, pulled through its connector's read-only SQL tool and handed to data-readout as the file to read.",
           "needs": "Hosted service; needs a Fastero account connected to your data warehouse."
         }
-      ]
+      ],
+      "runExample": "tell me what this spreadsheet says: <paste or link the data>"
     },
     {
       "name": "crash-test",
@@ -2759,6 +3044,9 @@
         "updated": "2026-12-13",
         "notFor": [
           "factual lookups, small edits, debugging an actual crash, or reviewing code for defects: it examines a decision, not a diff"
+        ],
+        "files": [
+          "SKILL.md"
         ]
       },
       "latestRun": {
@@ -2773,7 +3061,8 @@
         "target": "an AI sales team's offer and buyer decision",
         "result": "A mixed-model panel merged its drafts into a new offer and buyer; cross-review caught one member's cross-domain error (3 of 4 reviewers) and a kill test too small to read (2 of 4).",
         "evidence": "https://github.com/arm-pz/crash-test/blob/main/runs/2026-11-18-offer-and-buyer-decision.md"
-      }
+      },
+      "runExample": "crash-test this decision before I build it: <your decision>"
     },
     {
       "name": "do-better",
@@ -2793,8 +3082,15 @@
         "updated": "2026-12-13",
         "notFor": [
           "stress-testing a decision or plan before building it (use crash-test)"
+        ],
+        "files": [
+          "SKILL.md",
+          "bracket.py",
+          "rubric.md",
+          "strategies.json"
         ]
-      }
+      },
+      "runExample": "give me a much better answer to this task: <your task>"
     },
     {
       "name": "strategy-memo",
@@ -2851,7 +3147,8 @@
         "result": "The memo recommends multi-entity first (8 vs 10 engineer-weeks) with a pre-sell test, uses most supplied figures and flags gaps honestly, but its headline ~+£2.7k MRR upside rests on an invented assumption and the 90-day plan…",
         "evidence": "/runs/strategy-memo/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "write a decision memo on whether I should <your business question>"
     },
     {
       "name": "solo-income-blueprint",
@@ -2914,7 +3211,8 @@
         "result": "The run recommended a Xero bookkeeping/VAT-prep retainer (5 clients at about £300 a month, 25–30 hours) with a 5-conversation demand check, text-only LinkedIn and referral channels, a 9-hour 7-day plan, and compliance flags…",
         "evidence": "/runs/solo-income-blueprint/#run-2026-11-13",
         "verdict": "PASS"
-      }
+      },
+      "runExample": "turn my skills into one plan to make money online: <your skills, time and budget>"
     },
     {
       "name": "topic-primer",
@@ -2936,6 +3234,9 @@
           "file-format conversion (use wordsmith)",
           "resume screening (use recruiter-lens)",
           "SEO audits (use seo-audit)"
+        ],
+        "files": [
+          "SKILL.md"
         ]
       },
       "latestRun": {
@@ -2944,7 +3245,8 @@
         "result": "The skill gave a code-analogy primer and correctly caught the 'both are debits' misconception (Cash +100 debit, Revenue -100 credit), but it front-loaded a long lecture before asking anything and issued multiple mini-checks in…",
         "evidence": "/runs/topic-primer/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "teach me <topic> from zero"
     },
     {
       "name": "study-system",
@@ -3000,7 +3302,8 @@
         "result": "The run wrote a 26-week, 5 h/week system with five gated stages, a 60/90/90/50-minute weekly routine, an expanding-interval card schedule and a prepaid weekly tutor slot, but it uses the Spanish transfer only thinly and gives no…",
         "evidence": "/runs/study-system/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "build me a practice system for learning <skill>"
     },
     {
       "name": "course-builder",
@@ -3047,18 +3350,25 @@
         "lines": 302,
         "bytes": 6084,
         "license": "MIT",
-        "commit": "94e46037aefce725e862290972b63c0c999c512c",
+        "commit": "f18911a129ab4025a39a46b5e503bb2e2dcb62d1",
         "sha256": "1e8dfe3ceb472fd5ceab966ed884b027cd7e84f669755fb5a85695facc6efe87"
       },
       "order": 909,
       "quality": {
         "version": "1.0.0",
-        "commit": "94e4603",
-        "updated": "2026-12-15",
+        "commit": "f18911a",
+        "updated": "2026-12-22",
         "notFor": [
           "one person's own learning plan (use study-system)",
           "for being taught the topic (use topic-primer)",
           "for marketing the course (use sales-copy)"
+        ],
+        "files": [
+          "SKILL.md",
+          "references/alignment.md",
+          "references/outcomes.md",
+          "references/trigger-cases.md",
+          "scripts/check_course.py"
         ]
       },
       "latestRun": {
@@ -3067,7 +3377,8 @@
         "result": "The run wrote a 6-module, 12-hour SQL course.json with 6 outcomes and a 2-criterion rubric, ran check_course.py once and reported 0 FAIL/0 WARN, but never fixed anything and left some coverage gaps.",
         "evidence": "/runs/course-builder/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "build a course outline for teaching <topic> to <audience>"
     },
     {
       "name": "choose-effort",
@@ -3125,7 +3436,8 @@
           "by": "ClockedCode",
           "for": "how much of each skill survives compaction (the first 5,000 tokens, inside a shared 25,000-token budget) and what CLAUDE_CODE_FORK_SUBAGENT=0 changes."
         }
-      ]
+      ],
+      "runExample": "tell me which effort level this task deserves: <your task>"
     },
     {
       "name": "diagnose-usage",
@@ -3187,7 +3499,8 @@
         "result": "The run read the paste and ranked 14 subagents inheriting opus at xhigh (61% subagents, 88% opus) as the main cause, but it hedged the 3 Nov xhigh default as 'likely' and left the subagent-override setting unspecified, and I…",
         "evidence": "/runs/diagnose-usage/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "tell me why my Claude Code session burned through usage so fast: <what you ran>"
     },
     {
       "name": "seo-sweep",
@@ -3246,7 +3559,8 @@
         "result": "The run crawled the live site, found the 12 over-long titles and 8 over-long descriptions that match ground truth, shortened them and re-crawled locally to show 12 to 0 titles and 8 to 2 descriptions, but it edited the output…",
         "evidence": "/runs/seo-sweep/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "run the SEO skills on my site and fix what they find: <repo link and site URL>"
     },
     {
       "name": "session-retrace",
@@ -3307,7 +3621,8 @@
         "result": "The run searched with the bundled script and found one candidate, claude:eda1adb5 (2026-11-13, workspace /tmp/run-ship-second-brain-69r37__h/project), which matches the ground truth, but it gave no decisions because it never read…",
         "evidence": "/runs/session-retrace/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "find the past session where we <what you remember>"
     },
     {
       "name": "get-indexed",
@@ -3375,7 +3690,8 @@
         "result": "Ran the get-indexed script in plan mode against skillsmith.tech's sitemap, reported 92 URLs (matching ground truth) that would go to IndexNow, listed required key/token setup and manual steps, and submitted nothing.",
         "evidence": "/runs/get-indexed/#run-2026-11-13",
         "verdict": "PASS"
-      }
+      },
+      "runExample": "tell search engines about my new pages: <your site URL>"
     },
     {
       "name": "consistent-code-review",
@@ -3421,7 +3737,8 @@
         "target": "skills-site pipeline (2,535 lines)",
         "result": "Found the keyword rule that tags a skill from its \"Not for\" clause, which had mis-tagged this skill's own page.",
         "evidence": "https://github.com/arm-pz/skills-site/commit/db04809"
-      }
+      },
+      "runExample": "review this pull request for bugs: <PR link>"
     },
     {
       "name": "ai-team-blueprint",
@@ -3488,7 +3805,8 @@
         "result": "The run asked five questions first, recommended the receipt/statement chase, and wrote a 3-agent blueprint with prompts, approval gates, a QA plan and a 7-day plan, but its price figures are unsupported estimates and it did not…",
         "evidence": "/runs/ai-team-blueprint/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "plan a team of AI agents for my business: <what your business does>"
     },
     {
       "name": "portable-harness",
@@ -3556,7 +3874,8 @@
         "result": "The run wrote AGENTS.md (12 rules at top) plus a CLAUDE.md containing only @AGENTS.md in site-src/ and ran the existing unittest suite locally (102 tests OK), but wrote no map sections and installed no guardrail of its own.",
         "evidence": "/runs/portable-harness/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "set up agent rules for this repo: <repo link>"
     },
     {
       "name": "harness-audit",
@@ -3567,45 +3886,55 @@
       "title": "Harness Audit",
       "pageTitle": "Harness Audit — AI Agent Skill for Claude Code and Codex",
       "blurb": "Audits an existing coding-agent harness (CLAUDE.md, AGENTS.md, rules files, hooks, MCP and tool config, skills) against the project's past Claude Code sessions, then returns a ranked findings report plus proposed diffs applied only after…",
-      "stats": "4 files · 454 lines · 8 KB",
+      "stats": "6 files · 1,456 lines · 22 KB",
       "install": "npx skills add arm-pz/harness-audit",
       "page": "generated",
       "order": 918,
       "pageSource": {
-        "description": "Audits an existing coding-agent harness (CLAUDE.md, AGENTS.md, rules files, hooks, MCP and tool config, skills) against the project's past Claude Code sessions, then returns a ranked findings report plus proposed diffs applied only after approval. Flags bloated instruction files, rules with no evidence they help, prose rules nothing enforces, unused or overlapping tools, stale docs, and corrections that recur across sessions without a rule. Use when the user wants to prune, slim down, clean up or garden their agent setup, says CLAUDE.md has grown too long, asks which rules or MCP servers are dead weight, or says the agent keeps repeating mistakes without knowing which, even if they never say harness. Not for writing a new setup, rules, map sections or guardrails for a named problem area (use portable-harness), reviewing application code (use consistent-code-review), or tuning one skill's description (use tune-skill).",
+        "description": "Audits an existing coding-agent harness (CLAUDE.md, AGENTS.md, rules files, hooks, MCP and tool config, skills) against the project's past Claude Code sessions, then returns a ranked findings report plus proposed diffs applied only after approval. Flags bloated instruction files, an always-loaded evergreen token budget that has grown too large, rules with no evidence they help, prose rules nothing enforces, unused or overlapping tools, skills invoked in under 1% of sessions, flat skill catalogs that should become an index loaded on demand, stale docs, and corrections that recur across sessions without a rule. Use when the user wants to prune, slim down, clean up or garden their agent setup, says CLAUDE.md has grown too long, asks which rules, skills or MCP servers are dead weight, or says the agent keeps repeating mistakes without knowing which, even if they never say harness. Not for writing a new setup, rules, map sections or guardrails for a named problem area (use portable-harness), reviewing application code (use consistent-code-review), or tuning one skill's description (use tune-skill).",
         "files": [
           {
             "path": "SKILL.md",
-            "lines": 87,
-            "bytes": 5895
+            "lines": 97,
+            "bytes": 9151
           },
           {
             "path": "references/checks.md",
-            "lines": 59,
-            "bytes": 3974
+            "lines": 90,
+            "bytes": 12352
+          },
+          {
+            "path": "scripts/common.py",
+            "lines": 675,
+            "bytes": 25761
           },
           {
             "path": "scripts/inventory.py",
-            "lines": 147,
-            "bytes": 5596
+            "lines": 265,
+            "bytes": 10781
           },
           {
             "path": "scripts/mine_sessions.py",
-            "lines": 161,
-            "bytes": 6413
+            "lines": 220,
+            "bytes": 9182
+          },
+          {
+            "path": "scripts/score.py",
+            "lines": 109,
+            "bytes": 4999
           }
         ],
-        "fileCount": 4,
-        "lines": 454,
-        "bytes": 8379,
+        "fileCount": 6,
+        "lines": 1456,
+        "bytes": 22392,
         "license": "MIT",
-        "commit": "9a521d248379e21a85765df67c55c939c15229fe",
-        "sha256": "e0e734fa450c6ccfbb05312a21b5edb3375987cb434ad0da435fbac62d80031f"
+        "commit": "5bfa3bcf36f9a19aa52c01cc59f3cc543de2715d",
+        "sha256": "e04efc600534d51a919b367b6a7eb97dd65a206cdd65a29c8c790cd931cbd354"
       },
       "quality": {
         "version": null,
-        "commit": "9a521d2",
-        "updated": "2026-12-13",
+        "commit": "5bfa3bc",
+        "updated": "2026-12-18",
         "notFor": [
           "writing a new setup, rules, map sections or guardrails for a named problem area (use portable-harness)",
           "reviewing application code (use consistent-code-review)",
@@ -3626,7 +3955,8 @@
           "by": "ClockedCode",
           "for": "how much of each skill survives compaction (the first 5,000 tokens, inside a shared 25,000-token budget) and what CLAUDE_CODE_FORK_SUBAGENT=0 changes."
         }
-      ]
+      ],
+      "runExample": "audit and slim down my agent setup: <repo link>"
     },
     {
       "name": "setup-claude-advisor",
@@ -3688,7 +4018,8 @@
         "result": "The run showed a complete plan (settings.json with model=sonnet and advisorModel=opus, 3 subagents, an advisor section in CLAUDE.md) and waited for approval, but the Bash pre-flight and all 5 Write calls were denied, so nothing…",
         "evidence": "/runs/setup-claude-advisor/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "set up Claude Code with Sonnet as the main model and Opus as the advisor"
     },
     {
       "name": "insights-to-prompts",
@@ -3755,7 +4086,8 @@
         "result": "The run found no ~/.claude/usage-data report and produced zero rewrites, telling the user to run /insights; it did not fall back to the available session transcripts and its claim that Bash was denied is not supported by the…",
         "evidence": "/runs/insights-to-prompts/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "turn my /insights report into better prompts: <paste the report>"
     },
     {
       "name": "prompts-to-workflow",
@@ -3828,7 +4160,8 @@
         "result": "The run mapped the 4 prompts to 4 ordered steps with gates, marked 2 steps as reuse of wordsmith and 2 as new skills (summarize-changes-since-tag, verify-release-notes), and wrote workflow, chain SKILL.md, 2 briefs and trigger…",
         "evidence": "/runs/prompts-to-workflow/#run-2026-11-13",
         "verdict": "PARTIAL"
-      }
+      },
+      "runExample": "turn these prompts into a workflow: <paste your prompts>"
     },
     {
       "name": "ship-second-brain",
@@ -3890,7 +4223,8 @@
         "result": "The run saved 3 raw sources, wrote 9 one-idea notes with source and confidence, and answered all three questions correctly from the vault: split payments handled (merged 2026-10-21, flag on 2026-10-24), overpayments not handled…",
         "evidence": "/runs/ship-second-brain/#run-2026-11-13",
         "verdict": "PASS"
-      }
+      },
+      "runExample": "set up a team second brain in this folder: <folder or repo>"
     },
     {
       "name": "straight-prose",
@@ -3973,7 +4307,8 @@
         "result": "The run wrote draft-v2.md, a roughly 110-word rewrite, and the scan was reported clean. It keeps the 40,000/day, about-3x month-end, up-to-six-hours, 38-minute and 5h50m figures plus the unmeasured-benefit hedge, and drops the…",
         "evidence": "/runs/straight-prose/#run-2026-11-13",
         "verdict": "PASS"
-      }
+      },
+      "runExample": "rewrite this in my voice: <paste your text>"
     },
     {
       "name": "find-partners",
@@ -4038,7 +4373,8 @@
           "dead entries on lists (use replace-dead-tools)",
           "competitor research (use research-brief)"
         ]
-      }
+      },
+      "runExample": "find non-competing businesses that share my audience: <your site URL>"
     },
     {
       "name": "get-listed",
@@ -4114,7 +4450,8 @@
           "general competitor research (use research-brief)",
           "sending email at volume (use cold-email-ops)"
         ]
-      }
+      },
+      "runExample": "find the best-of lists that name my competitors but not me: <your product>"
     },
     {
       "name": "replace-dead-tools",
@@ -4189,7 +4526,8 @@
           "broken links on your own site (use seo-crawl)",
           "partner and link-swap outreach (use find-partners)"
         ]
-      }
+      },
+      "runExample": "find dead tools on roundup lists that my product could replace: <your product>"
     },
     {
       "name": "opus-playbook",
@@ -4255,7 +4593,8 @@
           "which model takes which role (use setup-claude-advisor)",
           "pressure-testing a decision (use crash-test)"
         ]
-      }
+      },
+      "runExample": "delegate this task to Opus and check the result: <your task>"
     },
     {
       "name": "diagnose-search-visibility",
@@ -4300,7 +4639,8 @@
           "a complete sitewide SEO repair (use seo-sweep)",
           "URL submission alone (use get-indexed)"
         ]
-      }
+      },
+      "runExample": "find out why my site does not show up for its brand name: <your site URL>"
     },
     {
       "name": "verify-search-visibility",
@@ -4345,7 +4685,8 @@
           "implemented fixes on individual skill pages (use fix-skill-visibility)",
           "requesting indexing (use get-indexed)"
         ]
-      }
+      },
+      "runExample": "check whether my SEO fix worked: <page URL and what changed>"
     },
     {
       "name": "check-skill-visibility",
@@ -4390,7 +4731,8 @@
           "repo-only discoverability (use findable)",
           "applying a completed visibility audit (use fix-skill-visibility)"
         ]
-      }
+      },
+      "runExample": "check why my skill pages are missing from Google: <site URL>"
     },
     {
       "name": "fix-skill-visibility",
@@ -4435,7 +4777,8 @@
           "a sitewide SEO sweep (use seo-sweep)",
           "submission alone (use get-indexed)"
         ]
-      }
+      },
+      "runExample": "fix the skill page problems in this visibility audit: <paste the audit>"
     },
     {
       "name": "plugin-directory-gate",
@@ -4500,7 +4843,8 @@
           "packaging or versioning a release (use prompts-to-skill-release)",
           "go/no-go on a site or app launch (use release-gate)"
         ]
-      }
+      },
+      "runExample": "check whether this plugin will pass the Claude directory: <repo link>"
     },
     {
       "name": "skill-eval-suite",
@@ -4586,7 +4930,8 @@
           "filing friction mid-task (use log-papercut)",
           "rules mined from past sessions (use harness-audit)"
         ]
-      }
+      },
+      "runExample": "build an eval suite for this skill: <repo link>"
     },
     {
       "name": "address-findings",
@@ -4625,7 +4970,8 @@
           "writing a review (use consistent-code-review)",
           "adding features, rebasing for conflicts, or merging (merge_gate.py decides that)"
         ]
-      }
+      },
+      "runExample": "fix the CRITICAL and HIGH findings on this PR: <PR link>"
     },
     {
       "name": "agent-attack-preflight",
@@ -4695,7 +5041,8 @@
           "executing attacks on a local app (use pre-ship-security-red-team)",
           "any target you do not own"
         ]
-      }
+      },
+      "runExample": "check whether an AI agent could steal our cloud keys: <repo link>"
     },
     {
       "name": "ai-starter-course",
@@ -4771,7 +5118,8 @@
           "a study routine for a skill already underway (use study-system)",
           "planning a business's agent team (use ai-team-blueprint)"
         ]
-      }
+      },
+      "runExample": "start a weekly AI course for me; I am not technical"
     },
     {
       "name": "anthropic-claude-code-playbook",
@@ -4826,7 +5174,8 @@
           "CI typecheck harnesses (use portable-harness)",
           "single-variant bioinformatics analysis"
         ]
-      }
+      },
+      "runExample": "map this codebase the way Anthropic teams do: <repo link>"
     },
     {
       "name": "email-preflight",
@@ -4882,7 +5231,8 @@
           "tracking applications (use application-pilot)",
           "bulk and cold campaigns (use cold-email-ops and cold-email-list-gate)"
         ]
-      }
+      },
+      "runExample": "check this email before you send it to the recruiter: <paste the email>"
     },
     {
       "name": "inbox-sweep",
@@ -4930,7 +5280,8 @@
         "notFor": [
           "writing a single new email or cold outreach, email marketing campaigns, or calendar scheduling"
         ]
-      }
+      },
+      "runExample": "take my inbox down to zero"
     },
     {
       "name": "public-domain-match-cut",
@@ -5020,7 +5371,8 @@
           "for a storyboard of an existing reel (use reel-cutaway-storyboard)",
           "for AI-generated video or images, or for general stock-photo sourcing with no video"
         ]
-      }
+      },
+      "runExample": "make me a match-cut video of everything that is a circle"
     },
     {
       "name": "reel-cutaway-storyboard",
@@ -5068,7 +5420,8 @@
         "notFor": [
           "a new story from a topic alone"
         ]
-      }
+      },
+      "runExample": "storyboard the cutaways for this reel: <video link>"
     },
     {
       "name": "refine-talking-reels",
@@ -5106,7 +5459,8 @@
         "notFor": [
           "caption-only work (use embedded-captions) or recreating another video frame by frame (use reverse-any-video)"
         ]
-      }
+      },
+      "runExample": "turn this talking-head video into a short reel with captions: <video link>"
     },
     {
       "name": "skills-to-dynamic-workflow",
@@ -5177,7 +5531,8 @@
           "running a skill on an event like git push (use skill-to-mod)",
           "a one-off workflow with no skills behind it (use ultracode)"
         ]
-      }
+      },
+      "runExample": "turn this workflow into a /command: <workflow or skills>"
     },
     {
       "name": "travel-poster-storyboard",
@@ -5225,7 +5580,8 @@
         "notFor": [
           "single travel posters or product journey maps"
         ]
-      }
+      },
+      "runExample": "paint a six-panel travel-poster storyboard of <an event and a place>"
     },
     {
       "name": "aeo-loss-diagnosis",
@@ -5316,7 +5672,8 @@
           "a site crawl (use seo-crawl)",
           "writing the fixed pages"
         ]
-      }
+      },
+      "runExample": "find out why ChatGPT recommends my competitor instead of me: <your product>"
     },
     {
       "name": "x-growth-post",
@@ -5402,7 +5759,8 @@
           "rewriting a post they already wrote (use wordsmith)",
           "GitHub README and listing setup (use findable)"
         ]
-      }
+      },
+      "runExample": "draft an X post to get GitHub stars for this tool: <repo link>"
     },
     {
       "name": "ai-consulting-proposal",
@@ -5488,7 +5846,8 @@
           "editing a finished proposal (use wordsmith)",
           "contract wording"
         ]
-      }
+      },
+      "runExample": "turn these discovery notes into a proposal: <paste your notes>"
     },
     {
       "name": "remote-job-boards",
@@ -5579,7 +5938,8 @@
           "an application tracker or follow-ups (use application-pilot)",
           "career planning or salary talks (use career-track)"
         ]
-      }
+      },
+      "runExample": "tell me which remote job boards fit my role: <your role and region>"
     },
     {
       "name": "economize-swarm",
@@ -5652,7 +6012,8 @@
         "notFor": [
           "a single agent working alone with no subagents"
         ]
-      }
+      },
+      "runExample": "cut the token cost of my multi-agent review run: <what you run>"
     },
     {
       "name": "agent-rule-eval",
@@ -5794,7 +6155,8 @@
           "rules a hook can enforce (write the hook)",
           "writing the rule"
         ]
-      }
+      },
+      "runExample": "test whether this rule in my CLAUDE.md changes what the agent does: <the rule>"
     },
     {
       "name": "agent-use-case-triage",
@@ -5885,7 +6247,8 @@
           "evals for a live loop (use skill-eval-suite)",
           "a business strategy decision (use strategy-memo)"
         ]
-      }
+      },
+      "runExample": "tell me whether this use case should be an AI agent: <your use case>"
     },
     {
       "name": "agent-step-graph",
@@ -5986,7 +6349,8 @@
           "writing a skill (use draft-skill)",
           "a one-off task, or CI pipeline design"
         ]
-      }
+      },
+      "runExample": "turn this repeatable agent job into a step graph: <the job>"
     },
     {
       "name": "trim-agent-harness",
@@ -6002,7 +6366,7 @@
       "page": "generated",
       "order": 953,
       "pageSource": {
-        "description": "Audit an AI agent harness (system prompt, tool list, command timeouts, context compaction) and produce a trim plan that hands decisions back to a capable model, following the Freehand paper (arXiv 2612.02442) - one shell with model-set timeouts, memory as an editable file, a per-turn meter, nothing else decided in advance. Produces an inventory, a cut/replace/keep table across strategy, execution and memory, a draft lean system prompt, and an A/B plan. Use whenever the user asks why their coding agent is slow, costly or stuck polling, wants to shrink a system prompt or tool set, asks whether plain bash beats many tools, is designing or reviewing an agent loop or harness, or cites the Bitter Lesson for agents, even if they never say \"harness\". Not for writing or slimming a SKILL.md (use tune-skill or write-skill), running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are.",
+        "description": "Audit an AI agent harness (system prompt, tool list, command timeouts, context compaction) and produce a trim plan that hands decisions back to a capable model, following the Freehand paper (arXiv 2612.02442) - one shell with model-set timeouts, memory as an editable file, a per-turn meter, nothing else decided in advance. Produces an inventory, a cut/replace/keep table across strategy, execution and memory, a draft lean system prompt, and an A/B plan. Use whenever the user asks why their coding agent is slow, costly or stuck polling, wants to shrink a system prompt or tool set, asks whether plain bash beats many tools, is designing or reviewing an agent loop or harness, or cites the Bitter Lesson for agents, even if they never say \"harness\". Not for writing or slimming a SKILL.md (use draft-skill or tune-skill), running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are.",
         "files": [
           {
             "path": "SKILL.md",
@@ -6022,18 +6386,737 @@
         ],
         "fileCount": 3,
         "lines": 339,
-        "bytes": 8984,
+        "bytes": 8985,
         "license": "MIT",
-        "commit": "2913de719e6cff8bf568031e4e1a8a5ccdd26cd6",
-        "sha256": "33b207ee6d84fd220f8a164d5c25e9c1ceba43722ddc89377554a9089ce92f0d"
+        "commit": "976bcb0fb9e750190bc4998be4fcde8505f809a4",
+        "sha256": "1856866c9c9b7a7c0d13715c8520acba704708cee299744ef75b5c118fb5c26d"
       },
       "quality": {
         "version": null,
-        "commit": "2913de7",
-        "updated": "2026-12-11",
+        "commit": "976bcb0",
+        "updated": "2026-12-22",
         "notFor": [
-          "writing or slimming a SKILL.md (use tune-skill or write-skill)",
+          "writing or slimming a SKILL.md (use draft-skill or tune-skill)",
           "running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are"
+        ],
+        "files": [
+          "SKILL.md",
+          "references/freehand.md",
+          "scripts/harness_inventory.py"
+        ]
+      },
+      "runExample": "trim my agent's system prompt and tool list: <paste the harness>"
+    },
+    {
+      "name": "post-hooks",
+      "repo": "arm-pz/post-hooks",
+      "path": ".",
+      "group": "writing-growth",
+      "tag": "content",
+      "title": "Post Hooks",
+      "pageTitle": "Post Hooks — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Use when someone wants the opening line of a post, thread, LinkedIn post or newsletter intro written or improved: \"write a hook for my post\", \"give me 10 hooks for this thread\", \"my posts get no impressions, fix the first line\", \"make this…",
+      "stats": "11 files · 756 lines · 12 KB",
+      "install": "npx skills add arm-pz/post-hooks",
+      "page": "generated",
+      "order": 954,
+      "pageSource": {
+        "description": "Use when someone wants the opening line of a post, thread, LinkedIn post or newsletter intro written or improved: \"write a hook for my post\", \"give me 10 hooks for this thread\", \"my posts get no impressions, fix the first line\", \"make this opening scroll-stopping\", \"score this hook\", even if they never say \"hook\". Writes about 10 hook variants, scores each on five checks drawn from attention research (mirror the reader, let them half-guess, one surprise, exact numbers, readable in one breath), and picks the one that passes all five, with a scorecard. Never invents numbers or stories, and never posts. Not for whole posts, threads or content packs (use platform-content or x-client-calendar), X posts for repo stars (use x-growth-post), sales and ad headlines (use sales-copy), or general editing (use wordsmith).",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 302
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 737
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 101,
+            "bytes": 6743
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 65,
+            "bytes": 2222
+          },
+          {
+            "path": "references/examples.md",
+            "lines": 102,
+            "bytes": 5434
+          },
+          {
+            "path": "references/five-checks.md",
+            "lines": 92,
+            "bytes": 4006
+          },
+          {
+            "path": "references/source-notes.md",
+            "lines": 37,
+            "bytes": 2210
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 42,
+            "bytes": 3638
+          },
+          {
+            "path": "scripts/hook_check.py",
+            "lines": 166,
+            "bytes": 5809
+          },
+          {
+            "path": "scripts/test_hook_check.py",
+            "lines": 134,
+            "bytes": 4875
+          }
+        ],
+        "fileCount": 11,
+        "lines": 756,
+        "bytes": 12435,
+        "license": "MIT",
+        "commit": "4a4b912e51eba755a5cbff9b9579018faa6c5393",
+        "sha256": "2983f4eb5ef7f6413028b60ab9337657d5d4a8c2b596d898c5f7f697fa22e6f8"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "4a4b912",
+        "updated": "2026-12-17",
+        "notFor": [
+          "whole posts, threads or content packs (use platform-content or x-client-calendar)",
+          "X posts for repo stars (use x-growth-post)",
+          "sales and ad headlines (use sales-copy)",
+          "general editing (use wordsmith)"
+        ]
+      },
+      "runExample": "write 10 hooks for this post: <paste your post>"
+    },
+    {
+      "name": "blog-to-pdf-guide",
+      "repo": "arm-pz/blog-to-pdf-guide",
+      "path": ".",
+      "group": "writing-growth",
+      "tag": "content",
+      "title": "Blog To Pdf Guide",
+      "pageTitle": "Blog To Pdf Guide — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Turns blog posts the user already wrote into a give-away PDF guide for growing an email list: 5 to 7 chapters in a logical order, repeats cut, a checklist after each chapter, title and contents pages and a final call to action, in the…",
+      "stats": "2 files · 81 lines · 2 KB",
+      "install": "npx skills add arm-pz/blog-to-pdf-guide",
+      "page": "generated",
+      "order": 955,
+      "pageSource": {
+        "description": "Turns blog posts the user already wrote into a give-away PDF guide for growing an email list: 5 to 7 chapters in a logical order, repeats cut, a checklist after each chapter, title and contents pages and a final call to action, in the author''s voice. Asks clarifying questions before building. Use whenever someone wants to repackage their own posts or articles, e.g. \"turn my blog posts into an ebook\", \"make a lead magnet from my articles\", \"compile these posts into a free guide\", even if they never say \"PDF\". This skill decides the content; pdf builds the file. Not for merging, splitting or editing existing PDFs (pdf), writing new posts (searchfit-seo:create-content), or print books.",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 54,
+            "bytes": 3321
+          },
+          {
+            "path": "TEST-CASES.md",
+            "lines": 27,
+            "bytes": 1607
+          }
+        ],
+        "fileCount": 2,
+        "lines": 81,
+        "bytes": 2268,
+        "license": "MIT",
+        "commit": "90a3c1f2263887efae8c528cf324ae40f6820b10",
+        "sha256": "e78e6e37eb5039d59854d8f6f945b0221eb076126394e655de471581d1b3606b"
+      },
+      "runExample": "turn my blog posts into an ebook",
+      "quality": {
+        "version": "0.1.0",
+        "commit": "90a3c1f",
+        "updated": "2026-12-05",
+        "notFor": [
+          "merging, splitting or editing existing PDFs (pdf)",
+          "writing new posts (searchfit-seo:create-content)",
+          "print books"
+        ],
+        "files": [
+          "SKILL.md",
+          "TEST-CASES.md"
+        ]
+      }
+    },
+    {
+      "name": "cut-trial-variants",
+      "repo": "arm-pz/cut-trial-variants",
+      "path": ".",
+      "group": "writing-growth",
+      "tag": "content",
+      "title": "Cut Trial Variants",
+      "pageTitle": "Cut Trial Variants — AI Agent Skill for Claude Code",
+      "blurb": "Turn one source video or list video into 3-5 genuinely distinct Instagram trial reel variants with an overlap budget, unique captions, a spaced posting schedule, and a 48-hour scorecard.",
+      "stats": "5 files · 148 lines · 4 KB",
+      "install": "npx skills add arm-pz/cut-trial-variants",
+      "page": "generated",
+      "order": 956,
+      "pageSource": {
+        "description": "Turn one source video or list video into 3-5 genuinely distinct Instagram trial reel variants with an overlap budget, unique captions, a spaced posting schedule, and a 48-hour scorecard. Use whenever the user says turn this into trial reels, make versions that will not get flagged as duplicates, test one video five ways, or plan trial cut order and captions, even if they never say trial reels. Not for posting to Instagram (publishing tool), clipping long videos (clipping skill), general editing, or diagnosing why a reel flopped (analytics).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 32,
+            "bytes": 3272
+          },
+          {
+            "path": "metadata.json",
+            "lines": 29,
+            "bytes": 874
+          },
+          {
+            "path": "publish-commands.txt",
+            "lines": 40,
+            "bytes": 3691
+          },
+          {
+            "path": "references/rules.md",
+            "lines": 16,
+            "bytes": 1016
+          },
+          {
+            "path": "scripts/overlap_check.py",
+            "lines": 31,
+            "bytes": 1070
+          }
+        ],
+        "fileCount": 5,
+        "lines": 148,
+        "bytes": 3794,
+        "license": "MIT",
+        "commit": "bac999fffddfbbe116e907555fc64df9735d5684",
+        "sha256": "45a2d1f069ea6c6fd59b632e95ecee310eb609ddc053b1c18be2c3d3b03b5afa"
+      },
+      "runExample": "turn this into trial reels",
+      "quality": {
+        "version": null,
+        "commit": "bac999f",
+        "updated": "2026-12-19",
+        "notFor": [
+          "posting to Instagram (publishing tool)",
+          "clipping long videos (clipping skill)",
+          "general editing, or diagnosing why a reel flopped (analytics)"
+        ],
+        "files": [
+          "SKILL.md",
+          "metadata.json",
+          "publish-commands.txt",
+          "references/rules.md",
+          "scripts/overlap_check.py"
+        ]
+      }
+    },
+    {
+      "name": "explainer-video-script",
+      "repo": "arm-pz/explainer-video-script",
+      "path": ".",
+      "group": "writing-growth",
+      "tag": "content",
+      "title": "Explainer Video Script",
+      "pageTitle": "Explainer Video Script — AI Agent Skill for Claude Code",
+      "blurb": "Writes a 60-second explainer video script (about 150 spoken words) and a shot list table in one Word file, so a video editor can start without a call: problem in the first 5 seconds, the product''s fix in 3 steps, one call to action…",
+      "stats": "2 files · 82 lines · 2 KB",
+      "install": "npx skills add arm-pz/explainer-video-script",
+      "page": "generated",
+      "order": 957,
+      "pageSource": {
+        "description": "Writes a 60-second explainer video script (about 150 spoken words) and a shot list table in one Word file, so a video editor can start without a call: problem in the first 5 seconds, the product''s fix in 3 steps, one call to action, timings that add up to 60 seconds. Asks clarifying questions before building. Use whenever someone wants a short product or promo video written, e.g. \"write a script for our product video\", \"I need a 1-minute explainer\", \"script and shot list for an ad\", even if they never say \"shot list\". Not for animating or rendering video (remotion-capcut-motion-graphics), long-form videos, or editing an existing Word file (docx).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 55,
+            "bytes": 3425
+          },
+          {
+            "path": "TEST-CASES.md",
+            "lines": 27,
+            "bytes": 1657
+          }
+        ],
+        "fileCount": 2,
+        "lines": 82,
+        "bytes": 2271,
+        "license": "MIT",
+        "commit": "053b23f4de9945c3368af39919e2f7ea067ffe30",
+        "sha256": "5e9833fd01ba7a7d06f4d650f9b05f6fa5a869dd7bd2015b9f900a82af0d690d"
+      },
+      "runExample": "write a script for our product video",
+      "quality": {
+        "version": "0.1.0",
+        "commit": "053b23f",
+        "updated": "2026-12-05",
+        "notFor": [
+          "animating or rendering video (remotion-capcut-motion-graphics)",
+          "long-form videos, or editing an existing Word file (docx)"
+        ],
+        "files": [
+          "SKILL.md",
+          "TEST-CASES.md"
+        ]
+      }
+    },
+    {
+      "name": "local-business-site",
+      "repo": "arm-pz/local-business-site",
+      "path": ".",
+      "group": "ship-checks",
+      "tag": "build",
+      "title": "Local Business Site",
+      "pageTitle": "Local Business Site — AI Agent Skill for Claude Code",
+      "blurb": "Builds a finished one-page website for a small local business (shop, salon, trade, clinic, cafe) from the owner''s own details: services, prices, hours and contact info, as one HTML file that works on phones.",
+      "stats": "2 files · 85 lines · 3 KB",
+      "install": "npx skills add arm-pz/local-business-site",
+      "page": "generated",
+      "order": 958,
+      "pageSource": {
+        "description": "Builds a finished one-page website for a small local business (shop, salon, trade, clinic, cafe) from the owner''s own details: services, prices, hours and contact info, as one HTML file that works on phones. Asks clarifying questions before building. Use whenever someone wants a simple site or landing page for their own local business, e.g. \"build a website for my bakery\", \"my plumbing business needs somewhere online with our prices\", \"make a page for my barbershop with hours\", \"turn this flyer into a website\", even if they never say \"one-page\". Not for visual restyling of an existing page (design-taste-frontend or frontend-design), app or product UI, multi-page sites, online shops or logins, or a business the user does not run.",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 58,
+            "bytes": 3903
+          },
+          {
+            "path": "TEST-CASES.md",
+            "lines": 27,
+            "bytes": 1891
+          }
+        ],
+        "fileCount": 2,
+        "lines": 85,
+        "bytes": 2696,
+        "license": "MIT",
+        "commit": "915248209c4058592b430a7d9ad86ea71898a9ef",
+        "sha256": "07bf7f8b17501dfff62fe5c330d4333e94cdcf09953c37e63cab3667e4943c63"
+      },
+      "runExample": "build a website for my bakery",
+      "quality": {
+        "version": "0.1.0",
+        "commit": "9152482",
+        "updated": "2026-12-05",
+        "notFor": [
+          "visual restyling of an existing page (design-taste-frontend or frontend-design)",
+          "app or product UI, multi-page sites, online shops or logins, or a business the user does not run"
+        ],
+        "files": [
+          "SKILL.md",
+          "TEST-CASES.md"
+        ]
+      }
+    },
+    {
+      "name": "localize-document",
+      "repo": "arm-pz/localize-document",
+      "path": ".",
+      "group": "writing-growth",
+      "tag": "content",
+      "title": "Localize Document",
+      "pageTitle": "Localize Document — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Translates a Word or PowerPoint file into another language for readers in a specific country, editing a copy so layout and formatting stay the same: local date, number and phone formats, idioms swapped for local equivalents, amounts and…",
+      "stats": "2 files · 82 lines · 2 KB",
+      "install": "npx skills add arm-pz/localize-document",
+      "page": "generated",
+      "order": 959,
+      "pageSource": {
+        "description": "Translates a Word or PowerPoint file into another language for readers in a specific country, editing a copy so layout and formatting stay the same: local date, number and phone formats, idioms swapped for local equivalents, amounts and brand names untouched, plus a list of every adapted phrase. Asks clarifying questions before building. Use whenever someone attaches a .docx or .pptx and wants a version for another market, e.g. \"translate this deck for our German clients\", \"localize this Word doc for Mexico\", \"French-Canadian version of this brochure\", even if they never say \"localize\". Not for website or SEO translation (searchfit-seo:content-translation), PDFs, or translating a few lines in chat.",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 55,
+            "bytes": 3576
+          },
+          {
+            "path": "TEST-CASES.md",
+            "lines": 27,
+            "bytes": 1610
+          }
+        ],
+        "fileCount": 2,
+        "lines": 82,
+        "bytes": 2354,
+        "license": "MIT",
+        "commit": "458ea3e002ce58c771bfb1dc4bf882bf40c6d3b4",
+        "sha256": "5e617e0b2f0babb03ed5bdca47671b49f50bf2ada154b8e33d124726df19474d"
+      },
+      "runExample": "translate this deck for our German clients",
+      "quality": {
+        "version": "0.1.0",
+        "commit": "458ea3e",
+        "updated": "2026-12-05",
+        "notFor": [
+          "website or SEO translation (searchfit-seo:content-translation)",
+          "PDFs, or translating a few lines in chat"
+        ],
+        "files": [
+          "SKILL.md",
+          "TEST-CASES.md"
+        ]
+      }
+    },
+    {
+      "name": "pitch-deck-from-notes",
+      "repo": "arm-pz/pitch-deck-from-notes",
+      "path": ".",
+      "group": "writing-growth",
+      "tag": "content",
+      "title": "Pitch Deck From Notes",
+      "pageTitle": "Pitch Deck From Notes — AI Agent Skill for Claude Code",
+      "blurb": "Turns a founder''s scattered notes into a 10-slide PowerPoint pitch deck (problem, solution, product, market, model, traction, competition, team, ask, contact) with one full-sentence headline per slide and only the numbers in the notes.",
+      "stats": "2 files · 82 lines · 2 KB",
+      "install": "npx skills add arm-pz/pitch-deck-from-notes",
+      "page": "generated",
+      "order": 960,
+      "pageSource": {
+        "description": "Turns a founder''s scattered notes into a 10-slide PowerPoint pitch deck (problem, solution, product, market, model, traction, competition, team, ask, contact) with one full-sentence headline per slide and only the numbers in the notes. Asks clarifying questions before building. Use whenever someone wants a pitch, funding or loan deck built from their own notes, e.g. \"make a pitch deck from my notes\", \"I need slides for the investor meeting\", \"build a deck for the bank loan\", even if they never say \"PowerPoint\". This skill decides the content; pptx builds the file. Not for editing an existing .pptx or changing its design (pptx), sales or conference talks, or decks over 10 slides.",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 55,
+            "bytes": 3466
+          },
+          {
+            "path": "TEST-CASES.md",
+            "lines": 27,
+            "bytes": 1732
+          }
+        ],
+        "fileCount": 2,
+        "lines": 82,
+        "bytes": 2357,
+        "license": "MIT",
+        "commit": "bbe485ca08266542e466c2685ee99cf920fa1bd1",
+        "sha256": "32faccf758f294a0880000496787557bad3b4950da3c3c9d8cb49590b5073ceb"
+      },
+      "runExample": "make a pitch deck from my notes",
+      "quality": {
+        "version": "0.1.0",
+        "commit": "bbe485c",
+        "updated": "2026-12-05",
+        "notFor": [
+          "editing an existing .pptx or changing its design (pptx)",
+          "sales or conference talks, or decks over 10 slides"
+        ],
+        "files": [
+          "SKILL.md",
+          "TEST-CASES.md"
+        ]
+      }
+    },
+    {
+      "name": "survey-findings-report",
+      "repo": "arm-pz/survey-findings-report",
+      "path": ".",
+      "group": "writing-growth",
+      "tag": "content",
+      "title": "Survey Findings Report",
+      "pageTitle": "Survey Findings Report — AI Agent Skill for Claude Code",
+      "blurb": "Turns a raw survey export (CSV) into the Word findings report a research freelancer would hand back: answer counts for every question, open-text answers grouped into themes, charts, real quotes and three recommendations, with every number…",
+      "stats": "2 files · 82 lines · 2 KB",
+      "install": "npx skills add arm-pz/survey-findings-report",
+      "page": "generated",
+      "order": 961,
+      "pageSource": {
+        "description": "Turns a raw survey export (CSV) into the Word findings report a research freelancer would hand back: answer counts for every question, open-text answers grouped into themes, charts, real quotes and three recommendations, with every number rechecked against the file. Asks clarifying questions before building. Use whenever someone has survey or feedback-form results and wants them written up, e.g. \"write up our survey results for the board\", \"what did customers say in this survey CSV\", \"turn these Google Form responses into a report\", even if they never say \"findings report\". Not for cleaning or reshaping the spreadsheet itself (xlsx), designing a survey (design:user-research), or dashboards.",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 55,
+            "bytes": 3716
+          },
+          {
+            "path": "TEST-CASES.md",
+            "lines": 27,
+            "bytes": 1934
+          }
+        ],
+        "fileCount": 2,
+        "lines": 82,
+        "bytes": 2549,
+        "license": "MIT",
+        "commit": "af27e44e661f5151e840c70edad118d04606b304",
+        "sha256": "ab118f477fef1501a28008de802921d5a3f28c987bd1597ce7b719451522335c"
+      },
+      "runExample": "write up our survey results for the board",
+      "quality": {
+        "version": "0.1.0",
+        "commit": "af27e44",
+        "updated": "2026-12-05",
+        "notFor": [
+          "cleaning or reshaping the spreadsheet itself (xlsx)",
+          "designing a survey (design:user-research)",
+          "dashboards"
+        ],
+        "files": [
+          "SKILL.md",
+          "TEST-CASES.md"
+        ]
+      }
+    },
+    {
+      "name": "three-year-financial-model",
+      "repo": "arm-pz/three-year-financial-model",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Three Year Financial Model",
+      "pageTitle": "Three Year Financial Model — AI Agent Skill for Claude Code",
+      "blurb": "Builds a 3-year monthly revenue and cost model in Excel from the user''s assumptions, with every assumption on one Inputs sheet, every other cell a live formula, and a Summary with yearly profit, the break-even month and a chart.",
+      "stats": "2 files · 82 lines · 2 KB",
+      "install": "npx skills add arm-pz/three-year-financial-model",
+      "page": "generated",
+      "order": 962,
+      "pageSource": {
+        "description": "Builds a 3-year monthly revenue and cost model in Excel from the user''s assumptions, with every assumption on one Inputs sheet, every other cell a live formula, and a Summary with yearly profit, the break-even month and a chart. Asks clarifying questions before building. Use whenever someone wants a forecast or break-even answer from their own numbers, e.g. \"model my revenue for the next 3 years\", \"when will my gym break even\", \"build a financial forecast from these assumptions\", even if they never say \"model\" or \"Excel\". This skill decides the structure; xlsx builds the file. Not for fixing or cleaning an existing spreadsheet (xlsx), bookkeeping, tax, or company valuation.",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 55,
+            "bytes": 3729
+          },
+          {
+            "path": "TEST-CASES.md",
+            "lines": 27,
+            "bytes": 1841
+          }
+        ],
+        "fileCount": 2,
+        "lines": 82,
+        "bytes": 2470,
+        "license": "MIT",
+        "commit": "b69691ccfcafdf517a614503a75ec164c8d5e974",
+        "sha256": "0f27ea642b19786d9300a8b329b8a7ed9be7d848f8e8869565b983040931423b"
+      },
+      "runExample": "build a financial forecast from these assumptions",
+      "quality": {
+        "version": "0.1.0",
+        "commit": "b69691c",
+        "updated": "2026-12-05",
+        "notFor": [
+          "fixing or cleaning an existing spreadsheet (xlsx)",
+          "bookkeeping, tax, or company valuation"
+        ],
+        "files": [
+          "SKILL.md",
+          "TEST-CASES.md"
+        ]
+      }
+    },
+    {
+      "name": "exercise-to-animation",
+      "repo": "arm-pz/exercise-to-animation",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Exercise To Animation",
+      "pageTitle": "Exercise To Animation — AI Agent Skill for Claude Code",
+      "blurb": "Create or reuse a 12-pose exercise sheet and export a looping GIF and a nine-second vertical MP4.",
+      "stats": "12 files · 20,998 lines · 6029 KB",
+      "install": "npx skills add arm-pz/exercise-to-animation",
+      "page": "generated",
+      "order": 963,
+      "pageSource": {
+        "description": "Create or reuse a 12-pose exercise sheet and export a looping GIF and a nine-second vertical MP4. Use when someone asks for an animated gym exercise, a white-background Ironsmith demonstration, a catalogue exercise reel, or says “animate this exercise sheet” or “do Arnold press on white” in a workout illustration context. Not for training advice, general video editing, rigging a 3D model, analyzing existing footage, or planning B-roll for a reel (use reel-cutaway-storyboard).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 46,
+            "bytes": 4033
+          },
+          {
+            "path": "assets/0405.json",
+            "lines": 1,
+            "bytes": 152
+          },
+          {
+            "path": "assets/0405.png",
+            "lines": 3020,
+            "bytes": 1523063
+          },
+          {
+            "path": "assets/2137.json",
+            "lines": 1,
+            "bytes": 170
+          },
+          {
+            "path": "assets/2137.png",
+            "lines": 2793,
+            "bytes": 1365481
+          },
+          {
+            "path": "evals/cases.md",
+            "lines": 18,
+            "bytes": 1785
+          },
+          {
+            "path": "references/02-motion.png",
+            "lines": 7560,
+            "bytes": 1977663
+          },
+          {
+            "path": "references/03-endpoints.png",
+            "lines": 7429,
+            "bytes": 1895594
+          },
+          {
+            "path": "references/arnold-prompt.txt",
+            "lines": 4,
+            "bytes": 2115
+          },
+          {
+            "path": "references/art-direction.md",
+            "lines": 15,
+            "bytes": 2423
+          },
+          {
+            "path": "references/layout.md",
+            "lines": 22,
+            "bytes": 1947
+          },
+          {
+            "path": "scripts/render.py",
+            "lines": 89,
+            "bytes": 4641
+          }
+        ],
+        "fileCount": 12,
+        "lines": 20998,
+        "bytes": 6173215,
+        "license": "MIT",
+        "commit": "6d5676343960e32fc6ec7def05de61e04c04c28c",
+        "sha256": "436ec24e2305a3de47a3880b1e2c55cf0fda0f7f4b5ac281160c5bffb9dfc468"
+      },
+      "quality": {
+        "version": null,
+        "commit": "6d56763",
+        "updated": "2026-12-21",
+        "notFor": [
+          "training advice, general video editing, rigging a 3D model, analyzing existing footage, or planning B-roll for a reel (use reel-cutaway-storyboard)"
+        ],
+        "files": [
+          "SKILL.md",
+          "assets/0405.json",
+          "assets/0405.png",
+          "assets/2137.json",
+          "assets/2137.png",
+          "evals/cases.md",
+          "references/02-motion.png",
+          "references/03-endpoints.png",
+          "references/arnold-prompt.txt",
+          "references/art-direction.md",
+          "references/layout.md",
+          "scripts/render.py"
+        ]
+      }
+    },
+    {
+      "name": "deeper-not-bigger",
+      "repo": "arm-pz/deeper-not-bigger",
+      "path": ".",
+      "group": "thinking-learning",
+      "tag": "research",
+      "title": "Deeper Not Bigger",
+      "pageTitle": "Deeper Not Bigger — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Rewrites a task at three levels, does the deeper version without adding deliverables, and tests it against an outside check locked before the work starts.",
+      "stats": "9 files · 490 lines · 10 KB",
+      "install": "npx skills add arm-pz/deeper-not-bigger",
+      "page": "generated",
+      "order": 964,
+      "pageSource": {
+        "description": "Take a task the user is about to hand over, rewrite it at three levels (altitude, depth, range), then do the deeper version and test it against an outside check that was fixed before the work started. Keeps the deliverable the same size, starts from raw material, borrows working methods from other fields, and reports \"unproven\" when no outside check could run. Use whenever the user says \"deeper, not bigger\", \"be more ambitious with this\", \"rewrite my request at three levels\", \"what would a top expert do that I'm not asking for\", \"most ambitious version that is still verifiable\", or wants one task done to expert standard with proof, even if they never name the levels. Not for retrying a bad answer with competing agents (use do-better), stress-testing a decision or plan (use crash-test), fixing prompts from an /insights report (use insights-to-prompts), or packaging prompts as a skill (use prompts-to-skill).",
+        "files": [
+          {
+            "path": ".gitignore",
+            "lines": 2,
+            "bytes": 19
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 96,
+            "bytes": 6822
+          },
+          {
+            "path": "evals/cases.md",
+            "lines": 19,
+            "bytes": 1367
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 16,
+            "bytes": 1579
+          },
+          {
+            "path": "evidence/2026-12-22-own-release.md",
+            "lines": 68,
+            "bytes": 3008
+          },
+          {
+            "path": "references/evidence.md",
+            "lines": 17,
+            "bytes": 1648
+          },
+          {
+            "path": "references/judges.md",
+            "lines": 28,
+            "bytes": 2065
+          },
+          {
+            "path": "scripts/brief.py",
+            "lines": 144,
+            "bytes": 6221
+          },
+          {
+            "path": "scripts/test_brief.py",
+            "lines": 100,
+            "bytes": 3980
+          }
+        ],
+        "fileCount": 9,
+        "lines": 490,
+        "bytes": 10587,
+        "license": "MIT",
+        "commit": "95eea1396ce642c01c7f8523dbd9fbd6445250c0",
+        "sha256": "7b6724cf560c740717158c240892ea4fe2b611b8cabf5e7ce81de790b935ba6c"
+      },
+      "runExample": "do a deeper version of this task, not a bigger one: <your task>",
+      "reading": [
+        {
+          "title": "How to be more ambitious: a tutorial for humans with models",
+          "url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
+          "by": "Felix Rieseberg",
+          "for": "the altitude, depth and range framework this skill is built on"
+        }
+      ],
+      "quality": {
+        "version": "0.1.0",
+        "commit": "95eea13",
+        "updated": "2026-12-22",
+        "notFor": [
+          "retrying a bad answer with competing agents (use do-better)",
+          "stress-testing a decision or plan (use crash-test)",
+          "fixing prompts from an /insights report (use insights-to-prompts)",
+          "packaging prompts as a skill (use prompts-to-skill)"
+        ],
+        "files": [
+          ".gitignore",
+          "SKILL.md",
+          "evals/cases.md",
+          "evals/evals.json",
+          "evidence/2026-12-22-own-release.md",
+          "references/evidence.md",
+          "references/judges.md",
+          "scripts/brief.py",
+          "scripts/test_brief.py"
         ]
       }
     }

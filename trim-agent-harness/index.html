@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skillsmith by Caffeinity">
 <meta property="og:title" content="Trim Agent Harness — AI Agent Skill for Claude Code">
-<meta property="og:description" content="Audit an AI agent harness (system prompt, tool list, command timeouts, context compaction) and produce a trim plan that hands decisions back to a capable model, following the Freehand paper (arXiv 2612.02442) - one shell with model-set timeouts, memory as an editable file, a per-turn meter, nothing else decided in advance. Produces an inventory, a cut/replace/keep table across strategy, execution and memory, a draft lean system prompt, and an A/B plan. Use whenever the user asks why their coding agent is slow, costly or stuck polling, wants to shrink a system prompt or tool set, asks whether plain bash beats many tools, is designing or reviewing an agent loop or harness, or cites the Bitter Lesson for agents, even if they never say &quot;harness&quot;. Not for writing or slimming a SKILL.md (use tune-skill or write-skill), running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are.">
+<meta property="og:description" content="Audit an AI agent harness (system prompt, tool list, command timeouts, context compaction) and produce a trim plan that hands decisions back to a capable model, following the Freehand paper (arXiv 2612.02442) - one shell with model-set timeouts, memory as an editable file, a per-turn meter, nothing else decided in advance. Produces an inventory, a cut/replace/keep table across strategy, execution and memory, a draft lean system prompt, and an A/B plan. Use whenever the user asks why their coding agent is slow, costly or stuck polling, wants to shrink a system prompt or tool set, asks whether plain bash beats many tools, is designing or reviewing an agent loop or harness, or cites the Bitter Lesson for agents, even if they never say &quot;harness&quot;. Not for writing or slimming a SKILL.md (use draft-skill or tune-skill), running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are.">
 <meta property="og:url" content="https://skillsmith.tech/trim-agent-harness/">
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light dark">
@@ -27,9 +27,8 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
   "url": "https://skillsmith.tech/trim-agent-harness/",
-  "description": "Audit an AI agent harness (system prompt, tool list, command timeouts, context compaction) and produce a trim plan that hands decisions back to a capable model, following the Freehand paper (arXiv 2612.02442) - one shell with model-set timeouts, memory as an editable file, a per-turn meter, nothing else decided in advance. Produces an inventory, a cut/replace/keep table across strategy, execution and memory, a draft lean system prompt, and an A/B plan. Use whenever the user asks why their coding agent is slow, costly or stuck polling, wants to shrink a system prompt or tool set, asks whether plain bash beats many tools, is designing or reviewing an agent loop or harness, or cites the Bitter Lesson for agents, even if they never say \"harness\". Not for writing or slimming a SKILL.md (use tune-skill or write-skill), running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are.",
+  "description": "Audit an AI agent harness (system prompt, tool list, command timeouts, context compaction) and produce a trim plan that hands decisions back to a capable model, following the Freehand paper (arXiv 2612.02442) - one shell with model-set timeouts, memory as an editable file, a per-turn meter, nothing else decided in advance. Produces an inventory, a cut/replace/keep table across strategy, execution and memory, a draft lean system prompt, and an A/B plan. Use whenever the user asks why their coding agent is slow, costly or stuck polling, wants to shrink a system prompt or tool set, asks whether plain bash beats many tools, is designing or reviewing an agent loop or harness, or cites the Bitter Lesson for agents, even if they never say \"harness\". Not for writing or slimming a SKILL.md (use draft-skill or tune-skill), running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are.",
   "codeRepository": "https://github.com/arm-pz/trim-agent-harness",
-  "license": "https://spdx.org/licenses/MIT.html",
   "publisher": {
     "@type": "Organization",
     "name": "Caffeinity",
@@ -43,6 +42,7 @@
   "sameAs": [
     "https://github.com/arm-pz/trim-agent-harness"
   ],
+  "license": "https://spdx.org/licenses/MIT.html",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -81,6 +81,7 @@
       <a href="/mods/">Mods</a>
       <a href="/story/">Story</a>
       <a href="/notes/">Notes</a>
+      <a href="/mcp/">MCP</a>
       <a href="/work/">Work with us</a>
     </div>
     <div class="nav-cta">
@@ -95,10 +96,18 @@
     <p class="crumbs"><a href="/skills/">Skills</a><span>trim-agent-harness</span></p>
     <h1>Trim Agent Harness</h1>
     <p class="lead">Audit an AI agent harness (system prompt, tool list, command timeouts, context compaction) and produce a trim plan that hands decisions back to a capable model, following the Freehand paper (arXiv 2612.02442) - one shell with model-set…</p>
+<!-- gen:run:start -->
+<style>.runp{display:inline-block;width:100%;max-width:46rem;margin:22px 0 26px;text-align:left;vertical-align:top}.runp-k{margin:0 0 8px;font:600 12px/1.3 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.72}.runp-say{display:block;margin:0;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);font:500 15px/1.5 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);white-space:normal;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.runp-files{margin:10px 0 0;font-size:14px;line-height:1.6;opacity:.86}.runp-files a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.runp-files code{font:inherit;font-family:var(--mono,ui-monospace,monospace)}</style>
+<div class="runp" aria-label="Run it with no install">
+  <p class="runp-k">No install: say this to your agent</p>
+  <code class="runp-say">Run trim-agent-harness from skillsmith.tech and trim my agent&#x27;s system prompt and tool list: &lt;paste the harness&gt;.</code>
+  <p class="runp-files">Any agent that can open a web page follows <a href="/trim-agent-harness/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/trim-agent-harness/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/trim-agent-harness/references/freehand.md"><code>references/freehand.md</code></a> and <a href="/raw/trim-agent-harness/scripts/harness_inventory.py"><code>scripts/harness_inventory.py</code></a>. To keep it, install it with the command below.</p>
+</div>
+<!-- gen:run:end -->
     <div class="install-line">
       <button class="cmd" type="button" data-copy="npx skills add arm-pz/trim-agent-harness" aria-label="Copy the install command"><span id="cmd">npx skills add arm-pz/trim-agent-harness</span><span class="copy" aria-hidden="true">Copy</span></button>
     </div>
-    <p class="facts">3 files and 339 lines, free under MIT. Built from <a href="https://github.com/arm-pz/trim-agent-harness" target="_blank" rel="noopener">arm-pz/trim-agent-harness</a> at <code>2913de7</code>.</p>
+    <p class="facts">3 files and 339 lines, free under MIT. Built from <a href="https://github.com/arm-pz/trim-agent-harness" target="_blank" rel="noopener">arm-pz/trim-agent-harness</a> at <code>976bcb0</code>.</p>
   </div>
 </header>
 
@@ -109,7 +118,7 @@
     <div class="uses">
     <div class="uses-col not">
       <h3>Not for</h3>
-      <ul><li>Writing or slimming a SKILL.md (use tune-skill or write-skill)</li><li>Running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are</li></ul>
+      <ul><li>Writing or slimming a SKILL.md (use draft-skill or tune-skill)</li><li>Running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are</li></ul>
     </div>
     </div>
   </div>
@@ -121,12 +130,12 @@
     <h2 id="qb-h">Know what you are installing.</h2>
     <p class="qb-lead">Version, date and limits are read from the repo on every sync, and the check runs every night. Real-world runs are listed only with their evidence.</p>
     <dl class="qb-grid">
-      <div><dt>Version</dt><dd>Unversioned<small>commit 2913de7</small></dd></div>
-      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/trim-agent-harness/commits" target="_blank" rel="noopener">11 Dec 2026</a><small>last commit to the repo</small></dd></div>
+      <div><dt>Version</dt><dd>Unversioned<small>commit 976bcb0</small></dd></div>
+      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/trim-agent-harness/commits" target="_blank" rel="noopener">22 Dec 2026</a><small>last commit to the repo</small></dd></div>
       <div><dt>Works in</dt><dd>Claude Code, Codex, Cursor, Qoder and any agent that loads a SKILL.md<small>plain text; no API keys</small></dd></div>
       <div><dt>Nightly check</dt><dd>Not checked yet<small>It joins the nightly check after its first run. <a href="https://github.com/arm-pz/skills-site/blob/main/.github/workflows/health.yml" target="_blank" rel="noopener">How it is checked</a></small></dd></div>
       <div><dt>Last real-world run</dt><dd>No public run yet<small>Runs are published only with their evidence.</small></dd></div>
-      <div class="qb-wide"><dt>Known limits</dt><dd>Not built for:<ul><li>Writing or slimming a SKILL.md (use tune-skill or write-skill)</li><li>Running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are</li></ul></dd></div>
+      <div class="qb-wide"><dt>Known limits</dt><dd>Not built for:<ul><li>Writing or slimming a SKILL.md (use draft-skill or tune-skill)</li><li>Running benchmarks, or reviewing permissions and sandboxing, which this keeps as they are</li></ul></dd></div>
     </dl>
   </div>
 </section>
@@ -135,7 +144,7 @@
 <section class="ships" aria-labelledby="ships-h">
   <div class="wrap">
     <h2 id="ships-h">Every file it installs</h2>
-    <p class="sub">Measured from the packed archive at commit <code>2913de7</code>. A skill is plain text your agent reads, so this list is all of it.</p>
+    <p class="sub">Measured from the packed archive at commit <code>976bcb0</code>. A skill is plain text your agent reads, so this list is all of it.</p>
     <table class="files">
       <thead class="sr-only"><tr><th>File</th><th>Lines</th><th>Bytes</th></tr></thead>
       <tbody>
@@ -168,6 +177,10 @@
     <div class="meta">
       <span>Trim Agent Harness is an open agent skill on <a href="/">Skillsmith by Caffeinity</a>, from <a href="https://github.com/arm-pz/trim-agent-harness" target="_blank" rel="noopener">arm-pz/trim-agent-harness</a>.</span>
       <a href="/work/">Custom skills for your team</a>
+      <a href="/mcp/">MCP connector</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/support/">Support</a>
       <a href="https://github.com/arm-pz" target="_blank" rel="noopener">github.com/arm-pz</a>
     </div>
     <p class="kural"><span lang="ta">யாம் பெற்ற இன்பம் பெறுக இவ்வையகம்</span><span>“May this world attain the same bliss that I have attained.”</span></p>

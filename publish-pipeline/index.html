@@ -29,7 +29,6 @@
   "url": "https://skillsmith.tech/publish-pipeline/",
   "description": "Sets up, audits and repairs a manifest-driven CI/CD pipeline that publishes a collection of agent skills to a Cloudflare Pages site, with a generated page per skill. Use when someone asks for CI/CD or automation for a skills site, wants a new skill repo to appear on the site with its own page, asks why a skill is missing or its page is stale, or needs a red publish run diagnosed and a bad deploy rolled back. It installs one GitHub Actions workflow with check and publish jobs, a review-PR or auto-sync publication gate, generated hub rows, discovery indexes, sitemap and pages, and gates on both sides of the deploy. Not for releasing one skill through the marketplace, tarball or plugin channels (use publish-release-gate), checking unpushed work or listing drift (use upstream-check), deciding whether a build is safe to launch (use release-gate-chair), or writing and tuning a skill (use draft-skill or tune-skill).",
   "codeRepository": "https://github.com/arm-pz/publish-pipeline",
-  "license": "https://spdx.org/licenses/MIT.html",
   "publisher": {
     "@type": "Organization",
     "name": "Caffeinity",
@@ -43,6 +42,7 @@
   "sameAs": [
     "https://github.com/arm-pz/publish-pipeline"
   ],
+  "license": "https://spdx.org/licenses/MIT.html",
   "softwareVersion": "1.0.0",
   "offers": {
     "@type": "Offer",
@@ -82,6 +82,7 @@
       <a href="/mods/">Mods</a>
       <a href="/story/">Story</a>
       <a href="/notes/">Notes</a>
+      <a href="/mcp/">MCP</a>
       <a href="/work/">Work with us</a>
     </div>
     <div class="nav-cta">
@@ -96,6 +97,14 @@
     <p class="crumbs"><a href="/skills/">Skills</a><span>publish-pipeline</span></p>
     <h1>Publish Pipeline</h1>
     <p class="lead">Turns a pile of skill repos into a published site: a committed manifest decides what is public, discovery opens a pull request, and a green merge deploys generated pages, both discovery indexes, a sitemap and a verified build.</p>
+<!-- gen:run:start -->
+<style>.runp{display:inline-block;width:100%;max-width:46rem;margin:22px 0 26px;text-align:left;vertical-align:top}.runp-k{margin:0 0 8px;font:600 12px/1.3 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.72}.runp-say{display:block;margin:0;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);font:500 15px/1.5 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);white-space:normal;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.runp-files{margin:10px 0 0;font-size:14px;line-height:1.6;opacity:.86}.runp-files a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.runp-files code{font:inherit;font-family:var(--mono,ui-monospace,monospace)}</style>
+<div class="runp" aria-label="Run it with no install">
+  <p class="runp-k">No install: say this to your agent</p>
+  <code class="runp-say">Run publish-pipeline from skillsmith.tech and make new skill repos appear on my skills site with their own page: &lt;site and repos&gt;.</code>
+  <p class="runp-files">Any agent that can open a web page follows <a href="/publish-pipeline/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/publish-pipeline/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/publish-pipeline/references/design.md"><code>references/design.md</code></a>, <a href="/raw/publish-pipeline/references/generated-page.md"><code>references/generated-page.md</code></a>, <a href="/raw/publish-pipeline/references/gotchas.md"><code>references/gotchas.md</code></a>, <a href="/raw/publish-pipeline/references/manifest.md"><code>references/manifest.md</code></a>, <a href="/raw/publish-pipeline/references/shape-test.md"><code>references/shape-test.md</code></a>, <a href="/raw/publish-pipeline/references/verification.md"><code>references/verification.md</code></a>, <a href="/raw/publish-pipeline/references/workflow.md"><code>references/workflow.md</code></a> and <a href="/raw/publish-pipeline/scripts/validate_manifest.py"><code>scripts/validate_manifest.py</code></a>. To keep it, install it with the command below.</p>
+</div>
+<!-- gen:run:end -->
     <div class="install-line">
       <button class="cmd" type="button" data-copy="npx skills add arm-pz/publish-pipeline" aria-label="Copy the install command"><span id="cmd">npx skills add arm-pz/publish-pipeline</span><span class="copy" aria-hidden="true">Copy</span></button>
     </div>
@@ -179,6 +188,10 @@
     <div class="meta">
       <span>Publish Pipeline is an open agent skill on <a href="/">Skillsmith by Caffeinity</a>, from <a href="https://github.com/arm-pz/publish-pipeline" target="_blank" rel="noopener">arm-pz/publish-pipeline</a>.</span>
       <a href="/work/">Custom skills for your team</a>
+      <a href="/mcp/">MCP connector</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/support/">Support</a>
       <a href="https://github.com/arm-pz" target="_blank" rel="noopener">github.com/arm-pz</a>
     </div>
     <p class="kural"><span lang="ta">யாம் பெற்ற இன்பம் பெறுக இவ்வையகம்</span><span>“May this world attain the same bliss that I have attained.”</span></p>
