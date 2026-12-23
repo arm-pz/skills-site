@@ -15,6 +15,11 @@
       "name": "eval-hillclimb",
       "about": "Agent skill that builds an eval for an LLM feature on any provider and hill-climbs a prompt, model or effort setting against it, with a held-out test set and a keep-or-revert rule that catches overfitting.",
       "topics": ["evals", "llm-evaluation", "prompt-engineering", "hill-climbing"]
+    },
+    {
+      "name": "invariant-graph",
+      "about": "Agent skill for auditing declared architecture invariants across a full post-merge tree, with deterministic evidence, immutable scorecards and commit attribution. Reports PASS, FAIL or UNKNOWN; never treats an unrun check as passing.",
+      "topics": ["architecture", "static-analysis", "invariants", "regression-testing"]
     }
   ]
 }
