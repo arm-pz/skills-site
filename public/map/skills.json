@@ -5130,13 +5130,18 @@
       "title": "Anthropic Claude Code Playbook",
       "pageTitle": "Anthropic Claude Code Playbook — Agent Skill for Claude Code",
       "blurb": "Apply Anthropic's 5 internal Claude Code workflows and team operating patterns to any codebase or task.",
-      "stats": "4 files · 221 lines · 5 KB",
+      "stats": "5 files · 453 lines · 10 KB",
       "install": "npx skills add arm-pz/anthropic-claude-code-playbook",
       "page": "generated",
       "order": 937,
       "pageSource": {
         "description": "Apply Anthropic's 5 internal Claude Code workflows and team operating patterns to any codebase or task. Includes codebase onboarding & architecture mapping via CLAUDE.md, visual/stacktrace incident debugging with cloud console walkthroughs, cross-functional plain-text automation for finance/marketing/ops, autonomous prototyping with the 33% one-shot/auto-accept loop, and session wrap-up continuous CLAUDE.md updates. Use when the user asks to adopt Anthropic's internal Claude Code workflows, map an unfamiliar codebase like Anthropic teams do, debug incidents using dashboard screenshots or terminal logs, run plain-text non-engineering task pipelines, or set up self-updating repository documentation. Not for general git push quiz gating (use proof-before-push), CI typecheck harnesses (use portable-harness), or single-variant bioinformatics analysis.",
         "files": [
+          {
+            "path": "12-claude-code-tips.md",
+            "lines": 232,
+            "bytes": 10247
+          },
           {
             "path": "SKILL.md",
             "lines": 83,
@@ -5158,21 +5163,28 @@
             "bytes": 1984
           }
         ],
-        "fileCount": 4,
-        "lines": 221,
-        "bytes": 5565,
+        "fileCount": 5,
+        "lines": 453,
+        "bytes": 9826,
         "license": "MIT",
-        "commit": "3e060dc0e9e6bdfb711af573fc615ba8e403ea3c",
-        "sha256": "0948ab487828b859aabc9784b06d327d857200456abd36327e2a56aef4127a7e"
+        "commit": "9af88b998449cf2bced4c88d138fc204ef215f2e",
+        "sha256": "36da5d0ea6bd99941efeea8e2e85b9641d9efacfa358e32f02c63d7fa46fead4"
       },
       "quality": {
         "version": "1.0.0",
-        "commit": "3e060dc",
-        "updated": "2026-12-05",
+        "commit": "9af88b9",
+        "updated": "2026-12-24",
         "notFor": [
           "general git push quiz gating (use proof-before-push)",
           "CI typecheck harnesses (use portable-harness)",
           "single-variant bioinformatics analysis"
+        ],
+        "files": [
+          "12-claude-code-tips.md",
+          "SKILL.md",
+          "evals/evals.json",
+          "references/anthropic-internal-practices.md",
+          "scripts/update-claude-md.js"
         ]
       },
       "runExample": "map this codebase the way Anthropic teams do: <repo link>"

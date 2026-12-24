@@ -69,7 +69,7 @@
       "description": "Agent skill codifying the 5 internal Claude Code workflows and team operating patterns: onboarding mapping, visual incident debugging, plain-text automation, autonomous loops, and continuous CLAUDE.md updates.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/anthropic-claude-code-playbook.tar.gz",
-      "digest": "sha256:0948ab487828b859aabc9784b06d327d857200456abd36327e2a56aef4127a7e"
+      "digest": "sha256:36da5d0ea6bd99941efeea8e2e85b9641d9efacfa358e32f02c63d7fa46fead4"
     },
     {
       "name": "applicant-kit",
