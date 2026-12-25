@@ -7216,6 +7216,406 @@
           "scripts/scrollshot.mjs"
         ]
       }
+    },
+    {
+      "name": "gemini-docs-mcp-setup",
+      "repo": "arm-pz/gemini-docs-mcp-setup",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Gemini Docs Mcp Setup",
+      "pageTitle": "Gemini Docs Mcp Setup — AI Agent Skill for Claude Code",
+      "blurb": "Use when someone wants a coding agent to stop writing outdated Gemini API code, or asks to set up, connect, install, verify or fix the Gemini Docs MCP server (geminiDocs, gemini-api-docs-mcp.dev) or the official Gemini Agent Skills…",
+      "stats": "9 files · 884 lines · 13 KB",
+      "install": "npx skills add arm-pz/gemini-docs-mcp-setup",
+      "page": "generated",
+      "order": 966,
+      "pageSource": {
+        "description": "Use when someone wants a coding agent to stop writing outdated Gemini API code, or asks to set up, connect, install, verify or fix the Gemini Docs MCP server (geminiDocs, gemini-api-docs-mcp.dev) or the official Gemini Agent Skills (gemini-api-dev, gemini-live-api-dev, gemini-omni-flash-api, gemini-api-cli) in Claude Code, Cursor, Codex, VS Code Copilot or Antigravity: \"my agent keeps using google-generativeai\", \"connect the Gemini docs MCP\", \"set up Gemini skills for Cursor\". Detects the agent, connects the Docs MCP server and the matching official skill with the documented commands, offers short project rules, then verifies with a read-only checker and the docs' own test prompt. Asks before changing config. Never prints API keys. Not for writing the Gemini app code itself, auditing a whole agent harness (use harness-audit), or writing general AGENTS.md rules (use portable-harness).",
+        "files": [
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 102,
+            "bytes": 7973
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 75,
+            "bytes": 2932
+          },
+          {
+            "path": "references/setup-by-agent.md",
+            "lines": 168,
+            "bytes": 6898
+          },
+          {
+            "path": "references/source-notes.md",
+            "lines": 35,
+            "bytes": 3147
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 40,
+            "bytes": 3915
+          },
+          {
+            "path": "references/verify-and-troubleshoot.md",
+            "lines": 66,
+            "bytes": 3077
+          },
+          {
+            "path": "scripts/check_gemini_setup.py",
+            "lines": 216,
+            "bytes": 7718
+          },
+          {
+            "path": "scripts/test_check_gemini_setup.py",
+            "lines": 179,
+            "bytes": 7710
+          }
+        ],
+        "fileCount": 9,
+        "lines": 884,
+        "bytes": 13003,
+        "license": "MIT",
+        "commit": "8cf368047e8be9fe93cce8c2043771fe2ac1e5d2",
+        "sha256": "9175e206316b8904bd4a472e2b42ceb38054d00ea7586e740123cc464261abe2"
+      },
+      "runExample": "set up Gemini skills for Cursor",
+      "quality": {
+        "version": "0.1.0",
+        "commit": "8cf3680",
+        "updated": "2026-12-25",
+        "notFor": [
+          "writing the Gemini app code itself, auditing a whole agent harness (use harness-audit)",
+          "writing general AGENTS.md rules (use portable-harness)"
+        ],
+        "files": [
+          ".gitignore",
+          "SKILL.md",
+          "evals/evals.json",
+          "references/setup-by-agent.md",
+          "references/source-notes.md",
+          "references/trigger-cases.md",
+          "references/verify-and-troubleshoot.md",
+          "scripts/check_gemini_setup.py",
+          "scripts/test_check_gemini_setup.py"
+        ]
+      }
+    },
+    {
+      "name": "gemini-file-slicing",
+      "repo": "arm-pz/gemini-file-slicing",
+      "path": ".",
+      "group": "writing-growth",
+      "tag": "content",
+      "title": "Gemini File Slicing",
+      "pageTitle": "Gemini File Slicing — AI Agent Skill for Claude Code",
+      "blurb": "Use when someone sends large PDFs, Word, PowerPoint or OpenDocument files, spreadsheets, audio or video to the Gemini API and wants only part read, or wants lower Gemini file token costs: \"only send pages 3 to 7 of this PDF to Gemini\"…",
+      "stats": "11 files · 1,041 lines · 14 KB",
+      "install": "npx skills add arm-pz/gemini-file-slicing",
+      "page": "generated",
+      "order": 967,
+      "pageSource": {
+        "description": "Use when someone sends large PDFs, Word, PowerPoint or OpenDocument files, spreadsheets, audio or video to the Gemini API and wants only part read, or wants lower Gemini file token costs: \"only send pages 3 to 7 of this PDF to Gemini\", \"Gemini bills the whole workbook, read just one sheet\", \"clip this video from 20:00 to 25:00 for Gemini\", \"skim the doc as text, then zoom in on the chart page\", even if they never say \"slicing\". Picks the documented processing options (page, sheet and cell ranges, content layers, resolution, time offsets, fps), writes the Interactions API request, plans a cheap skim then a detailed zoom, and checks the request for invalid options. Not for editing or converting files, interpreting a spreadsheet's numbers (use data-readout), or cutting multi-agent or harness costs (use economize-swarm or trim-agent-harness).",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 294
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 738
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 94,
+            "bytes": 7254
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 65,
+            "bytes": 2360
+          },
+          {
+            "path": "references/examples.md",
+            "lines": 196,
+            "bytes": 5711
+          },
+          {
+            "path": "references/options.md",
+            "lines": 128,
+            "bytes": 6999
+          },
+          {
+            "path": "references/source-notes.md",
+            "lines": 34,
+            "bytes": 2480
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 36,
+            "bytes": 3372
+          },
+          {
+            "path": "scripts/slice_check.py",
+            "lines": 290,
+            "bytes": 12681
+          },
+          {
+            "path": "scripts/test_slice_check.py",
+            "lines": 181,
+            "bytes": 7675
+          }
+        ],
+        "fileCount": 11,
+        "lines": 1041,
+        "bytes": 13954,
+        "license": "MIT",
+        "commit": "b7c7f1e8c49c8cc09917cec01c47c7b0f263abf2",
+        "sha256": "1aed1216a2028db67045fafde77a59746d10bcc8dd5eddd1ff660573ceb8cbd3"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "b7c7f1e",
+        "updated": "2026-12-25",
+        "notFor": [
+          "editing or converting files, interpreting a spreadsheet's numbers (use data-readout)",
+          "cutting multi-agent or harness costs (use economize-swarm or trim-agent-harness)"
+        ],
+        "files": [
+          ".about.txt",
+          ".github-meta.md",
+          ".gitignore",
+          "SKILL.md",
+          "evals/evals.json",
+          "references/examples.md",
+          "references/options.md",
+          "references/source-notes.md",
+          "references/trigger-cases.md",
+          "scripts/slice_check.py",
+          "scripts/test_slice_check.py"
+        ]
+      }
+    },
+    {
+      "name": "google-security-checkup",
+      "repo": "arm-pz/google-security-checkup",
+      "path": ".",
+      "group": "ship-checks",
+      "tag": "build",
+      "title": "Google Security Checkup",
+      "pageTitle": "Google Security Checkup — AI Agent Skill for Claude Code",
+      "blurb": "Use when someone wants to audit their own Google Account: run a Google Security Checkup, see which devices are signed in, review or remove unused third-party and linked app access, set up or switch to passkeys, confirm recovery email…",
+      "stats": "11 files · 585 lines · 9 KB",
+      "install": "npx skills add arm-pz/google-security-checkup",
+      "page": "generated",
+      "order": 968,
+      "pageSource": {
+        "description": "Use when someone wants to audit their own Google Account: run a Google Security Checkup, see which devices are signed in, review or remove unused third-party and linked app access, set up or switch to passkeys, confirm recovery email, phone or recovery contacts, check 2-Step Verification, or get a checklist and report of what is done and what is still open. Also for \"who can get into my Google Account\", \"which apps have access to my Google Account\", and \"help me move my Google Account to passkeys\". Guides the person through official Google pages and writes the report only from what they confirm. Never asks for a password, passkey, recovery code or verification code, and never signs in or changes account settings itself. Not for pre-launch website or app security (use web-preflight or pre-ship-security-red-team), Google Ads or Analytics audits, Workspace admin security for an organization, or building passkey sign-in into an app.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 276
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 814
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 85,
+            "bytes": 7757
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 65,
+            "bytes": 2328
+          },
+          {
+            "path": "references/official-steps.md",
+            "lines": 90,
+            "bytes": 5897
+          },
+          {
+            "path": "references/report-template.md",
+            "lines": 51,
+            "bytes": 1689
+          },
+          {
+            "path": "references/source-notes.md",
+            "lines": 12,
+            "bytes": 1546
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 34,
+            "bytes": 3276
+          },
+          {
+            "path": "scripts/audit_report_check.py",
+            "lines": 107,
+            "bytes": 3477
+          },
+          {
+            "path": "scripts/test_audit_report_check.py",
+            "lines": 124,
+            "bytes": 4015
+          }
+        ],
+        "fileCount": 11,
+        "lines": 585,
+        "bytes": 9640,
+        "license": "MIT",
+        "commit": "895caa74b40144a95bff32eb2adf94c81a89b3a9",
+        "sha256": "65a28154c50661ed5d0710657c49499bc915d0b99efa1a3b52146f359c6bcaa6"
+      },
+      "runExample": "help me move my Google Account to passkeys",
+      "quality": {
+        "version": "0.1.0",
+        "commit": "895caa7",
+        "updated": "2026-12-25",
+        "notFor": [
+          "pre-launch website or app security (use web-preflight or pre-ship-security-red-team)",
+          "Google Ads or Analytics audits, Workspace admin security for an organization, or building passkey sign-in into an app"
+        ],
+        "files": [
+          ".about.txt",
+          ".github-meta.md",
+          ".gitignore",
+          "SKILL.md",
+          "evals/evals.json",
+          "references/official-steps.md",
+          "references/report-template.md",
+          "references/source-notes.md",
+          "references/trigger-cases.md",
+          "scripts/audit_report_check.py",
+          "scripts/test_audit_report_check.py"
+        ]
+      }
+    },
+    {
+      "name": "skills-in-chrome",
+      "repo": "arm-pz/skills-in-chrome",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Skills In Chrome",
+      "pageTitle": "Skills In Chrome — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Use when someone wants to turn an AI prompt they keep retyping on web pages into a reusable Skill in Chrome (Gemini in Chrome): \"save this prompt as a Chrome skill\", \"I keep pasting the same prompt on every page\", \"make a Gemini in Chrome…",
+      "stats": "11 files · 847 lines · 13 KB",
+      "install": "npx skills add arm-pz/skills-in-chrome",
+      "page": "generated",
+      "order": 969,
+      "pageSource": {
+        "description": "Use when someone wants to turn an AI prompt they keep retyping on web pages into a reusable Skill in Chrome (Gemini in Chrome): \"save this prompt as a Chrome skill\", \"I keep pasting the same prompt on every page\", \"make a Gemini in Chrome skill that compares products across my tabs\", \"write a SKILL.md to import into chrome://skills\", or \"should this be a Chrome Skill or a Claude Code skill?\". Decides where the prompt belongs, drafts a page-aware Chrome skill (name, description with trigger, short instructions, optional reference files), checks it against Chrome's documented limits, and gives verified steps to save, run with / or +, test and manage it. Drafts only. Not for building coding-agent skills from prompts (use prompts-to-skill) or an idea (use draft-skill), tuning an agent skill (use tune-skill), or browser automation.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 296
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 734
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 140,
+            "bytes": 8711
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 65,
+            "bytes": 2441
+          },
+          {
+            "path": "references/chrome-skills-guide.md",
+            "lines": 78,
+            "bytes": 6448
+          },
+          {
+            "path": "references/examples.md",
+            "lines": 104,
+            "bytes": 4169
+          },
+          {
+            "path": "references/source-notes.md",
+            "lines": 15,
+            "bytes": 1351
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 31,
+            "bytes": 3404
+          },
+          {
+            "path": "scripts/check_chrome_skill.py",
+            "lines": 208,
+            "bytes": 8467
+          },
+          {
+            "path": "scripts/test_check_chrome_skill.py",
+            "lines": 189,
+            "bytes": 6884
+          }
+        ],
+        "fileCount": 11,
+        "lines": 847,
+        "bytes": 13613,
+        "license": "MIT",
+        "commit": "592cd00fb5cd643ebcadf9fbafb52bf8613b7290",
+        "sha256": "3f1b22bd1c7ce120504209b6005c7d180962c4e700378d3c30235b1033b131c1"
+      },
+      "runExample": "make a Gemini in Chrome skill that compares products across my tabs",
+      "quality": {
+        "version": "0.1.0",
+        "commit": "592cd00",
+        "updated": "2026-12-25",
+        "notFor": [
+          "building coding-agent skills from prompts (use prompts-to-skill) or an idea (use draft-skill)",
+          "tuning an agent skill (use tune-skill)",
+          "browser automation"
+        ],
+        "files": [
+          ".about.txt",
+          ".github-meta.md",
+          ".gitignore",
+          "SKILL.md",
+          "evals/evals.json",
+          "references/chrome-skills-guide.md",
+          "references/examples.md",
+          "references/source-notes.md",
+          "references/trigger-cases.md",
+          "scripts/check_chrome_skill.py",
+          "scripts/test_check_chrome_skill.py"
+        ]
+      }
     }
   ],
   "workflows": [
