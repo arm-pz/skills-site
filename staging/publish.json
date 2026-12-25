@@ -17,6 +17,11 @@
       "topics": ["evals", "llm-evaluation", "prompt-engineering", "hill-climbing"]
     },
     {
+      "name": "voice-to-brief",
+      "about": "Agent skill that turns a rough spoken or typed request, corrections and screen context included, into one paste-ready prompt for another app or agent. Keeps exact names, numbers and anything to leave alone, checks the result with a script, and stops before anything runs.",
+      "topics": ["prompt-engineering", "voice", "dictation", "prompts", "ai-agents"]
+    },
+    {
       "name": "invariant-graph",
       "about": "Agent skill for auditing declared architecture invariants across a full post-merge tree, with deterministic evidence, immutable scorecards and commit attribution. Reports PASS, FAIL or UNKNOWN; never treats an unrun check as passing.",
       "topics": ["architecture", "static-analysis", "invariants", "regression-testing"]

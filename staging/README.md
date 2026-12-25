@@ -33,6 +33,7 @@ From 2026-12-15 the Slack channel #skill-requests runs end to end with no manual
 | `log-papercut/` | 3 (feeds it) | 0.1.0, drafted 2026-11-24: always-on friction reports; 20 script checks pass with a fake `gh` |
 | `job-feed/` | 1 (feeds land-a-job) | 0.1.0, drafted 2026-12-20 from #skill-requests: Firecrawl feed to a deduped, readable shortlist handed to recruiter-lens and applicant-kit; overlap `overlaps` (application-pilot 0.32, boundary written); validator 0 fail; trigger dry run 9/9 by hand; not tested against the live feed; listed in `publish.json` |
 | `invariant-graph/` | 3 | Reviewed v1, drafted 2026-12-19: whole-tree architecture invariants and commit attribution; 8 runner tests, 8/8 description-only routing; pinned PR Graph pilot 5 PASS; no workflow deployed; listed in `publish.json` |
+| `voice-to-brief/` | 1 | 0.1.0, drafted 2026-12-23 from #skill-requests: rough spoken or typed request to one paste-ready prompt, corrections applied only where they reach, stops before running; overlap `new` (0.14; deeper-not-bigger 0.24 on a second wording); validator 0 fail 1 warn; `brief_check.py` 8 reference briefs pass, 11 broken briefs fail; trigger cases routed by hand 9/9; three-way context test not run; listed in `publish.json` |
 
 `evals/known-bad/` at the repo root is this site's own known-bad set, with four entries (two real incidents, two synthetic) and a control for each.
 
