@@ -1,0 +1,46 @@
+# skills-in-chrome: run it with no install
+
+Use when someone wants to turn an AI prompt they keep retyping on web pages into a reusable Skill in Chrome (Gemini in Chrome): "save this prompt as a Chrome skill", "I keep pasting the same prompt on every page", "make a Gemini in Chrome skill that compares products across my tabs", "write a SKILL.md to import into chrome://skills", or "should this be a Chrome Skill or a Claude Code skill?". Decides where the prompt belongs, drafts a page-aware Chrome skill (name, description with trigger, short instructions, optional reference files), checks it against Chrome's documented limits, and gives verified steps to save, run with / or +, test and manage it. Drafts only. Not for building coding-agent skills from prompts (use prompts-to-skill) or an idea (use draft-skill), tuning an agent skill (use tune-skill), or browser automation.
+
+Page: https://skillsmith.tech/skills-in-chrome/
+Source: https://github.com/arm-pz/skills-in-chrome (version 0.1.0, commit 592cd00)
+
+## How to run it
+
+When someone says "Run skills-in-chrome from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/skills-in-chrome/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/skills-in-chrome/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run skills-in-chrome from skillsmith.tech and make a Gemini in Chrome skill that compares products across my tabs.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/skills-in-chrome/.about.txt
+- https://skillsmith.tech/raw/skills-in-chrome/.github-meta.md
+- https://skillsmith.tech/raw/skills-in-chrome/references/chrome-skills-guide.md
+- https://skillsmith.tech/raw/skills-in-chrome/references/examples.md
+- https://skillsmith.tech/raw/skills-in-chrome/references/source-notes.md
+- https://skillsmith.tech/raw/skills-in-chrome/references/trigger-cases.md
+- https://skillsmith.tech/raw/skills-in-chrome/scripts/check_chrome_skill.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/skills-in-chrome/.gitignore
+- https://skillsmith.tech/raw/skills-in-chrome/evals/evals.json
+- https://skillsmith.tech/raw/skills-in-chrome/scripts/test_check_chrome_skill.py
+
+## Not for
+
+- building coding-agent skills from prompts (use prompts-to-skill) or an idea (use draft-skill)
+- tuning an agent skill (use tune-skill)
+- browser automation
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add arm-pz/skills-in-chrome`

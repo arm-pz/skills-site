@@ -1,0 +1,45 @@
+# gemini-file-slicing: run it with no install
+
+Use when someone sends large PDFs, Word, PowerPoint or OpenDocument files, spreadsheets, audio or video to the Gemini API and wants only part read, or wants lower Gemini file token costs: "only send pages 3 to 7 of this PDF to Gemini", "Gemini bills the whole workbook, read just one sheet", "clip this video from 20:00 to 25:00 for Gemini", "skim the doc as text, then zoom in on the chart page", even if they never say "slicing". Picks the documented processing options (page, sheet and cell ranges, content layers, resolution, time offsets, fps), writes the Interactions API request, plans a cheap skim then a detailed zoom, and checks the request for invalid options. Not for editing or converting files, interpreting a spreadsheet's numbers (use data-readout), or cutting multi-agent or harness costs (use economize-swarm or trim-agent-harness).
+
+Page: https://skillsmith.tech/gemini-file-slicing/
+Source: https://github.com/arm-pz/gemini-file-slicing (version 0.1.0, commit b7c7f1e)
+
+## How to run it
+
+When someone says "Run gemini-file-slicing from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/gemini-file-slicing/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/gemini-file-slicing/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run gemini-file-slicing from skillsmith.tech and help me with <your task>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/gemini-file-slicing/.about.txt
+- https://skillsmith.tech/raw/gemini-file-slicing/.github-meta.md
+- https://skillsmith.tech/raw/gemini-file-slicing/references/examples.md
+- https://skillsmith.tech/raw/gemini-file-slicing/references/options.md
+- https://skillsmith.tech/raw/gemini-file-slicing/references/source-notes.md
+- https://skillsmith.tech/raw/gemini-file-slicing/references/trigger-cases.md
+- https://skillsmith.tech/raw/gemini-file-slicing/scripts/slice_check.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/gemini-file-slicing/.gitignore
+- https://skillsmith.tech/raw/gemini-file-slicing/evals/evals.json
+- https://skillsmith.tech/raw/gemini-file-slicing/scripts/test_slice_check.py
+
+## Not for
+
+- editing or converting files, interpreting a spreadsheet's numbers (use data-readout)
+- cutting multi-agent or harness costs (use economize-swarm or trim-agent-harness)
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add arm-pz/gemini-file-slicing`

@@ -261,6 +261,20 @@
       "digest": "sha256:a8d77ee4016a0338fe4f9ac32368b896f6e12ead74f2c214b6b4ed6ac169a3e4"
     },
     {
+      "name": "gemini-docs-mcp-setup",
+      "description": "Agent skill that sets up coding agents to stop writing outdated Gemini API code: connects the Gemini Docs MCP server and installs the official Gemini Agent Skills in Claude Code, Cursor, Codex, VS Code or Antigravity, then verifies the setup. Asks before changing config and never prints API keys.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/gemini-docs-mcp-setup.tar.gz",
+      "digest": "sha256:9175e206316b8904bd4a472e2b42ceb38054d00ea7586e740123cc464261abe2"
+    },
+    {
+      "name": "gemini-file-slicing",
+      "description": "Agent skill that writes Gemini API requests using file slicing controls for PDFs, Office/OpenDocument files, spreadsheets, audio, and video: picks page/cell/time ranges, content layers, and resolution, plans skim-then-zoom workflows, and validates the JSON request.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/gemini-file-slicing.tar.gz",
+      "digest": "sha256:1aed1216a2028db67045fafde77a59746d10bcc8dd5eddd1ff660573ceb8cbd3"
+    },
+    {
       "name": "get-indexed",
       "description": "Agent skill that submits a site's new and changed pages to IndexNow (Bing, Yandex) and Google Search Console, checks Google's index status, skips pages that are not live, and lists the steps with no API. Plans before it sends. Works in Claude Code, Codex and Cursor.",
       "type": "archive",
@@ -273,6 +287,13 @@
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/get-listed.tar.gz",
       "digest": "sha256:685d38d00bc35fd2f33ed81ed72f2ee21eb01698409209e6bc25c625f27ffb82"
+    },
+    {
+      "name": "google-security-checkup",
+      "description": "Agent skill that audits a Google Account: Security Checkup, signed-in devices, third-party and linked app access, passkeys, 2-Step Verification, recovery info and recovery contacts, then a checklist report. Unchecked items stay not checked. Never asks for passwords or codes.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/google-security-checkup.tar.gz",
+      "digest": "sha256:65a28154c50661ed5d0710657c49499bc915d0b99efa1a3b52146f359c6bcaa6"
     },
     {
       "name": "harness-audit",
@@ -588,6 +609,13 @@
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/skill-to-mod.tar.gz",
       "digest": "sha256:9c71c827d7945c333e58a5f7d155ac7c53edd419ed14a21ade19a5e998eaf5f1"
+    },
+    {
+      "name": "skills-in-chrome",
+      "description": "Agent skill that turns AI prompts you keep retyping on web pages into reusable Skills in Chrome (Gemini in Chrome): decides Chrome Skill vs coding-agent skill, drafts a page-aware SKILL.md, checks Chrome's documented limits, and gives verified steps to save, run with / or +, test and manage it.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/skills-in-chrome.tar.gz",
+      "digest": "sha256:3f1b22bd1c7ce120504209b6005c7d180962c4e700378d3c30235b1033b131c1"
     },
     {
       "name": "skills-to-dynamic-workflow",

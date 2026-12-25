@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 102 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 106 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -95,6 +95,8 @@ A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds c
 - [agent-use-case-triage](https://skillsmith.tech/agent-use-case-triage/): Use when someone has a proposed or backlogged AI agent use case (or a list of them) and needs to decide whether it should be an agent at all and whether it is ready to build: "should this be an agent?", "which of these agent ideas do we…
 - [three-year-financial-model](https://skillsmith.tech/three-year-financial-model/): Builds a 3-year monthly revenue and cost model in Excel from the user''s assumptions, with every assumption on one Inputs sheet, every other cell a live formula, and a Summary with yearly profit, the break-even month and a chart.
 - [exercise-to-animation](https://skillsmith.tech/exercise-to-animation/): Create or reuse a 12-pose exercise sheet and export a looping GIF and a nine-second vertical MP4.
+- [gemini-docs-mcp-setup](https://skillsmith.tech/gemini-docs-mcp-setup/): Use when someone wants a coding agent to stop writing outdated Gemini API code, or asks to set up, connect, install, verify or fix the Gemini Docs MCP server (geminiDocs, gemini-api-docs-mcp.dev) or the official Gemini Agent Skills…
+- [skills-in-chrome](https://skillsmith.tech/skills-in-chrome/): Use when someone wants to turn an AI prompt they keep retyping on web pages into a reusable Skill in Chrome (Gemini in Chrome): "save this prompt as a Chrome skill", "I keep pasting the same prompt on every page", "make a Gemini in Chrome…
 
 ## Publish & Discover
 
@@ -139,6 +141,7 @@ A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds c
 - [aeo-loss-diagnosis](https://skillsmith.tech/aeo-loss-diagnosis/): Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list.
 - [trim-agent-harness](https://skillsmith.tech/trim-agent-harness/): Audit an AI agent harness (system prompt, tool list, command timeouts, context compaction) and produce a trim plan that hands decisions back to a capable model, following the Freehand paper (arXiv 2612.02442) - one shell with model-set…
 - [local-business-site](https://skillsmith.tech/local-business-site/): Builds a finished one-page website for a small local business (shop, salon, trade, clinic, cafe) from the owner''s own details: services, prices, hours and contact info, as one HTML file that works on phones.
+- [google-security-checkup](https://skillsmith.tech/google-security-checkup/): Use when someone wants to audit their own Google Account: run a Google Security Checkup, see which devices are signed in, review or remove unused third-party and linked app access, set up or switch to passkeys, confirm recovery email…
 
 ## SEO & Search
 
@@ -167,6 +170,7 @@ A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds c
 - [pitch-deck-from-notes](https://skillsmith.tech/pitch-deck-from-notes/): Turns a founder''s scattered notes into a 10-slide PowerPoint pitch deck (problem, solution, product, market, model, traction, competition, team, ask, contact) with one full-sentence headline per slide and only the numbers in the notes.
 - [survey-findings-report](https://skillsmith.tech/survey-findings-report/): Turns a raw survey export (CSV) into the Word findings report a research freelancer would hand back: answer counts for every question, open-text answers grouped into themes, charts, real quotes and three recommendations, with every number…
 - [build-scroll-page](https://skillsmith.tech/build-scroll-page/): Builds a scroll-driven landing page, hero, portfolio or storefront with one scroll moment (camera move, layers parting, route drawing itself, frame-sequence film, sideways reel), starting from an original pattern, rebranding it, and…
+- [gemini-file-slicing](https://skillsmith.tech/gemini-file-slicing/): Use when someone sends large PDFs, Word, PowerPoint or OpenDocument files, spreadsheets, audio or video to the Gemini API and wants only part read, or wants lower Gemini file token costs: "only send pages 3 to 7 of this PDF to Gemini"…
 
 ## Outbound
 

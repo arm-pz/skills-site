@@ -1,0 +1,45 @@
+# google-security-checkup: run it with no install
+
+Use when someone wants to audit their own Google Account: run a Google Security Checkup, see which devices are signed in, review or remove unused third-party and linked app access, set up or switch to passkeys, confirm recovery email, phone or recovery contacts, check 2-Step Verification, or get a checklist and report of what is done and what is still open. Also for "who can get into my Google Account", "which apps have access to my Google Account", and "help me move my Google Account to passkeys". Guides the person through official Google pages and writes the report only from what they confirm. Never asks for a password, passkey, recovery code or verification code, and never signs in or changes account settings itself. Not for pre-launch website or app security (use web-preflight or pre-ship-security-red-team), Google Ads or Analytics audits, Workspace admin security for an organization, or building passkey sign-in into an app.
+
+Page: https://skillsmith.tech/google-security-checkup/
+Source: https://github.com/arm-pz/google-security-checkup (version 0.1.0, commit 895caa7)
+
+## How to run it
+
+When someone says "Run google-security-checkup from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/google-security-checkup/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/google-security-checkup/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run google-security-checkup from skillsmith.tech and help me move my Google Account to passkeys.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/google-security-checkup/.about.txt
+- https://skillsmith.tech/raw/google-security-checkup/.github-meta.md
+- https://skillsmith.tech/raw/google-security-checkup/references/official-steps.md
+- https://skillsmith.tech/raw/google-security-checkup/references/report-template.md
+- https://skillsmith.tech/raw/google-security-checkup/references/source-notes.md
+- https://skillsmith.tech/raw/google-security-checkup/references/trigger-cases.md
+- https://skillsmith.tech/raw/google-security-checkup/scripts/audit_report_check.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/google-security-checkup/.gitignore
+- https://skillsmith.tech/raw/google-security-checkup/evals/evals.json
+- https://skillsmith.tech/raw/google-security-checkup/scripts/test_audit_report_check.py
+
+## Not for
+
+- pre-launch website or app security (use web-preflight or pre-ship-security-red-team)
+- Google Ads or Analytics audits, Workspace admin security for an organization, or building passkey sign-in into an app
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add arm-pz/google-security-checkup`

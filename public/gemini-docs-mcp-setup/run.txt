@@ -1,0 +1,43 @@
+# gemini-docs-mcp-setup: run it with no install
+
+Use when someone wants a coding agent to stop writing outdated Gemini API code, or asks to set up, connect, install, verify or fix the Gemini Docs MCP server (geminiDocs, gemini-api-docs-mcp.dev) or the official Gemini Agent Skills (gemini-api-dev, gemini-live-api-dev, gemini-omni-flash-api, gemini-api-cli) in Claude Code, Cursor, Codex, VS Code Copilot or Antigravity: "my agent keeps using google-generativeai", "connect the Gemini docs MCP", "set up Gemini skills for Cursor". Detects the agent, connects the Docs MCP server and the matching official skill with the documented commands, offers short project rules, then verifies with a read-only checker and the docs' own test prompt. Asks before changing config. Never prints API keys. Not for writing the Gemini app code itself, auditing a whole agent harness (use harness-audit), or writing general AGENTS.md rules (use portable-harness).
+
+Page: https://skillsmith.tech/gemini-docs-mcp-setup/
+Source: https://github.com/arm-pz/gemini-docs-mcp-setup (version 0.1.0, commit 8cf3680)
+
+## How to run it
+
+When someone says "Run gemini-docs-mcp-setup from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/gemini-docs-mcp-setup/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/gemini-docs-mcp-setup/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run gemini-docs-mcp-setup from skillsmith.tech and set up Gemini skills for Cursor.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/gemini-docs-mcp-setup/references/setup-by-agent.md
+- https://skillsmith.tech/raw/gemini-docs-mcp-setup/references/source-notes.md
+- https://skillsmith.tech/raw/gemini-docs-mcp-setup/references/trigger-cases.md
+- https://skillsmith.tech/raw/gemini-docs-mcp-setup/references/verify-and-troubleshoot.md
+- https://skillsmith.tech/raw/gemini-docs-mcp-setup/scripts/check_gemini_setup.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/gemini-docs-mcp-setup/.gitignore
+- https://skillsmith.tech/raw/gemini-docs-mcp-setup/evals/evals.json
+- https://skillsmith.tech/raw/gemini-docs-mcp-setup/scripts/test_check_gemini_setup.py
+
+## Not for
+
+- writing the Gemini app code itself, auditing a whole agent harness (use harness-audit)
+- writing general AGENTS.md rules (use portable-harness)
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add arm-pz/gemini-docs-mcp-setup`
