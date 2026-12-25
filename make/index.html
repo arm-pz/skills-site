@@ -139,6 +139,46 @@
   </div>
 </section>
 
+<section id="existing" aria-labelledby="existing-title">
+  <div class="wrap">
+    <h2 id="existing-title">When a skill for it already exists.</h2>
+    <p class="lead">A second recorded run, from our own skill-request channel on 16 December 2026. The post was a guide to building evals and improving a prompt against them. A skill that covers this for Claude already existed, so the run drew a boundary instead of making a copy.</p>
+    <div class="flow">
+      <div class="fpost"><span class="fcap">Source</span><b>Automating eval design and hillclimbing</b><span class="fmut">A post on the Claude blog, September 2026.</span></div>
+      <i class="farrow" aria-hidden="true"></i>
+      <div class="fbox"><span class="fcap">Overlap check</span><b>claude-api already does this for Claude</b><span class="fmut">The word match said new. Reading the existing skills found the match.</span></div>
+      <i class="farrow" aria-hidden="true"></i>
+      <div class="fpkg"><span class="fcap">Result</span><b><a href="https://github.com/skill-smith/eval-hillclimb" target="_blank" rel="noopener">eval-hillclimb</a></b><span class="fok">For any other provider, and it points Claude users to claude-api</span><span class="flimit">Tested with a live agent: not yet</span></div>
+    </div>
+    <div class="numbers">
+      <div><b>5m 34s</b><span>from the post to a pull request</span></div>
+      <div><b>1</b><span>existing skill found, so the new one was narrowed</span></div>
+      <div><b>10</b><span>script tests passing, with 0 failures and 1 warning in the format check</span></div>
+      <div><b>1</b><span>serious bug caught in review and fixed before merge</span></div>
+    </div>
+    <div class="split">
+      <div>
+        <h3>What the run did</h3>
+        <ul>
+          <li>Picked the post up from the channel and marked it as taken</li>
+          <li>Ran the overlap check, which scored it as new, then searched the installed skills and found claude-api</li>
+          <li>Kept the skill for other providers and wrote the handoff to claude-api into its description</li>
+          <li>Opened a pull request and reported back in the channel</li>
+          <li>Review found that failed runs could count as wins; the fix and a fresh review passed</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Not tested, and the report says so</h3>
+        <ul>
+          <li>Whether a live agent picks the right skill; the trigger cases were checked by reading the descriptions</li>
+          <li>Whether the advice in the post is right</li>
+          <li>A paid eval run, which waits for a yes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="tone" id="make" aria-labelledby="make-title">
   <div class="wrap">
     <h2 id="make-title">Try the invite-only pilot.</h2>
