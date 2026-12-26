@@ -1,0 +1,135 @@
+/* Resume roaster. Colours are the site tokens. The card is always .roast so the
+   downloaded PNG does not change with the page theme. */
+.roast-hero{padding-bottom:clamp(28px,4vw,48px)}
+.roast-hero h1{max-width:14ch}
+.privacy{margin-top:14px;max-width:62ch;color:var(--roast-muted);font-size:15px}
+.roast-hero .privacy a{color:var(--roast-ink)}
+
+.checker select{
+  width:100%;font:400 16px/1.4 var(--sans);color:var(--ink);background:var(--surface);
+  border:0;border-radius:var(--r);padding:14px 16px;box-shadow:inset 0 0 0 1px var(--line);
+}
+.checker select:focus{outline:none;box-shadow:inset 0 0 0 2px var(--accent)}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.drop{
+  display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;
+  padding:12px 14px;border-radius:var(--r);background:var(--surface);
+  box-shadow:inset 0 0 0 1px var(--line);
+}
+.drop.is-over{box-shadow:inset 0 0 0 2px var(--accent)}
+.drop input[type=file]{max-width:100%;font:500 14px/1.3 var(--sans);color:var(--ink)}
+.drop span{font-size:14px;color:var(--muted)}
+#status{min-height:1.5em}
+#status.err{color:var(--accent)}
+
+.judging{display:flex;align-items:center;gap:14px;margin-top:10px}
+.judging .face{font-size:52px;line-height:1;animation:pop .35s var(--out)}
+.judging b{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,32px);letter-spacing:-.02em}
+@keyframes pop{from{transform:scale(.6) rotate(-8deg)}to{transform:none}}
+
+.stage{position:relative;margin-top:clamp(18px,3vw,28px)}
+.card{
+  --card-w:min(100%,960px);
+  position:relative;width:var(--card-w);aspect-ratio:16/9;
+  container-type:inline-size;
+  display:flex;flex-direction:column;gap:clamp(8px,1.6cqi,14px);
+  padding:clamp(16px,2.4cqi,28px) clamp(16px,2.6cqi,32px) clamp(12px,1.6cqi,18px);
+  border:clamp(4px,0.7cqi,7px) solid var(--accent);border-radius:clamp(18px,2cqi,28px);
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 0 0, color-mix(in srgb, var(--accent) 80%, transparent) 0 22px, transparent 23px),
+    radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--accent) 70%, transparent) 0 26px, transparent 27px),
+    var(--roast);
+  box-shadow:8px 8px 0 color-mix(in srgb, var(--accent) 70%, var(--roast));
+}
+.card .badge,.card .hr-stamp{
+  position:absolute;z-index:1;text-transform:uppercase;font-weight:800;letter-spacing:.04em;text-align:center;
+}
+.card .badge{
+  top:4.5%;right:3.2%;transform:rotate(8deg);
+  max-width:34%;
+  background:var(--accent);color:var(--accent-ink);
+  border:3px solid var(--roast-ink);
+  box-shadow:4px 4px 0 var(--roast-ink);
+  font:800 clamp(11px,1.5cqi,15px)/1.15 var(--sans);
+  padding:.45em .55em;
+}
+.card .hr-stamp{
+  top:16%;right:3.2%;transform:rotate(-12deg);
+  border:3px dashed var(--accent);color:var(--accent);border-radius:10px;
+  font:800 clamp(10px,1.25cqi,13px)/1.15 var(--sans);
+  padding:.4em .5em;background:color-mix(in srgb, var(--roast) 82%, transparent);
+}
+.card .roast-line{
+  max-width:68%;
+  font-family:var(--serif);font-weight:500;font-style:italic;
+  font-size:clamp(22px,3.15cqi,40px);line-height:1.05;letter-spacing:-.03em;
+}
+.card .mid{flex:1;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:0}
+.card .animal{display:flex;align-items:center;gap:10px;max-width:48%;
+  background:var(--roast-ink);color:var(--roast);
+  border-radius:18px;padding:8px 12px 8px 8px;transform:rotate(-1.5deg);
+  box-shadow:4px 4px 0 var(--accent)}
+.card .animal .emoji{font-size:clamp(48px,7.2cqi,92px);line-height:1}
+.card .animal b{display:block;font-family:var(--serif);font-size:clamp(16px,2cqi,26px);font-weight:500;line-height:1}
+.card .animal span{display:block;font-size:clamp(12px,1.35cqi,16px);line-height:1.25}
+.card .payblock{text-align:right;min-width:0}
+.card .range{font:500 clamp(34px,6cqi,78px)/.9 var(--serif);letter-spacing:-.04em}
+.card .paymeta,.card .chip{font-size:clamp(11px,1.25cqi,15px);color:var(--roast-muted)}
+.card .chip{color:var(--accent);font-weight:700}
+.card .punches{list-style:none;display:flex;flex-direction:column;gap:6px}
+.card .punches li{
+  font:700 clamp(13px,1.55cqi,18px)/1.2 var(--sans);
+  background:color-mix(in srgb, var(--accent) 16%, transparent);
+  border-left:4px solid var(--accent);padding:4px 8px 4px 10px;border-radius:0 10px 10px 0;
+}
+.card .punches li::before{content:counter(fix) " ";counter-increment:fix;color:var(--accent)}
+.card .punches{counter-reset:fix}
+.card .src{font:600 clamp(10px,1.15cqi,13px)/1.3 var(--sans);color:var(--roast-muted);letter-spacing:.01em}
+.reaction{position:absolute;right:6%;top:-28px;font-size:64px;line-height:1;pointer-events:none;z-index:2}
+.reaction.is-wah{animation:wobble .28s linear 6}
+.confetti{position:absolute;inset:-20px 0 auto;height:120%;pointer-events:none;overflow:hidden;z-index:2}
+.confetti i{position:absolute;top:-10%;font-size:28px;font-style:normal;animation:fall 1.15s var(--out) forwards}
+@keyframes fall{to{transform:translateY(110%) rotate(180deg);opacity:.15}}
+@keyframes wobble{50%{transform:rotate(-18deg) translateX(-6px)}}
+@keyframes shake{
+  0%,100%{transform:rotate(0)}
+  20%{transform:rotate(-1.4deg) translateX(-5px)}
+  40%{transform:rotate(1.4deg) translateX(5px)}
+  60%{transform:rotate(-1deg)}
+  80%{transform:rotate(1deg)}
+}
+.card.is-wah{animation:shake .45s linear 3}
+@media (prefers-reduced-motion:reduce){
+  .confetti,.reaction{display:none}
+  .card.is-wah,.judging .face{animation:none}
+}
+@media (max-width:720px){
+  .card{aspect-ratio:auto;width:100%}
+  .card .badge,.card .hr-stamp{position:static;transform:rotate(-3deg);align-self:flex-end;max-width:none}
+  .card .hr-stamp{align-self:flex-start;transform:rotate(6deg)}
+  .card .roast-line,.card .animal{max-width:none}
+  .card .mid{flex-direction:column;align-items:stretch}
+  .card .payblock{text-align:left}
+}
+
+.fixes{margin-top:clamp(28px,4vw,42px);max-width:720px}
+.fixes ol{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.fixes li{padding:16px 18px;border-radius:var(--r-lg);background:var(--surface)}
+.fixes .filter{font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.scan-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.scan-row span{font-size:14px;padding:8px 12px;border-radius:999px;background:var(--sunk)}
+.scan-row span[data-ok="no"]{box-shadow:inset 0 0 0 1px var(--accent)}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.skills a{display:block;padding:16px 18px;border-radius:var(--r-lg);background:var(--surface);text-decoration:none}
+.skills a b{display:block;font-family:var(--serif);font-size:22px;font-weight:400;margin-bottom:4px}
+.skills a span{color:var(--muted);font-size:14px}
+.sources{max-width:960px;margin-top:18px}
+.sources summary{cursor:pointer;font-weight:700;font-size:16px}
+.sources p{margin-top:10px;color:var(--muted);font-size:14px;max-width:70ch}
+.sources a{color:inherit}
+@media (max-width:800px){
+  .fields,.skills{grid-template-columns:1fr}
+  .card .stamp{width:74px;height:74px;font-size:11px}
+  .card h3{padding-right:70px}
+}
