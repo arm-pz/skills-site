@@ -1,0 +1,45 @@
+# ai-board-of-directors: run it with no install
+
+Use when someone wants an AI Board of Directors, a group chat of experts, or named mental-model advisors (Munger, Hormozi, MrBeast, Musk, Jobs) to tear apart a product, content, growth, offer, pricing, positioning or business decision instead of acting as a yes-man: "convene my board on this launch", "executive session: plan A or plan B", "devil's advocate this offer", "innovation lab for my next video", "run a strategic retreat on my business". Five simulated seats run a neutral brief, two rounds with by-name challenges, and a Chair's Board Resolution with vote tally, dissent and one next action. Not for technical architecture, code or repo plan reviews, or a generic multi-role pressure test (use arm-pz/crash-test).
+
+Page: https://skillsmith.tech/ai-board-of-directors/
+Source: https://github.com/arm-pz/ai-board-of-directors (version 0.1.0, commit 20797f7)
+
+## How to run it
+
+When someone says "Run ai-board-of-directors from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/ai-board-of-directors/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/ai-board-of-directors/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run ai-board-of-directors from skillsmith.tech and run a strategic retreat on my business.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/ai-board-of-directors/.about.txt
+- https://skillsmith.tech/raw/ai-board-of-directors/.github-meta.md
+- https://skillsmith.tech/raw/ai-board-of-directors/references/modes.md
+- https://skillsmith.tech/raw/ai-board-of-directors/references/seats.md
+- https://skillsmith.tech/raw/ai-board-of-directors/references/source-notes.md
+- https://skillsmith.tech/raw/ai-board-of-directors/references/standalone-prompt.md
+- https://skillsmith.tech/raw/ai-board-of-directors/references/trigger-cases.md
+- https://skillsmith.tech/raw/ai-board-of-directors/scripts/board_check.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/ai-board-of-directors/.gitignore
+- https://skillsmith.tech/raw/ai-board-of-directors/evals/evals.json
+- https://skillsmith.tech/raw/ai-board-of-directors/scripts/test_board_check.py
+
+## Not for
+
+- technical architecture, code or repo plan reviews, or a generic multi-role pressure test (use arm-pz/crash-test)
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add arm-pz/ai-board-of-directors`

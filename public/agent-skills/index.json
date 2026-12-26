@@ -44,6 +44,13 @@
       "digest": "sha256:7102abd3b3a9bef98fb765daad6b9e3104e62e6f2fa15c0ebd745cce6347ccd0"
     },
     {
+      "name": "ai-board-of-directors",
+      "description": "Agent skill for an AI Board of Directors: five simulated mental-model seats (Munger, Hormozi, MrBeast, Musk, Jobs) pressure-test product, content, growth, pricing and business decisions across four meeting modes, then a Chair writes a Board Resolution with vote, dissent and one next action.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/ai-board-of-directors.tar.gz",
+      "digest": "sha256:29b9751d903b0a063760e008b580d04ad0ecaca5b82126ca566966fa34ef630e"
+    },
+    {
       "name": "ai-consulting-proposal",
       "description": "Agent skill for AI consultants: turns discovery notes into an ROI-led proposal. Sorts pains into make money, quality and time with client quotes, prices off year-1 return, adds done-when tests, then drafts a one-click invoice and same-day e-sign close. Drafts only.",
       "type": "archive",

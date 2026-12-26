@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 106 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 107 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -97,6 +97,7 @@ A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds c
 - [exercise-to-animation](https://skillsmith.tech/exercise-to-animation/): Create or reuse a 12-pose exercise sheet and export a looping GIF and a nine-second vertical MP4.
 - [gemini-docs-mcp-setup](https://skillsmith.tech/gemini-docs-mcp-setup/): Use when someone wants a coding agent to stop writing outdated Gemini API code, or asks to set up, connect, install, verify or fix the Gemini Docs MCP server (geminiDocs, gemini-api-docs-mcp.dev) or the official Gemini Agent Skills…
 - [skills-in-chrome](https://skillsmith.tech/skills-in-chrome/): Use when someone wants to turn an AI prompt they keep retyping on web pages into a reusable Skill in Chrome (Gemini in Chrome): "save this prompt as a Chrome skill", "I keep pasting the same prompt on every page", "make a Gemini in Chrome…
+- [ai-board-of-directors](https://skillsmith.tech/ai-board-of-directors/): Use when someone wants an AI Board of Directors, a group chat of experts, or named mental-model advisors (Munger, Hormozi, MrBeast, Musk, Jobs) to tear apart a product, content, growth, offer, pricing, positioning or business decision…
 
 ## Publish & Discover
 

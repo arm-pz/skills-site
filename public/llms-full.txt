@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 106 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 107 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -353,6 +353,16 @@ Use when someone wants to turn an AI prompt they keep retyping on web pages into
 - Install: `npx skills add arm-pz/skills-in-chrome`
 - Run with no install: https://skillsmith.tech/skills-in-chrome/run.txt, for example "Run skills-in-chrome from skillsmith.tech and make a Gemini in Chrome skill that compares products across my tabs."
 - Not for: building coding-agent skills from prompts (use prompts-to-skill) or an idea (use draft-skill); tuning an agent skill (use tune-skill); browser automation
+
+### ai-board-of-directors
+
+Skill page: https://skillsmith.tech/ai-board-of-directors/
+
+Use when someone wants an AI Board of Directors, a group chat of experts, or named mental-model advisors (Munger, Hormozi, MrBeast, Musk, Jobs) to tear apart a product, content, growth, offer, pricing, positioning or business decision…
+
+- Install: `npx skills add arm-pz/ai-board-of-directors`
+- Run with no install: https://skillsmith.tech/ai-board-of-directors/run.txt, for example "Run ai-board-of-directors from skillsmith.tech and run a strategic retreat on my business."
+- Not for: technical architecture, code or repo plan reviews, or a generic multi-role pressure test (use arm-pz/crash-test)
 
 ## Publish & Discover
 
