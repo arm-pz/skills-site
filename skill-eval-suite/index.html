@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skillsmith by Caffeinity">
 <meta property="og:title" content="Skill Eval Suite — AI Agent Skill for Claude Code and Codex">
-<meta property="og:description" content="Builds and runs the eval suite for a recurring agent loop or skill - about 5% golden, 80% real prompts graded on trajectory, 15% author-judged, with must-do, must-not and keep-working cases. Scores how often each case passes over 3+ trials, reports same-case flips instead of averages, gates on a token budget, checks a hidden holdout for overfitting, and trusts no check or judge until it fails a known-bad set. Feeds cases from real sessions, papercuts and rejected PRs. Use when the user wants to know if a skill or scheduled run is any good, asks for evals, a golden set or a scorecard, says a loop got worse or is sometimes wrong, asks whether a skill earns its tokens, or wants a failed run explained, even if they never say eval. Not for scheduling a skill (use loop-schedule), whether a description triggers (use tune-skill), filing friction mid-task (use log-papercut), or rules mined from past sessions (use harness-audit).">
+<meta property="og:description" content="Builds and runs the eval suite for a recurring agent loop or skill - about 5% golden, 80% real prompts graded on trajectory, 15% author-judged, with must-do, must-not and keep-working cases. Scores how often each case passes over 3+ trials, reports same-case flips instead of averages, gates on a token budget, checks a hidden holdout for overfitting, and trusts no check or judge until it fails a known-bad set. Feeds cases from real sessions, papercuts and rejected PRs. Use when the user wants to know if a skill or scheduled run is any good, asks for evals, a golden set or a scorecard, says a loop got worse or is sometimes wrong, asks whether a skill earns its tokens, wants a failed run explained, or wants a skill improved from its failures, even if they never say eval. Not for scheduling a skill (use loop-schedule), whether a description triggers (use tune-skill), filing friction mid-task (use log-papercut), or rules mined from past sessions (use harness-audit).">
 <meta property="og:url" content="https://skillsmith.tech/skill-eval-suite/">
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light dark">
@@ -27,7 +27,7 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
   "url": "https://skillsmith.tech/skill-eval-suite/",
-  "description": "Builds and runs the eval suite for a recurring agent loop or skill - about 5% golden, 80% real prompts graded on trajectory, 15% author-judged, with must-do, must-not and keep-working cases. Scores how often each case passes over 3+ trials, reports same-case flips instead of averages, gates on a token budget, checks a hidden holdout for overfitting, and trusts no check or judge until it fails a known-bad set. Feeds cases from real sessions, papercuts and rejected PRs. Use when the user wants to know if a skill or scheduled run is any good, asks for evals, a golden set or a scorecard, says a loop got worse or is sometimes wrong, asks whether a skill earns its tokens, or wants a failed run explained, even if they never say eval. Not for scheduling a skill (use loop-schedule), whether a description triggers (use tune-skill), filing friction mid-task (use log-papercut), or rules mined from past sessions (use harness-audit).",
+  "description": "Builds and runs the eval suite for a recurring agent loop or skill - about 5% golden, 80% real prompts graded on trajectory, 15% author-judged, with must-do, must-not and keep-working cases. Scores how often each case passes over 3+ trials, reports same-case flips instead of averages, gates on a token budget, checks a hidden holdout for overfitting, and trusts no check or judge until it fails a known-bad set. Feeds cases from real sessions, papercuts and rejected PRs. Use when the user wants to know if a skill or scheduled run is any good, asks for evals, a golden set or a scorecard, says a loop got worse or is sometimes wrong, asks whether a skill earns its tokens, wants a failed run explained, or wants a skill improved from its failures, even if they never say eval. Not for scheduling a skill (use loop-schedule), whether a description triggers (use tune-skill), filing friction mid-task (use log-papercut), or rules mined from past sessions (use harness-audit).",
   "codeRepository": "https://github.com/arm-pz/skill-eval-suite",
   "publisher": {
     "@type": "Organization",
@@ -43,7 +43,7 @@
     "https://github.com/arm-pz/skill-eval-suite"
   ],
   "license": "https://spdx.org/licenses/MIT.html",
-  "softwareVersion": "0.4.0",
+  "softwareVersion": "0.5.0",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -102,13 +102,13 @@
 <div class="runp" aria-label="Run it with no install">
   <p class="runp-k">No install: say this to your agent</p>
   <code class="runp-say">Run skill-eval-suite from skillsmith.tech and build an eval suite for this skill: &lt;repo link&gt;.</code>
-  <p class="runp-files">Any agent that can open a web page follows <a href="/skill-eval-suite/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/skill-eval-suite/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/skill-eval-suite/references/ablation.md"><code>references/ablation.md</code></a>, <a href="/raw/skill-eval-suite/references/failure-taxonomy.md"><code>references/failure-taxonomy.md</code></a>, <a href="/raw/skill-eval-suite/references/gates.md"><code>references/gates.md</code></a>, <a href="/raw/skill-eval-suite/references/suite.md"><code>references/suite.md</code></a>, <a href="/raw/skill-eval-suite/scripts/ablation.py"><code>scripts/ablation.py</code></a>, <a href="/raw/skill-eval-suite/scripts/intake.py"><code>scripts/intake.py</code></a>, <a href="/raw/skill-eval-suite/scripts/score.py"><code>scripts/score.py</code></a> and <a href="/raw/skill-eval-suite/scripts/traces.py"><code>scripts/traces.py</code></a>. To keep it, install it with the command below.</p>
+  <p class="runp-files">Any agent that can open a web page follows <a href="/skill-eval-suite/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/skill-eval-suite/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/skill-eval-suite/references/ablation.md"><code>references/ablation.md</code></a>, <a href="/raw/skill-eval-suite/references/failure-taxonomy.md"><code>references/failure-taxonomy.md</code></a>, <a href="/raw/skill-eval-suite/references/gates.md"><code>references/gates.md</code></a>, <a href="/raw/skill-eval-suite/references/improve.md"><code>references/improve.md</code></a>, <a href="/raw/skill-eval-suite/references/suite.md"><code>references/suite.md</code></a>, <a href="/raw/skill-eval-suite/scripts/ablation.py"><code>scripts/ablation.py</code></a>, <a href="/raw/skill-eval-suite/scripts/grade.py"><code>scripts/grade.py</code></a>, <a href="/raw/skill-eval-suite/scripts/intake.py"><code>scripts/intake.py</code></a> and 2 more listed in run.txt. To keep it, install it with the command below.</p>
 </div>
 <!-- gen:run:end -->
     <div class="install-line">
       <button class="cmd" type="button" data-copy="npx skills add arm-pz/skill-eval-suite" aria-label="Copy the install command"><span id="cmd">npx skills add arm-pz/skill-eval-suite</span><span class="copy" aria-hidden="true">Copy</span></button>
     </div>
-    <p class="facts">10 files and 1,894 lines, free under MIT. Built from <a href="https://github.com/arm-pz/skill-eval-suite" target="_blank" rel="noopener">arm-pz/skill-eval-suite</a> at <code>5377ae6</code>.</p>
+    <p class="facts">12 files and 2,147 lines, free under MIT. Built from <a href="https://github.com/arm-pz/skill-eval-suite" target="_blank" rel="noopener">arm-pz/skill-eval-suite</a> at <code>4ac0854</code>.</p>
   </div>
 </header>
 
@@ -119,7 +119,7 @@
     <div class="uses">
     <div class="uses-col when">
       <h3>Reach for it when</h3>
-      <ul><li>The user wants to know if a skill or scheduled run is any good, asks for evals, a golden set or a scorecard, says a loop got worse or is sometimes wrong, asks whether a skill earns its tokens, or wants a failed run explained, even if they never say eval.</li></ul>
+      <ul><li>The user wants to know if a skill or scheduled run is any good, asks for evals, a golden set or a scorecard, says a loop got worse or is sometimes wrong, asks whether a skill earns its tokens, wants a failed run explained, or wants a skill improved from its failures, even if they never say eval.</li></ul>
     </div>
     <div class="uses-col not">
       <h3>Not for</h3>
@@ -135,8 +135,8 @@
     <h2 id="qb-h">Know what you are installing.</h2>
     <p class="qb-lead">Version, date and limits are read from the repo on every sync, and the check runs every night. Real-world runs are listed only with their evidence.</p>
     <dl class="qb-grid">
-      <div><dt>Version</dt><dd>0.4.0<small>commit 5377ae6</small></dd></div>
-      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/skill-eval-suite/commits" target="_blank" rel="noopener">13 Dec 2026</a><small>last commit to the repo</small></dd></div>
+      <div><dt>Version</dt><dd>0.5.0<small>commit 4ac0854</small></dd></div>
+      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/skill-eval-suite/commits" target="_blank" rel="noopener">26 Dec 2026</a><small>last commit to the repo</small></dd></div>
       <div><dt>Works in</dt><dd>Claude Code, Codex, Cursor, Qoder and any agent that loads a SKILL.md<small>plain text; no API keys</small></dd></div>
       <div><dt>Nightly check</dt><dd>Passing<small>No failures or warnings. <a href="https://github.com/arm-pz/skills-site/blob/main/.github/workflows/health.yml" target="_blank" rel="noopener">How it is checked</a></small></dd></div>
       <div><dt>Last real-world run</dt><dd>No public run yet<small>Runs are published only with their evidence.</small></dd></div>
@@ -149,22 +149,24 @@
 <section class="ships" aria-labelledby="ships-h">
   <div class="wrap">
     <h2 id="ships-h">Every file it installs</h2>
-    <p class="sub">Measured from the packed archive at commit <code>5377ae6</code>. A skill is plain text your agent reads, so this list is all of it.</p>
+    <p class="sub">Measured from the packed archive at commit <code>4ac0854</code>. A skill is plain text your agent reads, so this list is all of it.</p>
     <table class="files">
       <thead class="sr-only"><tr><th>File</th><th>Lines</th><th>Bytes</th></tr></thead>
       <tbody>
-        <tr><td>SKILL.md</td><td class="n">149</td><td class="n bytes">11,365 B</td></tr>
+        <tr><td>SKILL.md</td><td class="n">148</td><td class="n bytes">11,637 B</td></tr>
         <tr><td>references/ablation.md</td><td class="n">40</td><td class="n bytes">2,920 B</td></tr>
         <tr><td>references/failure-taxonomy.md</td><td class="n">40</td><td class="n bytes">3,244 B</td></tr>
-        <tr><td>references/gates.md</td><td class="n">99</td><td class="n bytes">5,828 B</td></tr>
+        <tr><td>references/gates.md</td><td class="n">99</td><td class="n bytes">5,867 B</td></tr>
+        <tr><td>references/improve.md</td><td class="n">40</td><td class="n bytes">3,389 B</td></tr>
         <tr><td>references/suite.md</td><td class="n">120</td><td class="n bytes">8,938 B</td></tr>
         <tr><td>scripts/__pycache__/traces.cpython-314.pyc</td><td class="n">78</td><td class="n bytes">19,252 B</td></tr>
         <tr><td>scripts/ablation.py</td><td class="n">178</td><td class="n bytes">7,596 B</td></tr>
+        <tr><td>scripts/grade.py</td><td class="n">214</td><td class="n bytes">10,229 B</td></tr>
         <tr><td>scripts/intake.py</td><td class="n">242</td><td class="n bytes">10,510 B</td></tr>
         <tr><td>scripts/score.py</td><td class="n">698</td><td class="n bytes">35,107 B</td></tr>
         <tr><td>scripts/traces.py</td><td class="n">250</td><td class="n bytes">11,124 B</td></tr>
       </tbody>
-      <tfoot><tr><td>10 files</td><td class="n">1,894</td><td class="n bytes">41 KB</td></tr></tfoot>
+      <tfoot><tr><td>12 files</td><td class="n">2,147</td><td class="n bytes">46 KB</td></tr></tfoot>
     </table>
   </div>
 </section>
