@@ -25,6 +25,11 @@
       "name": "invariant-graph",
       "about": "Agent skill for auditing declared architecture invariants across a full post-merge tree, with deterministic evidence, immutable scorecards and commit attribution. Reports PASS, FAIL or UNKNOWN; never treats an unrun check as passing.",
       "topics": ["architecture", "static-analysis", "invariants", "regression-testing"]
+    },
+    {
+      "name": "safe-retry",
+      "about": "Agent skill that tests whether a recurring job can rerun without sending, charging or posting twice. Runs it against a local mock, loses the confirmation on purpose, and checks duplicates, retry limits, spend caps and receipts.",
+      "topics": ["idempotency", "retry", "automation", "cron", "fault-injection"]
     }
   ]
 }
