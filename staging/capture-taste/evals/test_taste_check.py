@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Executable tests for capture-taste (stdlib only, zero paid API calls).
+
+Covers:
+  1. Project-specific rejection ("Use a shallow brass dabara") never becomes universal
+     and never leaks into another project's brief.
+  2. Explicit voice-to-brief constraints (exact numbers, keep/do-not-touch items,
+     negations, stop points, explicit overrides) are preserved when applying taste.
+  3. Honest review gate passes valid verdict+quotes+rule-IDs and fails any rewrite.
+  4. Failure cases: unscoped/vague taste entries, single-project rule promoted to global,
+     cross-project leak, dropped brief constraint, and smuggled rewrite in review gate.
+"""
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "taste_check.py"
+
+VALID_TASTE = """# Taste Profile
+
+Updated: 2026-12-25
+Swipe folder: swipe/
+
+## Loves
+- [global] Concrete physical details over abstract praise.
+
+## Hates
+- [global] Hype adjectives ("ultimate", "revolutionary").
+
+## Rules
+
+| ID | Scope | Rule | Why (1-sentence rejection reason) | Source | Date |
+| --- | --- | --- | --- | --- | --- |
+| T-001 | project:coffee-mockups | Use a shallow brass dabara | Rejected v2/v3 because a tall steel tumbler hid the froth and broke the Madras filter-coffee silhouette. | coffee-mockups batch #1 (v1 won) | 2026-12-25 |
+| T-002 | domain:product-mockups | Natural side window light with matte shadows | Rejected v4 because glossy overhead studio lighting made the brass look like plastic. | coffee-mockups batch #1 (v1 won) | 2026-12-25 |
+| T-003 | global | Cut hype adjectives; name one concrete physical detail | Rejected v5 because "ultimate artisanal experience" sounded like generic ad copy. | coffee-mockups batch #1; saas-launch batch #1 | 2026-12-25 |
+"""
+
+
+def run_cli(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [sys.executable, str(SCRIPT), *args],
+        capture_output=True,
+        text=True,
+    )
+
+
+class CaptureTasteTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+        self.taste = self.dir / "taste.md"
+        self.taste.write_text(VALID_TASTE, encoding="utf-8")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    # Test 1: Scope isolation — project:coffee-mockups rule excluded from project:saas-launch
+    def test_project_rejection_never_leaks_across_projects(self):
+        res = run_cli("filter", str(self.taste), "--project", "saas-launch", "--domain", "landing-copy")
+        self.assertEqual(res.returncode, 0, res.stderr)
+        data = json.loads(res.stdout)
+        active_ids = [r["id"] for r in data["active"]]
+        excluded_ids = [r["id"] for r in data["excluded"]]
+        self.assertEqual(active_ids, ["T-003"])
+        self.assertIn("T-001", excluded_ids)
+        self.assertIn("T-002", excluded_ids)
+
+    # Test 2: Failure case — single-project rejection promoted to global fails validation
+    def test_failure_single_project_prop_promoted_to_global(self):
+        bad_taste = self.dir / "bad_global.md"
+        bad_taste.write_text(
+            VALID_TASTE.replace(
+                "| T-001 | project:coffee-mockups |",
+                "| T-001 | global |",
+            ),
+            encoding="utf-8",
+        )
+        res = run_cli("validate-taste", str(bad_taste))
+        self.assertEqual(res.returncode, 1)
+        self.assertIn("global rule requires >=2 project sources", res.stdout)
+
+    # Test 3: Explicit voice-to-brief constraints preserved + zero cross-project leakage
+    def test_voice_to_brief_constraints_preserved_pass(self):
+        constraints = self.dir / "constraints.json"
+        constraints.write_text(
+            json.dumps({
+                "must_include": ["SyncPulse", "14-day trial"],
+                "must_not_include": ["ultimate"],
+                "preserve_items": ["pricing table"],
+                "stop_point": "Stop after the headline and subhead",
+            }),
+            encoding="utf-8",
+        )
+        brief = self.dir / "brief.txt"
+        brief.write_text(
+            "Write the hero headline and subhead for SyncPulse. Lead with one concrete product detail. "
+            "Keep the 14-day trial number exact. Do not touch the pricing table. "
+            "Stop after the headline and subhead.",
+            encoding="utf-8",
+        )
+        res = run_cli(
+            "check-brief",
+            "--taste", str(self.taste),
+            "--project", "saas-launch",
+            "--domain", "landing-copy",
+            "--constraints", str(constraints),
+            "--brief", str(brief),
+        )
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+
+    # Test 4: Failure case — cross-project leak ("shallow brass dabara" in saas-launch) caught
+    def test_failure_cross_project_leak_caught(self):
+        constraints = self.dir / "constraints.json"
+        constraints.write_text(json.dumps({"must_include": ["SyncPulse", "14-day trial"]}), encoding="utf-8")
+        leaky_brief = self.dir / "leaky.txt"
+        leaky_brief.write_text(
+            "Write the SyncPulse hero with a shallow brass dabara and keep the 14-day trial exact.",
+            encoding="utf-8",
+        )
+        res = run_cli(
+            "check-brief",
+            "--taste", str(self.taste),
+            "--project", "saas-launch",
+            "--domain", "landing-copy",
+            "--constraints", str(constraints),
+            "--brief", str(leaky_brief),
+        )
+        self.assertEqual(res.returncode, 1)
+        self.assertIn("cross-project leak", res.stdout)
+
+    # Test 5: Failure case — dropped voice-to-brief explicit constraint caught
+    def test_failure_dropped_voice_to_brief_constraint_caught(self):
+        constraints = self.dir / "constraints.json"
+        constraints.write_text(
+            json.dumps({
+                "must_include": ["SyncPulse", "14-day trial"],
+                "preserve_items": ["pricing table"],
+                "stop_point": "Stop after the headline and subhead",
+            }),
+            encoding="utf-8",
+        )
+        bad_brief = self.dir / "dropped.txt"
+        bad_brief.write_text(
+            "Write the hero headline and subhead for SyncPulse with a free trial.",
+            encoding="utf-8",
+        )
+        res = run_cli(
+            "check-brief",
+            "--taste", str(self.taste),
+            "--project", "saas-launch",
+            "--domain", "landing-copy",
+            "--constraints", str(constraints),
+            "--brief", str(bad_brief),
+        )
+        self.assertEqual(res.returncode, 1)
+        self.assertIn("14-day trial", res.stdout)
+        self.assertIn("pricing table", res.stdout)
+
+    # Test 6: Honest review gate passes valid FIX output and fails smuggled rewrite
+    def test_honest_review_gate_pass_and_fail_on_rewrite(self):
+        good_review = self.dir / "review_ok.md"
+        good_review.write_text(
+            """Verdict: FIX
+
+Findings:
+- [T-003] "The ultimate team sync tool" — uses hype adjective "ultimate".
+- [BRIEF] "Start your free trial today" — dropped "14-day trial".
+""",
+            encoding="utf-8",
+        )
+        res_ok = run_cli("check-review", str(good_review))
+        self.assertEqual(res_ok.returncode, 0, res_ok.stdout)
+
+        bad_review = self.dir / "review_rewrite.md"
+        bad_review.write_text(
+            """Verdict: FIX
+
+Findings:
+- [T-003] "The ultimate team sync tool" — uses hype adjective "ultimate".
+
+Suggested rewrite: SyncPulse syncs 12 team calendars in 40ms.
+""",
+            encoding="utf-8",
+        )
+        res_bad = run_cli("check-review", str(bad_review))
+        self.assertEqual(res_bad.returncode, 1)
+        self.assertIn("no-rewrite", res_bad.stdout)
+
+    # Test 7: Failure case — malformed taste.md (missing scope + vague reason)
+    def test_failure_malformed_taste_entries(self):
+        bad = self.dir / "malformed.md"
+        bad.write_text(
+            """## Rules
+
+| ID | Scope | Rule | Why | Source | Date |
+| --- | --- | --- | --- | --- | --- |
+| T-001 | universal | Use warm light | feels off | batch 1 | 2026-12-25 |
+""",
+            encoding="utf-8",
+        )
+        res = run_cli("validate-taste", str(bad))
+        self.assertEqual(res.returncode, 1)
+        self.assertIn("invalid scope", res.stdout)
+        self.assertIn("concrete 1-sentence rejection explanation", res.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -25,6 +25,17 @@
       "name": "invariant-graph",
       "about": "Agent skill for auditing declared architecture invariants across a full post-merge tree, with deterministic evidence, immutable scorecards and commit attribution. Reports PASS, FAIL or UNKNOWN; never treats an unrun check as passing.",
       "topics": ["architecture", "static-analysis", "invariants", "regression-testing"]
+    },
+    {
+      "name": "capture-taste",
+      "about": "Agent skill that builds a scoped taste.md from accepted vs. rejected examples (1-sentence rejection reasons, strict project/domain/global isolation), surfaces unwritten patterns, applies taste to fresh briefs while preserving voice-to-brief constraints, and runs a no-rewrite honest review gate.",
+      "topics": [
+        "taste",
+        "design-review",
+        "prompt-engineering",
+        "preferences",
+        "ai-agents"
+      ]
     }
   ]
 }
