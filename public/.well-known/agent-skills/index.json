@@ -300,7 +300,7 @@
       "description": "Audit and prune an existing coding-agent harness: flags bloated CLAUDE.md/AGENTS.md, unproven and unenforced rules, unused MCP tools, stale docs, and corrections that recur across past Claude Code sessions, with diffs applied only after approval.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/harness-audit.tar.gz",
-      "digest": "sha256:e04efc600534d51a919b367b6a7eb97dd65a206cdd65a29c8c790cd931cbd354"
+      "digest": "sha256:dcb5d6131d43f65be81a9650d359d08352c5228162678e0de9f44cc701259a74"
     },
     {
       "name": "inbox-sweep",
@@ -391,7 +391,7 @@
       "description": "Agent skill that writes scroll-stopping hooks for posts, threads, LinkedIn posts and newsletters: about 10 opening-line variants scored on five checks from attention research (mirror the reader, let them half-guess, one surprise, exact numbers, one breath), then picks the best. Never invents numbers.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/post-hooks.tar.gz",
-      "digest": "sha256:2983f4eb5ef7f6413028b60ab9337657d5d4a8c2b596d898c5f7f697fa22e6f8"
+      "digest": "sha256:13d3c57d2fa49b77dc84ad2859183bf69273cc2b2ea2ae224567f3b23a395cea"
     },
     {
       "name": "pre-ship-performance-audit",

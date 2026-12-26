@@ -923,7 +923,7 @@ Use when someone wants the opening line of a post, thread, LinkedIn post or news
 
 - Install: `npx skills add arm-pz/post-hooks`
 - Run with no install: https://skillsmith.tech/post-hooks/run.txt, for example "Run post-hooks from skillsmith.tech and write 10 hooks for this post: <paste your post>."
-- Not for: whole posts, threads or content packs (use platform-content or x-client-calendar); X posts for repo stars (use x-growth-post); sales and ad headlines (use sales-copy); general editing (use wordsmith)
+- Not for: whole posts, threads, calendars or content packs (use platform-content); X posts for repo stars (use x-growth-post); sales and ad headlines (use sales-copy); general editing (use wordsmith)
 
 ### blog-to-pdf-guide
 
