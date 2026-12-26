@@ -3891,12 +3891,12 @@
       "page": "generated",
       "order": 918,
       "pageSource": {
-        "description": "Audits an existing coding-agent harness (CLAUDE.md, AGENTS.md, rules files, hooks, MCP and tool config, skills) against the project's past Claude Code sessions, then returns a ranked findings report plus proposed diffs applied only after approval. Flags bloated instruction files, an always-loaded evergreen token budget that has grown too large, rules with no evidence they help, prose rules nothing enforces, unused or overlapping tools, skills invoked in under 1% of sessions, flat skill catalogs that should become an index loaded on demand, stale docs, and corrections that recur across sessions without a rule. Use when the user wants to prune, slim down, clean up or garden their agent setup, says CLAUDE.md has grown too long, asks which rules, skills or MCP servers are dead weight, or says the agent keeps repeating mistakes without knowing which, even if they never say harness. Not for writing a new setup, rules, map sections or guardrails for a named problem area (use portable-harness), reviewing application code (use consistent-code-review), or tuning one skill's description (use tune-skill).",
+        "description": "Audits an existing coding-agent harness (CLAUDE.md, AGENTS.md, rules files, hooks, MCP and tool config, skills) against past Claude Code sessions, then returns ranked findings and proposed diffs, applied only after approval. Flags bloated instruction files, an oversized always-loaded token budget, unproven rules, rules nothing enforces, unused or overlapping tools, rarely invoked skills, flat skill catalogs, stale docs, and corrections that recur without a rule. Use when the user wants to prune, slim down, clean up or garden their agent setup, says CLAUDE.md has grown too long, asks which rules, skills or MCP servers are dead weight, or says the agent keeps repeating mistakes, even if they never say harness. Not for writing a new setup, rules, map sections or guardrails for a named problem area (use portable-harness), reviewing application code (use consistent-code-review), or tuning one skill's description (use tune-skill).",
         "files": [
           {
             "path": "SKILL.md",
             "lines": 97,
-            "bytes": 9151
+            "bytes": 8979
           },
           {
             "path": "references/checks.md",
@@ -3926,19 +3926,27 @@
         ],
         "fileCount": 6,
         "lines": 1456,
-        "bytes": 22392,
+        "bytes": 22350,
         "license": "MIT",
-        "commit": "5bfa3bcf36f9a19aa52c01cc59f3cc543de2715d",
-        "sha256": "e04efc600534d51a919b367b6a7eb97dd65a206cdd65a29c8c790cd931cbd354"
+        "commit": "4be27f5e8930c11d88e7317742d2ff72d4da18cc",
+        "sha256": "dcb5d6131d43f65be81a9650d359d08352c5228162678e0de9f44cc701259a74"
       },
       "quality": {
         "version": null,
-        "commit": "5bfa3bc",
-        "updated": "2026-12-18",
+        "commit": "4be27f5",
+        "updated": "2026-12-26",
         "notFor": [
           "writing a new setup, rules, map sections or guardrails for a named problem area (use portable-harness)",
           "reviewing application code (use consistent-code-review)",
           "tuning one skill's description (use tune-skill)"
+        ],
+        "files": [
+          "SKILL.md",
+          "references/checks.md",
+          "scripts/common.py",
+          "scripts/inventory.py",
+          "scripts/mine_sessions.py",
+          "scripts/score.py"
         ]
       },
       "latestRun": {
@@ -6433,7 +6441,7 @@
       "page": "generated",
       "order": 954,
       "pageSource": {
-        "description": "Use when someone wants the opening line of a post, thread, LinkedIn post or newsletter intro written or improved: \"write a hook for my post\", \"give me 10 hooks for this thread\", \"my posts get no impressions, fix the first line\", \"make this opening scroll-stopping\", \"score this hook\", even if they never say \"hook\". Writes about 10 hook variants, scores each on five checks drawn from attention research (mirror the reader, let them half-guess, one surprise, exact numbers, readable in one breath), and picks the one that passes all five, with a scorecard. Never invents numbers or stories, and never posts. Not for whole posts, threads or content packs (use platform-content or x-client-calendar), X posts for repo stars (use x-growth-post), sales and ad headlines (use sales-copy), or general editing (use wordsmith).",
+        "description": "Use when someone wants the opening line of a post, thread, LinkedIn post or newsletter intro written or improved: \"write a hook for my post\", \"give me 10 hooks for this thread\", \"my posts get no impressions, fix the first line\", \"make this opening scroll-stopping\", \"score this hook\", even if they never say \"hook\". Writes about 10 hook variants, scores each on five checks drawn from attention research (mirror the reader, let them half-guess, one surprise, exact numbers, readable in one breath), and picks the one that passes all five, with a scorecard. Never invents numbers or stories, and never posts. Not for whole posts, threads, calendars or content packs (use platform-content), X posts for repo stars (use x-growth-post), sales and ad headlines (use sales-copy), or general editing (use wordsmith).",
         "files": [
           {
             "path": ".about.txt",
@@ -6453,12 +6461,12 @@
           {
             "path": "SKILL.md",
             "lines": 101,
-            "bytes": 6743
+            "bytes": 6733
           },
           {
             "path": "evals/evals.json",
             "lines": 65,
-            "bytes": 2222
+            "bytes": 2221
           },
           {
             "path": "references/examples.md",
@@ -6478,7 +6486,7 @@
           {
             "path": "references/trigger-cases.md",
             "lines": 42,
-            "bytes": 3638
+            "bytes": 3616
           },
           {
             "path": "scripts/hook_check.py",
@@ -6493,20 +6501,33 @@
         ],
         "fileCount": 11,
         "lines": 756,
-        "bytes": 12435,
+        "bytes": 12411,
         "license": "MIT",
-        "commit": "4a4b912e51eba755a5cbff9b9579018faa6c5393",
-        "sha256": "2983f4eb5ef7f6413028b60ab9337657d5d4a8c2b596d898c5f7f697fa22e6f8"
+        "commit": "b89aa57139d9b154a63d99ee746e375917988d3b",
+        "sha256": "13d3c57d2fa49b77dc84ad2859183bf69273cc2b2ea2ae224567f3b23a395cea"
       },
       "quality": {
-        "version": "0.1.0",
-        "commit": "4a4b912",
-        "updated": "2026-12-17",
+        "version": "0.1.1",
+        "commit": "b89aa57",
+        "updated": "2026-12-26",
         "notFor": [
-          "whole posts, threads or content packs (use platform-content or x-client-calendar)",
+          "whole posts, threads, calendars or content packs (use platform-content)",
           "X posts for repo stars (use x-growth-post)",
           "sales and ad headlines (use sales-copy)",
           "general editing (use wordsmith)"
+        ],
+        "files": [
+          ".about.txt",
+          ".github-meta.md",
+          ".gitignore",
+          "SKILL.md",
+          "evals/evals.json",
+          "references/examples.md",
+          "references/five-checks.md",
+          "references/source-notes.md",
+          "references/trigger-cases.md",
+          "scripts/hook_check.py",
+          "scripts/test_hook_check.py"
         ]
       },
       "runExample": "write 10 hooks for this post: <paste your post>"
