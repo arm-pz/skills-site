@@ -324,5 +324,26 @@ class SkillPageTitleTest(unittest.TestCase):
             self.assertLessEqual(len(out), skilllib.TITLE_MAX, out)
             self.assertTrue(out.startswith(f"{title} — "))
 
+
+class ProtectEmailsTest(unittest.TestCase):
+    OFF, ON = "<!--email_off-->", "<!--/email_off-->"
+
+    def test_wraps_addresses_and_package_pins_in_text(self):
+        for text in ("hello@caffeinity.com", "lighthouse@13.6.0"):
+            self.assertEqual(skilllib.protect_emails(f"<p>See {text}. Bye</p>"),
+                             f"<p>See {self.OFF}{text}{self.ON}. Bye</p>")
+
+    def test_leaves_markup_scripts_and_protected_text_alone(self):
+        for html in ('<a href="mailto:a@b.co" title="x > a@b.co">write</a>',
+                     '<script>const a = "a@b.co";</script>', "<title>a@b.co</title>",
+                     "<!-- a@b.co -->", "<p>@handle and a @ b</p>",
+                     f'{self.OFF}<a href="mailto:a@b.co">a@b.co</a>{self.ON}'):
+            self.assertEqual(skilllib.protect_emails(html), html)
+
+    def test_running_twice_changes_nothing_more(self):
+        once = skilllib.protect_emails("<p>a@b.co</p>")
+        self.assertEqual(skilllib.protect_emails(once), once)
+
+
 if __name__ == "__main__":
     unittest.main()
