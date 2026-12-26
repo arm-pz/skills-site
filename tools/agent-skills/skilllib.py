@@ -836,3 +836,23 @@ def skill_page_title(title):
         if len(candidate) <= TITLE_MAX:
             return candidate
     return f"{title} — {SKILL_TITLE_SUFFIXES[-1]}"
+
+
+# Cloudflare's Email Address Obfuscation rewrites anything shaped like an address in page text,
+# package pins such as lighthouse@13.6.0 included, unless it sits between these comments.
+EMAIL_LIKE_RE = re.compile(r"[\w.+%-]+@[\w-]+(?:\.[\w-]+)+")
+EMAIL_SKIP_RE = re.compile(
+    r"(<!--email_off-->.*?<!--/email_off-->|<!--.*?-->"
+    r"|<(script|style|title|textarea|noscript)\b.*?</\2\s*>"
+    r"|<(?:[^<>\"']|\"[^\"]*\"|'[^']*')*>)", re.S | re.I)
+
+
+def protect_emails(html):
+    """Wrap every address-like string in page text so Cloudflare serves it as written."""
+    out, pos = [], 0
+    for skip in EMAIL_SKIP_RE.finditer(html):
+        out.append(EMAIL_LIKE_RE.sub(r"<!--email_off-->\g<0><!--/email_off-->", html[pos:skip.start()]))
+        out.append(skip.group(0))
+        pos = skip.end()
+    out.append(EMAIL_LIKE_RE.sub(r"<!--email_off-->\g<0><!--/email_off-->", html[pos:]))
+    return "".join(out)

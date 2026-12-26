@@ -2,8 +2,68 @@
   "collisions": [],
   "dangling": [],
   "skills": {
+    "address-findings": {
+      "description_sha": "e54ad218ca98",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "aeo-loss-diagnosis": {
+      "description_sha": "f1ffe8c1d799",
+      "fail": [],
+      "note": [],
+      "warn": [
+        "description is 997 characters, close to the 1024 limit"
+      ]
+    },
+    "agent-attack-preflight": {
+      "description_sha": "3576c0e73f62",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "agent-rule-eval": {
+      "description_sha": "2554a5d9dbd7",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "agent-step-graph": {
+      "description_sha": "dab64aaba0c7",
+      "fail": [],
+      "note": [],
+      "warn": [
+        "description is 956 characters, close to the 1024 limit"
+      ]
+    },
+    "agent-use-case-triage": {
+      "description_sha": "48e3acac2651",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "ai-consulting-proposal": {
+      "description_sha": "598908c9b582",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "ai-starter-course": {
+      "description_sha": "28608754bb3e",
+      "fail": [],
+      "note": [],
+      "warn": [
+        "description is 1009 characters, close to the 1024 limit"
+      ]
+    },
     "ai-team-blueprint": {
       "description_sha": "89c54fef337e",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "anthropic-claude-code-playbook": {
+      "description_sha": "6cbe236d88ef",
       "fail": [],
       "note": [],
       "warn": []
@@ -24,8 +84,14 @@
         "description is 1007 characters, close to the 1024 limit"
       ]
     },
-    "workflow-router": {
-      "description_sha": "0630e86a9462",
+    "blog-to-pdf-guide": {
+      "description_sha": "b75424aa24d5",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "build-scroll-page": {
+      "description_sha": "d67f01441f44",
       "fail": [],
       "note": [],
       "warn": []
@@ -78,8 +144,20 @@
       "note": [],
       "warn": []
     },
+    "cut-trial-variants": {
+      "description_sha": "d01d0144d21d",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
     "data-readout": {
       "description_sha": "4b4e6575939f",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "deeper-not-bigger": {
+      "description_sha": "e7d61eb54290",
       "fail": [],
       "note": [],
       "warn": []
@@ -108,6 +186,30 @@
       "note": [],
       "warn": []
     },
+    "economize-swarm": {
+      "description_sha": "3aa585be393d",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "email-preflight": {
+      "description_sha": "0b8554e836ca",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "exercise-to-animation": {
+      "description_sha": "2c0257bfd965",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "explainer-video-script": {
+      "description_sha": "32a739fe4704",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
     "find-partners": {
       "description_sha": "60d361bedbda",
       "fail": [],
@@ -132,6 +234,18 @@
       "note": [],
       "warn": []
     },
+    "gemini-docs-mcp-setup": {
+      "description_sha": "972a312faf86",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "gemini-file-slicing": {
+      "description_sha": "76de0835dfb1",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
     "get-indexed": {
       "description_sha": "8299f3651b0d",
       "fail": [],
@@ -144,8 +258,20 @@
       "note": [],
       "warn": []
     },
+    "google-security-checkup": {
+      "description_sha": "85dd2ca10772",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
     "harness-audit": {
-      "description_sha": "33ef2b1dbd8f",
+      "description_sha": "4fb26bc4ad50",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "inbox-sweep": {
+      "description_sha": "eeaf052f19da",
       "fail": [],
       "note": [],
       "warn": []
@@ -168,6 +294,18 @@
       "note": [],
       "warn": []
     },
+    "local-business-site": {
+      "description_sha": "59f6903a030f",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "localize-document": {
+      "description_sha": "20b396c2c092",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
     "opus-playbook": {
       "description_sha": "3b59abf37501",
       "fail": [],
@@ -176,6 +314,12 @@
     },
     "paper-trail": {
       "description_sha": "2dc5fd0e710f",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "pitch-deck-from-notes": {
+      "description_sha": "41048a21c1fa",
       "fail": [],
       "note": [],
       "warn": []
@@ -194,6 +338,12 @@
     },
     "portable-harness": {
       "description_sha": "685d65c0cdd8",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "post-hooks": {
+      "description_sha": "d84f4bdf5377",
       "fail": [],
       "note": [],
       "warn": []
@@ -231,7 +381,13 @@
       "warn": []
     },
     "prompts-to-workflow": {
-      "description_sha": "a86d25dba5b7",
+      "description_sha": "6e0976829e39",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "public-domain-match-cut": {
+      "description_sha": "f07ab65106e2",
       "fail": [],
       "note": [],
       "warn": []
@@ -252,6 +408,18 @@
         "description is 1002 characters, close to the 1024 limit"
       ]
     },
+    "reel-cutaway-storyboard": {
+      "description_sha": "c3e71f569b83",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "refine-talking-reels": {
+      "description_sha": "9482b1f7dec6",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
     "release-gate-chair": {
       "description_sha": "c1b72658b02f",
       "fail": [],
@@ -268,6 +436,12 @@
     },
     "release-gate-validator": {
       "description_sha": "b0d66c3c7d76",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "remote-job-boards": {
+      "description_sha": "ec1abc5ac216",
       "fail": [],
       "note": [],
       "warn": []
@@ -333,7 +507,13 @@
       "warn": []
     },
     "skill-estate": {
-      "description_sha": "bf5c44278558",
+      "description_sha": "783cd570a8b7",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "skill-eval-suite": {
+      "description_sha": "be7fb6993ad4",
       "fail": [],
       "note": [],
       "warn": []
@@ -349,6 +529,20 @@
       "fail": [],
       "note": [],
       "warn": []
+    },
+    "skills-in-chrome": {
+      "description_sha": "f975870e2330",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "skills-to-dynamic-workflow": {
+      "description_sha": "c94d301a5d5e",
+      "fail": [],
+      "note": [],
+      "warn": [
+        "description is 959 characters, close to the 1024 limit"
+      ]
     },
     "solo-income-blueprint": {
       "description_sha": "fe41fbc880da",
@@ -374,8 +568,32 @@
       "note": [],
       "warn": []
     },
+    "survey-findings-report": {
+      "description_sha": "e6682cce16bc",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "three-year-financial-model": {
+      "description_sha": "c89f9a167f5f",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
     "topic-primer": {
       "description_sha": "5a1b617730a6",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "travel-poster-storyboard": {
+      "description_sha": "b583050ec015",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "trim-agent-harness": {
+      "description_sha": "6cf03b153df7",
       "fail": [],
       "note": [],
       "warn": []
@@ -387,11 +605,11 @@
       "warn": []
     },
     "tune-and-ship": {
-      "description_sha": "970ef1eed990",
+      "description_sha": "9b4ef7a9305f",
       "fail": [],
       "note": [],
       "warn": [
-        "description is 963 characters, close to the 1024 limit"
+        "description is 972 characters, close to the 1024 limit"
       ]
     },
     "tune-skill": {
@@ -426,6 +644,18 @@
     },
     "wordsmith": {
       "description_sha": "0843918c51b4",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "workflow-router": {
+      "description_sha": "0630e86a9462",
+      "fail": [],
+      "note": [],
+      "warn": []
+    },
+    "x-growth-post": {
+      "description_sha": "cc74488b696b",
       "fail": [],
       "note": [],
       "warn": []
