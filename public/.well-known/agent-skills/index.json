@@ -163,6 +163,13 @@
       "digest": "sha256:ab569772a6bf39fbb14baff39153a6b38f1a671b8d4407920c4bdb120a33deb1"
     },
     {
+      "name": "customer-sentence-miner",
+      "description": "Agent skill that mines sales calls, support tickets, lost deals, reviews and forums for verbatim customer sentences, builds a sourced quote bank, scores copy angles on unique-buyer frequency, provability and distinctiveness, and keeps only proof-backed offer angles. No proof, no claim.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/customer-sentence-miner.tar.gz",
+      "digest": "sha256:8fd0db2b26fc611bfb4063474944573c19f68b534b9a2b1f1c76b81c90121835"
+    },
+    {
       "name": "cut-trial-variants",
       "description": "AI agent skill: turn one video into 3-5 distinct Instagram trial reel variants with an overlap checker, unique captions, spaced schedule and 48h scorecard. For Claude Code, Codex and Cursor.",
       "type": "archive",

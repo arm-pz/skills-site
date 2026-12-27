@@ -1,0 +1,44 @@
+# customer-sentence-miner: run it with no install
+
+Use when someone wants to mine customer sentences, voice-of-customer quotes or buyer language from sales call transcripts, support tickets, lost-deal notes, competitor reviews, surveys, or Reddit, X and forum threads, and turn them into proof-backed copy angles or offer angles: "build a quote bank from these 20 calls", "pull the exact sentences customers use", "what words do buyers use for this problem", "score copy angles from these reviews", "run the customer-sentence miner this weekend". Runs Quote, Angle, Proof, Offer: verbatim sourced quotes, angles scored on unique-buyer frequency, provability and competitor distinctiveness, saved calibration corrections, and a gate that blocks any claim without proof. Not for writing the sales page, emails or ads (use sales-copy), writing post openings (use post-hooks), removing AI-sounding patterns from a draft (use straight-prose), or inventing buyer personas.
+
+Page: https://skillsmith.tech/customer-sentence-miner/
+Source: https://github.com/arm-pz/customer-sentence-miner (version 0.1.0, commit 758724a)
+
+## How to run it
+
+When someone says "Run customer-sentence-miner from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/customer-sentence-miner/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/customer-sentence-miner/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run customer-sentence-miner from skillsmith.tech and build a quote bank from these 20 calls.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/customer-sentence-miner/.about.txt
+- https://skillsmith.tech/raw/customer-sentence-miner/.github-meta.md
+- https://skillsmith.tech/raw/customer-sentence-miner/references/schema.md
+- https://skillsmith.tech/raw/customer-sentence-miner/scripts/quote_miner.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/customer-sentence-miner/.gitignore
+- https://skillsmith.tech/raw/customer-sentence-miner/evals/trigger-cases.md
+- https://skillsmith.tech/raw/customer-sentence-miner/scripts/test_quote_miner.py
+
+## Not for
+
+- writing the sales page, emails or ads (use sales-copy)
+- writing post openings (use post-hooks)
+- removing AI-sounding patterns from a draft (use straight-prose)
+- inventing buyer personas
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add arm-pz/customer-sentence-miner`

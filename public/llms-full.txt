@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 107 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 108 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -363,6 +363,16 @@ Use when someone wants an AI Board of Directors, a group chat of experts, or nam
 - Install: `npx skills add arm-pz/ai-board-of-directors`
 - Run with no install: https://skillsmith.tech/ai-board-of-directors/run.txt, for example "Run ai-board-of-directors from skillsmith.tech and run a strategic retreat on my business."
 - Not for: technical architecture, code or repo plan reviews, or a generic multi-role pressure test (use arm-pz/crash-test)
+
+### customer-sentence-miner
+
+Skill page: https://skillsmith.tech/customer-sentence-miner/
+
+Use when someone wants to mine customer sentences, voice-of-customer quotes or buyer language from sales call transcripts, support tickets, lost-deal notes, competitor reviews, surveys, or Reddit, X and forum threads, and turn them into…
+
+- Install: `npx skills add arm-pz/customer-sentence-miner`
+- Run with no install: https://skillsmith.tech/customer-sentence-miner/run.txt, for example "Run customer-sentence-miner from skillsmith.tech and build a quote bank from these 20 calls."
+- Not for: writing the sales page, emails or ads (use sales-copy); writing post openings (use post-hooks); removing AI-sounding patterns from a draft (use straight-prose); inventing buyer personas
 
 ## Publish & Discover
 
