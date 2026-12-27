@@ -7769,6 +7769,93 @@
           "scripts/test_board_check.py"
         ]
       }
+    },
+    {
+      "name": "customer-sentence-miner",
+      "repo": "arm-pz/customer-sentence-miner",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Customer Sentence Miner",
+      "pageTitle": "Customer Sentence Miner — AI Agent Skill for Claude Code",
+      "blurb": "Use when someone wants to mine customer sentences, voice-of-customer quotes or buyer language from sales call transcripts, support tickets, lost-deal notes, competitor reviews, surveys, or Reddit, X and forum threads, and turn them into…",
+      "stats": "8 files · 1,441 lines · 18 KB",
+      "install": "npx skills add arm-pz/customer-sentence-miner",
+      "page": "generated",
+      "order": 971,
+      "pageSource": {
+        "description": "Use when someone wants to mine customer sentences, voice-of-customer quotes or buyer language from sales call transcripts, support tickets, lost-deal notes, competitor reviews, surveys, or Reddit, X and forum threads, and turn them into proof-backed copy angles or offer angles: \"build a quote bank from these 20 calls\", \"pull the exact sentences customers use\", \"what words do buyers use for this problem\", \"score copy angles from these reviews\", \"run the customer-sentence miner this weekend\". Runs Quote, Angle, Proof, Offer: verbatim sourced quotes, angles scored on unique-buyer frequency, provability and competitor distinctiveness, saved calibration corrections, and a gate that blocks any claim without proof. Not for writing the sales page, emails or ads (use sales-copy), writing post openings (use post-hooks), removing AI-sounding patterns from a draft (use straight-prose), or inventing buyer personas.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 287
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 704
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 171,
+            "bytes": 7718
+          },
+          {
+            "path": "evals/trigger-cases.md",
+            "lines": 44,
+            "bytes": 4493
+          },
+          {
+            "path": "references/schema.md",
+            "lines": 142,
+            "bytes": 4838
+          },
+          {
+            "path": "scripts/quote_miner.py",
+            "lines": 677,
+            "bytes": 26823
+          },
+          {
+            "path": "scripts/test_quote_miner.py",
+            "lines": 390,
+            "bytes": 20338
+          }
+        ],
+        "fileCount": 8,
+        "lines": 1441,
+        "bytes": 18181,
+        "license": "MIT",
+        "commit": "758724a2511a8258b06dede0700038368503731a",
+        "sha256": "8fd0db2b26fc611bfb4063474944573c19f68b534b9a2b1f1c76b81c90121835"
+      },
+      "runExample": "build a quote bank from these 20 calls",
+      "quality": {
+        "version": "0.1.0",
+        "commit": "758724a",
+        "updated": "2026-12-27",
+        "notFor": [
+          "writing the sales page, emails or ads (use sales-copy)",
+          "writing post openings (use post-hooks)",
+          "removing AI-sounding patterns from a draft (use straight-prose)",
+          "inventing buyer personas"
+        ],
+        "files": [
+          ".about.txt",
+          ".github-meta.md",
+          ".gitignore",
+          "SKILL.md",
+          "evals/trigger-cases.md",
+          "references/schema.md",
+          "scripts/quote_miner.py",
+          "scripts/test_quote_miner.py"
+        ]
+      }
     }
   ],
   "workflows": [
