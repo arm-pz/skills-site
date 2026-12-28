@@ -32,6 +32,17 @@
       "topics": ["architecture", "static-analysis", "invariants", "regression-testing"]
     },
     {
+      "name": "capture-taste",
+      "about": "Agent skill that builds a scoped taste.md from accepted vs. rejected examples (1-sentence rejection reasons, strict project/domain/global isolation), surfaces unwritten patterns, applies taste to fresh briefs while preserving voice-to-brief constraints, and runs a no-rewrite honest review gate.",
+      "topics": [
+        "taste",
+        "design-review",
+        "prompt-engineering",
+        "preferences",
+        "ai-agents"
+      ]
+    },
+    {
       "name": "stop-repeat-feedback",
       "about": "Agent skill for when you keep giving your AI agent the same feedback. Turns each correction into a lesson the next task must pass, has a different agent check the exact files, and uses a script to answer READY, HOLD or STOP.",
       "topics": ["ai-agents", "feedback", "quality-gate", "regression-testing", "multi-agent"]
