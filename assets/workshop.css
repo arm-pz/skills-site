@@ -234,3 +234,22 @@ body[data-workshop]:is([data-workshop=story],[data-workshop=notes]) .page-hero h
   .note-list a,.flow h3 a,.skill h3 a{transition:text-underline-offset .2s}
   .note-list a:hover,.flow h3 a:hover,.skill h3 a:hover{text-underline-offset:.2em}
 }
+
+/* The checker console is dark. Reports must own their own light text and paper pair. */
+[data-workshop=tool] .tone #result:not([hidden]){
+  color:#171613;background:#f0ede4;padding:clamp(14px,2.4vw,34px);border-radius:4px;
+  margin-top:24px;overflow-wrap:anywhere
+}
+[data-workshop=tool] .tone #result :is(pre,table){max-width:100%;overflow:auto}
+[data-workshop=tool] .tone #result a:focus-visible{outline-offset:2px}
+.nav:has(.menu-switch[aria-expanded=true]) .nav-cta .gh{display:block}
+.home .marquee{mask-image:none}
+.home .marquee-track{
+  width:auto;flex-wrap:wrap;justify-content:center;gap:12px 24px;animation:none;
+  padding-inline:var(--gutter);font-size:clamp(21px,2.5vw,40px);white-space:normal
+}
+.home .marquee-track em{color:inherit;-webkit-text-stroke:0}
+@media(max-width:800px){
+  .home .marquee-track b,.band .band-mark{display:none}
+  .home .marquee-track{font-size:18px;gap:8px 16px}
+}
