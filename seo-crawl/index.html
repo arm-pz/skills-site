@@ -43,7 +43,7 @@
     "https://github.com/arm-pz/seo-crawl"
   ],
   "license": "https://spdx.org/licenses/MIT.html",
-  "softwareVersion": "1.0.0",
+  "softwareVersion": "1.0.2",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -102,13 +102,13 @@
 <div class="runp" aria-label="Run it with no install">
   <p class="runp-k">No install: say this to your agent</p>
   <code class="runp-say">Run seo-crawl from skillsmith.tech and crawl my site and list its technical SEO problems: &lt;your site URL&gt;.</code>
-  <p class="runp-files">Any agent that can open a web page follows <a href="/seo-crawl/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/seo-crawl/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/seo-crawl/examples/sample-report.md"><code>examples/sample-report.md</code></a>, <a href="/raw/seo-crawl/package.json"><code>package.json</code></a>, <a href="/raw/seo-crawl/references/checks.md"><code>references/checks.md</code></a>, <a href="/raw/seo-crawl/references/findings-schema.md"><code>references/findings-schema.md</code></a>, <a href="/raw/seo-crawl/scripts/lib/checks.mjs"><code>scripts/lib/checks.mjs</code></a>, <a href="/raw/seo-crawl/scripts/lib/crawl.mjs"><code>scripts/lib/crawl.mjs</code></a>, <a href="/raw/seo-crawl/scripts/lib/fetch.mjs"><code>scripts/lib/fetch.mjs</code></a>, <a href="/raw/seo-crawl/scripts/lib/parse.mjs"><code>scripts/lib/parse.mjs</code></a> and 4 more listed in run.txt. To keep it, install it with the command below.</p>
+  <p class="runp-files">Any agent that can open a web page follows <a href="/seo-crawl/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/seo-crawl/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/seo-crawl/.clawhubignore"><code>.clawhubignore</code></a>, <a href="/raw/seo-crawl/examples/sample-report.md"><code>examples/sample-report.md</code></a>, <a href="/raw/seo-crawl/package.json"><code>package.json</code></a>, <a href="/raw/seo-crawl/references/checks.md"><code>references/checks.md</code></a>, <a href="/raw/seo-crawl/references/findings-schema.md"><code>references/findings-schema.md</code></a>, <a href="/raw/seo-crawl/scripts/lib/checks.mjs"><code>scripts/lib/checks.mjs</code></a>, <a href="/raw/seo-crawl/scripts/lib/crawl.mjs"><code>scripts/lib/crawl.mjs</code></a>, <a href="/raw/seo-crawl/scripts/lib/fetch.mjs"><code>scripts/lib/fetch.mjs</code></a> and 5 more listed in run.txt. To keep it, install it with the command below.</p>
 </div>
 <!-- gen:run:end -->
     <div class="install-line">
       <button class="cmd" type="button" data-copy="npx skills add arm-pz/seo-crawl" aria-label="Copy the install command"><span id="cmd">npx skills add arm-pz/seo-crawl</span><span class="copy" aria-hidden="true">Copy</span></button>
     </div>
-    <p class="facts">14 files and 1,886 lines, free under MIT. Built from <a href="https://github.com/arm-pz/seo-crawl" target="_blank" rel="noopener">arm-pz/seo-crawl</a> at <code>19faeee</code>.</p>
+    <p class="facts">15 files and 2,243 lines, free under MIT. Built from <a href="https://github.com/arm-pz/seo-crawl" target="_blank" rel="noopener">arm-pz/seo-crawl</a> at <code>94cfc23</code>.</p>
   </div>
 </header>
 
@@ -139,8 +139,8 @@
     <h2 id="qb-h">Know what you are installing.</h2>
     <p class="qb-lead">Version, date and limits are read from the repo on every sync, and the check runs every night. Real-world runs are listed only with their evidence.</p>
     <dl class="qb-grid">
-      <div><dt>Version</dt><dd>1.0.0<small>commit 19faeee</small></dd></div>
-      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/seo-crawl/commits" target="_blank" rel="noopener">13 Dec 2026</a><small>last commit to the repo</small></dd></div>
+      <div><dt>Version</dt><dd>1.0.2<small>commit 94cfc23</small></dd></div>
+      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/seo-crawl/commits" target="_blank" rel="noopener">28 Dec 2026</a><small>last commit to the repo</small></dd></div>
       <div><dt>Works in</dt><dd>Claude Code, Codex, Cursor, Qoder and any agent that loads a SKILL.md<small>plain text; no API keys</small></dd></div>
       <div><dt>Nightly check</dt><dd>Passing<small>No failures or warnings. <a href="https://github.com/arm-pz/skills-site/blob/main/.github/workflows/health.yml" target="_blank" rel="noopener">How it is checked</a></small></dd></div>
       <div><dt>Last real-world run</dt><dd>24 Oct 2026, on this site (then at skills.caffeinity.com)<small>Found one broken internal link across 24 pages; the re-crawl after the fix came back clean. <a href="/#proof">See the run</a></small></dd></div>
@@ -155,26 +155,27 @@
 <section class="ships" aria-labelledby="ships-h">
   <div class="wrap">
     <h2 id="ships-h">Every file it installs</h2>
-    <p class="sub">Measured from the packed archive at commit <code>19faeee</code>. A skill is plain text your agent reads, so this list is all of it.</p>
+    <p class="sub">Measured from the packed archive at commit <code>94cfc23</code>. A skill is plain text your agent reads, so this list is all of it.</p>
     <table class="files">
       <thead class="sr-only"><tr><th>File</th><th>Lines</th><th>Bytes</th></tr></thead>
       <tbody>
+        <tr><td>.clawhubignore</td><td class="n">2</td><td class="n bytes">97 B</td></tr>
         <tr><td>.gitignore</td><td class="n">5</td><td class="n bytes">49 B</td></tr>
-        <tr><td>SKILL.md</td><td class="n">89</td><td class="n bytes">5,961 B</td></tr>
+        <tr><td>SKILL.md</td><td class="n">91</td><td class="n bytes">6,777 B</td></tr>
         <tr><td>examples/sample-report.md</td><td class="n">187</td><td class="n bytes">5,737 B</td></tr>
         <tr><td>package.json</td><td class="n">17</td><td class="n bytes">322 B</td></tr>
         <tr><td>references/checks.md</td><td class="n">89</td><td class="n bytes">6,412 B</td></tr>
         <tr><td>references/findings-schema.md</td><td class="n">81</td><td class="n bytes">4,058 B</td></tr>
         <tr><td>scripts/lib/checks.mjs</td><td class="n">443</td><td class="n bytes">13,123 B</td></tr>
-        <tr><td>scripts/lib/crawl.mjs</td><td class="n">298</td><td class="n bytes">8,893 B</td></tr>
-        <tr><td>scripts/lib/fetch.mjs</td><td class="n">158</td><td class="n bytes">4,728 B</td></tr>
+        <tr><td>scripts/lib/crawl.mjs</td><td class="n">310</td><td class="n bytes">9,283 B</td></tr>
+        <tr><td>scripts/lib/fetch.mjs</td><td class="n">491</td><td class="n bytes">18,724 B</td></tr>
         <tr><td>scripts/lib/parse.mjs</td><td class="n">178</td><td class="n bytes">5,371 B</td></tr>
         <tr><td>scripts/lib/report.mjs</td><td class="n">46</td><td class="n bytes">1,471 B</td></tr>
         <tr><td>scripts/lib/robots.mjs</td><td class="n">117</td><td class="n bytes">3,393 B</td></tr>
         <tr><td>scripts/lib/sitemap.mjs</td><td class="n">35</td><td class="n bytes">1,164 B</td></tr>
-        <tr><td>scripts/seo-crawl.mjs</td><td class="n">143</td><td class="n bytes">3,925 B</td></tr>
+        <tr><td>scripts/seo-crawl.mjs</td><td class="n">151</td><td class="n bytes">4,348 B</td></tr>
       </tbody>
-      <tfoot><tr><td>14 files</td><td class="n">1,886</td><td class="n bytes">19 KB</td></tr></tfoot>
+      <tfoot><tr><td>15 files</td><td class="n">2,243</td><td class="n bytes">23 KB</td></tr></tfoot>
     </table>
   </div>
 </section>

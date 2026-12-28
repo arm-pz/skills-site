@@ -101,14 +101,14 @@
         "lines": 434,
         "bytes": 11462,
         "license": "MIT",
-        "commit": "1d7c37258cbb0af0a4a8f7118c3bdf11404dcada",
+        "commit": "1a54891969c7ce80886c8a62d7d956c03f5262c8",
         "sha256": "997e34e3e75d09fc505b2a973b85420b8d19f4513696a69a482651aa3936d77b"
       },
       "order": 101,
       "quality": {
         "version": "1.1.0",
-        "commit": "1d7c372",
-        "updated": "2026-12-24",
+        "commit": "1a54891",
+        "updated": "2026-12-27",
         "notFor": [
           "a request one skill already owns (load that skill directly)",
           "not for doing a step's work itself: the named skill does it"
@@ -190,9 +190,10 @@
       "install": "npx skills add arm-pz/prompts-to-skill",
       "quality": {
         "version": "1.0.0",
-        "commit": "4e5697e",
-        "updated": "2026-11-06",
+        "commit": "569773d",
+        "updated": "2026-12-28",
         "notFor": [
+          "prompts that are the steps of one multi-step job to split across several skills (use prompts-to-workflow)",
           "editing an existing skill (use tune-skill)",
           "creating a skill from a plain description with no prompts (use draft-skill)",
           "finding existing skills for a task"
@@ -233,8 +234,8 @@
       "install": "npx skills add arm-pz/tune-skill",
       "quality": {
         "version": "1.0.0",
-        "commit": "afef3e4",
-        "updated": "2026-12-13",
+        "commit": "7c2e66e",
+        "updated": "2026-12-28",
         "notFor": [
           "creating a skill from scratch (use draft-skill) or from a list of prompts (use prompts-to-skill)",
           "for making a skill run automatically at a moment such as before git push (use skill-to-mod)"
@@ -519,14 +520,14 @@
         "lines": 1288,
         "bytes": 20897,
         "license": "MIT",
-        "commit": "1d7c37258cbb0af0a4a8f7118c3bdf11404dcada",
+        "commit": "1a54891969c7ce80886c8a62d7d956c03f5262c8",
         "sha256": "e79c3f9cbd44fd97b950ca333c4a51b40f644416361a221b0754d0fa31e31a28"
       },
       "order": 208,
       "quality": {
         "version": "0.1.0",
-        "commit": "1d7c372",
-        "updated": "2026-12-24",
+        "commit": "1a54891",
+        "updated": "2026-12-27",
         "notFor": [],
         "files": [
           ".claude-plugin/plugin.json",
@@ -636,14 +637,14 @@
         "lines": 627,
         "bytes": 10387,
         "license": "MIT",
-        "commit": "1d7c37258cbb0af0a4a8f7118c3bdf11404dcada",
+        "commit": "1a54891969c7ce80886c8a62d7d956c03f5262c8",
         "sha256": "0261e8afac9fd1c1a6bc03685149f45eae4a09c0c0b6f48f1e61b1ca60093aa9"
       },
       "order": 209,
       "quality": {
         "version": "0.1.0",
-        "commit": "1d7c372",
-        "updated": "2026-12-24",
+        "commit": "1a54891",
+        "updated": "2026-12-27",
         "notFor": [],
         "files": [
           ".claude-plugin/plugin.json",
@@ -724,14 +725,14 @@
         "lines": 416,
         "bytes": 8798,
         "license": "MIT",
-        "commit": "1d7c37258cbb0af0a4a8f7118c3bdf11404dcada",
+        "commit": "1a54891969c7ce80886c8a62d7d956c03f5262c8",
         "sha256": "e251bd35aaa98277f1890c428168174b5a4b51b8a5cb046e19e9e42f648dacf7"
       },
       "order": 210,
       "quality": {
         "version": "0.1.0",
-        "commit": "1d7c372",
-        "updated": "2026-12-24",
+        "commit": "1a54891",
+        "updated": "2026-12-27",
         "notFor": [
           "a tune with no release (use tune-skill)",
           "drafts with nothing pushed (use tune-and-polish)",
@@ -1078,14 +1079,14 @@
         "lines": 176,
         "bytes": 5502,
         "license": "MIT",
-        "commit": "1d7c37258cbb0af0a4a8f7118c3bdf11404dcada",
+        "commit": "1a54891969c7ce80886c8a62d7d956c03f5262c8",
         "sha256": "9778951bb164178e7b7d30edf16ea10bdbdf9f533d2264b008597de9c4f90e7c"
       },
       "order": 307,
       "quality": {
         "version": "1.0.0",
-        "commit": "1d7c372",
-        "updated": "2026-12-24",
+        "commit": "1a54891",
+        "updated": "2026-12-27",
         "notFor": [
           "one skill (use tune-skill)",
           "one listing (use findable)",
@@ -1382,7 +1383,7 @@
           {
             "path": "SKILL.md",
             "lines": 131,
-            "bytes": 6484
+            "bytes": 6490
           },
           {
             "path": "references/ledger.md",
@@ -1399,18 +1400,24 @@
         "lines": 391,
         "bytes": 7790,
         "license": "MIT",
-        "commit": "6dbcbf7ad5a97fa02ef83eb05f8d0bfeb0b1c479",
-        "sha256": "820da9183f46d247f9f3d04fe345e498d9814999df2e08688aaa574f9b3c0751"
+        "commit": "c4fb349bb645eb995c98de1d560582a3232a9dc1",
+        "sha256": "fdb95c07fe6e7adf966e81ed58d8ea1f76aa81d36cd99c56da85022df0564a21"
       },
       "order": 406,
       "quality": {
         "version": "0.1.0",
-        "commit": "6dbcbf7",
-        "updated": "2026-10-24",
+        "commit": "c4fb349",
+        "updated": "2026-12-28",
         "notFor": [
           "a single-lane check (invoke that skill directly)",
           "for reports that already exist (use release-gate-validator)",
           "for penetration testing of production, or for performing the deploy"
+        ],
+        "files": [
+          ".gitignore",
+          "SKILL.md",
+          "references/ledger.md",
+          "scripts/check_gate.mjs"
         ]
       },
       "tested": {
@@ -1437,11 +1444,11 @@
       "title": "Release Gate · Ledger",
       "pageTitle": "Release Gate · Ledger — AI Agent Skill for Claude Code",
       "blurb": "The release gate where each lane writes its own rows into one ledger through a validating recorder, so a malformed or missing verdict is rejected the moment it is written.",
-      "stats": "8 files · 530 lines · 9 KB",
+      "stats": "10 files · 896 lines · 15 KB",
       "install": "npx skills add arm-pz/release-gate-ledger",
       "page": "generated",
       "pageSource": {
-        "description": "Runs the three pre-launch passes in order and has each lane write its own rows into one release-gate ledger through a validating recorder, instead of a chair copying tables after the fact. Produces three separate verdicts and one release posture (HOLD or ready) computed by script. Use when the three lane skills carry the ledger patches below, or when someone asks for the ledger variant of the release gate, for a site or client app you own or are authorized to test; a plain go/no-go belongs to release-gate-chair. Ships the three upstream patches that teach web-preflight, pre-ship-security-red-team and pre-ship-performance-audit to append their own rows — unapplied, because those are published skills. A pass in one lane never covers another. Not for a single-lane check, not for the default go/no-go (use release-gate-chair), not for penetration testing of production, not for performing the deploy.",
+        "description": "Runs the three pre-launch passes in order and has each lane write its own rows into one release-gate ledger through a validating recorder, instead of a chair copying tables after the fact. Produces three separate verdicts and one release posture (HOLD or ready) computed by script. Use when the three lane skills carry the ledger patches below, or when someone asks for the ledger variant of the release gate, for a site or client app you own or are authorized to test. Ships the three upstream patches that teach web-preflight, pre-ship-security-red-team and pre-ship-performance-audit to append their own rows — unapplied, because those are published skills. A pass in one lane never covers another. Not for a single-lane check, not for the default go/no-go (use release-gate-chair), not for penetration testing of production, not for performing the deploy. Optional memory across runs (.release-memory/) reports what was fixed since the last run and keeps time-boxed overrides.",
         "files": [
           {
             "path": ".gitignore",
@@ -1450,8 +1457,8 @@
           },
           {
             "path": "SKILL.md",
-            "lines": 112,
-            "bytes": 5634
+            "lines": 157,
+            "bytes": 8358
           },
           {
             "path": "patches/pre-ship-performance-audit-ledger-handoff.patch",
@@ -1479,26 +1486,48 @@
             "bytes": 8721
           },
           {
+            "path": "scripts/gate_memory.mjs",
+            "lines": 257,
+            "bytes": 13441
+          },
+          {
             "path": "scripts/gate_record.mjs",
             "lines": 83,
             "bytes": 4285
+          },
+          {
+            "path": "templates/launch-safely.agent.md",
+            "lines": 64,
+            "bytes": 3003
           }
         ],
-        "fileCount": 8,
-        "lines": 530,
-        "bytes": 9480,
+        "fileCount": 10,
+        "lines": 896,
+        "bytes": 15232,
         "license": "MIT",
-        "commit": "8e84d64c6a70adb4fb967e6e48d6c461d7eb04ea",
-        "sha256": "6cd3568b8c50b4197c92e26293034e281bf598b698eeefc5b1256f1b404853f4"
+        "commit": "0df412a9f637643393de13f550aef978d06211b6",
+        "sha256": "7709928f0102e4ce530df93ee3af59755ff6fe08c21d64f5f83279b3ab77ec66"
       },
       "order": 407,
       "quality": {
-        "version": "0.1.0",
-        "commit": "8e84d64",
-        "updated": "2026-10-24",
+        "version": "0.2.0",
+        "commit": "0df412a",
+        "updated": "2026-12-28",
         "notFor": [
           "a single-lane check, not for the default go/no-go (use release-gate-chair)",
           "not for penetration testing of production, not for performing the deploy"
+        ],
+        "files": [
+          ".gitignore",
+          "SKILL.md",
+          "patches/pre-ship-performance-audit-ledger-handoff.patch",
+          "patches/pre-ship-security-red-team-ledger-handoff.patch",
+          "patches/web-preflight-ledger-handoff.patch",
+          "references/ledger.md",
+          "scripts/check_gate.mjs",
+          "scripts/gate_memory.mjs",
+          "scripts/gate_record.mjs",
+          "templates/launch-safely.agent.md"
         ]
       },
       "latestRun": {
@@ -1533,7 +1562,7 @@
           {
             "path": "SKILL.md",
             "lines": 107,
-            "bytes": 5190
+            "bytes": 5196
           },
           {
             "path": "references/ledger.md",
@@ -1558,19 +1587,27 @@
         ],
         "fileCount": 6,
         "lines": 583,
-        "bytes": 10305,
+        "bytes": 10300,
         "license": "MIT",
-        "commit": "1b4c4c31fd2032574792cc6a62de12904990254d",
-        "sha256": "33f91264d733601a3be595a3aca6ed831ada4876012a35881c1cddc22f40f849"
+        "commit": "0948893be4676e668ee48673c5ec5af69c99b7fe",
+        "sha256": "4f78c19c16fb3917b926a6190a80203c24d6f1c3aff9960047b80c11a9ebb201"
       },
       "order": 408,
       "quality": {
         "version": "0.1.0",
-        "commit": "1b4c4c3",
-        "updated": "2026-10-24",
+        "commit": "0948893",
+        "updated": "2026-12-28",
         "notFor": [
           "producing the reports in the first place (use release-gate-chair)",
           "not for deploying"
+        ],
+        "files": [
+          ".gitignore",
+          "SKILL.md",
+          "references/ledger.md",
+          "scripts/check_gate.mjs",
+          "scripts/gate_ingest.mjs",
+          "scripts/gate_record.mjs"
         ]
       },
       "latestRun": {
@@ -1675,14 +1712,14 @@
         "lines": 382,
         "bytes": 8599,
         "license": "MIT",
-        "commit": "1d7c37258cbb0af0a4a8f7118c3bdf11404dcada",
+        "commit": "1a54891969c7ce80886c8a62d7d956c03f5262c8",
         "sha256": "aa899229f4acf3958153101b486761c1a158737941d2a0cbfb143ff18ebb0572"
       },
       "order": 411,
       "quality": {
         "version": "1.0.0",
-        "commit": "1d7c372",
-        "updated": "2026-12-24",
+        "commit": "1a54891",
+        "updated": "2026-12-27",
         "notFor": [],
         "files": [
           "SKILL.md",
@@ -1788,14 +1825,14 @@
         "lines": 950,
         "bytes": 15781,
         "license": "MIT",
-        "commit": "1d7c37258cbb0af0a4a8f7118c3bdf11404dcada",
+        "commit": "1a54891969c7ce80886c8a62d7d956c03f5262c8",
         "sha256": "483f9eaa604c13a11140d9ee8ba44deaf5ae46289fd23c277f366014f623312e"
       },
       "order": 412,
       "quality": {
         "version": "0.1.0",
-        "commit": "1d7c372",
-        "updated": "2026-12-24",
+        "commit": "1a54891",
+        "updated": "2026-12-27",
         "notFor": [],
         "files": [
           ".claude-plugin/plugin.json",
@@ -1903,14 +1940,14 @@
         "lines": 872,
         "bytes": 15078,
         "license": "MIT",
-        "commit": "1d7c37258cbb0af0a4a8f7118c3bdf11404dcada",
+        "commit": "1a54891969c7ce80886c8a62d7d956c03f5262c8",
         "sha256": "adba47438bba3c1f43fd30aa8492bdc79bc2a956b812292dc9ab09277f7c1667"
       },
       "order": 413,
       "quality": {
         "version": "0.1.0",
-        "commit": "1d7c372",
-        "updated": "2026-12-24",
+        "commit": "1a54891",
+        "updated": "2026-12-27",
         "notFor": [],
         "files": [
           ".claude-plugin/plugin.json",
@@ -2046,14 +2083,14 @@
         "lines": 1588,
         "bytes": 30959,
         "license": "MIT",
-        "commit": "1d7c37258cbb0af0a4a8f7118c3bdf11404dcada",
+        "commit": "1a54891969c7ce80886c8a62d7d956c03f5262c8",
         "sha256": "9fa3a48b71b2026a6d834903d0a2322ebf5dcc7cf065e441ef8041cf4184a711"
       },
       "order": 414,
       "quality": {
         "version": "0.1.0",
-        "commit": "1d7c372",
-        "updated": "2026-12-24",
+        "commit": "1a54891",
+        "updated": "2026-12-27",
         "notFor": [],
         "files": [
           ".claude-plugin/plugin.json",
@@ -2155,14 +2192,14 @@
         "lines": 597,
         "bytes": 11489,
         "license": "MIT",
-        "commit": "1d7c37258cbb0af0a4a8f7118c3bdf11404dcada",
+        "commit": "1a54891969c7ce80886c8a62d7d956c03f5262c8",
         "sha256": "c7c6f2ea1d16245d3a4c154d259877fbe004ea186bc701eac3027c58972e6ed0"
       },
       "order": 415,
       "quality": {
         "version": "0.1.0",
-        "commit": "1d7c372",
-        "updated": "2026-12-24",
+        "commit": "1a54891",
+        "updated": "2026-12-27",
         "notFor": [],
         "files": [
           ".claude-plugin/plugin.json",
@@ -2199,7 +2236,7 @@
       "title": "SEO Crawl",
       "pageTitle": "SEO Crawl — AI Agent Skill for Claude Code and Codex",
       "blurb": "Crawls a site you own and returns deterministic, evidence-backed technical SEO findings, with blocked or unrun checks reported INCONCLUSIVE rather than a pass.",
-      "stats": "14 files · 1,886 lines · 19 KB",
+      "stats": "15 files · 2,243 lines · 23 KB",
       "install": "npx skills add arm-pz/seo-crawl",
       "page": "generated",
       "order": 501,
@@ -2207,14 +2244,19 @@
         "description": "Use when you need evidence about the technical SEO state of a site you own or are authorized to crawl, covering HTTP statuses and redirects, indexability (meta and header robots), robots.txt, canonical tags, titles, meta descriptions, H1s, internal links, sitemap coverage, and static JSON-LD. Runs a bounded, read-only crawl and returns deterministic findings JSON with stable IDs and explicit INCONCLUSIVE checks, so an SEO audit or content change starts from measured evidence instead of guesses. Trigger phrases include \"crawl the site for SEO\", \"check sitemap coverage\", \"find broken internal links\", \"why is this page not indexed\", \"check titles and metas\", \"canonical audit\", and \"pre-audit crawl\". Not for Search Console clicks, impressions, rankings or keyword volumes; Core Web Vitals, Lighthouse or bundle performance; release security and exposed files; content rewriting or keyword strategy.",
         "files": [
           {
+            "path": ".clawhubignore",
+            "lines": 2,
+            "bytes": 97
+          },
+          {
             "path": ".gitignore",
             "lines": 5,
             "bytes": 49
           },
           {
             "path": "SKILL.md",
-            "lines": 89,
-            "bytes": 5961
+            "lines": 91,
+            "bytes": 6777
           },
           {
             "path": "examples/sample-report.md",
@@ -2243,13 +2285,13 @@
           },
           {
             "path": "scripts/lib/crawl.mjs",
-            "lines": 298,
-            "bytes": 8893
+            "lines": 310,
+            "bytes": 9283
           },
           {
             "path": "scripts/lib/fetch.mjs",
-            "lines": 158,
-            "bytes": 4728
+            "lines": 491,
+            "bytes": 18724
           },
           {
             "path": "scripts/lib/parse.mjs",
@@ -2273,26 +2315,43 @@
           },
           {
             "path": "scripts/seo-crawl.mjs",
-            "lines": 143,
-            "bytes": 3925
+            "lines": 151,
+            "bytes": 4348
           }
         ],
-        "fileCount": 14,
-        "lines": 1886,
-        "bytes": 19138,
+        "fileCount": 15,
+        "lines": 2243,
+        "bytes": 23846,
         "license": "MIT",
-        "commit": "19faeee66ed6a054f09b5969a8214e9c6c1a3e08",
-        "sha256": "3aead46f426b138af3c0072a2d77f3d11404a91b809bd8da656705cd1e090781"
+        "commit": "94cfc23c5a41092296d0da00d32b03f0de8133b6",
+        "sha256": "df61b4360f086f4a262bb02eb896005e1797c9ff17dbc8870df9bbf6567d65a8"
       },
       "quality": {
-        "version": "1.0.0",
-        "commit": "19faeee",
-        "updated": "2026-12-13",
+        "version": "1.0.2",
+        "commit": "94cfc23",
+        "updated": "2026-12-28",
         "notFor": [
           "Search Console clicks, impressions, rankings or keyword volumes",
           "Core Web Vitals, Lighthouse or bundle performance",
           "release security and exposed files",
           "content rewriting or keyword strategy"
+        ],
+        "files": [
+          ".clawhubignore",
+          ".gitignore",
+          "SKILL.md",
+          "examples/sample-report.md",
+          "package.json",
+          "references/checks.md",
+          "references/findings-schema.md",
+          "scripts/lib/checks.mjs",
+          "scripts/lib/crawl.mjs",
+          "scripts/lib/fetch.mjs",
+          "scripts/lib/parse.mjs",
+          "scripts/lib/report.mjs",
+          "scripts/lib/robots.mjs",
+          "scripts/lib/sitemap.mjs",
+          "scripts/seo-crawl.mjs"
         ]
       },
       "tested": {
@@ -3039,14 +3098,17 @@
       "stats": "4 roles · ~9 calls · 1 opt-in Operator seat · 2 modes · 0 API keys",
       "install": "npx skills add arm-pz/crash-test --skill crash-test",
       "quality": {
-        "version": "1.0.0",
-        "commit": "c52bd4e",
-        "updated": "2026-12-13",
+        "version": "1.1.0",
+        "commit": "6d50a18",
+        "updated": "2026-12-28",
         "notFor": [
           "factual lookups, small edits, debugging an actual crash, or reviewing code for defects: it examines a decision, not a diff"
         ],
         "files": [
-          "SKILL.md"
+          "SKILL.md",
+          "references/boardroom-prompt.md",
+          "references/boardroom.md",
+          "references/strategic-lenses.md"
         ]
       },
       "latestRun": {
@@ -3350,14 +3412,14 @@
         "lines": 302,
         "bytes": 6084,
         "license": "MIT",
-        "commit": "1d7c37258cbb0af0a4a8f7118c3bdf11404dcada",
+        "commit": "1a54891969c7ce80886c8a62d7d956c03f5262c8",
         "sha256": "1e8dfe3ceb472fd5ceab966ed884b027cd7e84f669755fb5a85695facc6efe87"
       },
       "order": 909,
       "quality": {
         "version": "1.0.0",
-        "commit": "1d7c372",
-        "updated": "2026-12-24",
+        "commit": "1a54891",
+        "updated": "2026-12-27",
         "notFor": [
           "one person's own learning plan (use study-system)",
           "for being taught the topic (use topic-primer)",
@@ -3702,34 +3764,37 @@
       "title": "Consistent Code Review",
       "pageTitle": "Consistent Code Review — AI Agent Skill for Claude Code",
       "blurb": "Perform a deterministic, evidence-backed code review that produces the same findings on re-runs of unchanged code, reconciled against a previous report when one is supplied.",
-      "stats": "1 file · 153 lines · 4 KB",
+      "stats": "1 file · 172 lines · 5 KB",
       "install": "npx skills add arm-pz/consistent-code-review",
       "page": "generated",
       "order": 915,
       "pageSource": {
-        "description": "Perform a deterministic, evidence-backed code review that produces the same findings on re-runs of unchanged code, reconciled against a previous report when one is supplied. Use whenever the user asks to review code, a diff, a PR or a file, says \"check for bugs\" or \"find bugs\", complains that earlier reviews invented different bugs on the same code, or wants a review they can compare across runs, even if they never say \"consistent\" or \"deterministic\". Not for architectural redesign, live security red-teaming (use pre-ship-security-red-team), live performance scoring (use pre-ship-performance-audit), or writing code and applying fixes (use production-code).",
+        "description": "Perform a deterministic, evidence-backed code review that produces the same findings on re-runs of unchanged code, reconciled against a previous report when one is supplied, as a markdown report and, for a pull request, a review-report.json that address-findings and the pr-graph merge gate read. Use whenever the user asks to review code, a diff, a PR or a file, says \"check for bugs\" or \"find bugs\", complains that earlier reviews invented different bugs on the same code, or wants a review they can compare across runs, even if they never say \"consistent\" or \"deterministic\". Not for architectural redesign, live security red-teaming (use pre-ship-security-red-team), live performance scoring (use pre-ship-performance-audit), or writing code and applying fixes (use production-code).",
         "files": [
           {
             "path": "SKILL.md",
-            "lines": 153,
-            "bytes": 8995
+            "lines": 172,
+            "bytes": 12934
           }
         ],
         "fileCount": 1,
-        "lines": 153,
-        "bytes": 4047,
+        "lines": 172,
+        "bytes": 5557,
         "license": "MIT",
-        "commit": "7aaf61d8e943c81aa14970b198b92378ea22824f",
-        "sha256": "45eeb13f024ea74189d450cb142d3a68b54f7368ea80c0631723851064bd12aa"
+        "commit": "a59a9ad393a28daedb3dff47f6c215c03ee3d529",
+        "sha256": "cbd6a45838b3872759bd0db41ca29703bd87a1272165b5cd446724e000a80a1d"
       },
       "quality": {
-        "version": "1.0.0",
-        "commit": "7aaf61d",
-        "updated": "2026-12-13",
+        "version": "1.1.0",
+        "commit": "a59a9ad",
+        "updated": "2026-12-28",
         "notFor": [
           "architectural redesign, live security red-teaming (use pre-ship-security-red-team)",
           "live performance scoring (use pre-ship-performance-audit)",
           "writing code and applying fixes (use production-code)"
+        ],
+        "files": [
+          "SKILL.md"
         ]
       },
       "tested": {
@@ -3891,12 +3956,12 @@
       "page": "generated",
       "order": 918,
       "pageSource": {
-        "description": "Audits an existing coding-agent harness (CLAUDE.md, AGENTS.md, rules files, hooks, MCP and tool config, skills) against the project's past Claude Code sessions, then returns a ranked findings report plus proposed diffs applied only after approval. Flags bloated instruction files, an always-loaded evergreen token budget that has grown too large, rules with no evidence they help, prose rules nothing enforces, unused or overlapping tools, skills invoked in under 1% of sessions, flat skill catalogs that should become an index loaded on demand, stale docs, and corrections that recur across sessions without a rule. Use when the user wants to prune, slim down, clean up or garden their agent setup, says CLAUDE.md has grown too long, asks which rules, skills or MCP servers are dead weight, or says the agent keeps repeating mistakes without knowing which, even if they never say harness. Not for writing a new setup, rules, map sections or guardrails for a named problem area (use portable-harness), reviewing application code (use consistent-code-review), or tuning one skill's description (use tune-skill).",
+        "description": "Audits an existing coding-agent harness (CLAUDE.md, AGENTS.md, rules files, hooks, MCP and tool config, skills) against past Claude Code sessions, then returns ranked findings and proposed diffs, applied only after approval. Flags bloated instruction files, an oversized always-loaded token budget, unproven rules, rules nothing enforces, unused or overlapping tools, rarely invoked skills, flat skill catalogs, stale docs, and corrections that recur without a rule. Use when the user wants to prune, slim down, clean up or garden their agent setup, says CLAUDE.md has grown too long, asks which rules, skills or MCP servers are dead weight, or says the agent keeps repeating mistakes, even if they never say harness. Not for writing a new setup, rules, map sections or guardrails for a named problem area (use portable-harness), reviewing application code (use consistent-code-review), or tuning one skill's description (use tune-skill).",
         "files": [
           {
             "path": "SKILL.md",
             "lines": 97,
-            "bytes": 9151
+            "bytes": 8979
           },
           {
             "path": "references/checks.md",
@@ -3926,19 +3991,27 @@
         ],
         "fileCount": 6,
         "lines": 1456,
-        "bytes": 22392,
+        "bytes": 22350,
         "license": "MIT",
-        "commit": "5bfa3bcf36f9a19aa52c01cc59f3cc543de2715d",
-        "sha256": "e04efc600534d51a919b367b6a7eb97dd65a206cdd65a29c8c790cd931cbd354"
+        "commit": "4be27f5e8930c11d88e7317742d2ff72d4da18cc",
+        "sha256": "dcb5d6131d43f65be81a9650d359d08352c5228162678e0de9f44cc701259a74"
       },
       "quality": {
         "version": null,
-        "commit": "5bfa3bc",
-        "updated": "2026-12-18",
+        "commit": "4be27f5",
+        "updated": "2026-12-26",
         "notFor": [
           "writing a new setup, rules, map sections or guardrails for a named problem area (use portable-harness)",
           "reviewing application code (use consistent-code-review)",
           "tuning one skill's description (use tune-skill)"
+        ],
+        "files": [
+          "SKILL.md",
+          "references/checks.md",
+          "scripts/common.py",
+          "scripts/inventory.py",
+          "scripts/mine_sessions.py",
+          "scripts/score.py"
         ]
       },
       "latestRun": {
@@ -4855,17 +4928,17 @@
       "title": "Skill Eval Suite",
       "pageTitle": "Skill Eval Suite — AI Agent Skill for Claude Code and Codex",
       "blurb": "Builds and runs the eval suite for a recurring agent loop or skill - about 5% golden, 80% real prompts graded on trajectory, 15% author-judged, with must-do, must-not and keep-working cases.",
-      "stats": "10 files · 1,894 lines · 41 KB",
+      "stats": "12 files · 2,147 lines · 46 KB",
       "install": "npx skills add arm-pz/skill-eval-suite",
       "page": "generated",
       "order": 933,
       "pageSource": {
-        "description": "Builds and runs the eval suite for a recurring agent loop or skill - about 5% golden, 80% real prompts graded on trajectory, 15% author-judged, with must-do, must-not and keep-working cases. Scores how often each case passes over 3+ trials, reports same-case flips instead of averages, gates on a token budget, checks a hidden holdout for overfitting, and trusts no check or judge until it fails a known-bad set. Feeds cases from real sessions, papercuts and rejected PRs. Use when the user wants to know if a skill or scheduled run is any good, asks for evals, a golden set or a scorecard, says a loop got worse or is sometimes wrong, asks whether a skill earns its tokens, or wants a failed run explained, even if they never say eval. Not for scheduling a skill (use loop-schedule), whether a description triggers (use tune-skill), filing friction mid-task (use log-papercut), or rules mined from past sessions (use harness-audit).",
+        "description": "Builds and runs the eval suite for a recurring agent loop or skill - about 5% golden, 80% real prompts graded on trajectory, 15% author-judged, with must-do, must-not and keep-working cases. Scores how often each case passes over 3+ trials, reports same-case flips instead of averages, gates on a token budget, checks a hidden holdout for overfitting, and trusts no check or judge until it fails a known-bad set. Feeds cases from real sessions, papercuts and rejected PRs. Use when the user wants to know if a skill or scheduled run is any good, asks for evals, a golden set or a scorecard, says a loop got worse or is sometimes wrong, asks whether a skill earns its tokens, wants a failed run explained, or wants a skill improved from its failures, even if they never say eval. Not for scheduling a skill (use loop-schedule), whether a description triggers (use tune-skill), filing friction mid-task (use log-papercut), or rules mined from past sessions (use harness-audit).",
         "files": [
           {
             "path": "SKILL.md",
-            "lines": 149,
-            "bytes": 11365
+            "lines": 148,
+            "bytes": 11637
           },
           {
             "path": "references/ablation.md",
@@ -4880,7 +4953,12 @@
           {
             "path": "references/gates.md",
             "lines": 99,
-            "bytes": 5828
+            "bytes": 5867
+          },
+          {
+            "path": "references/improve.md",
+            "lines": 40,
+            "bytes": 3389
           },
           {
             "path": "references/suite.md",
@@ -4898,6 +4976,11 @@
             "bytes": 7596
           },
           {
+            "path": "scripts/grade.py",
+            "lines": 214,
+            "bytes": 10229
+          },
+          {
             "path": "scripts/intake.py",
             "lines": 242,
             "bytes": 10510
@@ -4913,22 +4996,36 @@
             "bytes": 11124
           }
         ],
-        "fileCount": 10,
-        "lines": 1894,
-        "bytes": 42257,
+        "fileCount": 12,
+        "lines": 2147,
+        "bytes": 46753,
         "license": "MIT",
-        "commit": "5377ae66361ea3c887e8f47d8c3fc0b12331d2a9",
-        "sha256": "1b49cbe7a98cda85547308da874507fe4e8864412a9fe9b20215ba545c3da1d3"
+        "commit": "4ac0854ad64b3340fa83fda9e1de616809814520",
+        "sha256": "821b706f45b1df2b5d4dd361127224357f2ca0061b1e026fd4ff62c7a153d667"
       },
       "quality": {
-        "version": "0.4.0",
-        "commit": "5377ae6",
-        "updated": "2026-12-13",
+        "version": "0.5.0",
+        "commit": "4ac0854",
+        "updated": "2026-12-26",
         "notFor": [
           "scheduling a skill (use loop-schedule)",
           "whether a description triggers (use tune-skill)",
           "filing friction mid-task (use log-papercut)",
           "rules mined from past sessions (use harness-audit)"
+        ],
+        "files": [
+          "SKILL.md",
+          "references/ablation.md",
+          "references/failure-taxonomy.md",
+          "references/gates.md",
+          "references/improve.md",
+          "references/suite.md",
+          "scripts/__pycache__/traces.cpython-314.pyc",
+          "scripts/ablation.py",
+          "scripts/grade.py",
+          "scripts/intake.py",
+          "scripts/score.py",
+          "scripts/traces.py"
         ]
       },
       "runExample": "build an eval suite for this skill: <repo link>"
@@ -4942,7 +5039,7 @@
       "title": "Address Findings",
       "pageTitle": "Address Findings — AI Agent Skill for Claude Code and Codex",
       "blurb": "Fixes the CRITICAL and HIGH findings in a consistent-code-review report for one pull request, staying inside the files that PR already changes, then reports each finding as fixed, won't fix (with evidence) or escalate.",
-      "stats": "1 file · 60 lines · 3 KB",
+      "stats": "1 file · 65 lines · 3 KB",
       "install": "npx skills add arm-pz/address-findings",
       "page": "generated",
       "order": 934,
@@ -4951,24 +5048,27 @@
         "files": [
           {
             "path": "SKILL.md",
-            "lines": 60,
-            "bytes": 5752
+            "lines": 65,
+            "bytes": 6948
           }
         ],
         "fileCount": 1,
-        "lines": 60,
-        "bytes": 2626,
+        "lines": 65,
+        "bytes": 3022,
         "license": "MIT",
-        "commit": "1f6ce5b909303fd420d0ba33c9477af4037feb19",
-        "sha256": "aefe7b17b0e1e01bb5de4856ce2378cd78eb2fe9ca5467fbbc322a12e8926bc1"
+        "commit": "a53a68821b1dbabd09bcad29624dd364d72f8c9f",
+        "sha256": "cf79b38386184acbdeef1ea314ad3ad6439067a1a25fd3249eb161c507cb5169"
       },
       "quality": {
-        "version": "0.2.0",
-        "commit": "1f6ce5b",
-        "updated": "2026-11-24",
+        "version": "0.3.0",
+        "commit": "a53a688",
+        "updated": "2026-12-28",
         "notFor": [
           "writing a review (use consistent-code-review)",
           "adding features, rebasing for conflicts, or merging (merge_gate.py decides that)"
+        ],
+        "files": [
+          "SKILL.md"
         ]
       },
       "runExample": "fix the CRITICAL and HIGH findings on this PR: <PR link>"
@@ -5604,12 +5704,12 @@
       "title": "Aeo Loss Diagnosis",
       "pageTitle": "Aeo Loss Diagnosis — AI Agent Skill for Claude Code",
       "blurb": "Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list.",
-      "stats": "11 files · 721 lines · 14 KB",
+      "stats": "15 files · 1,294 lines · 22 KB",
       "install": "npx skills add arm-pz/aeo-loss-diagnosis",
       "page": "generated",
       "order": 945,
       "pageSource": {
-        "description": "Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list. For each lost question it opens every cited URL, records who owns the page, classifies the loss as one of six causes (missing information, weak positioning, missing third-party coverage, wrong facts, technical access, not a fit), and proposes one fix naming the exact page, source or fact. A script validates the evidence ledger, renders aeo/losses.md, and for Claude Code captures the searches Claude runs before it recommends anyone. Use when someone says \"why does ChatGPT recommend my competitor\", \"why am I not recommended by AI\", \"diagnose my AEO losses\", \"what does Claude search before recommending us\", or hands over saved AI answers. Not for the first audit that builds the question set (use OpenAEO), Google ranking or indexing (use diagnose-search-visibility), a site crawl (use seo-crawl), or writing the fixed pages.",
+        "description": "Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list. For each lost question it opens every cited URL, classifies the loss as one of six causes (missing information, weak positioning, missing third-party coverage, wrong facts, technical access, not a fit), and proposes one fix naming the exact page, source or fact. Scripts validate the evidence, capture the searches Claude Code runs, rank the pages AI cites most, and draft an outreach sheet it never sends. Use when someone says \"why does ChatGPT recommend my competitor\", \"why am I not recommended by AI\", \"diagnose my AEO losses\", \"what does Claude search before recommending us\", \"which cited pages should we pitch\", or hands over saved AI answers. Not for the first audit that builds the question set (use OpenAEO), Google ranking or indexing (use diagnose-search-visibility), a site crawl (use seo-crawl), or writing the fixed pages.",
         "files": [
           {
             "path": ".about.txt",
@@ -5623,23 +5723,33 @@
           },
           {
             "path": "SKILL.md",
-            "lines": 55,
-            "bytes": 6164
+            "lines": 57,
+            "bytes": 6904
           },
           {
             "path": "evals/evals.json",
-            "lines": 12,
-            "bytes": 1875
+            "lines": 15,
+            "bytes": 2695
           },
           {
             "path": "evals/trigger-cases.md",
-            "lines": 21,
-            "bytes": 2630
+            "lines": 23,
+            "bytes": 2916
+          },
+          {
+            "path": "examples/citations.example.json",
+            "lines": 29,
+            "bytes": 2417
           },
           {
             "path": "examples/ledger.example.json",
             "lines": 48,
             "bytes": 2546
+          },
+          {
+            "path": "references/citation-outreach.md",
+            "lines": 60,
+            "bytes": 3990
           },
           {
             "path": "references/ledger.md",
@@ -5657,9 +5767,19 @@
             "bytes": 2497
           },
           {
+            "path": "scripts/citations.py",
+            "lines": 329,
+            "bytes": 14840
+          },
+          {
             "path": "scripts/loss_ledger.py",
             "lines": 345,
             "bytes": 15534
+          },
+          {
+            "path": "scripts/test_citations.py",
+            "lines": 148,
+            "bytes": 7301
           },
           {
             "path": "scripts/test_loss_ledger.py",
@@ -5667,22 +5787,39 @@
             "bytes": 6874
           }
         ],
-        "fileCount": 11,
-        "lines": 721,
-        "bytes": 14146,
+        "fileCount": 15,
+        "lines": 1294,
+        "bytes": 22228,
         "license": "MIT",
-        "commit": "8140e2ee44adaad5a21e78f7ef87175543246be6",
-        "sha256": "5755e3638ab63aadb5995308084aa0f02af012e5037dfb8ee8b0ed311cb7fabd"
+        "commit": "a3f8734df7043f500c8dc9216fc4d7c88a81e4eb",
+        "sha256": "e580c77acbc3451f23e0797e229acedc926e68aa2f1b9ea43ab689a1d84b4246"
       },
       "quality": {
-        "version": "0.1.0",
-        "commit": "8140e2e",
-        "updated": "2026-12-13",
+        "version": "0.2.0",
+        "commit": "a3f8734",
+        "updated": "2026-12-28",
         "notFor": [
           "the first audit that builds the question set (use OpenAEO)",
           "Google ranking or indexing (use diagnose-search-visibility)",
           "a site crawl (use seo-crawl)",
           "writing the fixed pages"
+        ],
+        "files": [
+          ".about.txt",
+          ".gitignore",
+          "SKILL.md",
+          "evals/evals.json",
+          "evals/trigger-cases.md",
+          "examples/citations.example.json",
+          "examples/ledger.example.json",
+          "references/citation-outreach.md",
+          "references/ledger.md",
+          "references/loss-classes.md",
+          "references/search-capture.md",
+          "scripts/citations.py",
+          "scripts/loss_ledger.py",
+          "scripts/test_citations.py",
+          "scripts/test_loss_ledger.py"
         ]
       },
       "runExample": "find out why ChatGPT recommends my competitor instead of me: <your product>"
@@ -6433,7 +6570,7 @@
       "page": "generated",
       "order": 954,
       "pageSource": {
-        "description": "Use when someone wants the opening line of a post, thread, LinkedIn post or newsletter intro written or improved: \"write a hook for my post\", \"give me 10 hooks for this thread\", \"my posts get no impressions, fix the first line\", \"make this opening scroll-stopping\", \"score this hook\", even if they never say \"hook\". Writes about 10 hook variants, scores each on five checks drawn from attention research (mirror the reader, let them half-guess, one surprise, exact numbers, readable in one breath), and picks the one that passes all five, with a scorecard. Never invents numbers or stories, and never posts. Not for whole posts, threads or content packs (use platform-content or x-client-calendar), X posts for repo stars (use x-growth-post), sales and ad headlines (use sales-copy), or general editing (use wordsmith).",
+        "description": "Use when someone wants the opening line of a post, thread, LinkedIn post or newsletter intro written or improved: \"write a hook for my post\", \"give me 10 hooks for this thread\", \"my posts get no impressions, fix the first line\", \"make this opening scroll-stopping\", \"score this hook\", even if they never say \"hook\". Writes about 10 hook variants, scores each on five checks drawn from attention research (mirror the reader, let them half-guess, one surprise, exact numbers, readable in one breath), and picks the one that passes all five, with a scorecard. Never invents numbers or stories, and never posts. Not for whole posts, threads, calendars or content packs (use platform-content), X posts for repo stars (use x-growth-post), sales and ad headlines (use sales-copy), or general editing (use wordsmith).",
         "files": [
           {
             "path": ".about.txt",
@@ -6453,12 +6590,12 @@
           {
             "path": "SKILL.md",
             "lines": 101,
-            "bytes": 6743
+            "bytes": 6733
           },
           {
             "path": "evals/evals.json",
             "lines": 65,
-            "bytes": 2222
+            "bytes": 2221
           },
           {
             "path": "references/examples.md",
@@ -6478,7 +6615,7 @@
           {
             "path": "references/trigger-cases.md",
             "lines": 42,
-            "bytes": 3638
+            "bytes": 3616
           },
           {
             "path": "scripts/hook_check.py",
@@ -6493,20 +6630,33 @@
         ],
         "fileCount": 11,
         "lines": 756,
-        "bytes": 12435,
+        "bytes": 12411,
         "license": "MIT",
-        "commit": "4a4b912e51eba755a5cbff9b9579018faa6c5393",
-        "sha256": "2983f4eb5ef7f6413028b60ab9337657d5d4a8c2b596d898c5f7f697fa22e6f8"
+        "commit": "b89aa57139d9b154a63d99ee746e375917988d3b",
+        "sha256": "13d3c57d2fa49b77dc84ad2859183bf69273cc2b2ea2ae224567f3b23a395cea"
       },
       "quality": {
-        "version": "0.1.0",
-        "commit": "4a4b912",
-        "updated": "2026-12-17",
+        "version": "0.1.1",
+        "commit": "b89aa57",
+        "updated": "2026-12-26",
         "notFor": [
-          "whole posts, threads or content packs (use platform-content or x-client-calendar)",
+          "whole posts, threads, calendars or content packs (use platform-content)",
           "X posts for repo stars (use x-growth-post)",
           "sales and ad headlines (use sales-copy)",
           "general editing (use wordsmith)"
+        ],
+        "files": [
+          ".about.txt",
+          ".github-meta.md",
+          ".gitignore",
+          "SKILL.md",
+          "evals/evals.json",
+          "references/examples.md",
+          "references/five-checks.md",
+          "references/source-notes.md",
+          "references/trigger-cases.md",
+          "scripts/hook_check.py",
+          "scripts/test_hook_check.py"
         ]
       },
       "runExample": "write 10 hooks for this post: <paste your post>"
@@ -7614,6 +7764,288 @@
           "references/trigger-cases.md",
           "scripts/check_chrome_skill.py",
           "scripts/test_check_chrome_skill.py"
+        ]
+      }
+    },
+    {
+      "name": "ai-board-of-directors",
+      "repo": "arm-pz/ai-board-of-directors",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Ai Board Of Directors",
+      "pageTitle": "Ai Board Of Directors — AI Agent Skill for Claude Code",
+      "blurb": "Use when someone wants an AI Board of Directors, a group chat of experts, or named mental-model advisors (Munger, Hormozi, MrBeast, Musk, Jobs) to tear apart a product, content, growth, offer, pricing, positioning or business decision…",
+      "stats": "12 files · 1,031 lines · 15 KB",
+      "install": "npx skills add arm-pz/ai-board-of-directors",
+      "page": "generated",
+      "order": 970,
+      "pageSource": {
+        "description": "Use when someone wants an AI Board of Directors, a group chat of experts, or named mental-model advisors (Munger, Hormozi, MrBeast, Musk, Jobs) to tear apart a product, content, growth, offer, pricing, positioning or business decision instead of acting as a yes-man: \"convene my board on this launch\", \"executive session: plan A or plan B\", \"devil's advocate this offer\", \"innovation lab for my next video\", \"run a strategic retreat on my business\". Five simulated seats run a neutral brief, two rounds with by-name challenges, and a Chair's Board Resolution with vote tally, dissent and one next action. Not for technical architecture, code or repo plan reviews, or a generic multi-role pressure test (use arm-pz/crash-test).",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 292
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 756
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 158,
+            "bytes": 8656
+          },
+          {
+            "path": "evals/evals.json",
+            "lines": 103,
+            "bytes": 3615
+          },
+          {
+            "path": "references/modes.md",
+            "lines": 99,
+            "bytes": 4116
+          },
+          {
+            "path": "references/seats.md",
+            "lines": 67,
+            "bytes": 4129
+          },
+          {
+            "path": "references/source-notes.md",
+            "lines": 7,
+            "bytes": 1406
+          },
+          {
+            "path": "references/standalone-prompt.md",
+            "lines": 72,
+            "bytes": 3548
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 34,
+            "bytes": 3550
+          },
+          {
+            "path": "scripts/board_check.py",
+            "lines": 224,
+            "bytes": 8738
+          },
+          {
+            "path": "scripts/test_board_check.py",
+            "lines": 250,
+            "bytes": 10553
+          }
+        ],
+        "fileCount": 12,
+        "lines": 1031,
+        "bytes": 15425,
+        "license": "MIT",
+        "commit": "20797f755f76769a0a2961560fec2d694bdfdaca",
+        "sha256": "29b9751d903b0a063760e008b580d04ad0ecaca5b82126ca566966fa34ef630e"
+      },
+      "runExample": "run a strategic retreat on my business",
+      "quality": {
+        "version": "0.1.0",
+        "commit": "20797f7",
+        "updated": "2026-12-26",
+        "notFor": [
+          "technical architecture, code or repo plan reviews, or a generic multi-role pressure test (use arm-pz/crash-test)"
+        ],
+        "files": [
+          ".about.txt",
+          ".github-meta.md",
+          ".gitignore",
+          "SKILL.md",
+          "evals/evals.json",
+          "references/modes.md",
+          "references/seats.md",
+          "references/source-notes.md",
+          "references/standalone-prompt.md",
+          "references/trigger-cases.md",
+          "scripts/board_check.py",
+          "scripts/test_board_check.py"
+        ]
+      }
+    },
+    {
+      "name": "customer-sentence-miner",
+      "repo": "arm-pz/customer-sentence-miner",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Customer Sentence Miner",
+      "pageTitle": "Customer Sentence Miner — AI Agent Skill for Claude Code",
+      "blurb": "Use when someone wants to mine customer sentences, voice-of-customer quotes or buyer language from sales call transcripts, support tickets, lost-deal notes, competitor reviews, surveys, or Reddit, X and forum threads, and turn them into…",
+      "stats": "8 files · 1,441 lines · 18 KB",
+      "install": "npx skills add arm-pz/customer-sentence-miner",
+      "page": "generated",
+      "order": 971,
+      "pageSource": {
+        "description": "Use when someone wants to mine customer sentences, voice-of-customer quotes or buyer language from sales call transcripts, support tickets, lost-deal notes, competitor reviews, surveys, or Reddit, X and forum threads, and turn them into proof-backed copy angles or offer angles: \"build a quote bank from these 20 calls\", \"pull the exact sentences customers use\", \"what words do buyers use for this problem\", \"score copy angles from these reviews\", \"run the customer-sentence miner this weekend\". Runs Quote, Angle, Proof, Offer: verbatim sourced quotes, angles scored on unique-buyer frequency, provability and competitor distinctiveness, saved calibration corrections, and a gate that blocks any claim without proof. Not for writing the sales page, emails or ads (use sales-copy), writing post openings (use post-hooks), removing AI-sounding patterns from a draft (use straight-prose), or inventing buyer personas.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 287
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 704
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 171,
+            "bytes": 7718
+          },
+          {
+            "path": "evals/trigger-cases.md",
+            "lines": 44,
+            "bytes": 4493
+          },
+          {
+            "path": "references/schema.md",
+            "lines": 142,
+            "bytes": 4838
+          },
+          {
+            "path": "scripts/quote_miner.py",
+            "lines": 677,
+            "bytes": 26823
+          },
+          {
+            "path": "scripts/test_quote_miner.py",
+            "lines": 390,
+            "bytes": 20338
+          }
+        ],
+        "fileCount": 8,
+        "lines": 1441,
+        "bytes": 18181,
+        "license": "MIT",
+        "commit": "758724a2511a8258b06dede0700038368503731a",
+        "sha256": "8fd0db2b26fc611bfb4063474944573c19f68b534b9a2b1f1c76b81c90121835"
+      },
+      "runExample": "build a quote bank from these 20 calls",
+      "quality": {
+        "version": "0.1.0",
+        "commit": "758724a",
+        "updated": "2026-12-27",
+        "notFor": [
+          "writing the sales page, emails or ads (use sales-copy)",
+          "writing post openings (use post-hooks)",
+          "removing AI-sounding patterns from a draft (use straight-prose)",
+          "inventing buyer personas"
+        ],
+        "files": [
+          ".about.txt",
+          ".github-meta.md",
+          ".gitignore",
+          "SKILL.md",
+          "evals/trigger-cases.md",
+          "references/schema.md",
+          "scripts/quote_miner.py",
+          "scripts/test_quote_miner.py"
+        ]
+      }
+    },
+    {
+      "name": "ai-visibility-tracker",
+      "repo": "arm-pz/ai-visibility-tracker",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Ai Visibility Tracker",
+      "pageTitle": "Ai Visibility Tracker — AI Agent Skill for Claude Code",
+      "blurb": "Use when someone wants to track whether AI assistants (ChatGPT, Claude, Gemini, Perplexity) name their brand when buyers ask 25-50 real buyer questions, who gets named instead, and which sites the answers cite, then turn those cited…",
+      "stats": "8 files · 1,421 lines · 17 KB",
+      "install": "npx skills add arm-pz/ai-visibility-tracker",
+      "page": "generated",
+      "order": 972,
+      "pageSource": {
+        "description": "Use when someone wants to track whether AI assistants (ChatGPT, Claude, Gemini, Perplexity) name their brand when buyers ask 25-50 real buyer questions, who gets named instead, and which sites the answers cite, then turn those cited domains into a partnership, press and content to-do list and follow monthly trends: \"set up an AI visibility tracker\", \"are we the answer or a footnote in ChatGPT\", \"track our share of voice in AI answers every month\", \"which cited sites should we get mentioned on\", \"who wins instead of us in Perplexity\". A stdlib script scores only logged runs, never inventing answers, ranks or citations. Not for explaining why specific questions were lost (use aeo-loss-diagnosis), a technical site crawl (use seo-crawl), checking a fix after it shipped (use verify-search-visibility), or keyword research.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 269
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 672
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 125,
+            "bytes": 6799
+          },
+          {
+            "path": "evals/trigger-cases.md",
+            "lines": 22,
+            "bytes": 2664
+          },
+          {
+            "path": "references/schema.md",
+            "lines": 61,
+            "bytes": 2768
+          },
+          {
+            "path": "scripts/test_visibility_tracker.py",
+            "lines": 358,
+            "bytes": 16530
+          },
+          {
+            "path": "scripts/visibility_tracker.py",
+            "lines": 838,
+            "bytes": 31917
+          }
+        ],
+        "fileCount": 8,
+        "lines": 1421,
+        "bytes": 17663,
+        "license": "MIT",
+        "commit": "bb69f1717ad318106864d37ec65b2a7f671d20fa",
+        "sha256": "14dd518c4007a9c073ae0c8812e646d0d9a08fcdbea7249b7042c8fae9165e95"
+      },
+      "runExample": "set up an AI visibility tracker",
+      "quality": {
+        "version": "0.1.0",
+        "commit": "bb69f17",
+        "updated": "2026-12-28",
+        "notFor": [
+          "explaining why specific questions were lost (use aeo-loss-diagnosis)",
+          "a technical site crawl (use seo-crawl)",
+          "checking a fix after it shipped (use verify-search-visibility)",
+          "keyword research"
+        ],
+        "files": [
+          ".about.txt",
+          ".github-meta.md",
+          ".gitignore",
+          "SKILL.md",
+          "evals/trigger-cases.md",
+          "references/schema.md",
+          "scripts/test_visibility_tracker.py",
+          "scripts/visibility_tracker.py"
         ]
       }
     }

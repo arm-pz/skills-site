@@ -60,6 +60,20 @@ python tools/agent-skills/gen_page.py --list | tr -d '\r' | while read -r name; 
   fi
 done
 
+# Cloudflare rewrites address-like text into "[email protected]" links after deploy; mark it here so
+# every page is covered, the hand-written and the generated ones.
+python - <<'PY'
+import pathlib, sys
+sys.path.insert(0, "tools/agent-skills")
+import skilllib
+for path in sorted(pathlib.Path("dist").rglob("*.html")):
+    html = path.read_bytes().decode("utf-8")
+    fixed = skilllib.protect_emails(html)
+    if fixed != html:
+        path.write_bytes(fixed.encode("utf-8"))
+        print(f"emails protected: {path.as_posix()}")
+PY
+
 # One hash over every file, so CI can tell whether the live site already matches this build.
 python - <<'PY'
 import hashlib, json, pathlib

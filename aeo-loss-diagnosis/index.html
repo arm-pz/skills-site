@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skillsmith by Caffeinity">
 <meta property="og:title" content="Aeo Loss Diagnosis — AI Agent Skill for Claude Code">
-<meta property="og:description" content="Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list. For each lost question it opens every cited URL, records who owns the page, classifies the loss as one of six causes (missing information, weak positioning, missing third-party coverage, wrong facts, technical access, not a fit), and proposes one fix naming the exact page, source or fact. A script validates the evidence ledger, renders aeo/losses.md, and for Claude Code captures the searches Claude runs before it recommends anyone. Use when someone says &quot;why does ChatGPT recommend my competitor&quot;, &quot;why am I not recommended by AI&quot;, &quot;diagnose my AEO losses&quot;, &quot;what does Claude search before recommending us&quot;, or hands over saved AI answers. Not for the first audit that builds the question set (use OpenAEO), Google ranking or indexing (use diagnose-search-visibility), a site crawl (use seo-crawl), or writing the fixed pages.">
+<meta property="og:description" content="Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list. For each lost question it opens every cited URL, classifies the loss as one of six causes (missing information, weak positioning, missing third-party coverage, wrong facts, technical access, not a fit), and proposes one fix naming the exact page, source or fact. Scripts validate the evidence, capture the searches Claude Code runs, rank the pages AI cites most, and draft an outreach sheet it never sends. Use when someone says &quot;why does ChatGPT recommend my competitor&quot;, &quot;why am I not recommended by AI&quot;, &quot;diagnose my AEO losses&quot;, &quot;what does Claude search before recommending us&quot;, &quot;which cited pages should we pitch&quot;, or hands over saved AI answers. Not for the first audit that builds the question set (use OpenAEO), Google ranking or indexing (use diagnose-search-visibility), a site crawl (use seo-crawl), or writing the fixed pages.">
 <meta property="og:url" content="https://skillsmith.tech/aeo-loss-diagnosis/">
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light dark">
@@ -27,7 +27,7 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
   "url": "https://skillsmith.tech/aeo-loss-diagnosis/",
-  "description": "Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list. For each lost question it opens every cited URL, records who owns the page, classifies the loss as one of six causes (missing information, weak positioning, missing third-party coverage, wrong facts, technical access, not a fit), and proposes one fix naming the exact page, source or fact. A script validates the evidence ledger, renders aeo/losses.md, and for Claude Code captures the searches Claude runs before it recommends anyone. Use when someone says \"why does ChatGPT recommend my competitor\", \"why am I not recommended by AI\", \"diagnose my AEO losses\", \"what does Claude search before recommending us\", or hands over saved AI answers. Not for the first audit that builds the question set (use OpenAEO), Google ranking or indexing (use diagnose-search-visibility), a site crawl (use seo-crawl), or writing the fixed pages.",
+  "description": "Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list. For each lost question it opens every cited URL, classifies the loss as one of six causes (missing information, weak positioning, missing third-party coverage, wrong facts, technical access, not a fit), and proposes one fix naming the exact page, source or fact. Scripts validate the evidence, capture the searches Claude Code runs, rank the pages AI cites most, and draft an outreach sheet it never sends. Use when someone says \"why does ChatGPT recommend my competitor\", \"why am I not recommended by AI\", \"diagnose my AEO losses\", \"what does Claude search before recommending us\", \"which cited pages should we pitch\", or hands over saved AI answers. Not for the first audit that builds the question set (use OpenAEO), Google ranking or indexing (use diagnose-search-visibility), a site crawl (use seo-crawl), or writing the fixed pages.",
   "codeRepository": "https://github.com/arm-pz/aeo-loss-diagnosis",
   "publisher": {
     "@type": "Organization",
@@ -43,7 +43,7 @@
     "https://github.com/arm-pz/aeo-loss-diagnosis"
   ],
   "license": "https://spdx.org/licenses/MIT.html",
-  "softwareVersion": "0.1.0",
+  "softwareVersion": "0.2.0",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -102,24 +102,24 @@
 <div class="runp" aria-label="Run it with no install">
   <p class="runp-k">No install: say this to your agent</p>
   <code class="runp-say">Run aeo-loss-diagnosis from skillsmith.tech and find out why ChatGPT recommends my competitor instead of me: &lt;your product&gt;.</code>
-  <p class="runp-files">Any agent that can open a web page follows <a href="/aeo-loss-diagnosis/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/aeo-loss-diagnosis/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/aeo-loss-diagnosis/.about.txt"><code>.about.txt</code></a>, <a href="/raw/aeo-loss-diagnosis/examples/ledger.example.json"><code>examples/ledger.example.json</code></a>, <a href="/raw/aeo-loss-diagnosis/references/ledger.md"><code>references/ledger.md</code></a>, <a href="/raw/aeo-loss-diagnosis/references/loss-classes.md"><code>references/loss-classes.md</code></a>, <a href="/raw/aeo-loss-diagnosis/references/search-capture.md"><code>references/search-capture.md</code></a> and <a href="/raw/aeo-loss-diagnosis/scripts/loss_ledger.py"><code>scripts/loss_ledger.py</code></a>. To keep it, install it with the command below.</p>
+  <p class="runp-files">Any agent that can open a web page follows <a href="/aeo-loss-diagnosis/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/aeo-loss-diagnosis/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/aeo-loss-diagnosis/.about.txt"><code>.about.txt</code></a>, <a href="/raw/aeo-loss-diagnosis/examples/citations.example.json"><code>examples/citations.example.json</code></a>, <a href="/raw/aeo-loss-diagnosis/examples/ledger.example.json"><code>examples/ledger.example.json</code></a>, <a href="/raw/aeo-loss-diagnosis/references/citation-outreach.md"><code>references/citation-outreach.md</code></a>, <a href="/raw/aeo-loss-diagnosis/references/ledger.md"><code>references/ledger.md</code></a>, <a href="/raw/aeo-loss-diagnosis/references/loss-classes.md"><code>references/loss-classes.md</code></a>, <a href="/raw/aeo-loss-diagnosis/references/search-capture.md"><code>references/search-capture.md</code></a>, <a href="/raw/aeo-loss-diagnosis/scripts/citations.py"><code>scripts/citations.py</code></a> and 1 more listed in run.txt. To keep it, install it with the command below.</p>
 </div>
 <!-- gen:run:end -->
     <div class="install-line">
       <button class="cmd" type="button" data-copy="npx skills add arm-pz/aeo-loss-diagnosis" aria-label="Copy the install command"><span id="cmd">npx skills add arm-pz/aeo-loss-diagnosis</span><span class="copy" aria-hidden="true">Copy</span></button>
     </div>
-    <p class="facts">11 files and 721 lines, free under MIT. Built from <a href="https://github.com/arm-pz/aeo-loss-diagnosis" target="_blank" rel="noopener">arm-pz/aeo-loss-diagnosis</a> at <code>8140e2e</code>.</p>
+    <p class="facts">15 files and 1,294 lines, free under MIT. Built from <a href="https://github.com/arm-pz/aeo-loss-diagnosis" target="_blank" rel="noopener">arm-pz/aeo-loss-diagnosis</a> at <code>a3f8734</code>.</p>
   </div>
 </header>
 
 <section class="purpose tone" aria-labelledby="for-h">
   <div class="wrap">
     <h2 id="for-h">What it is for</h2>
-    <p class="body">Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list. For each lost question it opens every cited URL, records who owns the page, classifies the loss as one of six causes (missing information, weak positioning, missing third-party coverage, wrong facts, technical access, not a fit), and proposes one fix naming the exact page, source or fact. A script validates the evidence ledger, renders aeo/losses.md, and for Claude Code captures the searches Claude runs before it recommends anyone.</p>
+    <p class="body">Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list. For each lost question it opens every cited URL, classifies the loss as one of six causes (missing information, weak positioning, missing third-party coverage, wrong facts, technical access, not a fit), and proposes one fix naming the exact page, source or fact. Scripts validate the evidence, capture the searches Claude Code runs, rank the pages AI cites most, and draft an outreach sheet it never sends.</p>
     <div class="uses">
     <div class="uses-col when">
       <h3>Reach for it when</h3>
-      <ul><li>Someone says &quot;why does ChatGPT recommend my competitor&quot;, &quot;why am I not recommended by AI&quot;, &quot;diagnose my AEO losses&quot;, &quot;what does Claude search before recommending us&quot;, or hands over saved AI answers.</li></ul>
+      <ul><li>Someone says &quot;why does ChatGPT recommend my competitor&quot;, &quot;why am I not recommended by AI&quot;, &quot;diagnose my AEO losses&quot;, &quot;what does Claude search before recommending us&quot;, &quot;which cited pages should we pitch&quot;, or hands over saved AI answers.</li></ul>
     </div>
     <div class="uses-col not">
       <h3>Not for</h3>
@@ -135,10 +135,10 @@
     <h2 id="qb-h">Know what you are installing.</h2>
     <p class="qb-lead">Version, date and limits are read from the repo on every sync, and the check runs every night. Real-world runs are listed only with their evidence.</p>
     <dl class="qb-grid">
-      <div><dt>Version</dt><dd>0.1.0<small>commit 8140e2e</small></dd></div>
-      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/aeo-loss-diagnosis/commits" target="_blank" rel="noopener">13 Dec 2026</a><small>last commit to the repo</small></dd></div>
+      <div><dt>Version</dt><dd>0.2.0<small>commit a3f8734</small></dd></div>
+      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/aeo-loss-diagnosis/commits" target="_blank" rel="noopener">28 Dec 2026</a><small>last commit to the repo</small></dd></div>
       <div><dt>Works in</dt><dd>Claude Code, Codex, Cursor, Qoder and any agent that loads a SKILL.md<small>plain text; no API keys</small></dd></div>
-      <div><dt>Nightly check</dt><dd>Not checked yet<small>It joins the nightly check after its first run. <a href="https://github.com/arm-pz/skills-site/blob/main/.github/workflows/health.yml" target="_blank" rel="noopener">How it is checked</a></small></dd></div>
+      <div><dt>Nightly check</dt><dd>Passing<small>1 warning, no failures. <a href="https://github.com/arm-pz/skills-site/blob/main/.github/workflows/health.yml" target="_blank" rel="noopener">How it is checked</a></small></dd></div>
       <div><dt>Last real-world run</dt><dd>No public run yet<small>Runs are published only with their evidence.</small></dd></div>
       <div class="qb-wide"><dt>Known limits</dt><dd>Not built for:<ul><li>The first audit that builds the question set (use OpenAEO)</li><li>Google ranking or indexing (use diagnose-search-visibility)</li><li>A site crawl (use seo-crawl)</li><li>Writing the fixed pages</li></ul></dd></div>
     </dl>
@@ -149,23 +149,27 @@
 <section class="ships" aria-labelledby="ships-h">
   <div class="wrap">
     <h2 id="ships-h">Every file it installs</h2>
-    <p class="sub">Measured from the packed archive at commit <code>8140e2e</code>. A skill is plain text your agent reads, so this list is all of it.</p>
+    <p class="sub">Measured from the packed archive at commit <code>a3f8734</code>. A skill is plain text your agent reads, so this list is all of it.</p>
     <table class="files">
       <thead class="sr-only"><tr><th>File</th><th>Lines</th><th>Bytes</th></tr></thead>
       <tbody>
         <tr><td>.about.txt</td><td class="n">1</td><td class="n bytes">284 B</td></tr>
         <tr><td>.gitignore</td><td class="n">3</td><td class="n bytes">29 B</td></tr>
-        <tr><td>SKILL.md</td><td class="n">55</td><td class="n bytes">6,164 B</td></tr>
-        <tr><td>evals/evals.json</td><td class="n">12</td><td class="n bytes">1,875 B</td></tr>
-        <tr><td>evals/trigger-cases.md</td><td class="n">21</td><td class="n bytes">2,630 B</td></tr>
+        <tr><td>SKILL.md</td><td class="n">57</td><td class="n bytes">6,904 B</td></tr>
+        <tr><td>evals/evals.json</td><td class="n">15</td><td class="n bytes">2,695 B</td></tr>
+        <tr><td>evals/trigger-cases.md</td><td class="n">23</td><td class="n bytes">2,916 B</td></tr>
+        <tr><td>examples/citations.example.json</td><td class="n">29</td><td class="n bytes">2,417 B</td></tr>
         <tr><td>examples/ledger.example.json</td><td class="n">48</td><td class="n bytes">2,546 B</td></tr>
+        <tr><td>references/citation-outreach.md</td><td class="n">60</td><td class="n bytes">3,990 B</td></tr>
         <tr><td>references/ledger.md</td><td class="n">42</td><td class="n bytes">2,082 B</td></tr>
         <tr><td>references/loss-classes.md</td><td class="n">28</td><td class="n bytes">2,410 B</td></tr>
         <tr><td>references/search-capture.md</td><td class="n">23</td><td class="n bytes">2,497 B</td></tr>
+        <tr><td>scripts/citations.py</td><td class="n">329</td><td class="n bytes">14,840 B</td></tr>
         <tr><td>scripts/loss_ledger.py</td><td class="n">345</td><td class="n bytes">15,534 B</td></tr>
+        <tr><td>scripts/test_citations.py</td><td class="n">148</td><td class="n bytes">7,301 B</td></tr>
         <tr><td>scripts/test_loss_ledger.py</td><td class="n">143</td><td class="n bytes">6,874 B</td></tr>
       </tbody>
-      <tfoot><tr><td>11 files</td><td class="n">721</td><td class="n bytes">14 KB</td></tr></tfoot>
+      <tfoot><tr><td>15 files</td><td class="n">1,294</td><td class="n bytes">22 KB</td></tr></tfoot>
     </table>
   </div>
 </section>
