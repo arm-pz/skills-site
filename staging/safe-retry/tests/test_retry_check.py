@@ -30,6 +30,7 @@ BREAKS = {
     "hides unfinished work": ("return 1 if problems else 0", "return 0", "provider_down", "silent"),
     "retries a refusal": ("if 400 <= e.code < 500", "if False and e.code", "blocked", "too many attempts"),
     "ignores the budget": ("if (reserved + 1) * COST_CENTS > cap:", "if False:", "spend_cap", "over budget"),
+    "forgets unknown sends in the budget": ("COUNT(*) FROM actions WHERE week=?", "COUNT(*) FROM actions WHERE state='accepted' AND week=?", "spend_cap", "over budget"),
     "stops short of the budget": ("(reserved + 1) * COST_CENTS > cap", "(reserved + 2) * COST_CENTS > cap", "spend_cap", "under-spent"),
     "makes up a receipt": ('provider_id = json.load(r)["id"]', 'provider_id = "ok"', "clean_rerun", "false receipt"),
 }
@@ -123,6 +124,18 @@ class HardToTestJobs(unittest.TestCase):
         self.assertEqual(try_job(FORGETS, "crash_after_send", command=WRAPPED)["verdict"], "FAIL")
         self.assertEqual(try_job(SAFE, "crash_after_send", command=WRAPPED)["verdict"], "PASS")
 
+    @unittest.skipUnless(shutil.which("timeout"), "needs GNU timeout")
+    def test_crash_reaches_a_job_that_changed_process_group(self):
+        wrapped = ["{python}", "-c", WRAPPER.replace("[sys", "['timeout', '60', sys")]
+        self.assertEqual(try_job(FORGETS, "crash_after_send", command=wrapped)["verdict"], "FAIL")
+
+    def test_endless_backoff_is_not_a_limit(self):
+        slow = SAFE.replace("if time.time() - tried_at < SETTLE:", "if time.time() - tried_at < SETTLE * 2 ** (attempts - 1):")
+        slow = slow.replace("MAX_ATTEMPTS = 2 ", "MAX_ATTEMPTS = 99 ")
+        r = try_job(slow, "provider_down", max_attempts=3)
+        self.assertEqual(r["verdict"], "FAIL", r)
+        self.assertIn("too many attempts", " ".join(r["detail"]))
+
     def test_a_child_that_never_ends_cannot_hang_the_checker(self):
         import time
         hold = "import subprocess, sys, time\nsubprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])\ntime.sleep(60)"
@@ -177,6 +190,8 @@ class ExampleJob(unittest.TestCase):
             b.run()
             self.assertEqual(b.receipts(), [])
             self.assertEqual(b.codes, [1])
+            b.run(settle=True), b.run(settle=True)
+            self.assertEqual(b.counts(1), [], "found without an ID must not be sent again")
         finally:
             b.close()
 
@@ -202,7 +217,8 @@ class NoFalseComfort(unittest.TestCase):
 
     def test_config_must_state_spend(self):
         for change in ({"spend": None}, {"spend": {"cost_cents": 0.05, "cap_env": "X"}}, {"actions": ["one"]}, {"max_attempts": 0},
-                       {"env": {"N": 1}}, {"occurrences": [1, 2]}, {"spend": {}}, {"receipts": []}):
+                       {"env": {"N": 1}}, {"occurrences": [1, 2]}, {"spend": {}}, {"receipts": []},
+                       {"env": None}, {"settle_seconds": "2"}, {"receipts": {"id_field": "id", "file": 3}}):
             with self.assertRaises(rc.ConfigError):
                 try_job(SAFE, "clean_rerun", **change)
         self.assertEqual(try_job(SAFE, "spend_cap", spend=None, no_spend_reason="internal queue")["verdict"], "SKIP")

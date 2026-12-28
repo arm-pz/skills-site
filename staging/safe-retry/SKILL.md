@@ -60,4 +60,5 @@ Exit code 0 means every scenario passed or was skipped, 1 means a failure, 2 mea
 - "Accepted" is not "delivered". The receipt shows the provider took it. Bounces come later and need their own check.
 - `overlap` starts two runs together. It catches wide gaps and can miss one that lasts microseconds, so read the claim code as well.
 - No setup gives exactly-once on its own. It takes the job's ledger and a provider that can answer. Say so if asked for a guarantee.
+- `crash_after_send` kills every process the job started. A job that hands its work to a daemon, a queue or a container can't be crash-tested this way.
 - One provider per config. A job with two needs two configs.

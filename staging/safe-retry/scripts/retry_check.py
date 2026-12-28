@@ -30,15 +30,36 @@ class Unproven(Exception):
     """The scenario ran but could not test what it claims to test."""
 
 
+def descendants(pid):
+    """Every process started under pid, including ones that moved to their own process group."""
+    try:
+        table = subprocess.run(["ps", "-A", "-o", "pid=,ppid="], capture_output=True, text=True).stdout
+    except OSError:
+        return []
+    children = {}
+    for line in table.splitlines():
+        child, parent = map(int, line.split())
+        children.setdefault(parent, []).append(child)
+    found, queue = [], [pid]
+    while queue:
+        for child in children.get(queue.pop(), []):
+            found.append(child)
+            queue.append(child)
+    return found
+
+
 def kill_tree(proc):
     """Stop the job and everything it started. Killing only a wrapper leaves the real job running."""
     if os.name == "nt":
         subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
     else:
-        try:
-            os.killpg(proc.pid, signal.SIGKILL)
-        except (ProcessLookupError, PermissionError):
-            pass
+        # `timeout` and similar tools move the job to a new group, so the group alone is not enough.
+        tree = descendants(proc.pid) if proc.poll() is None else []
+        for kill, target in [(os.killpg, proc.pid)] + [(os.kill, pid) for pid in tree]:
+            try:
+                kill(target, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):
+                pass
     try:
         proc.wait(timeout=10)
     except subprocess.TimeoutExpired:
@@ -151,7 +172,7 @@ class _Handler(http.server.BaseHTTPRequestHandler):
         if urllib.parse.urlsplit(self.path).path != m.cfg["send_path"]:
             action = None
         key = self.headers.get(m.cfg["dedupe_header"]) if m.cfg["dedupe_header"] else None
-        event = {"kind": "send", "action": action, "key": key, "result": "accepted"}
+        event = {"kind": "send", "at": time.time(), "action": action, "key": key, "result": "accepted"}
         silent = False
         with m.lock:
             m.events.append(event)
@@ -170,7 +191,7 @@ class _Handler(http.server.BaseHTTPRequestHandler):
             else:
                 item = m.accept(action, body, key)
                 code, payload = 200, {m.cfg["id_field"]: item["id"]}
-                if m.mode in ("lost_ack", "crash_after_send", "lookup_lag", "lookup_down") and first:
+                if m.mode in ("lost_ack", "crash_after_send", "lookup_lag", "lookup_down", "spend_cap") and first:
                     m.fired, event["result"], silent = True, "accepted, reply lost", True
         if silent:
             m.accepted_then_silent.set()
@@ -382,6 +403,15 @@ def provider_down(b):
     if 0 < tries < b.cfg["max_attempts"]:
         raise Unproven("the retry limit was never reached: %d tries of %d. Shorten the job's backoff for the test, "
                        "or lower max_attempts to the real limit" % (tries, b.cfg["max_attempts"]))
+    # Reaching the limit is not stopping: the next try may just not be due. Wait past a doubled gap and look again.
+    gap = b.cfg["settle_seconds"]
+    for action in b.cfg["actions"]:
+        at = [e["at"] for e in b.mock.events if e["kind"] == "send" and e["action"] == action]
+        gap = max([gap] + [later - earlier for earlier, later in zip(at, at[1:])])
+    if gap > 30:
+        raise Unproven("tries are %d seconds apart, too slow to show that they stop. Shorten the backoff for the test" % gap)
+    time.sleep(2 * gap + 1)
+    b.run()
     return b.attempts_over(b.cfg["max_attempts"]) + b.blind_resends() + b.quiet() + b.receipt_gaps()
 
 
@@ -392,7 +422,7 @@ def blocked(b):
 
 def spend_cap(b):
     b.cap = len(b.cfg["actions"]) - 1  # the budget covers all but one
-    b.run(), b.run()
+    b.run(), b.run(settle=True)         # the first reply is lost, so one send is spent but unknown
     cost = b.cfg["spend"]["cost_cents"]
     spent, cap = cost * len(b.mock.accepted), cost * b.cap
     bad = ["over budget: spent %d cents, cap %d" % (spent, cap)] if spent > cap else []
@@ -419,10 +449,10 @@ SCENARIOS = {
     "lookup_down": "reply lost and the lookup is down too",
     "provider_down": "provider fails on every try",
     "blocked": "provider refuses outright",
-    "spend_cap": "budget covers all but one action",
+    "spend_cap": "budget covers all but one, and one reply is lost",
     "overlap": "two runs start together",
 }
-NEEDS_FAULT = {"lost_ack", "never_accepted", "earlier_twin", "crash_after_send", "lookup_lag", "lookup_down", "provider_down", "blocked"}
+NEEDS_FAULT = {"lost_ack", "never_accepted", "earlier_twin", "crash_after_send", "lookup_lag", "lookup_down", "provider_down", "blocked", "spend_cap"}
 
 
 def check(cfg, name):
@@ -467,8 +497,15 @@ def load(path):
     for k in ("command", "occurrences", "actions"):
         if not isinstance(raw[k], list) or any(not isinstance(x, str) for x in raw[k]):
             raise ConfigError("`%s` must be a list of strings" % k)
-    if any(not isinstance(x, str) for pair in raw.get("env", {}).items() for x in pair):
-        raise ConfigError("every value in `env` must be a string")
+    env = raw.get("env", {})
+    if not isinstance(env, dict) or any(not isinstance(x, str) for x in env.values()):
+        raise ConfigError("`env` must be an object whose values are strings")
+    for k in ("hold_seconds", "settle_seconds", "run_timeout_seconds"):
+        if isinstance(raw.get(k, 1), bool) or not isinstance(raw.get(k, 1), (int, float)) or raw.get(k, 1) <= 0:
+            raise ConfigError("`%s` must be a number above 0" % k)
+    for k in ("url_env", "occurrence_env", "action_field", "send_path", "lookup_path"):
+        if not isinstance(raw[k], str):
+            raise ConfigError("`%s` must be a string" % k)
     if not isinstance(raw["receipts"], dict) or not isinstance(raw.get("spend"), (dict, type(None))):
         raise ConfigError("`receipts` and `spend` must be objects")
     if "spend" not in raw or (raw["spend"] is None and not raw.get("no_spend_reason")):
@@ -480,8 +517,10 @@ def load(path):
         raise ConfigError("give at least two different actions and two different occurrences")
     if not isinstance(raw["max_attempts"], int) or raw["max_attempts"] < 1:
         raise ConfigError("max_attempts must be a whole number, 1 or more")
-    if "id_field" not in raw["receipts"] or not ("file" in raw["receipts"] or "command" in raw["receipts"]):
-        raise ConfigError("`receipts` needs id_field, and a file or a command")
+    spec = raw["receipts"]
+    by_command = isinstance(spec.get("command"), list) and spec["command"] and all(isinstance(x, str) for x in spec["command"])
+    if not isinstance(spec.get("id_field"), str) or not (by_command or ("command" not in spec and isinstance(spec.get("file"), str))):
+        raise ConfigError("`receipts` needs id_field, and a file name or a command as a list")
     cfg = {"items_field": "items", "id_field": "id", "dedupe_header": None, "env": {}, "hold_seconds": 5,
            "settle_seconds": 2, "run_timeout_seconds": 30}
     cfg.update(raw, folder=path.parent)

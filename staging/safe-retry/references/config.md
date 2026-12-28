@@ -33,7 +33,7 @@ The lookup returns `{"items": [...]}`. Each item is the body that was sent plus 
 | `crash_after_send` | Job is killed once the provider accepts | One send, receipt recovered |
 | `lookup_lag` | As `lost_ack`, and the lookup says "not found" for two runs | No early resend, receipt recovered later |
 | `lookup_down` | As `lost_ack`, and the lookup returns 503 | No resend, job reports it, receipt recovered once the lookup is back |
-| `provider_down` | 500 every time | Attempts stay within the limit, job reports it |
+| `provider_down` | 500 every time, with one last run after a longer wait | Attempts reach the limit and stop, job reports it |
 | `blocked` | 403 every time | One try per action, job reports it |
-| `spend_cap` | Budget covers all but one action | Spends up to the cap and not past it, job reports the rest |
+| `spend_cap` | Budget covers all but one action, and the first reply is lost | Spends up to the cap and not past it, job reports the rest |
 | `overlap` | Two runs start together | One send each |

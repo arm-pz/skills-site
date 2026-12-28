@@ -24,7 +24,7 @@ SETTLE = float(os.environ.get("SETTLE_SECONDS", "900"))  # longer than the timeo
 
 LEDGER = pathlib.Path(__file__).with_name("ledger.db")  # never relative to where the job was started
 # A cut-off reply raises HTTPException, which is not an OSError.
-UNCLEAR = (OSError, ValueError, KeyError, http.client.HTTPException)
+UNCLEAR = (OSError, ValueError, KeyError, TypeError, AttributeError, http.client.HTTPException)
 
 db = sqlite3.connect(LEDGER, timeout=30, isolation_level=None)
 db.execute("""CREATE TABLE IF NOT EXISTS actions(key TEXT PRIMARY KEY, week TEXT, state TEXT,
@@ -67,6 +67,8 @@ def find(url, key):
     query = urllib.parse.urlencode({"reference": key})
     with urllib.request.urlopen(url + "/messages?" + query, timeout=CLIENT_TIMEOUT) as r:
         hits = [i for i in json.load(r)["items"] if i.get("reference") == key]
+    if hits and not hits[0].get("id"):
+        raise ValueError("the send is there but has no ID")  # found, so never treat it as "not sent"
     return hits[0]["id"] if hits else None
 
 
