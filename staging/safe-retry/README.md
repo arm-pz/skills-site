@@ -9,8 +9,8 @@ The hard case: your provider accepted the email, but the confirmation never came
 Try the worked example, no account or network needed:
 
     cd ~/.claude/skills/safe-retry/examples/weekly-update
-    python ../../scripts/retry_check.py before.json   # 2 pass, 9 fail
-    python ../../scripts/retry_check.py after.json    # 11 pass
+    python ../../scripts/retry_check.py before.json   # 2 pass, 10 fail
+    python ../../scripts/retry_check.py after.json    # 12 pass
 
 Python 3.9+, standard library only. Your job can be in any language. It needs to read its provider URL and run date from environment variables.
 

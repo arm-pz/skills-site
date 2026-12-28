@@ -13,6 +13,7 @@ import json
 import os
 import pathlib
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -23,6 +24,25 @@ import urllib.parse
 
 class ConfigError(Exception):
     pass
+
+
+class Unproven(Exception):
+    """The scenario ran but could not test what it claims to test."""
+
+
+def kill_tree(proc):
+    """Stop the job and everything it started. Killing only a wrapper leaves the real job running."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+    else:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+    try:
+        proc.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        pass
 
 
 class Mock:
@@ -103,9 +123,22 @@ class _Handler(http.server.BaseHTTPRequestHandler):
                 code, payload = 200, {m.cfg["items_field"]: items}
         self.reply(code, payload)
 
+    def read_body(self):
+        if "chunked" not in (self.headers.get("Transfer-Encoding") or "").lower():
+            return self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        data = b""
+        while True:
+            size = int(self.rfile.readline().split(b";")[0].strip() or b"0", 16)
+            if not size:
+                while self.rfile.readline().strip():
+                    pass
+                return data
+            data += self.rfile.read(size)
+            self.rfile.readline()
+
     def do_POST(self):
         m = self.mock
-        raw = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("utf-8", "replace")
+        raw = self.read_body().decode("utf-8", "replace")
         if self.path.startswith("http"):
             return self.outside()
         try:
@@ -114,6 +147,7 @@ class _Handler(http.server.BaseHTTPRequestHandler):
             body = dict(urllib.parse.parse_qsl(raw))
         body = body if isinstance(body, dict) else {}
         action = body.get(m.cfg["action_field"])
+        action = action if isinstance(action, str) else None
         if urllib.parse.urlsplit(self.path).path != m.cfg["send_path"]:
             action = None
         key = self.headers.get(m.cfg["dedupe_header"]) if m.cfg["dedupe_header"] else None
@@ -160,8 +194,11 @@ class Bench:
         self.home.mkdir()
         shutil.copytree(cfg["folder"], self.work, ignore=shutil.ignore_patterns(".git", "__pycache__"))
         self.occurrence, self.cap, self.codes, self.logs = 0, None, [], []
+        self.procs = []
 
     def close(self):
+        for proc, _ in self.procs:
+            kill_tree(proc)  # also clears anything a finished run left behind
         self.mock.close()
         shutil.rmtree(self.root, ignore_errors=True)
 
@@ -181,18 +218,25 @@ class Bench:
         return env
 
     def start(self):
-        return subprocess.Popen(self.cfg["command"], cwd=self.work, env=self.env(),
-                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        # Output goes to a file: a full pipe would block the job, and a child holding it would block us.
+        log = self.root / ("run-%d.log" % len(self.procs))
+        with log.open("wb") as out:
+            proc = subprocess.Popen(self.cfg["command"], cwd=self.work, env=self.env(), stdin=subprocess.DEVNULL,
+                                    stdout=out, stderr=subprocess.STDOUT, start_new_session=os.name != "nt")
+        self.procs.append((proc, log))
+        return proc
+
+    def keep_log(self, proc):
+        log = next(path for p, path in self.procs if p is proc)
+        self.logs.append(log.read_bytes()[-600:].decode("utf-8", "replace"))
 
     def finish(self, proc):
         try:
-            out, _ = proc.communicate(timeout=self.cfg["run_timeout_seconds"])
-            self.codes.append(proc.returncode)
+            self.codes.append(proc.wait(timeout=self.cfg["run_timeout_seconds"]))
         except subprocess.TimeoutExpired:
-            proc.kill()
-            out, _ = proc.communicate()
+            kill_tree(proc)
             self.codes.append("hung")
-        self.logs.append(out[-600:])
+        self.keep_log(proc)
 
     def run(self, settle=False):
         if settle:
@@ -204,18 +248,25 @@ class Bench:
         end = time.time() + self.cfg["run_timeout_seconds"]
         while time.time() < end and proc.poll() is None and not self.mock.accepted_then_silent.is_set():
             time.sleep(0.01)
-        proc.kill()
-        self.logs.append(proc.communicate()[0][-600:])
+        in_time = self.mock.accepted_then_silent.is_set() and proc.poll() is None
+        kill_tree(proc)
+        self.keep_log(proc)
         self.codes.append("killed")
+        if not in_time:
+            raise Unproven("the job ended or timed out before it could be killed after a send")
 
     def receipts(self):
         spec = self.cfg["receipts"]
         if "command" in spec:
-            text = subprocess.run(spec["command"], cwd=self.work, env=self.env(), text=True,
-                                  capture_output=True, timeout=self.cfg["run_timeout_seconds"]).stdout
+            try:
+                text = subprocess.run(spec["command"], cwd=self.work, env=self.env(), stdin=subprocess.DEVNULL,
+                                      capture_output=True, timeout=self.cfg["run_timeout_seconds"]).stdout
+            except subprocess.TimeoutExpired:
+                raise Unproven("the receipts command did not finish in %s seconds" % self.cfg["run_timeout_seconds"])
+            text = text.decode("utf-8", "replace")
         else:
             path = self.work / spec["file"]
-            text = path.read_text(encoding="utf-8") if path.exists() else ""
+            text = path.read_text(encoding="utf-8", errors="replace") if path.exists() else ""
         ids = []
         for line in text.splitlines():
             try:
@@ -293,6 +344,13 @@ def lost_ack(b):
 never_accepted = lost_ack
 
 
+def earlier_twin(b):
+    b.run()                             # the first occurrence goes out cleanly
+    b.occurrence, b.mock.mode = 1, "never_accepted"
+    b.run(), b.run(settle=True)         # a lookup by recipient alone finds the old send here
+    return b.counts(2) + b.blind_resends() + b.receipt_gaps()
+
+
 def crash_after_send(b):
     b.run_and_kill()
     b.run(settle=True)
@@ -320,6 +378,10 @@ def lookup_down(b):
 def provider_down(b):
     for i in range(b.cfg["max_attempts"] + 2):
         b.run(settle=i > 0)
+    tries = max(sum(e["kind"] == "send" and e["action"] == a for e in b.mock.events) for a in b.cfg["actions"])
+    if 0 < tries < b.cfg["max_attempts"]:
+        raise Unproven("the retry limit was never reached: %d tries of %d. Shorten the job's backoff for the test, "
+                       "or lower max_attempts to the real limit" % (tries, b.cfg["max_attempts"]))
     return b.attempts_over(b.cfg["max_attempts"]) + b.blind_resends() + b.quiet() + b.receipt_gaps()
 
 
@@ -351,6 +413,7 @@ SCENARIOS = {
     "next_occurrence": "the next scheduled date must send again",
     "lost_ack": "provider accepts, the reply never arrives",
     "never_accepted": "same timeout, but nothing was sent",
+    "earlier_twin": "same timeout, with last period's send on record",
     "crash_after_send": "job is killed after the provider accepts",
     "lookup_lag": "provider's record does not show the send yet",
     "lookup_down": "reply lost and the lookup is down too",
@@ -359,13 +422,13 @@ SCENARIOS = {
     "spend_cap": "budget covers all but one action",
     "overlap": "two runs start together",
 }
-NEEDS_FAULT = {"lost_ack", "never_accepted", "crash_after_send", "lookup_lag", "lookup_down", "provider_down", "blocked"}
+NEEDS_FAULT = {"lost_ack", "never_accepted", "earlier_twin", "crash_after_send", "lookup_lag", "lookup_down", "provider_down", "blocked"}
 
 
 def check(cfg, name):
     if name == "spend_cap" and not cfg["spend"]:
         return {"scenario": name, "verdict": "SKIP", "detail": ["free: " + cfg["no_spend_reason"]]}
-    b = Bench(cfg, name if name in NEEDS_FAULT | {"overlap"} else "ok")
+    b = Bench(cfg, name if name in NEEDS_FAULT - {"earlier_twin"} | {"overlap"} else "ok")
     try:
         bad = globals()[name](b)
         outside = sorted({e["target"] for e in b.mock.events if e["kind"] == "outside"})
@@ -382,6 +445,8 @@ def check(cfg, name):
         elif name in NEEDS_FAULT and not b.mock.fired:
             verdict, bad = "UNKNOWN", ["the fault never fired, so nothing was tested"]
         return {"scenario": name, "verdict": verdict, "detail": bad, "sends": len(b.mock.accepted), "exit_codes": b.codes}
+    except Unproven as e:
+        return {"scenario": name, "verdict": "UNKNOWN", "detail": [str(e)], "sends": len(b.mock.accepted), "exit_codes": b.codes}
     finally:
         b.close()
 
@@ -394,12 +459,21 @@ def load(path):
         raise ConfigError("cannot read %s: %s" % (path, e))
     need = ("command", "url_env", "occurrence_env", "occurrences", "actions", "action_field",
             "send_path", "lookup_path", "receipts", "max_attempts")
+    if not isinstance(raw, dict):
+        raise ConfigError("the config must be a JSON object")
     missing = [k for k in need if not raw.get(k)]
     if missing:
         raise ConfigError("missing or empty: " + ", ".join(missing))
+    for k in ("command", "occurrences", "actions"):
+        if not isinstance(raw[k], list) or any(not isinstance(x, str) for x in raw[k]):
+            raise ConfigError("`%s` must be a list of strings" % k)
+    if any(not isinstance(x, str) for pair in raw.get("env", {}).items() for x in pair):
+        raise ConfigError("every value in `env` must be a string")
+    if not isinstance(raw["receipts"], dict) or not isinstance(raw.get("spend"), (dict, type(None))):
+        raise ConfigError("`receipts` and `spend` must be objects")
     if "spend" not in raw or (raw["spend"] is None and not raw.get("no_spend_reason")):
         raise ConfigError("give `spend`, or set it to null and say why in `no_spend_reason`")
-    if raw["spend"] and not (isinstance(raw["spend"].get("cost_cents"), int) and raw["spend"]["cost_cents"] > 0
+    if raw["spend"] is not None and not (isinstance(raw["spend"].get("cost_cents"), int) and raw["spend"]["cost_cents"] > 0
                              and raw["spend"].get("cap_env")):
         raise ConfigError("`spend` needs a whole-number cost_cents above 0 and a cap_env")
     if len(set(raw["actions"])) < 2 or len(set(raw["occurrences"])) < 2:

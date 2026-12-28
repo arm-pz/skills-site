@@ -21,10 +21,10 @@ Everything runs against a mock on this machine. Never point it at a live account
 
        python scripts/retry_check.py CONFIG.json
 
-   It copies the job's folder for each of 11 scenarios, drops your shell's variables, and routes proxy-aware calls to the mock, where a live call counts as a failure. That is a safety net and not a sandbox: a client that ignores proxy settings can still get out, so remove live credentials from the folder first.
+   It copies the job's folder for each of 12 scenarios, drops your shell's variables, and routes proxy-aware calls to the mock, where a live call counts as a failure. That is a safety net and not a sandbox: a client that ignores proxy settings can still get out, so remove live credentials from the folder first. Only the folder and the home directory are copied. If the job keeps its ledger or state anywhere else, pass it a test path through `env`, or the mock sends are written into your live records.
 
 5. **Fix the job in this order.** `examples/weekly-update/job_after.py` is a working version.
-   1. Write the intent (key, attempt number, time) to durable storage **before** sending. Claim it atomically, so two runs can't both take it.
+   1. Write the intent (key, attempt number, time) to durable storage **before** sending. Claim it atomically, and only if its state is still what this run read, so two runs can't both take it. Keep the storage at a fixed path, never one relative to where the job was started.
    2. On the next try, an intent with no outcome is **unknown**. Look it up before anything else.
    3. Found: record the provider's ID as the receipt and move on. Not found: wait out the settle window, then resend with the same key. Lookup failed: hold. A failed lookup is not a "no".
    4. A refusal (bad address, sender not authorised) is held for a person after one try. Checking it every hour changes nothing.
@@ -41,7 +41,7 @@ Everything runs against a mock on this machine. Never point it at a live account
 | --- | --- |
 | `PASS` | The fault happened and the job handled it. |
 | `FAIL` | Each line names the action and what went wrong. |
-| `UNKNOWN` | The job never called the mock, or the fault never fired. Nothing was tested. Never report it as a pass. |
+| `UNKNOWN` | The job never called the mock, the fault never fired, or the retry limit was never reached. Nothing was tested. Never report it as a pass. |
 | `SKIP` | Only for a job declared free, with the reason shown. |
 
 Exit code 0 means every scenario passed or was skipped, 1 means a failure, 2 means an unknown or a config error.

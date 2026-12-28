@@ -5,8 +5,10 @@
     python job_after.py --release KEY   a person clears a held action, after fixing the cause
 """
 import contextlib
+import http.client
 import json
 import os
+import pathlib
 import sqlite3
 import sys
 import time
@@ -20,7 +22,11 @@ COST_CENTS = 5
 CLIENT_TIMEOUT = 0.5    # demo value; use 10 to 30 seconds live
 SETTLE = float(os.environ.get("SETTLE_SECONDS", "900"))  # longer than the timeout and the provider's lag
 
-db = sqlite3.connect("ledger.db", timeout=30, isolation_level=None)
+LEDGER = pathlib.Path(__file__).with_name("ledger.db")  # never relative to where the job was started
+# A cut-off reply raises HTTPException, which is not an OSError.
+UNCLEAR = (OSError, ValueError, KeyError, http.client.HTTPException)
+
+db = sqlite3.connect(LEDGER, timeout=30, isolation_level=None)
 db.execute("""CREATE TABLE IF NOT EXISTS actions(key TEXT PRIMARY KEY, week TEXT, state TEXT,
               attempts INTEGER, tried_at REAL, provider_id TEXT, note TEXT)""")
 
@@ -41,11 +47,11 @@ def mark(key, state, provider_id=None, note=""):
                (state, provider_id, note, key))
 
 
-def claim(key, week, cap, seen_attempts):
+def claim(key, week, cap, seen_state, seen_attempts):
     """Record the intent. Returns None when this run may send, or the reason it may not."""
     with transaction():
-        row = db.execute("SELECT attempts FROM actions WHERE key=?", (key,)).fetchone()
-        if (row[0] if row else 0) != seen_attempts:
+        row = db.execute("SELECT state, attempts FROM actions WHERE key=?", (key,)).fetchone()
+        if (row or ("new", 0)) != (seen_state, seen_attempts):
             return "another run has it"
         if row is None:
             reserved = db.execute("SELECT COUNT(*) FROM actions WHERE week=?", (week,)).fetchone()[0]
@@ -75,7 +81,7 @@ def deliver(url, week, cap, to):
     if state == "sending":  # an earlier try has no known outcome
         try:
             found = find(url, key)
-        except (OSError, ValueError, KeyError):
+        except UNCLEAR:
             return "outcome unknown and lookup failed"
         if found:
             mark(key, "accepted", found, "reconciled")
@@ -85,21 +91,24 @@ def deliver(url, week, cap, to):
         if attempts >= MAX_ATTEMPTS:
             mark(key, "held", note="retry limit")
             return "retry limit reached"
-    refusal = claim(key, week, cap, attempts)
+    refusal = claim(key, week, cap, state, attempts)
     if refusal:
         return refusal
     body = json.dumps({"to": to, "subject": "Update, week of " + week, "reference": key}).encode()
     try:
         req = urllib.request.Request(url + "/messages", body, {"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=CLIENT_TIMEOUT) as r:
-            mark(key, "accepted", json.load(r)["id"])
+            provider_id = json.load(r)["id"]
+        if not provider_id:
+            return "accepted without an ID, check next run"
+        mark(key, "accepted", provider_id)
         return None
     except urllib.error.HTTPError as e:
         if 400 <= e.code < 500 and e.code not in (408, 409, 425, 429):
             mark(key, "held", note="refused: %d" % e.code)
             return "provider refused it (%d)" % e.code
         return "provider error %d, check next run" % e.code
-    except (OSError, ValueError, KeyError):
+    except UNCLEAR:
         return "no reply, check next run"
 
 

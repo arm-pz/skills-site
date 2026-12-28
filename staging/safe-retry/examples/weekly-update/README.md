@@ -11,6 +11,7 @@ A script emails three clients once a week. It logs each send after it succeeds a
 | Next week's run | PASS | PASS |
 | Reply lost after the send | FAIL: Asha gets 2 | PASS: 1 |
 | Same timeout, nothing sent | FAIL: resent without checking | PASS |
+| Same timeout, with last week's send on record | FAIL: resent without checking | PASS |
 | Killed right after the send | FAIL: Asha gets 2 | PASS: 1 |
 | Provider's record lags | FAIL: Asha gets 2 | PASS: 1 |
 | Reply lost and lookup down | FAIL: Asha gets 2 | PASS: held, then recovered |
