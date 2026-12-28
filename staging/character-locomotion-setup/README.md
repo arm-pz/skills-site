@@ -44,7 +44,7 @@ Method adapted from Max ([@maxt3chno, "weak prompts make puppet-like walks"](htt
 
 ## Status
 
-0.1.0. The checker's 28 tests pass. The trigger cases in `evals/trigger_cases.json` were routed by hand, not run live. Not yet tried on a clip exported from a real animation tool.
+0.1.0. The checker's 30 tests pass. The trigger cases in `evals/trigger_cases.json` were routed by hand, not run live. Not yet tried on a clip exported from a real animation tool.
 
 ## License
 

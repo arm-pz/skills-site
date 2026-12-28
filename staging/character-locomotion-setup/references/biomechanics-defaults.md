@@ -77,6 +77,7 @@ A bare joint value such as `"left_knee": 40` is read as flexion. Prefixes `left_
 
 - `loop` defaults to true; `in_place` defaults to true. For a clip that travels forward, set `"in_place": false` so foot positions are not compared across the loop seam.
 - In a clip that travels, a planted foot must stay still. In an in-place clip the body stays put, so a planted foot moves backward at walking speed, like a foot on a treadmill. `foot_sliding` then checks that every stance moves at one steady speed, and prints the speed it found. Compare it with cadence x stride / 120.
+- The last frame should be one step before the first, so `loop_continuity` expects some movement across the seam. It allows joints and, in an in-place clip, feet up to `--loop-ratio` (3) times their typical frame-to-frame change, and never less than `--loop-angle` or `--loop-pos`. A foot jump smaller than that passes, so also watch the seam, or lower `--loop-ratio`.
 - `root_speed` is optional: the speed removed to make the clip in-place, in position units per second. Without it, the checker takes the median speed of the planted feet, so it cannot see a slide that both feet share equally. When the two feet disagree, it may name both.
 - The steady-speed check assumes the travel removed was a constant speed in a straight line. For a turn, a start or a stop, export the travelling version with `"in_place": false`.
 - `planted` is optional. Without it, a foot within `--contact` of the ground counts as planted.

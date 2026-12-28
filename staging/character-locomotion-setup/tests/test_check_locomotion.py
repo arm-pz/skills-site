@@ -292,10 +292,28 @@ class LoopChecks(unittest.TestCase):
 
     def test_broken_loop_continuity_foot_jump(self):
         clip = walk_clip()
-        clip["frames"][-1]["feet"]["left"]["position"][0] = 0.3
+        clip["frames"][-1]["feet"]["left"]["position"][0] = -0.3
         code, rep, _ = run(clip)
         self.assertEqual(code, 1)
         self.assertEqual(status(rep, "loop_continuity"), "fail")
+
+    def test_normal_foot_travel_across_the_seam_passes(self):
+        # frames per cycle = 120 / cadence x fps; the seam gap is one ordinary frame of foot travel
+        for name, n, fps, stride, duty in (("walk", 26, 24, 1.4, 0.6), ("jog", 22, 30, 2.1, 0.35),
+                                           ("sprint", 14, 30, 4.3, 0.25)):
+            with self.subTest(gait=name):
+                code, rep, _ = run(walk_clip(n, fps, stride, duty))
+                self.assertEqual(status(rep, "loop_continuity"), "pass", rep)
+                self.assertEqual(status(rep, "foot_sliding"), "pass", rep)
+
+    def test_missing_part_of_the_cycle_fails_on_feet_alone(self):
+        clip = walk_clip()
+        clip["frames"] = clip["frames"][:24]
+        for fr in clip["frames"]:
+            fr["joints"] = {"spine": {"rotation_deg": fr["frame"] / 10}}
+        code, rep, _ = run(clip)
+        self.assertEqual(status(rep, "loop_continuity"), "fail", rep)
+        self.assertIn("a foot differs", rep["checks"]["loop_continuity"]["findings"][0]["message"])
 
     def test_travelling_clip_skips_foot_seam(self):
         clip = travelling(walk_clip())

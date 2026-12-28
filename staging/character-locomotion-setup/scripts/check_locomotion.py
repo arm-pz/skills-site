@@ -291,17 +291,15 @@ def check_loop(frames, loop, up, include_feet, dup_angle, dup_pos, loop_angle, l
                         "End the playback one frame earlier or strip the closing keyframe"),
         })
         return dup, cont, "duplicate end frame"
-    steps = []
-    for a, b in zip(frames, frames[1:]):
-        sa, _, _ = pose_gap(a, b, up, False)
-        steps.append(sa)
-    typical = statistics.median(steps) if steps else 0.0
-    allowed = max(loop_angle, loop_ratio * typical)
+    # The last frame is one step before the first, so an ordinary step across the seam is expected.
+    steps = [pose_gap(a, b, up, include_feet)[:2] for a, b in zip(frames, frames[1:])]
+    allowed = max(loop_angle, loop_ratio * statistics.median(s[0] for s in steps))
+    foot_allowed = max(loop_pos, loop_ratio * statistics.median(s[1] for s in steps))
     problems = []
     if ang > allowed:
         problems.append(f"joint pose differs by {ang:.2f} deg (allowed {allowed:.2f})")
-    if include_feet and foot > loop_pos:
-        problems.append(f"a foot differs by {foot:.4f} (allowed {loop_pos:g})")
+    if include_feet and foot > foot_allowed:
+        problems.append(f"a foot differs by {foot:.4f} (allowed {foot_allowed:.4f})")
     if problems:
         cont.append({
             "frames": [last["frame"], first["frame"]],
@@ -434,9 +432,9 @@ def main(argv=None):
     ap.add_argument("--loop-angle", type=float, default=5.0,
                     help="minimum allowed pose gap across the loop seam, degrees (default 5)")
     ap.add_argument("--loop-ratio", type=float, default=3.0,
-                    help="allowed seam gap as a multiple of the typical frame-to-frame change (default 3)")
+                    help="allowed seam gap, for joints and feet, as a multiple of the typical frame-to-frame change (default 3)")
     ap.add_argument("--loop-pos", type=float, default=0.05,
-                    help="allowed foot position gap across the seam of an in-place loop (default 0.05)")
+                    help="minimum allowed foot position gap across the seam of an in-place loop (default 0.05)")
     args = ap.parse_args(argv)
     try:
         limits_path = args.limits
