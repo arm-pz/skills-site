@@ -83,6 +83,32 @@ class CaptureTasteTests(unittest.TestCase):
         self.assertEqual(res.returncode, 1)
         self.assertIn("global rule requires >=2 project sources", res.stdout)
 
+    # The global guard counts distinct projects and exact approval, not punctuation or substrings
+    def test_global_source_needs_two_projects_or_exact_approval(self):
+        cases = {
+            "coffee-mockups batch #1, v1 won": 1,
+            "coffee-mockups batch #1; coffee-mockups batch #2": 1,
+            "coffee-mockups batch #1 (v1 won; saas-launch batch #1 not checked)": 1,
+            "coffee-mockups batch #1; v1 won": 1,
+            "coffee-mockups batch #1 (not user-approved)": 1,
+            "coffee-mockups batch #1; not user-approved": 1,
+            "coffee-mockups batch #1; saas-launch batch #1": 0,
+            "coffee-mockups batch #1 (v1 won); saas-launch batch #2 (v3 won)": 0,
+            "coffee-mockups batch #1; user-approved": 0,
+            "coffee-mockups batch #1; user-approved 2026-12-25": 0,
+        }
+        taste = self.dir / "global.md"
+        for source, code in cases.items():
+            with self.subTest(source=source):
+                taste.write_text(
+                    VALID_TASTE.replace("coffee-mockups batch #1; saas-launch batch #1", source),
+                    encoding="utf-8",
+                )
+                res = run_cli("validate-taste", str(taste))
+                self.assertEqual(res.returncode, code, res.stdout)
+                if code:
+                    self.assertIn("(T-003): global rule requires >=2 project sources", res.stdout)
+
     # Test 3: Explicit voice-to-brief constraints preserved + zero cross-project leakage
     def test_voice_to_brief_constraints_preserved_pass(self):
         constraints = self.dir / "constraints.json"

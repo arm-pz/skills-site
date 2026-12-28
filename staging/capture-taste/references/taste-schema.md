@@ -41,6 +41,8 @@ Ask these three questions in order for every new rejection:
    - Examples: *"Cut hype adjectives; name one concrete detail"*, *"Never bury the stop condition"*.
    - **Yes -> `global`**, ONLY if the user explicitly confirms it OR the `Source` column cites at least two distinct projects. Otherwise start it at `domain:<slug>` or `project:<slug>` and revisit during **Synthesize**.
 
+`validate-taste` checks this from `Source`. Write one `<project-slug> batch #<n>` entry per batch, separated by `;`, with any note in parentheses. A `global` rule needs entries from two different project slugs (two batches of one project do not count), or a separate `user-approved` entry with an optional date: `coffee-mockups batch #1; user-approved 2026-12-25`.
+
 ## Unwritten-pattern synthesis protocol
 
 When asked to synthesize patterns from `taste.md` and `swipe/`:

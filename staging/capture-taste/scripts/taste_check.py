@@ -6,7 +6,8 @@ Stdlib only, offline, zero paid API calls.
 Subcommands:
   validate-taste <taste.md>
       Verify every rule row has a valid ID, explicit scope (global | domain:<slug> | project:<slug>),
-      a concrete 1-sentence reason, and no single-project prop promoted to global without >=2 sources.
+      a concrete 1-sentence reason, and no single-project prop promoted to global without >=2 distinct projects
+      or a separate 'user-approved' entry in Source.
   filter <taste.md> --project <slug> --domain <slug>
       Print active rules (JSON) for the given project and domain, excluding all other projects/domains.
   check-brief --taste <taste.md> --project <slug> --domain <slug> --constraints <constraints.json> --brief <brief.txt>
@@ -49,6 +50,9 @@ REWRITE_MARKERS = [
 # The only non-blank lines the review contract allows.
 REVIEW_LINE_RE = re.compile(r"Verdict:\s*(PASS|FIX|START OVER)|Findings:(\s*none\.?)?|- .+", re.I)
 QUOTED_RE = re.compile(r'"[^"\n]*"')
+# One Source entry: "<project-slug> batch #<n>", optionally followed by a note.
+SOURCE_PROJECT_RE = re.compile(r"(?:project:)?([a-z0-9]+(?:-[a-z0-9]+)*)\s+batch\s+#?\d+\b", re.I)
+APPROVAL_RE = re.compile(r"user-approved(\s+\d{4}-\d{2}-\d{2})?", re.I)
 
 
 def parse_taste_table(text: str) -> list[dict]:
@@ -87,6 +91,15 @@ def parse_taste_table(text: str) -> list[dict]:
         }
         rows.append(row)
     return rows
+
+
+def global_source_ok(source: str) -> bool:
+    """True when Source cites two distinct projects or has a standalone user-approved entry."""
+    entries = [e.strip() for e in re.sub(r"\([^)]*\)", "", source).split(";")]
+    if any(APPROVAL_RE.fullmatch(e) for e in entries):
+        return True
+    matches = (SOURCE_PROJECT_RE.match(e) for e in entries)
+    return len({m.group(1).lower() for m in matches if m}) >= 2
 
 
 def validate_taste(path: Path) -> tuple[list[str], list[dict]]:
@@ -129,13 +142,11 @@ def validate_taste(path: Path) -> tuple[list[str], list[dict]]:
         if not source:
             errors.append(f"row {idx} ({rid}): missing source/batch attribution")
         # Guard against silently promoting a single-project rejection to global without explicit approval or >=2 projects
-        if scope == "global":
-            has_multi = ";" in source or "," in source
-            has_explicit_ok = "user-approved" in source.lower() or "explicitly approved" in source.lower()
-            if not (has_multi or has_explicit_ok):
-                errors.append(
-                    f"row {idx} ({rid}): global rule requires >=2 project sources (separated by ';') or 'user-approved' in Source"
-                )
+        if scope == "global" and not global_source_ok(source):
+            errors.append(
+                f"row {idx} ({rid}): global rule requires >=2 project sources that differ "
+                "('<project-slug> batch #<n>' entries separated by ';') or a separate 'user-approved' entry in Source"
+            )
     return errors, rows
 
 
