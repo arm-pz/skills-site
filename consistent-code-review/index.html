@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skillsmith by Caffeinity">
 <meta property="og:title" content="Consistent Code Review — AI Agent Skill for Claude Code">
-<meta property="og:description" content="Perform a deterministic, evidence-backed code review that produces the same findings on re-runs of unchanged code, reconciled against a previous report when one is supplied. Use whenever the user asks to review code, a diff, a PR or a file, says &quot;check for bugs&quot; or &quot;find bugs&quot;, complains that earlier reviews invented different bugs on the same code, or wants a review they can compare across runs, even if they never say &quot;consistent&quot; or &quot;deterministic&quot;. Not for architectural redesign, live security red-teaming (use pre-ship-security-red-team), live performance scoring (use pre-ship-performance-audit), or writing code and applying fixes (use production-code).">
+<meta property="og:description" content="Perform a deterministic, evidence-backed code review that produces the same findings on re-runs of unchanged code, reconciled against a previous report when one is supplied, as a markdown report and, for a pull request, a review-report.json that address-findings and the pr-graph merge gate read. Use whenever the user asks to review code, a diff, a PR or a file, says &quot;check for bugs&quot; or &quot;find bugs&quot;, complains that earlier reviews invented different bugs on the same code, or wants a review they can compare across runs, even if they never say &quot;consistent&quot; or &quot;deterministic&quot;. Not for architectural redesign, live security red-teaming (use pre-ship-security-red-team), live performance scoring (use pre-ship-performance-audit), or writing code and applying fixes (use production-code).">
 <meta property="og:url" content="https://skillsmith.tech/consistent-code-review/">
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light dark">
@@ -27,7 +27,7 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
   "url": "https://skillsmith.tech/consistent-code-review/",
-  "description": "Perform a deterministic, evidence-backed code review that produces the same findings on re-runs of unchanged code, reconciled against a previous report when one is supplied. Use whenever the user asks to review code, a diff, a PR or a file, says \"check for bugs\" or \"find bugs\", complains that earlier reviews invented different bugs on the same code, or wants a review they can compare across runs, even if they never say \"consistent\" or \"deterministic\". Not for architectural redesign, live security red-teaming (use pre-ship-security-red-team), live performance scoring (use pre-ship-performance-audit), or writing code and applying fixes (use production-code).",
+  "description": "Perform a deterministic, evidence-backed code review that produces the same findings on re-runs of unchanged code, reconciled against a previous report when one is supplied, as a markdown report and, for a pull request, a review-report.json that address-findings and the pr-graph merge gate read. Use whenever the user asks to review code, a diff, a PR or a file, says \"check for bugs\" or \"find bugs\", complains that earlier reviews invented different bugs on the same code, or wants a review they can compare across runs, even if they never say \"consistent\" or \"deterministic\". Not for architectural redesign, live security red-teaming (use pre-ship-security-red-team), live performance scoring (use pre-ship-performance-audit), or writing code and applying fixes (use production-code).",
   "codeRepository": "https://github.com/arm-pz/consistent-code-review",
   "publisher": {
     "@type": "Organization",
@@ -43,7 +43,7 @@
     "https://github.com/arm-pz/consistent-code-review"
   ],
   "license": "https://spdx.org/licenses/MIT.html",
-  "softwareVersion": "1.0.0",
+  "softwareVersion": "1.1.0",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -108,14 +108,14 @@
     <div class="install-line">
       <button class="cmd" type="button" data-copy="npx skills add arm-pz/consistent-code-review" aria-label="Copy the install command"><span id="cmd">npx skills add arm-pz/consistent-code-review</span><span class="copy" aria-hidden="true">Copy</span></button>
     </div>
-    <p class="facts">1 file and 153 lines, free under MIT. Built from <a href="https://github.com/arm-pz/consistent-code-review" target="_blank" rel="noopener">arm-pz/consistent-code-review</a> at <code>7aaf61d</code>.</p>
+    <p class="facts">1 file and 172 lines, free under MIT. Built from <a href="https://github.com/arm-pz/consistent-code-review" target="_blank" rel="noopener">arm-pz/consistent-code-review</a> at <code>a59a9ad</code>.</p>
   </div>
 </header>
 
 <section class="purpose tone" aria-labelledby="for-h">
   <div class="wrap">
     <h2 id="for-h">What it is for</h2>
-    <p class="body">Perform a deterministic, evidence-backed code review that produces the same findings on re-runs of unchanged code, reconciled against a previous report when one is supplied. Use whenever the user asks to review code, a diff, a PR or a file, says &quot;check for bugs&quot; or &quot;find bugs&quot;, complains that earlier reviews invented different bugs on the same code, or wants a review they can compare across runs, even if they never say &quot;consistent&quot; or &quot;deterministic&quot;.</p>
+    <p class="body">Perform a deterministic, evidence-backed code review that produces the same findings on re-runs of unchanged code, reconciled against a previous report when one is supplied, as a markdown report and, for a pull request, a review-report.json that address-findings and the pr-graph merge gate read. Use whenever the user asks to review code, a diff, a PR or a file, says &quot;check for bugs&quot; or &quot;find bugs&quot;, complains that earlier reviews invented different bugs on the same code, or wants a review they can compare across runs, even if they never say &quot;consistent&quot; or &quot;deterministic&quot;.</p>
     <div class="uses">
     <div class="uses-col not">
       <h3>Not for</h3>
@@ -131,8 +131,8 @@
     <h2 id="qb-h">Know what you are installing.</h2>
     <p class="qb-lead">Version, date and limits are read from the repo on every sync, and the check runs every night. Real-world runs are listed only with their evidence.</p>
     <dl class="qb-grid">
-      <div><dt>Version</dt><dd>1.0.0<small>commit 7aaf61d</small></dd></div>
-      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/consistent-code-review/commits" target="_blank" rel="noopener">13 Dec 2026</a><small>last commit to the repo</small></dd></div>
+      <div><dt>Version</dt><dd>1.1.0<small>commit a59a9ad</small></dd></div>
+      <div><dt>Updated</dt><dd><a href="https://github.com/arm-pz/consistent-code-review/commits" target="_blank" rel="noopener">28 Dec 2026</a><small>last commit to the repo</small></dd></div>
       <div><dt>Works in</dt><dd>Claude Code, Codex, Cursor, Qoder and any agent that loads a SKILL.md<small>plain text; no API keys</small></dd></div>
       <div><dt>Nightly check</dt><dd>Passing<small>No failures or warnings. <a href="https://github.com/arm-pz/skills-site/blob/main/.github/workflows/health.yml" target="_blank" rel="noopener">How it is checked</a></small></dd></div>
       <div><dt>Last real-world run</dt><dd>2 Nov 2026, on skills-site pipeline (2,535 lines)<small>Found the keyword rule that tags a skill from its &quot;Not for&quot; clause, which had mis-tagged this skill&#x27;s own page. <a href="https://github.com/arm-pz/skills-site/commit/db04809" target="_blank" rel="noopener">See the run</a></small></dd></div>
@@ -145,13 +145,13 @@
 <section class="ships" aria-labelledby="ships-h">
   <div class="wrap">
     <h2 id="ships-h">Every file it installs</h2>
-    <p class="sub">Measured from the packed archive at commit <code>7aaf61d</code>. A skill is plain text your agent reads, so this list is all of it.</p>
+    <p class="sub">Measured from the packed archive at commit <code>a59a9ad</code>. A skill is plain text your agent reads, so this list is all of it.</p>
     <table class="files">
       <thead class="sr-only"><tr><th>File</th><th>Lines</th><th>Bytes</th></tr></thead>
       <tbody>
-        <tr><td>SKILL.md</td><td class="n">153</td><td class="n bytes">8,995 B</td></tr>
+        <tr><td>SKILL.md</td><td class="n">172</td><td class="n bytes">12,934 B</td></tr>
       </tbody>
-      <tfoot><tr><td>1 file</td><td class="n">153</td><td class="n bytes">4 KB</td></tr></tfoot>
+      <tfoot><tr><td>1 file</td><td class="n">172</td><td class="n bytes">5 KB</td></tr></tfoot>
     </table>
   </div>
 </section>
