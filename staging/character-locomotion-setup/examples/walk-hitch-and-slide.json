@@ -1,0 +1,673 @@
+{
+ "name": "walk-duplicate-end",
+ "fps": 30,
+ "loop": true,
+ "in_place": true,
+ "up_axis": "y",
+ "ground_height": 0.0,
+ "frames": [
+  {
+   "frame": 0,
+   "joints": {
+    "left_hip": {
+     "flexion_deg": 0.0
+    },
+    "right_hip": {
+     "flexion_deg": -0.0
+    },
+    "left_knee": {
+     "flexion_deg": 8.9632
+    },
+    "right_knee": {
+     "flexion_deg": 51.0368
+    },
+    "left_elbow": {
+     "flexion_deg": 25.0
+    },
+    "right_elbow": {
+     "flexion_deg": 25.0
+    },
+    "left_wrist": {
+     "deviation_deg": 0.0,
+     "flexion_deg": 8.0
+    },
+    "right_wrist": {
+     "deviation_deg": -0.0
+    },
+    "spine": {
+     "rotation_deg": 0.0
+    }
+   },
+   "feet": {
+    "left": {
+     "position": [
+      0.15,
+      0.0,
+      0.1
+     ],
+     "planted": true
+    },
+    "right": {
+     "position": [
+      0.15,
+      0.0259,
+      -0.1
+     ],
+     "planted": false
+    }
+   }
+  },
+  {
+   "frame": 1,
+   "joints": {
+    "left_hip": {
+     "flexion_deg": 10.0
+    },
+    "right_hip": {
+     "flexion_deg": -10.0
+    },
+    "left_knee": {
+     "flexion_deg": 18.5354
+    },
+    "right_knee": {
+     "flexion_deg": 41.4646
+    },
+    "left_elbow": {
+     "flexion_deg": 30.0
+    },
+    "right_elbow": {
+     "flexion_deg": 20.0
+    },
+    "left_wrist": {
+     "deviation_deg": 2.5,
+     "flexion_deg": 6.9282
+    },
+    "right_wrist": {
+     "deviation_deg": -2.5
+    },
+    "spine": {
+     "rotation_deg": 3.0
+    }
+   },
+   "feet": {
+    "left": {
+     "position": [
+      0.13,
+      0.0,
+      0.1
+     ],
+     "planted": true
+    },
+    "right": {
+     "position": [
+      -0.0263,
+      0.0707,
+      -0.1
+     ],
+     "planted": false
+    }
+   }
+  },
+  {
+   "frame": 2,
+   "joints": {
+    "left_hip": {
+     "flexion_deg": 17.3205
+    },
+    "right_hip": {
+     "flexion_deg": -17.3205
+    },
+    "left_knee": {
+     "flexion_deg": 31.1795
+    },
+    "right_knee": {
+     "flexion_deg": 28.8205
+    },
+    "left_elbow": {
+     "flexion_deg": 33.6603
+    },
+    "right_elbow": {
+     "flexion_deg": 16.3397
+    },
+    "left_wrist": {
+     "deviation_deg": 4.3301,
+     "flexion_deg": 4.0
+    },
+    "right_wrist": {
+     "deviation_deg": -4.3301
+    },
+    "spine": {
+     "rotation_deg": 5.1962
+    }
+   },
+   "feet": {
+    "left": {
+     "position": [
+      0.11,
+      0.0,
+      0.1
+     ],
+     "planted": true
+    },
+    "right": {
+     "position": [
+      -0.1353,
+      0.0966,
+      -0.1
+     ],
+     "planted": false
+    }
+   }
+  },
+  {
+   "frame": 3,
+   "joints": {
+    "left_hip": {
+     "flexion_deg": 20.0
+    },
+    "right_hip": {
+     "flexion_deg": -20.0
+    },
+    "left_knee": {
+     "flexion_deg": 43.5076
+    },
+    "right_knee": {
+     "flexion_deg": 16.4924
+    },
+    "left_elbow": {
+     "flexion_deg": 35.0
+    },
+    "right_elbow": {
+     "flexion_deg": 15.0
+    },
+    "left_wrist": {
+     "deviation_deg": 5.0,
+     "flexion_deg": 0.0
+    },
+    "right_wrist": {
+     "deviation_deg": -5.0
+    },
+    "spine": {
+     "rotation_deg": 6.0
+    }
+   },
+   "feet": {
+    "left": {
+     "position": [
+      0.09,
+      0.0,
+      0.1
+     ],
+     "planted": true
+    },
+    "right": {
+     "position": [
+      -0.1353,
+      0.0966,
+      -0.1
+     ],
+     "planted": false
+    }
+   }
+  },
+  {
+   "frame": 4,
+   "joints": {
+    "left_hip": {
+     "flexion_deg": 17.3205
+    },
+    "right_hip": {
+     "flexion_deg": -17.3205
+    },
+    "left_knee": {
+     "flexion_deg": 52.2163
+    },
+    "right_knee": {
+     "flexion_deg": 7.7837
+    },
+    "left_elbow": {
+     "flexion_deg": 33.6603
+    },
+    "right_elbow": {
+     "flexion_deg": 16.3397
+    },
+    "left_wrist": {
+     "deviation_deg": 4.3301,
+     "flexion_deg": -4.0
+    },
+    "right_wrist": {
+     "deviation_deg": -4.3301
+    },
+    "spine": {
+     "rotation_deg": 5.1962
+    }
+   },
+   "feet": {
+    "left": {
+     "position": [
+      0.07,
+      0.0,
+      0.1
+     ],
+     "planted": true
+    },
+    "right": {
+     "position": [
+      -0.0263,
+      0.0707,
+      -0.1
+     ],
+     "planted": false
+    }
+   }
+  },
+  {
+   "frame": 5,
+   "joints": {
+    "left_hip": {
+     "flexion_deg": 10.0
+    },
+    "right_hip": {
+     "flexion_deg": -10.0
+    },
+    "left_knee": {
+     "flexion_deg": 54.9722
+    },
+    "right_knee": {
+     "flexion_deg": 5.0278
+    },
+    "left_elbow": {
+     "flexion_deg": 30.0
+    },
+    "right_elbow": {
+     "flexion_deg": 20.0
+    },
+    "left_wrist": {
+     "deviation_deg": 2.5,
+     "flexion_deg": -6.9282
+    },
+    "right_wrist": {
+     "deviation_deg": -2.5
+    },
+    "spine": {
+     "rotation_deg": 3.0
+    }
+   },
+   "feet": {
+    "left": {
+     "position": [
+      0.05,
+      0.0,
+      0.1
+     ],
+     "planted": true
+    },
+    "right": {
+     "position": [
+      0.15,
+      0.0259,
+      -0.1
+     ],
+     "planted": false
+    }
+   }
+  },
+  {
+   "frame": 6,
+   "joints": {
+    "left_hip": {
+     "flexion_deg": 0.0
+    },
+    "right_hip": {
+     "flexion_deg": -0.0
+    },
+    "left_knee": {
+     "flexion_deg": 51.0368
+    },
+    "right_knee": {
+     "flexion_deg": 8.9632
+    },
+    "left_elbow": {
+     "flexion_deg": 25.0
+    },
+    "right_elbow": {
+     "flexion_deg": 25.0
+    },
+    "left_wrist": {
+     "deviation_deg": 0.0,
+     "flexion_deg": -8.0
+    },
+    "right_wrist": {
+     "deviation_deg": -0.0
+    },
+    "spine": {
+     "rotation_deg": 0.0
+    }
+   },
+   "feet": {
+    "left": {
+     "position": [
+      0.15,
+      0.0259,
+      0.1
+     ],
+     "planted": false
+    },
+    "right": {
+     "position": [
+      0.15,
+      0.0,
+      -0.1
+     ],
+     "planted": true
+    }
+   }
+  },
+  {
+   "frame": 7,
+   "joints": {
+    "left_hip": {
+     "flexion_deg": -10.0
+    },
+    "right_hip": {
+     "flexion_deg": 10.0
+    },
+    "left_knee": {
+     "flexion_deg": 41.4646
+    },
+    "right_knee": {
+     "flexion_deg": 18.5354
+    },
+    "left_elbow": {
+     "flexion_deg": 20.0
+    },
+    "right_elbow": {
+     "flexion_deg": 30.0
+    },
+    "left_wrist": {
+     "deviation_deg": -2.5,
+     "flexion_deg": -6.9282
+    },
+    "right_wrist": {
+     "deviation_deg": 2.5
+    },
+    "spine": {
+     "rotation_deg": -3.0
+    }
+   },
+   "feet": {
+    "left": {
+     "position": [
+      -0.0263,
+      0.0707,
+      0.1
+     ],
+     "planted": false
+    },
+    "right": {
+     "position": [
+      0.15,
+      0.0,
+      -0.1
+     ],
+     "planted": true
+    }
+   }
+  },
+  {
+   "frame": 8,
+   "joints": {
+    "left_hip": {
+     "flexion_deg": -17.3205
+    },
+    "right_hip": {
+     "flexion_deg": 17.3205
+    },
+    "left_knee": {
+     "flexion_deg": 28.8205
+    },
+    "right_knee": {
+     "flexion_deg": 31.1795
+    },
+    "left_elbow": {
+     "flexion_deg": 16.3397
+    },
+    "right_elbow": {
+     "flexion_deg": 33.6603
+    },
+    "left_wrist": {
+     "deviation_deg": -4.3301,
+     "flexion_deg": -4.0
+    },
+    "right_wrist": {
+     "deviation_deg": 4.3301
+    },
+    "spine": {
+     "rotation_deg": -5.1962
+    }
+   },
+   "feet": {
+    "left": {
+     "position": [
+      -0.1353,
+      0.0966,
+      0.1
+     ],
+     "planted": false
+    },
+    "right": {
+     "position": [
+      0.15,
+      0.0,
+      -0.1
+     ],
+     "planted": true
+    }
+   }
+  },
+  {
+   "frame": 9,
+   "joints": {
+    "left_hip": {
+     "flexion_deg": -20.0
+    },
+    "right_hip": {
+     "flexion_deg": 20.0
+    },
+    "left_knee": {
+     "flexion_deg": 16.4924
+    },
+    "right_knee": {
+     "flexion_deg": 43.5076
+    },
+    "left_elbow": {
+     "flexion_deg": 15.0
+    },
+    "right_elbow": {
+     "flexion_deg": 35.0
+    },
+    "left_wrist": {
+     "deviation_deg": -5.0,
+     "flexion_deg": -0.0
+    },
+    "right_wrist": {
+     "deviation_deg": 5.0
+    },
+    "spine": {
+     "rotation_deg": -6.0
+    }
+   },
+   "feet": {
+    "left": {
+     "position": [
+      -0.1353,
+      0.0966,
+      0.1
+     ],
+     "planted": false
+    },
+    "right": {
+     "position": [
+      0.15,
+      0.0,
+      -0.1
+     ],
+     "planted": true
+    }
+   }
+  },
+  {
+   "frame": 10,
+   "joints": {
+    "left_hip": {
+     "flexion_deg": -17.3205
+    },
+    "right_hip": {
+     "flexion_deg": 17.3205
+    },
+    "left_knee": {
+     "flexion_deg": 7.7837
+    },
+    "right_knee": {
+     "flexion_deg": 52.2163
+    },
+    "left_elbow": {
+     "flexion_deg": 16.3397
+    },
+    "right_elbow": {
+     "flexion_deg": 33.6603
+    },
+    "left_wrist": {
+     "deviation_deg": -4.3301,
+     "flexion_deg": 4.0
+    },
+    "right_wrist": {
+     "deviation_deg": 4.3301
+    },
+    "spine": {
+     "rotation_deg": -5.1962
+    }
+   },
+   "feet": {
+    "left": {
+     "position": [
+      -0.0263,
+      0.0707,
+      0.1
+     ],
+     "planted": false
+    },
+    "right": {
+     "position": [
+      0.15,
+      0.0,
+      -0.1
+     ],
+     "planted": true
+    }
+   }
+  },
+  {
+   "frame": 11,
+   "joints": {
+    "left_hip": {
+     "flexion_deg": -10.0
+    },
+    "right_hip": {
+     "flexion_deg": 10.0
+    },
+    "left_knee": {
+     "flexion_deg": 5.0278
+    },
+    "right_knee": {
+     "flexion_deg": 54.9722
+    },
+    "left_elbow": {
+     "flexion_deg": 20.0
+    },
+    "right_elbow": {
+     "flexion_deg": 30.0
+    },
+    "left_wrist": {
+     "deviation_deg": -2.5,
+     "flexion_deg": 6.9282
+    },
+    "right_wrist": {
+     "deviation_deg": 2.5
+    },
+    "spine": {
+     "rotation_deg": -3.0
+    }
+   },
+   "feet": {
+    "left": {
+     "position": [
+      0.15,
+      0.0259,
+      0.1
+     ],
+     "planted": false
+    },
+    "right": {
+     "position": [
+      0.15,
+      0.0,
+      -0.1
+     ],
+     "planted": true
+    }
+   }
+  },
+  {
+   "frame": 12,
+   "joints": {
+    "left_hip": {
+     "flexion_deg": 0.0
+    },
+    "right_hip": {
+     "flexion_deg": -0.0
+    },
+    "left_knee": {
+     "flexion_deg": 8.9632
+    },
+    "right_knee": {
+     "flexion_deg": 51.0368
+    },
+    "left_elbow": {
+     "flexion_deg": 25.0
+    },
+    "right_elbow": {
+     "flexion_deg": 25.0
+    },
+    "left_wrist": {
+     "deviation_deg": 0.0,
+     "flexion_deg": 8.0
+    },
+    "right_wrist": {
+     "deviation_deg": -0.0
+    },
+    "spine": {
+     "rotation_deg": 0.0
+    }
+   },
+   "feet": {
+    "left": {
+     "position": [
+      0.15,
+      0.0,
+      0.1
+     ],
+     "planted": true
+    },
+    "right": {
+     "position": [
+      0.15,
+      0.0259,
+      -0.1
+     ],
+     "planted": false
+    }
+   }
+  }
+ ]
+}

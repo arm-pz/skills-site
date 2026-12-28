@@ -30,6 +30,18 @@
       "name": "stop-repeat-feedback",
       "about": "Agent skill for when you keep giving your AI agent the same feedback. Turns each correction into a lesson the next task must pass, has a different agent check the exact files, and uses a script to answer READY, HOLD or STOP.",
       "topics": ["ai-agents", "feedback", "quality-gate", "regression-testing", "multi-agent"]
+    },
+    {
+      "name": "character-locomotion-setup",
+      "about": "Agent skill that sets up natural walk, jog, sprint, sneak and turn cycles for a rigged 3D character: gait numbers, joint limits, IK foot planting, counter-rotation and arm follow-through. A stdlib script checks exported clips for joint-limit breaks, foot sliding, joint snapping, loop seam jumps and duplicate end frames.",
+      "topics": [
+        "animation",
+        "locomotion",
+        "3d",
+        "character-animation",
+        "rigging",
+        "game-development"
+      ]
     }
   ]
 }
