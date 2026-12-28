@@ -3,7 +3,7 @@
 Runs the three pre-launch passes in order — web-preflight for external exposure, pre-ship-security-red-team for application behaviour in an isolated environment, pre-ship-performance-audit for measured speed — records each lane's own verdict and findings into one ledger, and computes a single release posture (HOLD or ready) with a script rather than judgement. Use when someone asks "is this safe to launch", "ready to ship", "should we deploy", "give me a go/no-go", or before any deploy of a site or client app you own or are authorized to test. Three verdicts stay separate; a pass in one lane never covers another. Variant: this fork runs the lanes itself and copies their finding tables verbatim; it is the default release gate. Not for a single-lane check (invoke that skill directly), for reports that already exist (use release-gate-validator), for penetration testing of production, or for performing the deploy.
 
 Page: https://skillsmith.tech/release-gate-chair/
-Source: https://github.com/arm-pz/release-gate-chair (version 0.1.0, commit 6dbcbf7)
+Source: https://github.com/arm-pz/release-gate-chair (version 0.1.0, commit c4fb349)
 
 ## How to run it
 

@@ -3,7 +3,7 @@
 Audits and fine-tunes a skill that already exists: the description that never fires, overlap with installed siblings, stale names and counts, handoff contracts that do not hand off. Ships check_skill.py, a deterministic validator over frontmatter, folder and heading agreement, description length and reference paths that do not exist. Not for creating one from scratch; that is draft-skill.
 
 Page: https://skillsmith.tech/tune-skill/
-Source: https://github.com/arm-pz/tune-skill (version 1.0.0, commit afef3e4)
+Source: https://github.com/arm-pz/tune-skill (version 1.0.0, commit 7c2e66e)
 
 ## How to run it
 

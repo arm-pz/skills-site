@@ -3,7 +3,7 @@
 Turns a list of your own prompts into a finished, tested skill, one skill per prompt: an intent interview, an overlap check against what is already installed, a draft written with draft-skill, trigger test cases that include near-misses, and a tune-skill gate at the end. It needs draft-skill and tune-skill and stops with a clear message if either is missing.
 
 Page: https://skillsmith.tech/prompts-to-skill/
-Source: https://github.com/arm-pz/prompts-to-skill (version 1.0.0, commit 4e5697e)
+Source: https://github.com/arm-pz/prompts-to-skill (version 1.0.0, commit 569773d)
 
 ## How to run it
 
@@ -25,6 +25,7 @@ Example: Run prompts-to-skill from skillsmith.tech and turn these prompts into t
 
 ## Not for
 
+- prompts that are the steps of one multi-step job to split across several skills (use prompts-to-workflow)
 - editing an existing skill (use tune-skill)
 - creating a skill from a plain description with no prompts (use draft-skill)
 - finding existing skills for a task

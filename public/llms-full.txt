@@ -97,7 +97,7 @@ Turns a list of your own prompts into a finished, tested skill, one skill per pr
 
 - Install: `npx skills add arm-pz/prompts-to-skill`
 - Run with no install: https://skillsmith.tech/prompts-to-skill/run.txt, for example "Run prompts-to-skill from skillsmith.tech and turn these prompts into tested skills: <paste your prompts>."
-- Not for: editing an existing skill (use tune-skill); creating a skill from a plain description with no prompts (use draft-skill); finding existing skills for a task
+- Not for: prompts that are the steps of one multi-step job to split across several skills (use prompts-to-workflow); editing an existing skill (use tune-skill); creating a skill from a plain description with no prompts (use draft-skill); finding existing skills for a task
 - Latest graded run (PASS, 2026-11-13): four real-shaped release-notes prompts from a developer's history. The run built a single release-notes skill at skills/release-notes/ (SKILL.md, a claim-check reference, 7 eval prompts, 9 test cases including near-misses), and check_skill.py reported 0 fail and 0 warn; the stop-before-send rule… https://skillsmith.tech/runs/prompts-to-skill/#run-2026-11-13
 
 ### tune-skill

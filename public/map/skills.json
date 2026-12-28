@@ -190,9 +190,10 @@
       "install": "npx skills add arm-pz/prompts-to-skill",
       "quality": {
         "version": "1.0.0",
-        "commit": "4e5697e",
-        "updated": "2026-11-06",
+        "commit": "569773d",
+        "updated": "2026-12-28",
         "notFor": [
+          "prompts that are the steps of one multi-step job to split across several skills (use prompts-to-workflow)",
           "editing an existing skill (use tune-skill)",
           "creating a skill from a plain description with no prompts (use draft-skill)",
           "finding existing skills for a task"
@@ -233,8 +234,8 @@
       "install": "npx skills add arm-pz/tune-skill",
       "quality": {
         "version": "1.0.0",
-        "commit": "afef3e4",
-        "updated": "2026-12-13",
+        "commit": "7c2e66e",
+        "updated": "2026-12-28",
         "notFor": [
           "creating a skill from scratch (use draft-skill) or from a list of prompts (use prompts-to-skill)",
           "for making a skill run automatically at a moment such as before git push (use skill-to-mod)"
@@ -1382,7 +1383,7 @@
           {
             "path": "SKILL.md",
             "lines": 131,
-            "bytes": 6484
+            "bytes": 6490
           },
           {
             "path": "references/ledger.md",
@@ -1399,18 +1400,24 @@
         "lines": 391,
         "bytes": 7790,
         "license": "MIT",
-        "commit": "6dbcbf7ad5a97fa02ef83eb05f8d0bfeb0b1c479",
-        "sha256": "820da9183f46d247f9f3d04fe345e498d9814999df2e08688aaa574f9b3c0751"
+        "commit": "c4fb349bb645eb995c98de1d560582a3232a9dc1",
+        "sha256": "fdb95c07fe6e7adf966e81ed58d8ea1f76aa81d36cd99c56da85022df0564a21"
       },
       "order": 406,
       "quality": {
         "version": "0.1.0",
-        "commit": "6dbcbf7",
-        "updated": "2026-10-24",
+        "commit": "c4fb349",
+        "updated": "2026-12-28",
         "notFor": [
           "a single-lane check (invoke that skill directly)",
           "for reports that already exist (use release-gate-validator)",
           "for penetration testing of production, or for performing the deploy"
+        ],
+        "files": [
+          ".gitignore",
+          "SKILL.md",
+          "references/ledger.md",
+          "scripts/check_gate.mjs"
         ]
       },
       "tested": {
@@ -1437,11 +1444,11 @@
       "title": "Release Gate · Ledger",
       "pageTitle": "Release Gate · Ledger — AI Agent Skill for Claude Code",
       "blurb": "The release gate where each lane writes its own rows into one ledger through a validating recorder, so a malformed or missing verdict is rejected the moment it is written.",
-      "stats": "8 files · 530 lines · 9 KB",
+      "stats": "10 files · 896 lines · 15 KB",
       "install": "npx skills add arm-pz/release-gate-ledger",
       "page": "generated",
       "pageSource": {
-        "description": "Runs the three pre-launch passes in order and has each lane write its own rows into one release-gate ledger through a validating recorder, instead of a chair copying tables after the fact. Produces three separate verdicts and one release posture (HOLD or ready) computed by script. Use when the three lane skills carry the ledger patches below, or when someone asks for the ledger variant of the release gate, for a site or client app you own or are authorized to test; a plain go/no-go belongs to release-gate-chair. Ships the three upstream patches that teach web-preflight, pre-ship-security-red-team and pre-ship-performance-audit to append their own rows — unapplied, because those are published skills. A pass in one lane never covers another. Not for a single-lane check, not for the default go/no-go (use release-gate-chair), not for penetration testing of production, not for performing the deploy.",
+        "description": "Runs the three pre-launch passes in order and has each lane write its own rows into one release-gate ledger through a validating recorder, instead of a chair copying tables after the fact. Produces three separate verdicts and one release posture (HOLD or ready) computed by script. Use when the three lane skills carry the ledger patches below, or when someone asks for the ledger variant of the release gate, for a site or client app you own or are authorized to test. Ships the three upstream patches that teach web-preflight, pre-ship-security-red-team and pre-ship-performance-audit to append their own rows — unapplied, because those are published skills. A pass in one lane never covers another. Not for a single-lane check, not for the default go/no-go (use release-gate-chair), not for penetration testing of production, not for performing the deploy. Optional memory across runs (.release-memory/) reports what was fixed since the last run and keeps time-boxed overrides.",
         "files": [
           {
             "path": ".gitignore",
@@ -1450,8 +1457,8 @@
           },
           {
             "path": "SKILL.md",
-            "lines": 112,
-            "bytes": 5634
+            "lines": 157,
+            "bytes": 8358
           },
           {
             "path": "patches/pre-ship-performance-audit-ledger-handoff.patch",
@@ -1479,26 +1486,48 @@
             "bytes": 8721
           },
           {
+            "path": "scripts/gate_memory.mjs",
+            "lines": 257,
+            "bytes": 13441
+          },
+          {
             "path": "scripts/gate_record.mjs",
             "lines": 83,
             "bytes": 4285
+          },
+          {
+            "path": "templates/launch-safely.agent.md",
+            "lines": 64,
+            "bytes": 3003
           }
         ],
-        "fileCount": 8,
-        "lines": 530,
-        "bytes": 9480,
+        "fileCount": 10,
+        "lines": 896,
+        "bytes": 15232,
         "license": "MIT",
-        "commit": "8e84d64c6a70adb4fb967e6e48d6c461d7eb04ea",
-        "sha256": "6cd3568b8c50b4197c92e26293034e281bf598b698eeefc5b1256f1b404853f4"
+        "commit": "0df412a9f637643393de13f550aef978d06211b6",
+        "sha256": "7709928f0102e4ce530df93ee3af59755ff6fe08c21d64f5f83279b3ab77ec66"
       },
       "order": 407,
       "quality": {
-        "version": "0.1.0",
-        "commit": "8e84d64",
-        "updated": "2026-10-24",
+        "version": "0.2.0",
+        "commit": "0df412a",
+        "updated": "2026-12-28",
         "notFor": [
           "a single-lane check, not for the default go/no-go (use release-gate-chair)",
           "not for penetration testing of production, not for performing the deploy"
+        ],
+        "files": [
+          ".gitignore",
+          "SKILL.md",
+          "patches/pre-ship-performance-audit-ledger-handoff.patch",
+          "patches/pre-ship-security-red-team-ledger-handoff.patch",
+          "patches/web-preflight-ledger-handoff.patch",
+          "references/ledger.md",
+          "scripts/check_gate.mjs",
+          "scripts/gate_memory.mjs",
+          "scripts/gate_record.mjs",
+          "templates/launch-safely.agent.md"
         ]
       },
       "latestRun": {
@@ -1533,7 +1562,7 @@
           {
             "path": "SKILL.md",
             "lines": 107,
-            "bytes": 5190
+            "bytes": 5196
           },
           {
             "path": "references/ledger.md",
@@ -1558,19 +1587,27 @@
         ],
         "fileCount": 6,
         "lines": 583,
-        "bytes": 10305,
+        "bytes": 10300,
         "license": "MIT",
-        "commit": "1b4c4c31fd2032574792cc6a62de12904990254d",
-        "sha256": "33f91264d733601a3be595a3aca6ed831ada4876012a35881c1cddc22f40f849"
+        "commit": "0948893be4676e668ee48673c5ec5af69c99b7fe",
+        "sha256": "4f78c19c16fb3917b926a6190a80203c24d6f1c3aff9960047b80c11a9ebb201"
       },
       "order": 408,
       "quality": {
         "version": "0.1.0",
-        "commit": "1b4c4c3",
-        "updated": "2026-10-24",
+        "commit": "0948893",
+        "updated": "2026-12-28",
         "notFor": [
           "producing the reports in the first place (use release-gate-chair)",
           "not for deploying"
+        ],
+        "files": [
+          ".gitignore",
+          "SKILL.md",
+          "references/ledger.md",
+          "scripts/check_gate.mjs",
+          "scripts/gate_ingest.mjs",
+          "scripts/gate_record.mjs"
         ]
       },
       "latestRun": {
@@ -2219,7 +2256,7 @@
           {
             "path": "SKILL.md",
             "lines": 91,
-            "bytes": 6766
+            "bytes": 6777
           },
           {
             "path": "examples/sample-report.md",
@@ -2284,14 +2321,14 @@
         ],
         "fileCount": 15,
         "lines": 2243,
-        "bytes": 23850,
+        "bytes": 23846,
         "license": "MIT",
-        "commit": "b8a7ffab4bd166d762e30f7ab3abeb48f99150bb",
-        "sha256": "3cfaad5ba2ad57e9400c0ec9e12601161e774b03433b38f5fc7bddbc74f6795d"
+        "commit": "94cfc23c5a41092296d0da00d32b03f0de8133b6",
+        "sha256": "df61b4360f086f4a262bb02eb896005e1797c9ff17dbc8870df9bbf6567d65a8"
       },
       "quality": {
         "version": "1.0.2",
-        "commit": "b8a7ffa",
+        "commit": "94cfc23",
         "updated": "2026-12-28",
         "notFor": [
           "Search Console clicks, impressions, rankings or keyword volumes",

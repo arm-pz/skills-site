@@ -440,7 +440,7 @@
       "description": "Agent skill that turns a list of your own prompts into a finished, tested skill. Intent interview, overlap check against installed skills, draft with draft-skill, trigger test cases, tune-skill gates. Qoder, Claude Code.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/prompts-to-skill.tar.gz",
-      "digest": "sha256:c01d79dc80b21e15829d6db4cafb692144e468d2938684e9a3e85e435777f22a"
+      "digest": "sha256:02fd121e2b3752c8b073aadb8400abecfa74744a254b6b80d6fe990f2249d4f4"
     },
     {
       "name": "prompts-to-skill-release",
@@ -510,21 +510,21 @@
       "description": "Release gate (chair fork): runs the three pre-ship passes and computes one HOLD-or-ready posture by script. Three verdicts stay separate.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/release-gate-chair.tar.gz",
-      "digest": "sha256:820da9183f46d247f9f3d04fe345e498d9814999df2e08688aaa574f9b3c0751"
+      "digest": "sha256:fdb95c07fe6e7adf966e81ed58d8ea1f76aa81d36cd99c56da85022df0564a21"
     },
     {
       "name": "release-gate-ledger",
       "description": "Release gate (ledger fork): runs the three pre-ship passes and computes one HOLD-or-ready posture by script. Three verdicts stay separate.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/release-gate-ledger.tar.gz",
-      "digest": "sha256:6cd3568b8c50b4197c92e26293034e281bf598b698eeefc5b1256f1b404853f4"
+      "digest": "sha256:7709928f0102e4ce530df93ee3af59755ff6fe08c21d64f5f83279b3ab77ec66"
     },
     {
       "name": "release-gate-validator",
       "description": "Release gate (validator fork): runs the three pre-ship passes and computes one HOLD-or-ready posture by script. Three verdicts stay separate.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/release-gate-validator.tar.gz",
-      "digest": "sha256:33f91264d733601a3be595a3aca6ed831ada4876012a35881c1cddc22f40f849"
+      "digest": "sha256:4f78c19c16fb3917b926a6190a80203c24d6f1c3aff9960047b80c11a9ebb201"
     },
     {
       "name": "remote-job-boards",
