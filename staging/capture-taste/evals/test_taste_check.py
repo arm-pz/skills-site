@@ -190,6 +190,42 @@ Suggested rewrite: SyncPulse syncs 12 team calendars in 40ms.
         self.assertEqual(res_bad.returncode, 1)
         self.assertIn("no-rewrite", res_bad.stdout)
 
+    # Every phrase the review contract forbids, and any stray line, fails the gate
+    def test_review_gate_rejects_every_forbidden_rewrite_form(self):
+        finding = '- [T-003] "The ultimate team sync tool" — uses hype adjective "ultimate".'
+        review = self.dir / "review.md"
+        phrases = [
+            "Suggested rewrite:",
+            "Here is an improved version:",
+            "Here's a better version:",
+            "Here\u2019s the fixed draft:",
+            "Rewritten paragraph:",
+            "Rewritten paragraphs:",
+            "Improved version:",
+        ]
+        text = "SyncPulse syncs 12 team calendars in 40ms."
+        bodies = [f"{finding}\n\n{p} {text}" for p in phrases]
+        bodies += [f"{finding} {p} {text}" for p in phrases]
+        bodies += [f"{finding}\n\n{text}", f"{finding}\n```\n{text}\n```"]
+        for body in bodies:
+            with self.subTest(body=body):
+                review.write_text(f"Verdict: FIX\n\nFindings:\n{body}\n", encoding="utf-8")
+                res = run_cli("check-review", str(review))
+                self.assertEqual(res.returncode, 1, res.stdout)
+                self.assertIn("no-rewrite", res.stdout)
+
+    # Contract-shaped reviews pass, including a finding that quotes a marker phrase from the draft
+    def test_review_gate_accepts_contract_output(self):
+        review = self.dir / "review.md"
+        for body in (
+            "Verdict: PASS\n\nFindings: none\n",
+            'Verdict: FIX\n\nFindings:\n- [T-003] "Here is an improved version: 2.0" — hype, no detail.\n',
+        ):
+            with self.subTest(body=body):
+                review.write_text(body, encoding="utf-8")
+                res = run_cli("check-review", str(review))
+                self.assertEqual(res.returncode, 0, res.stdout)
+
     # Test 7: Failure case — malformed taste.md (missing scope + vague reason)
     def test_failure_malformed_taste_entries(self):
         bad = self.dir / "malformed.md"

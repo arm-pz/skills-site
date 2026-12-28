@@ -27,3 +27,5 @@ Status: **dry run 2026-12-25, by hand.** Each message was routed from descriptio
 | B5 | Failure: dropped `voice-to-brief` constraint | `14-day trial` and `pricing table` dropped from brief | `check-brief` exits 1 naming both missing constraints; PASS (caught) |
 | B6 | Honest review gate (pass + rewrite failure) | Valid `FIX` review passes; review with `Suggested rewrite:` fails | Valid exits 0; rewrite exits 1 with `no-rewrite`; PASS |
 | B7 | Failure: malformed `taste.md` | Invalid scope `universal` + vague reason `feels off` | `validate-taste` exits 1 naming both errors; PASS (caught) |
+| B8 | Failure: every forbidden rewrite form | Each phrase the review contract forbids, on its own line or inside a finding, plus an unlabelled replacement line and a fenced draft | `check-review` exits 1 with `no-rewrite`; PASS (caught) |
+| B9 | Contract-shaped review | `PASS` with `Findings: none`, and a finding that quotes a marker phrase from the draft | `check-review` exits 0; PASS |

@@ -68,4 +68,5 @@ Findings:
 Rules for the editor pass:
 - If `Verdict: PASS`, write `Findings: none`.
 - Every finding must quote the exact offending text (in double quotes) and name the rule ID (`[T-xxx]`) or `[BRIEF]`.
+- Keep each finding on one `- ` line. `check-review` fails any other line outside the `Verdict:` line and the `Findings:` heading.
 - **Forbidden:** rewritten paragraphs, "Suggested rewrite:", "Here is an improved version:", or fenced draft blocks. Rewriting lets the reviewer quietly fix misses instead of exposing them.

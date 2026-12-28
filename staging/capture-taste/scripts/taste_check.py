@@ -16,7 +16,8 @@ Subcommands:
            forbidden/negated phrases, stop point) survived in the brief.
   check-review <review.md>
       Verify honest review gate compliance: valid Verdict (PASS | FIX | START OVER),
-      quoted findings with rule IDs when not PASS, and NO rewritten draft.
+      quoted findings with rule IDs when not PASS, and NO rewritten draft
+      (any line outside the Verdict line, Findings heading and "- " findings fails).
 """
 import argparse
 import json
@@ -38,13 +39,16 @@ VAGUE_REASONS = {
 }
 REWRITE_MARKERS = [
     re.compile(
-        r"\b(suggested\s+rewrite|rewritten\s+(version|draft|copy)|"
-        r"here\s+is\s+(a\s+)?(better|fixed|improved)\s+(version|draft)|"
-        r"fixed\s+version\s*:)",
+        r"\b(suggested\s+rewrite|rewritten\s+(version|draft|copy|paragraphs?)|"
+        r"here(\s+is|['\u2019]s)\s+((a|an|the)\s+)?(better|fixed|improved)\s+(version|draft|paragraph)|"
+        r"(fixed|improved|better)\s+(version|draft|paragraph)\s*:)",
         re.I,
     ),
     re.compile(r"\x60\x60\x60"),
 ]
+# The only non-blank lines the review contract allows.
+REVIEW_LINE_RE = re.compile(r"Verdict:\s*(PASS|FIX|START OVER)|Findings:(\s*none\.?)?|- .+", re.I)
+QUOTED_RE = re.compile(r'"[^"\n]*"')
 
 
 def parse_taste_table(text: str) -> list[dict]:
@@ -202,8 +206,17 @@ def check_review(review_path: Path) -> list[str]:
         return errors
     verdict = vm.group(1)
 
+    for ln in text.splitlines():
+        if ln.strip() and not REVIEW_LINE_RE.fullmatch(ln.strip()):
+            errors.append(
+                "review gate violated no-rewrite rule (only the Verdict line, the Findings heading and "
+                f"one-line '- ' findings are allowed): {ln.strip()}"
+            )
+
+    # Quoted text is the draft being cited, so it may contain these words.
+    unquoted = QUOTED_RE.sub('""', text)
     for rx in REWRITE_MARKERS:
-        if rx.search(text):
+        if rx.search(unquoted):
             errors.append("review gate violated no-rewrite rule (contains rewrite marker or fenced draft block)")
             break
 
