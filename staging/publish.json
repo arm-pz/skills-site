@@ -35,6 +35,11 @@
       "name": "stop-repeat-feedback",
       "about": "Agent skill for when you keep giving your AI agent the same feedback. Turns each correction into a lesson the next task must pass, has a different agent check the exact files, and uses a script to answer READY, HOLD or STOP.",
       "topics": ["ai-agents", "feedback", "quality-gate", "regression-testing", "multi-agent"]
+    },
+    {
+      "name": "safe-retry",
+      "about": "Agent skill that tests whether a recurring job can rerun without sending, charging or posting twice. Runs it against a local mock, loses the confirmation on purpose, and checks duplicates, retry limits, spend caps and receipts.",
+      "topics": ["idempotency", "retry", "automation", "cron", "fault-injection"]
     }
   ]
 }
