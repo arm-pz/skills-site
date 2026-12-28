@@ -48,4 +48,4 @@ Method adapted from Max ([@maxt3chno, "weak prompts make puppet-like walks"](htt
 
 ## License
 
-MIT-0
+MIT
