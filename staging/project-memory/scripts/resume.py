@@ -26,7 +26,9 @@ def eligible(r):
 
 
 def group(r):
-    return r["project"], r["kind"], r["key"]
+    # A fact and a receipt both say what was observed, so they can contradict or correct each other.
+    kind = "observed" if r["kind"] in {"fact", "receipt"} else r["kind"]
+    return r["project"], kind, r["key"]
 
 
 def reconstruct(records, project, as_of):
@@ -100,6 +102,8 @@ def main():
     except (ValueError, OSError, TypeError, KeyError) as exc:
         print(json.dumps({"error": str(exc), "action_authorized": False}))
         return 2
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # a legacy Windows code page cannot print every value
     print(json.dumps(output, indent=2, ensure_ascii=False))
     return 10 if output["conflicts"] else 0
 

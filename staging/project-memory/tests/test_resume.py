@@ -1,5 +1,6 @@
 import copy
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -87,6 +88,35 @@ class TestHandoff(unittest.TestCase):
         self.assertEqual([r["id"] for r in s["expired"]], ["N8"])
         self.assertEqual([r["id"] for r in s["superseded"]], ["N3"])
         self.assertFalse(any(r["kind"] == "instruction" for r in s["current"]))
+
+    def observed_pair(self, **changes):
+        sent = dict(copy.deepcopy(self.rows[0]), id="N8", value="sent", at="2026-12-25T10:00:00+05:30")
+        sent["kind"] = "receipt" if self.rows[0]["kind"] == "fact" else "fact"
+        sent.update(changes)
+        self.rows.append(sent)
+        return self.run_state()
+
+    def test_fact_and_receipt_that_disagree_are_a_conflict(self):
+        s = self.observed_pair()
+        found = [c for c in s["conflicts"] if c["kind"] == "observed"]
+        self.assertEqual({r["value"] for r in found[0]["records"]}, {"sent", "unsent"})
+        self.assertFalse(any(r["key"] == self.rows[0]["key"] for r in s["current"]))
+
+    def test_sourced_receipt_can_correct_a_fact(self):
+        s = self.observed_pair(supersedes=["N1"])
+        self.assertEqual([r["value"] for r in s["current"] if r["key"] == self.rows[0]["key"]], ["sent"])
+
+    def test_output_survives_a_legacy_code_page(self):
+        self.rows[0]["value"] = "அனுப்பவில்லை"
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "ledger.json"
+            path.write_text(json.dumps(self.rows), encoding="utf-8")
+            p = subprocess.run([sys.executable, str(ROOT / "scripts/resume.py"), str(path), "--project",
+                "studio-trial", "--as-of", AS_OF.isoformat()], capture_output=True,
+                env={**os.environ, "PYTHONIOENCODING": "cp1252"})
+        self.assertEqual(p.returncode, 10, p.stderr)
+        self.assertIn("அனுப்பவில்லை", p.stdout.decode("utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
