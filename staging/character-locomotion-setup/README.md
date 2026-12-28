@@ -10,11 +10,11 @@ Ask a video or 3D model to "make it walk naturally" and you often get stiff step
 $ python scripts/check_locomotion.py examples/walk-hitch-and-slide.json
 FAIL  walk-duplicate-end  [clip]
   PASS    joint_limits
-  FAIL    foot_sliding
-          - left foot slides 0.1000 while planted from frame 0 to 5 (tolerance 0.01)
+  FAIL    foot_sliding  (in-place speed 1.31 units/s, from the planted feet)
+          - left foot slides 0.0991 against the treadmill speed while planted from frame 0 to 19 (tolerance 0.01)
   PASS    joint_snapping
   FAIL    duplicate_end_frame
-          - last frame 12 repeats first frame 0 (gap 0.000 deg); the loop holds that pose for two frames. End the playback one frame earlier or strip the closing keyframe
+          - last frame 32 repeats first frame 0 (gap 0.000 deg); the loop holds that pose for two frames. End the playback one frame earlier or strip the closing keyframe
   SKIPPED loop_continuity  (see duplicate_end_frame)
 ```
 
@@ -44,7 +44,7 @@ Method adapted from Max ([@maxt3chno, "weak prompts make puppet-like walks"](htt
 
 ## Status
 
-0.1.0. The checker's 23 tests pass. The trigger cases in `evals/trigger_cases.json` were routed by hand, not run live. Not yet tried on a clip exported from a real animation tool.
+0.1.0. The checker's 28 tests pass. The trigger cases in `evals/trigger_cases.json` were routed by hand, not run live. Not yet tried on a clip exported from a real animation tool.
 
 ## License
 

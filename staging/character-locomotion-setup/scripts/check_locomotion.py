@@ -5,7 +5,8 @@
 
 Checks:
   joint_limits        joint angles outside anatomical ranges (wrist deviation, elbow flexion, ...)
-  foot_sliding        a planted foot drifting horizontally while it is in stance
+  foot_sliding        a planted foot drifting horizontally while it is in stance; in an in-place clip,
+                      drifting from the steady backward (treadmill) speed the planted feet share
   joint_snapping      a joint whose angular speed jumps far above its own usual speed
   loop_continuity     a looping clip whose last frame does not flow back into its first frame
   duplicate_end_frame a looping clip whose last frame repeats its first frame (a hitch every loop)
@@ -172,26 +173,11 @@ def dist(a, b):
     return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b)))
 
 
-def check_foot_sliding(frames, up, ground, contact, slide_tol):
-    findings = []
-    names = sorted({f for fr in frames for f in fr["feet"]})
-    stance_frames = 0
-    for name in names:
-        run = []  # consecutive stance samples: (frame, horizontal pos)
-
-        def flush(run):
-            if len(run) < 2:
-                return
-            anchor = run[0][1]
-            worst = max(dist(p, anchor) for _, p in run)
-            if worst > slide_tol:
-                findings.append({
-                    "foot": name, "frames": [run[0][0], run[-1][0]],
-                    "drift": round(worst, 5), "tolerance": slide_tol,
-                    "message": (f"{name} foot slides {worst:.4f} while planted "
-                                f"from frame {run[0][0]} to {run[-1][0]} (tolerance {slide_tol:g})"),
-                })
-
+def stance_runs(frames, up, ground, contact):
+    """Per foot, each run of consecutive stance samples as (index, frame label, horizontal position)."""
+    runs = []
+    for name in sorted({f for fr in frames for f in fr["feet"]}):
+        run = []
         for fr in frames:
             foot = fr["feet"].get(name)
             in_stance = False
@@ -201,13 +187,48 @@ def check_foot_sliding(frames, up, ground, contact, slide_tol):
                 elif foot["planted"] is None and foot["position"][up] <= ground + contact:
                     in_stance = True
             if in_stance:
-                stance_frames += 1
-                run.append((fr["frame"], horiz(foot["position"], up)))
-            else:
-                flush(run)
+                run.append((fr["index"], fr["frame"], horiz(foot["position"], up)))
+            elif run:
+                runs.append((name, run))
                 run = []
-        flush(run)
-    return findings, stance_frames
+        if run:
+            runs.append((name, run))
+    return runs
+
+
+def treadmill_step(runs, fps, root_speed):
+    """Horizontal move per frame of a correctly planted foot in an in-place clip, or None if it cannot be told.
+
+    The direction is the median stance step; the size is too, unless the clip declares root_speed.
+    """
+    steps = [[q - p for p, q in zip(a[2], b[2])] for _, run in runs for a, b in zip(run, run[1:])]
+    if not steps or (len(steps) < 2 and root_speed is None):
+        return None
+    step = [statistics.median(axis) for axis in zip(*steps)]
+    if root_speed is None:
+        return step
+    size = math.hypot(*step)
+    if size < 1e-9:  # feet do not move, so any direction shows the missing travel
+        return [root_speed / fps, 0.0]
+    return [c * root_speed / fps / size for c in step]
+
+
+def check_foot_sliding(runs, step, slide_tol):
+    """Drift of each stance run from a foot that moves by `step` per frame ([0, 0] is locked in place)."""
+    findings = []
+    moving = any(step)
+    for name, run in runs:
+        i0, first, anchor = run[0]
+        worst = max(dist(p, [a + d * (i - i0) for a, d in zip(anchor, step)]) for i, _, p in run)
+        if worst > slide_tol:
+            against = " against the treadmill speed" if moving else ""
+            findings.append({
+                "foot": name, "frames": [first, run[-1][1]],
+                "drift": round(worst, 5), "tolerance": slide_tol,
+                "message": (f"{name} foot slides {worst:.4f}{against} while planted "
+                            f"from frame {first} to {run[-1][1]} (tolerance {slide_tol:g})"),
+            })
+    return findings
 
 
 def speeds(frames, fps):
@@ -326,6 +347,9 @@ def analyze(data, opts):
         if opts.loop is not None:
             loop = opts.loop
         in_place = data.get("in_place", True)
+        root_speed = data.get("root_speed")
+        if root_speed is not None and (not is_number(root_speed) or root_speed < 0):
+            raise BadInput("'root_speed' must be a number of clip units per second, 0 or more")
         report["frames"] = len(frames)
         report["fps"] = fps
 
@@ -336,13 +360,23 @@ def analyze(data, opts):
             report["checks"]["joint_limits"]["note"] = "no joint channel matched a known limit"
 
         has_feet = any(fr["feet"] for fr in frames)
-        f, stance = check_foot_sliding(frames, up, ground, opts.contact, opts.slide)
+        runs = stance_runs(frames, up, ground, opts.contact)
+        stance = sum(len(run) for _, run in runs)
+        step = treadmill_step(runs, fps, root_speed) if in_place else [0.0, 0.0]
+        f = check_foot_sliding(runs, step, opts.slide) if step else []
         report["checks"]["foot_sliding"] = {
-            "status": ("fail" if f else "pass") if stance else "skipped",
+            "status": ("fail" if f else "pass") if stance and step else "skipped",
             "stance_samples": stance, "findings": f}
         if not stance:
             report["checks"]["foot_sliding"]["note"] = (
                 "no foot positions" if not has_feet else "no stance frames found")
+        elif not step:
+            report["checks"]["foot_sliding"]["note"] = "too few stance frames to tell the in-place speed"
+        elif in_place:
+            speed = math.hypot(*step) * fps
+            report["checks"]["foot_sliding"]["treadmill_speed"] = round(speed, 4)
+            report["checks"]["foot_sliding"]["note"] = "in-place speed {:.2f} units/s, {}".format(
+                speed, "from the planted feet" if root_speed is None else "from root_speed")
 
         f = check_snapping(frames, fps, opts.snap_speed, opts.snap_ratio)
         report["checks"]["joint_snapping"] = {"status": "fail" if f else "pass", "findings": f}

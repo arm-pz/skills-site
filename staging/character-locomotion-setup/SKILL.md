@@ -28,7 +28,7 @@ Export the clip as JSON in the format shown in the reference (joint angles in de
     python SKILL_DIR/scripts/check_locomotion.py clip.json
     python SKILL_DIR/scripts/check_locomotion.py clip.json --json
 
-It reports joint-limit breaks, a planted foot that drifts, sudden angular-speed spikes, a loop seam that jumps, and a last frame that repeats the first. Exit 0 means pass, 1 means at least one check failed, 2 means the file could not be read. A rig spec that only lists `joint_limits` is checked for limits wider than the anatomical ranges. Override limits with `--limits FILE` for stylized or non-human rigs.
+It reports joint-limit breaks, a planted foot that drifts (in an in-place clip, one that leaves the steady backward speed of the planted feet), sudden angular-speed spikes, a loop seam that jumps, and a last frame that repeats the first. Exit 0 means pass, 1 means at least one check failed, 2 means the file could not be read. A rig spec that only lists `joint_limits` is checked for limits wider than the anatomical ranges. Override limits with `--limits FILE` for stylized or non-human rigs.
 
 ## Two traps to check by hand
 

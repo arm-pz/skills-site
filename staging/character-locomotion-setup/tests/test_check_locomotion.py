@@ -12,12 +12,27 @@ import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "check_locomotion.py"
-N = 12
+N = 32
 FPS = 30
+STRIDE = 1.4
 
 
-def walk_clip(n=N):
-    """A synthetic in-place walk: smooth joints, planted feet that stay put, last frame one step before the first."""
+def foot_at(phase, stride, duty):
+    """Forward position and height of an in-place foot at a cycle phase in [0, 1), 0 being heel strike.
+
+    In stance it moves back at body speed; the swing brings it forward and matches that speed at both ends.
+    """
+    front = duty * stride / 2
+    if phase < duty:
+        return front - stride * phase, 0.0, True
+    s = (phase - duty) / (1 - duty)
+    slope = -stride * (1 - duty)
+    x = -front + 2 * front * (3 * s ** 2 - 2 * s ** 3) + slope * (2 * s ** 3 - 3 * s ** 2 + s)
+    return x, 0.12 * math.sin(math.pi * s), False
+
+
+def walk_clip(n=N, fps=FPS, stride=STRIDE, duty=0.6):
+    """A synthetic in-place gait: smooth joints, feet planted under a moving body, last frame one step before the first."""
     frames = []
     for i in range(n):
         p = 2 * math.pi * i / n
@@ -32,21 +47,22 @@ def walk_clip(n=N):
             "right_wrist": {"deviation_deg": round(-5 * math.sin(p), 4)},
             "spine": {"rotation_deg": round(6 * math.sin(p), 4)},
         }
-        # In place: each foot is planted and still for half the cycle, then swings back and lands on its plant spot.
         feet = {}
-        half = n // 2
-        for name, phase, z in (("left", i, 0.1), ("right", (i + half) % n, -0.1)):
-            if phase < half:
-                feet[name] = {"position": [0.15, 0.0, z], "planted": True}
-            else:
-                j = phase - half  # 0 .. half-1 across the swing
-                back = 0.30 * math.sin(math.pi * j / (half - 1))  # leaves the plant spot and returns toward it
-                feet[name] = {"position": [round(0.15 - back, 4),
-                                           round(0.10 * math.sin(math.pi * (j + 0.5) / half), 4), z],
-                              "planted": False}
+        for name, phase, z in (("left", i / n, 0.1), ("right", (i / n + 0.5) % 1, -0.1)):
+            x, y, planted = foot_at(phase, stride, duty)
+            feet[name] = {"position": [round(x, 4), round(y, 4), z], "planted": planted}
         frames.append({"frame": i, "joints": joints, "feet": feet})
-    return {"name": "walk", "fps": FPS, "loop": True, "in_place": True, "up_axis": "y",
+    return {"name": "walk", "fps": fps, "loop": True, "in_place": True, "up_axis": "y",
             "ground_height": 0.0, "frames": frames}
+
+
+def travelling(clip):
+    """The same walk_clip() with the body's travel added back."""
+    clip["in_place"] = False
+    for i, fr in enumerate(clip["frames"]):
+        for f in fr["feet"].values():
+            f["position"][0] += STRIDE * i / N
+    return clip
 
 
 def run(clip, *args):
@@ -143,16 +159,59 @@ class JointLimits(unittest.TestCase):
 class FootSliding(unittest.TestCase):
     def test_planted_foot_drifts(self):
         clip = walk_clip()
-        for i in range(N // 2):
-            clip["frames"][i]["feet"]["left"]["position"][0] = round(-0.03 * i, 4)
+        for i in range(12, 20):  # the second half of the left stance slips forward
+            clip["frames"][i]["feet"]["left"]["position"][0] += 0.02 * (i - 11)
         code, rep, _ = run(clip)
         self.assertEqual(code, 1)
         self.assertEqual(status(rep, "foot_sliding"), "fail")
-        self.assertEqual(rep["checks"]["foot_sliding"]["findings"][0]["foot"], "left")
+        self.assertEqual({f["foot"] for f in rep["checks"]["foot_sliding"]["findings"]}, {"left"})
+
+    def test_in_place_walk_moves_planted_feet_back(self):
+        code, rep, _ = run(walk_clip())
+        self.assertEqual(status(rep, "foot_sliding"), "pass", rep)
+        speed = rep["checks"]["foot_sliding"]["treadmill_speed"]
+        self.assertAlmostEqual(speed, STRIDE * FPS / N, places=2)
+
+    def test_same_walk_travelling(self):
+        clip = travelling(walk_clip())
+        code, rep, _ = run(clip)
+        self.assertEqual(status(rep, "foot_sliding"), "pass", rep)
+        for i, fr in enumerate(clip["frames"]):
+            fr["feet"]["left"]["position"][0] += 0.01 * i
+        code, rep, _ = run(clip)
+        self.assertEqual(status(rep, "foot_sliding"), "fail")
+
+    def test_one_foot_frozen_in_place(self):
+        clip = walk_clip()
+        for fr in clip["frames"]:
+            if fr["feet"]["left"]["planted"]:
+                fr["feet"]["left"]["position"][0] = 0.42
+        code, rep, _ = run(clip)
+        self.assertEqual(status(rep, "foot_sliding"), "fail")
+
+    def test_root_speed_catches_a_slide_both_feet_share(self):
+        clip = walk_clip()
+        clip["root_speed"] = STRIDE * FPS / N
+        code, rep, _ = run(clip)
+        self.assertEqual(status(rep, "foot_sliding"), "pass", rep)
+        clip["root_speed"] = 2.0
+        code, rep, _ = run(clip)
+        self.assertEqual(status(rep, "foot_sliding"), "fail")
+        clip["root_speed"] = "fast"
+        code, rep, _ = run(clip)
+        self.assertEqual(code, 2)
+
+    def test_too_few_stance_frames_is_skipped(self):
+        clip = walk_clip()
+        for i, fr in enumerate(clip["frames"]):
+            for name, f in fr["feet"].items():
+                f["planted"] = name == "left" and i < 2
+        code, rep, _ = run(clip)
+        self.assertEqual(status(rep, "foot_sliding"), "skipped", rep)
 
     def test_small_drift_within_tolerance_passes(self):
         clip = walk_clip()
-        clip["frames"][2]["feet"]["left"]["position"][2] = 0.105
+        clip["frames"][2]["feet"]["left"]["position"][2] += 0.005
         code, rep, _ = run(clip)
         self.assertEqual(code, 0, rep)
 
@@ -168,8 +227,8 @@ class FootSliding(unittest.TestCase):
             for f in fr["feet"].values():
                 x, y, z = f["position"]
                 f["position"] = [x, z, y]
-        for i in range(N // 2, N):
-            clip["frames"][i]["feet"]["right"]["position"][1] = round(0.02 * i, 4)
+        for i in range(26, 32):  # late in the right stance
+            clip["frames"][i]["feet"]["right"]["position"][1] += 0.02 * (i - 25)
         code, rep, _ = run(clip)
         self.assertEqual(code, 1)
         self.assertEqual(rep["checks"]["foot_sliding"]["findings"][0]["foot"], "right")
@@ -239,11 +298,7 @@ class LoopChecks(unittest.TestCase):
         self.assertEqual(status(rep, "loop_continuity"), "fail")
 
     def test_travelling_clip_skips_foot_seam(self):
-        clip = walk_clip()
-        clip["in_place"] = False
-        for i, fr in enumerate(clip["frames"]):
-            for f in fr["feet"].values():
-                f["position"][0] += 0.1 * i
+        clip = travelling(walk_clip())
         # Feet travel forward, so their world positions cannot match across the seam.
         code, rep, _ = run(clip)
         self.assertNotEqual(status(rep, "loop_continuity"), "fail", rep)
