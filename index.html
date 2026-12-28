@@ -19,7 +19,7 @@
 <link rel="preload" href="/fonts/files/cY9AfjOCX1hbuyalUrK4397yjA.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/files/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("fx")</script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -81,21 +81,22 @@
   </div>
 </nav>
 
-<div class="stage roast">
-  <div class="stage-fx" aria-hidden="true"><canvas id="forge"></canvas></div>
-
-  <header class="hero">
-    <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow" data-r><i></i>Open agent skills, tested on real targets</p>
-      <h1>Agent skills that <em>finish</em> the job.</h1>
-      <p class="lead" data-r>Start with the agent you code with: audit the CLAUDE.md, rules and hooks it reads, tier its models and stop burning usage. Plain-markdown skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md, each doing one concrete job and showing its evidence.</p>
-      <div class="hero-act" data-r>
-        <button class="cmd" type="button" data-copy="npx skills add arm-pz/harness-audit" aria-label="Copy the install command for harness-audit"><span>npx skills add arm-pz/harness-audit</span><span class="copy" aria-hidden="true">Copy</span></button>
-        <p class="small hero-note">Audits the harness your coding agent already has and proposes diffs, applied only when you say so. See the <a href="/workflows/set-up-a-coding-agent/">coding-agent workflow</a>, start with the <a href="/workflow-router/">router</a>, or <a href="/skills/">browse every skill</a>.</p>
-      </div>
-    </div>
-    <figure class="rig" data-rig>
+<header class="opening wrap">
+  <h1>Agent skills<br>that finish<br><em>the job.</em></h1>
+  <img src="/assets/assembly.webp" width="1254" height="1254" fetchpriority="high"
+       alt="Three layers of steel and orange acrylic joined by a channel marked SKILL.md">
+  <div class="intro">
+    <p>Open skills for AI agents. See what each one does and inspect the evidence before you install.</p>
+    <div><a class="btn btn-accent" href="/map/">Find a workflow</a>
+    <a href="/skills/">Browse skills</a></div>
+  </div>
+  <div class="inventory"><!-- gen:stats:start --><p class="stats">108 skills and 7 mods · 12 workflows · 9 categories · 0 API keys</p><!-- gen:stats:end --></div>
+</header>
+<div class="roast">
+  <div class="wrap">
+    <details class="inspection">
+      <summary><strong>Web Preflight</strong><span>24 Oct 2026 · 19 paths checked</span>View run</summary>
+      <figure class="rig" data-rig>
       <div class="rig-stack">
         <div class="rig-file" aria-hidden="true">
           <p class="rig-bar"><span>SKILL.md</span><span class="rig-repo">arm-pz/web-preflight</span></p>
@@ -125,12 +126,10 @@ catch-all routing     <span class="ok">none</span>
       </div>
       <figcaption class="sr-only">A real run of the web-preflight skill on this site, 24 October 2026: 19 sensitive paths probed, nothing exposed, every security header present. Verdict: pass.</figcaption>
     </figure>
-    </div>
-    <div class="wrap hero-rail" data-r>
-      <!-- gen:stats:start --><p class="stats">108 skills and 7 mods · 12 workflows · 9 categories · 0 API keys</p><!-- gen:stats:end -->
-      <a class="cue" href="#outcomes">Scroll<i aria-hidden="true"></i></a>
-    </div>
-  </header>
+    </details>
+  </div>
+</div>
+<div class="stage roast">
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
@@ -308,6 +307,18 @@ catch-all routing     <span class="ok">none</span>
     </div>
   </section>
 </div>
+
+<section class="wrap audit">
+  <div class="hero-copy">
+      <p class="eyebrow" data-r><i></i>Open agent skills, tested on real targets</p>
+      <h2>Audit your coding agent</h2>
+      <p class="lead" data-r>Start with the agent you code with: audit the CLAUDE.md, rules and hooks it reads, tier its models and stop burning usage. Plain-markdown skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md, each doing one concrete job and showing its evidence.</p>
+      <div class="hero-act" data-r>
+        <button class="cmd" type="button" data-copy="npx skills add arm-pz/harness-audit" aria-label="Copy the install command for harness-audit"><span>npx skills add arm-pz/harness-audit</span><span class="copy" aria-hidden="true">Copy</span></button>
+        <p class="small hero-note">Audits the harness your coding agent already has and proposes diffs, applied only when you say so. See the <a href="/workflows/set-up-a-coding-agent/">coding-agent workflow</a>, start with the <a href="/workflow-router/">router</a>, or <a href="/skills/">browse every skill</a>.</p>
+      </div>
+    </div>
+</section>
 
 <section class="flags" aria-labelledby="flags-h">
   <div class="wrap">
