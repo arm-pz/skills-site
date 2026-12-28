@@ -3,10 +3,12 @@
 
     python feedback_gate.py load LESSONS.jsonl --scope SCOPE [--scope SCOPE ...]
     python feedback_gate.py hash FILE [FILE ...]
+    python feedback_gate.py revision TASK.json --lessons LESSONS.jsonl
     python feedback_gate.py gate TASK.json --lessons LESSONS.jsonl [--run]
 
 Commands stored in the task and lesson files are executed only with --run. Read them first.
-Exit codes: 0 READY, 10 HOLD (repair and try again), 11 STOP (a person is needed), 1 bad input.
+Exit codes: 0 READY, 10 HOLD (repair and try again), 11 STOP (a person is needed), 1 bad input,
+2 wrong usage.
 Standard library only, no network, no model.
 """
 import argparse
@@ -39,11 +41,13 @@ def sha256(path):
 def check_command(value, where):
     if not (isinstance(value, list) and value and all(text(a) for a in value)):
         raise BadInput(f"{where} must be a non-empty list of strings, one per argument")
+    if any("\0" in a for a in value):
+        raise BadInput(f"{where} contains a NUL character")
 
 
 def read_lessons(path):
     lessons, seen = [], set()
-    for n, line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
+    for n, line in enumerate(Path(path).read_text(encoding="utf-8").split("\n"), 1):
         if not line.strip():
             continue
         where = f"{path}:{n}"
@@ -76,17 +80,18 @@ def applicable(lessons, scopes):
 
 
 def execute(command, folder, timeout):
-    """(exit code or None, last output line)."""
+    """(exit code or None, last output line, all output)."""
     command = [sys.executable if a == "{python}" else a for a in command]
     try:
         p = subprocess.run(command, cwd=str(folder), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                            timeout=timeout)
     except subprocess.TimeoutExpired:
-        return None, f"timed out after {timeout}s"
+        return None, f"timed out after {timeout}s", ""
     except OSError as err:
-        return None, f"could not start: {err}"
-    lines = p.stdout.decode("utf-8", "replace").strip().splitlines()
-    return p.returncode, lines[-1][:200] if lines else ""
+        return None, f"could not start: {err}", ""
+    out = p.stdout.decode("utf-8", "replace")
+    lines = out.strip().splitlines()
+    return p.returncode, lines[-1][:200] if lines else "", out
 
 
 def read_task(path):
@@ -113,6 +118,8 @@ def read_task(path):
     if not isinstance(task.get("gaps", []), list) or not all(
             isinstance(g, dict) and text(g.get("what")) and text(g.get("needs")) for g in task.get("gaps", [])):
         raise BadInput(f"{path}: every gap needs what and needs")
+    if not all(isinstance(g.get("blocks", True), bool) for g in task.get("gaps", [])):
+        raise BadInput(f"{path}: blocks must be true or false")
     ids = set()
     for c in task["checks"]:
         if not (isinstance(c, dict) and text(c.get("id")) and text(c.get("claim"))):
@@ -128,20 +135,42 @@ def read_task(path):
     return task
 
 
-def confirmed(entry, label, reviewer, revision, need):
-    """A result nobody can rerun needs two separate written results, on this exact revision."""
+def confirmed(entry, label, revision, need, required=True):
+    """Written results must pass on this exact revision. Both are required when no command can be rerun."""
+    entry = entry if isinstance(entry, dict) else {}
     for who in ("builder", "reviewer"):
         r = entry.get(who)
+        if r is None and not required:
+            continue
         r = r if isinstance(r, dict) else {}
         need(r.get("result") == "pass", f"{label}: {who} result is {r.get('result') or 'missing'}")
         need(text(r.get("evidence")), f"{label}: {who} gave no evidence")
         need(r.get("revision") == revision, f"{label}: {who} result is for another version")
 
 
-def revision_of(files):
-    """One id for the exact set of files, so a result can be tied to it."""
-    rows = sorted(f"{f['path']}\0{f['sha256']}" for f in files)
-    return hashlib.sha256("\n".join(rows).encode("utf-8")).hexdigest()[:16]
+def revision_of(task, due):
+    """One id for what was reviewed: the files, the outcome, the checks and the lessons that apply."""
+    def keep(item, *keys):
+        return {k: item[k] for k in keys if k in item}
+    reviewed = {
+        "outcome": task["outcome"], "scopes": sorted(norm(s) for s in task["scopes"]),
+        "files": sorted([f["path"], f["sha256"]] for f in task["files"]),
+        "checks": [keep(c, "id", "claim", "check", "control") for c in task["checks"]],
+        "lessons": [keep(x, "id", "scope", "rule", "check", "control") for x in due]}
+    return hashlib.sha256(json.dumps(reviewed, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+
+
+def unlisted(command, folder, listed):
+    """Files a command names that the review did not cover."""
+    found = []
+    for arg in command:
+        try:
+            path = (folder / arg).resolve()
+            if path.is_file() and folder in path.parents and path not in listed:
+                found.append(arg)
+        except (OSError, ValueError):
+            pass
+    return found
 
 
 def gate(task, lessons, folder, run=False, timeout=600):
@@ -157,7 +186,9 @@ def gate(task, lessons, folder, run=False, timeout=600):
             need(False, f"file missing: {f['path']}")
         else:
             need(sha256(path) == f["sha256"], f"file changed since it was recorded: {f['path']}")
-    revision = revision_of(task["files"])
+    due = applicable(lessons, task["scopes"])
+    revision = revision_of(task, due)
+    listed = {(folder / f["path"]).resolve() for f in task["files"]}
 
     review = task.get("review")
     review = review if isinstance(review, dict) else {}
@@ -166,33 +197,36 @@ def gate(task, lessons, folder, run=False, timeout=600):
     need(not text(reviewer) or norm(reviewer) != norm(task["builder"]), "the reviewer is the builder")
     need(review.get("revision") == revision, f"the review is not for this version (revision {revision})")
     need(review.get("verdict") == "pass", f"review verdict is {review.get('verdict') or 'missing'}")
-    need(review.get("disagreements", []) == [], "the reviewer has open disagreements")
+    need(review.get("disagreements") == [], "the reviewer has open disagreements, or did not say there are none")
 
     results = task.get("lesson_results", {})
     results = results if isinstance(results, dict) else {}
-    due = applicable(lessons, task["scopes"])
     entries = [(c["id"], c, c) for c in task["checks"]]
     entries += [(f"lesson {x['id']}", x, results.get(x["id"]) or {}) for x in due]
     for label, source, result in entries:
         if "check" not in source:
-            confirmed(result if isinstance(result, dict) else {}, label, reviewer, revision, need)
-        elif not run:
+            confirmed(result, label, revision, need)
+            continue
+        confirmed(result, label, revision, need, required=False)
+        for arg in unlisted(source["check"] + source.get("control", []), folder, listed):
+            need(False, f"{label}: uses {arg}, which is not listed in files")
+        if not run:
             need(False, f"{label}: has a command that was not rerun (use --run)")
         else:
-            code, last = execute(source["check"], folder, timeout)
+            code, last, _ = execute(source["check"], folder, timeout)
             ran.append({"id": label, "exit": code, "output": last})
             need(code == 0, f"{label}: failed with exit {code}: {last}")
             if "control" in source:
-                code, last = execute(source["control"], folder, timeout)
+                code, last, out = execute(source["control"], folder, timeout)
                 ran.append({"id": f"{label} (control)", "exit": code, "output": last})
-                # Exactly 1: a missing file or a crash (2, 126, 127) must not count as catching the bug.
-                need(code == 1, f"{label}: the control should fail with exit 1 and gave {code}, "
+                # Exactly 1. Python also exits 1 on an uncaught error, so a traceback is refused as well.
+                need(code == 1 and "Traceback (most recent call last)" not in out, f"{label}: the control should fail with exit 1 and gave {code}, "
                                 "so this check does not prove it catches the old mistake")
     if run:
         # A command must not have changed what it was checking.
         for f in task["files"]:
             path = folder / f["path"]
-            if path.is_file() and sha256(path) != f["sha256"]:
+            if not path.is_file() or sha256(path) != f["sha256"]:
                 need(False, f"file changed while the checks ran: {f['path']}")
 
     gaps = [g for g in task.get("gaps", []) if g.get("blocks", True)]
@@ -218,6 +252,9 @@ def main(argv=None):
     p.add_argument("--scope", action="append", default=[])
     p = sub.add_parser("hash", help="print files entries for the task record")
     p.add_argument("file", nargs="+")
+    p = sub.add_parser("revision", help="print the id the reviewer's results must carry")
+    p.add_argument("task")
+    p.add_argument("--lessons", required=True)
     p = sub.add_parser("gate", help="decide READY, HOLD or STOP")
     p.add_argument("task")
     p.add_argument("--lessons", required=True)
@@ -227,18 +264,21 @@ def main(argv=None):
     try:
         if a.mode == "load":
             due = applicable(read_lessons(a.lessons), a.scope)
-            print(json.dumps(due, indent=2, ensure_ascii=False))
+            print(json.dumps(due, indent=2))
             return READY
         if a.mode == "hash":
             files = [{"path": f, "sha256": sha256(f)} for f in a.file]
-            print(json.dumps({"files": files, "revision": revision_of(files)}, indent=2))
+            print(json.dumps(files, indent=2))
             return READY
-        task = read_task(a.task)
-        out = gate(task, read_lessons(a.lessons), Path(a.task).resolve().parent, a.run, a.timeout)
+        task, lessons = read_task(a.task), read_lessons(a.lessons)
+        if a.mode == "revision":
+            print(revision_of(task, applicable(lessons, task["scopes"])))
+            return READY
+        out = gate(task, lessons, Path(a.task).resolve().parent, a.run, a.timeout)
     except (BadInput, OSError, UnicodeDecodeError) as err:
-        print(f"bad input: {err}", file=sys.stderr)
+        print(f"bad input: {err}".encode("ascii", "backslashreplace").decode(), file=sys.stderr)
         return BAD
-    print(json.dumps(out, indent=2, ensure_ascii=False))
+    print(json.dumps(out, indent=2))
     return {"READY": READY, "HOLD": HOLD, "STOP": STOP}[out["verdict"]]
 
 

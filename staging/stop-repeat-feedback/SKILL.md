@@ -7,16 +7,18 @@ description: Turns feedback someone has had to give twice into lessons that the 
 
 A note that says "remember this" changes nothing by itself. Agents read it, agree, and make the same mistake. Here each correction becomes something the next task has to pass, and a script decides whether it did.
 
-Two files, kept in the project:
+Two files, kept together in the project:
 
 - `lessons.jsonl`: one lesson per line. It outlives the task.
 - `task.json`: the record for the task in hand. Field by field in `references/records.md`; open it before writing either file.
+
+The first time, create an empty `lessons.jsonl`. Run every command below from the folder that holds these two files. `SKILL_DIR` stands for this skill's own folder.
 
 ## Before the work
 
 1. **Load the lessons.** Pick the scopes the task touches, then run:
 
-       python scripts/feedback_gate.py load lessons.jsonl --scope SCOPE
+       python SKILL_DIR/scripts/feedback_gate.py load lessons.jsonl --scope SCOPE
 
    Lessons scoped `all` always load. Read the brief, the earlier feedback and the decisions as well. If two instructions conflict, the person's latest words win; if that does not settle it, ask.
 2. **Write the outcome and the checks before building.** One sentence for the outcome, then three to six checks that can fail. Prefer a command. Where only judgement will do ("a beginner knows what to tap"), write what the reviewer must do and see. A check written after the work tends to describe the work.
@@ -25,11 +27,16 @@ Two files, kept in the project:
 ## During the work
 
 4. **Build, then run every check on the real result.** Open the page, send the test message, run the file. Record what you saw. Something you did not test is a gap, never a pass.
-5. **Hand over the exact version.** Run `python scripts/feedback_gate.py hash FILE...` and put the output in `task.json`. Give the reviewer the brief, the files, the checks and the lessons. Hold back your own opinion of the work until they have written theirs.
+5. **Hand over the exact version.** List every file you made, plus any script or saved copy that the checks use, and put the output of the first command under `files` in `task.json`. The second prints the revision that every result must carry:
+
+       python SKILL_DIR/scripts/feedback_gate.py hash FILE...
+       python SKILL_DIR/scripts/feedback_gate.py revision task.json --lessons lessons.jsonl
+
+   Give the reviewer the brief, the files, the checks and the lessons. Hold back your own opinion of the work until they have written theirs.
 6. **The reviewer tries to break it.** They repeat each check themselves and write their own result and evidence. "Looks good" is not a result.
 7. **Run the gate.**
 
-       python scripts/feedback_gate.py gate task.json --lessons lessons.jsonl --run
+       python SKILL_DIR/scripts/feedback_gate.py gate task.json --lessons lessons.jsonl --run
 
    `--run` executes the commands stored in both files, so read them first and never use it on records from a source you do not trust. Without it, anything with a command stays on HOLD.
 
@@ -39,7 +46,7 @@ Two files, kept in the project:
 | HOLD | 10 | Fix the listed problems, add one to `round`, hash again, review again |
 | STOP | 11 | Rounds are used up or a gap needs a person. Say exactly what is needed and from whom |
 
-A changed file cancels the review, because the reviewer checked something else. Do not edit the record to get past a HOLD.
+A changed file, check or lesson cancels the review, because the reviewer checked something else. Do not edit the record to get past a HOLD.
 
 ## After the work
 
@@ -57,6 +64,7 @@ READY means the checks passed. It does not permit publishing, sending, merging o
 
 - It cannot make an agent run it. Put the gate in CI, a hook or a scheduled job if it must not be skipped.
 - It cannot wake another agent. That needs a schedule or a trigger in the tool you use.
+- It notices a script that a command names but `files` leaves out. It cannot see what that script loads in turn, so list those files yourself.
 - It cannot tell whether written evidence is true, or whether two names are two reviewers. Commands are rerun; judgement is taken on trust.
 
 A full example, including the version that fails, is in `examples/first-try/`. Read it the first time you use this.

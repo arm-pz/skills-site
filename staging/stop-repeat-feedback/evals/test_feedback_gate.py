@@ -3,7 +3,9 @@ import contextlib
 import copy
 import io
 import json
+import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -24,6 +26,17 @@ class Gate(unittest.TestCase):
         shutil.copytree(SOURCE, self.dir)
         self.task = json.loads((self.dir / "task.json").read_text())
         self.lessons = [json.loads(x) for x in (self.dir / "lessons.jsonl").read_text().splitlines()]
+
+    def review_again(self):
+        """What an honest re-review does: rehash the files, then carry the new revision everywhere."""
+        for f in self.task["files"]:
+            f["sha256"] = g.sha256(self.dir / f["path"])
+        new = g.revision_of(self.task, g.applicable(self.lessons, self.task["scopes"]))
+        self.task["review"]["revision"] = new
+        for entry in self.task["checks"] + list(self.task["lesson_results"].values()):
+            for who in ("builder", "reviewer"):
+                if who in entry:
+                    entry[who]["revision"] = new
 
     def run_gate(self, run=True):
         (self.dir / "task.json").write_text(json.dumps(self.task))
@@ -48,7 +61,7 @@ class Gate(unittest.TestCase):
     def test_old_mistake_comes_back(self):
         # The live file regresses to the bug; the lesson from last time must stop it.
         shutil.copy(self.dir / "quiz_v1.py", self.dir / "quiz_v2.py")
-        self.task["files"] = [{"path": "quiz_v2.py", "sha256": g.sha256(self.dir / "quiz_v2.py")}]
+        self.review_again()
         self.refuses(g.HOLD, "lesson first-try: failed with exit 1")
 
     def test_commands_need_run(self):
@@ -56,11 +69,13 @@ class Gate(unittest.TestCase):
         self.assertEqual((code, out["ran"]), (g.HOLD, []))
 
     def test_check_that_cannot_see_the_mistake(self):
-        self.lessons[0]["control"][-1] = "quiz_v2"
+        self.lessons[0]["control"][-1] = "quiz_v2.py"
+        self.review_again()
         self.refuses(g.HOLD, "does not prove it catches")
 
     def test_control_that_cannot_start(self):
         self.lessons[0]["control"] = ["no-such-program-here"]
+        self.review_again()
         self.refuses(g.HOLD, "does not prove it catches")
 
     def test_changed_file(self):
@@ -71,10 +86,12 @@ class Gate(unittest.TestCase):
     def test_check_that_edits_the_file(self):
         self.task["checks"].append({"id": "C2", "claim": "x", "check": [
             "{python}", "-c", "open('quiz_v2.py','a').write('#')"]})
+        self.review_again()
         self.refuses(g.HOLD, "file changed while the checks ran")
 
     def test_new_files_need_a_new_review(self):
-        self.task["files"].append({"path": "quiz_v1.py", "sha256": g.sha256(self.dir / "quiz_v1.py")})
+        (self.dir / "new.txt").write_text("new")
+        self.task["files"].append({"path": "new.txt", "sha256": g.sha256(self.dir / "new.txt")})
         self.refuses(g.HOLD, "the review is not for this version")
 
     def test_missing_file(self):
@@ -130,15 +147,62 @@ class Gate(unittest.TestCase):
 
     def test_scope_all_always_loads(self):
         self.lessons[2]["scope"] = "All"
+        self.review_again()
         self.refuses(g.HOLD, "lesson fresh-status")
 
     def test_retired_lesson(self):
         self.lessons[1]["retired"] = "the owner, 2027-01-10: lesson moved"
+        self.review_again()
         code, out = self.run_gate()
         self.assertEqual(code, g.READY)
         self.assertNotIn("plain-first-minute", out["lessons_loaded"])
         self.lessons[1]["retired"] = True
         self.refuses(g.BAD, "retired must say who")
+
+    def test_check_that_deletes_the_file(self):
+        (self.dir / "page.html").write_text("hello")
+        self.task["files"].append({"path": "page.html", "sha256": ""})
+        self.task["checks"].append({"id": "C2", "claim": "x", "check": [
+            "{python}", "-c", "import os; os.remove('page.html')"]})
+        self.review_again()
+        self.refuses(g.HOLD, "file changed while the checks ran: page.html")
+
+    def test_check_weakened_after_review(self):
+        self.lessons[0]["check"] = ["{python}", "-c", "pass"]
+        self.refuses(g.HOLD, "the review is not for this version")
+
+    def test_check_script_swapped_after_review(self):
+        (self.dir / "check_first_try.py").write_text("")
+        self.refuses(g.HOLD, "file changed since it was recorded: check_first_try.py")
+
+    def test_check_script_not_listed(self):
+        self.task["files"] = [f for f in self.task["files"] if f["path"] != "check_first_try.py"]
+        self.review_again()
+        self.refuses(g.HOLD, "uses check_first_try.py, which is not listed")
+
+    def test_disagreements_left_out(self):
+        del self.task["review"]["disagreements"]
+        self.refuses(g.HOLD, "did not say there are none")
+
+    def test_reviewer_fail_beats_a_passing_command(self):
+        self.task["lesson_results"]["first-try"] = {"reviewer": {"result": "fail", "evidence": "still wrong"}}
+        self.review_again()
+        self.refuses(g.HOLD, "lesson first-try: reviewer result is fail")
+
+    def test_control_that_crashes(self):
+        self.lessons[0]["control"] = ["{python}", "-c", "import no_such_module_here"]
+        self.review_again()
+        self.refuses(g.HOLD, "does not prove it catches")
+
+    def test_odd_characters(self):
+        # Output must survive a console that is not UTF-8, and U+2028 is legal inside JSON text.
+        self.lessons[2]["retired"] = "owner\u2028\u0b85"
+        (self.dir / "lessons.jsonl").write_text(
+            "\n".join(json.dumps(x, ensure_ascii=False) for x in self.lessons), encoding="utf-8")
+        p = subprocess.run([sys.executable, str(ROOT / "scripts" / "feedback_gate.py"), "gate",
+                            str(self.dir / "task.json"), "--lessons", str(self.dir / "lessons.jsonl"), "--run"],
+                           stdout=subprocess.PIPE, env=dict(os.environ, PYTHONIOENCODING="cp1252"))
+        self.assertEqual((p.returncode, json.loads(p.stdout)["verdict"]), (g.READY, "READY"))
 
     def test_timeout(self):
         self.assertEqual(g.execute(["{python}", "-c", "import time; time.sleep(5)"], self.dir, 1)[0], None)
@@ -146,7 +210,8 @@ class Gate(unittest.TestCase):
     def test_bad_input(self):
         good = copy.deepcopy(self.task)
         for change in ({"checks": []}, {"scopes": []}, {"round": 0}, {"round": True}, {"files": "x"},
-                       {"gaps": ["x"]}, {"builder": ""}, {"checks": [{"id": "a", "claim": "b", "check": "rm x"}]},
+                       {"gaps": ["x"]}, {"gaps": [{"what": "a", "needs": "b", "blocks": None}]},
+                       {"checks": [{"id": "a", "claim": "b", "check": ["a\0b"]}]}, {"builder": ""}, {"checks": [{"id": "a", "claim": "b", "check": "rm x"}]},
                        {"checks": [good["checks"][0], good["checks"][0]]}):
             self.task = dict(good, **change)
             self.assertEqual(self.run_gate()[0], g.BAD, change)

@@ -22,16 +22,16 @@ One JSON object per line.
 | --- | --- |
 | `task`, `outcome`, `builder` | Text. `outcome` is one sentence |
 | `scopes` | Scopes this task touches. The gate lists the lessons it did not load, so a missing scope shows |
-| `files` | `path` and `sha256` for each file, from the `hash` command |
+| `files` | `path` and `sha256` for each file, from the `hash` command. Include scripts and saved copies that the checks use |
 | `round`, `max_rounds` | Whole numbers. The defaults are 1 and 3 |
 | `checks` | Each has `id`, `claim`, and either `check` (with an optional `control`) or two written results |
 | `lesson_results` | Written results for lessons that have no command, keyed by lesson id |
-| `review` | `reviewer`, `revision`, `verdict` (`pass` or `fail`) and `disagreements` (an empty list if none) |
+| `review` | `reviewer`, `revision`, `verdict` (`pass` or `fail`) and `disagreements` (an empty list if none; leaving it out is a problem) |
 | `gaps` | What was not tested: `what`, `needs`, and `blocks`. A gap blocks unless `blocks` is false |
 
-A written result is `{"result": "pass", "evidence": "...", "revision": "..."}`, once under `builder` and once under `reviewer`.
+A written result is `{"result": "pass", "evidence": "...", "revision": "..."}`, once under `builder` and once under `reviewer`. Both are required when there is no command. With a command they are optional, but one that is not a pass still blocks.
 
-`revision` comes from the `hash` command. It stands for the exact set of files, so a result for an older version is refused.
+`revision` comes from the `revision` command. It covers the files, the outcome, the scopes, the checks and the lessons that apply. Change any of them and the earlier results are refused.
 
 ## Commands
 
@@ -39,4 +39,4 @@ A written result is `{"result": "pass", "evidence": "...", "revision": "..."}`, 
 - `{python}` becomes the Python running the gate.
 - Commands run in the folder that holds `task.json`. File paths are read from there too.
 - Each has 600 seconds unless `--timeout` says otherwise.
-- A control must exit exactly 1. A crash or a missing file gives another code in most tools and is refused. An uncaught Python error also exits 1, so look at the control's output in the report.
+- A control must exit exactly 1. A program that cannot start, or a Python traceback, is refused. Other tools may also exit 1 when they crash, so make your check exit with another code when it cannot load the file, as the example does.

@@ -1,8 +1,16 @@
-"""python check_first_try.py quiz_v2   exits 0 if retries are never praised as a first try, 1 if they are."""
-import importlib
+"""python check_first_try.py quiz_v2.py
+
+Exits 0 if a retry is never praised as a first try, 1 if it is, 2 if the quiz cannot be loaded.
+"""
+import runpy
 import sys
 
-Quiz = importlib.import_module(sys.argv[1]).Quiz
+try:
+    Quiz = runpy.run_path(sys.argv[1])["Quiz"]
+except Exception as err:
+    print(f"could not load the quiz: {err}")
+    sys.exit(2)
+
 clean, retried = Quiz("l5"), Quiz("l5")
 clean.try_line("l5")
 for line in ("l2", "l3", "l5"):

@@ -27,7 +27,7 @@ Try it from this folder:
 1. Load the lessons that apply to this task.
 2. Write the outcome and the checks before building.
 3. Build, and run every check on the real result.
-4. A different agent, a fresh session or a person checks the exact same files.
+4. A different agent, a fresh session or a person checks the exact same files. Changing a file, a check or a lesson cancels that review.
 5. The gate reruns the commands and decides. It allows three rounds by default, then says what a person needs to settle.
 6. Save any new failure as a lesson.
 
@@ -55,7 +55,7 @@ The script needs Python 3.8 or later and nothing else.
 
 ## Status
 
-0.1.0. The script's 25 tests pass. The trigger cases in `evals/test-cases.md` were routed by hand, not run live. Nobody has yet measured whether it reduces repeated feedback on real work.
+0.1.0. The script's 33 tests pass. The trigger cases in `evals/test-cases.md` were routed by hand, not run live. Nobody has yet measured whether it reduces repeated feedback on real work.
 
 ## License
 

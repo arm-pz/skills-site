@@ -9,6 +9,14 @@
     {
       "path": "quiz_v2.py",
       "sha256": "6c5102e9b2272a6615d100d03432094cadb6deb94f4d26d805956b72b9b6f484"
+    },
+    {
+      "path": "quiz_v1.py",
+      "sha256": "e3d5f4b12aca4b57c4258a580f489fe7751f0eaf0c3bdc0b9782ec5b27ce5be7"
+    },
+    {
+      "path": "check_first_try.py",
+      "sha256": "36c34a570b3f50af6e03c44fce8924701a1fa52e8f7203a10ccabdbd47d4d3a7"
     }
   ],
   "round": 1,
@@ -20,12 +28,12 @@
       "builder": {
         "result": "pass",
         "evidence": "read both messages aloud",
-        "revision": "afd42808849f2f5b"
+        "revision": "2ace2ff6a0df4ac0"
       },
       "reviewer": {
         "result": "pass",
         "evidence": "opened v2 and triggered both messages",
-        "revision": "afd42808849f2f5b"
+        "revision": "2ace2ff6a0df4ac0"
       }
     }
   ],
@@ -34,18 +42,18 @@
       "builder": {
         "result": "pass",
         "evidence": "no source checking added to the opening",
-        "revision": "afd42808849f2f5b"
+        "revision": "2ace2ff6a0df4ac0"
       },
       "reviewer": {
         "result": "pass",
         "evidence": "played the opening from the start",
-        "revision": "afd42808849f2f5b"
+        "revision": "2ace2ff6a0df4ac0"
       }
     }
   },
   "review": {
     "reviewer": "Agent B",
-    "revision": "afd42808849f2f5b",
+    "revision": "2ace2ff6a0df4ac0",
     "verdict": "pass",
     "disagreements": []
   },
