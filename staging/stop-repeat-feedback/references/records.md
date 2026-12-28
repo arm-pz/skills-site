@@ -31,12 +31,13 @@ One JSON object per line.
 
 A written result is `{"result": "pass", "evidence": "...", "revision": "..."}`, once under `builder` and once under `reviewer`. Both are required when there is no command. With a command they are optional, but one that is not a pass still blocks.
 
-`revision` comes from the `revision` command. It covers the files, the outcome, the scopes, the checks and the lessons that apply. Change any of them and the earlier results are refused.
+`revision` comes from the `revision` command. It covers the files, the outcome, the scopes, the checks, the gaps and the lessons that apply. Change any of them and the earlier results are refused.
 
 ## Commands
 
 - A list with one argument per item: `["{python}", "check.py", "page.html"]`. No shell, so no pipes or `&&`. Put those in a script.
 - `{python}` becomes the Python running the gate.
 - Commands run in the folder that holds `task.json`. File paths are read from there too.
+- Send any output file to a temporary folder outside the project. A file a command writes inside it counts as unreviewed on the next run.
 - Each has 600 seconds unless `--timeout` says otherwise.
-- A control must exit exactly 1. A program that cannot start, or a Python traceback, is refused. Other tools may also exit 1 when they crash, so make your check exit with another code when it cannot load the file, as the example does.
+- A control must exit exactly 1. A program that cannot start, or a Python error, is refused. Other tools may also exit 1 when they crash, so make your check exit with another code when it cannot load the file, as the example does.

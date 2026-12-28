@@ -20,6 +20,8 @@ from pathlib import Path
 
 READY, HOLD, STOP, BAD = 0, 10, 11, 1
 LESSON_KEYS = ("id", "scope", "rule", "evidence")
+# Python exits 1 for these too, so a control that prints one has crashed, not caught a mistake.
+CRASHES = ("Traceback (most recent call last)", "SyntaxError:", "IndentationError:", "TabError:", "No module named")
 
 
 class BadInput(Exception):
@@ -120,6 +122,9 @@ def read_task(path):
         raise BadInput(f"{path}: every gap needs what and needs")
     if not all(isinstance(g.get("blocks", True), bool) for g in task.get("gaps", [])):
         raise BadInput(f"{path}: blocks must be true or false")
+    results = task.get("lesson_results", {})
+    if not isinstance(results, dict) or not all(isinstance(r, dict) for r in results.values()):
+        raise BadInput(f"{path}: lesson_results must map each lesson id to its written results")
     ids = set()
     for c in task["checks"]:
         if not (isinstance(c, dict) and text(c.get("id")) and text(c.get("claim"))):
@@ -149,27 +154,38 @@ def confirmed(entry, label, revision, need, required=True):
 
 
 def revision_of(task, due):
-    """One id for what was reviewed: the files, the outcome, the checks and the lessons that apply."""
+    """One id for what was reviewed: the files, the outcome, the checks, the gaps and the lessons that apply."""
     def keep(item, *keys):
         return {k: item[k] for k in keys if k in item}
     reviewed = {
         "outcome": task["outcome"], "scopes": sorted(norm(s) for s in task["scopes"]),
         "files": sorted([f["path"], f["sha256"]] for f in task["files"]),
         "checks": [keep(c, "id", "claim", "check", "control") for c in task["checks"]],
+        "gaps": task.get("gaps", []),
         "lessons": [keep(x, "id", "scope", "rule", "check", "control") for x in due]}
     return hashlib.sha256(json.dumps(reviewed, sort_keys=True).encode("utf-8")).hexdigest()[:16]
 
 
 def unlisted(command, folder, listed):
-    """Files a command names that the review did not cover."""
+    """Files and folders of the project that a command names and the review did not cover."""
     found = []
-    for arg in command:
-        try:
-            path = (folder / arg).resolve()
-            if path.is_file() and folder in path.parents and path not in listed:
-                found.append(arg)
-        except (OSError, ValueError):
-            pass
+    for i, arg in enumerate(command):
+        names = [arg]
+        if i and command[i - 1] == "-m":
+            module = arg.replace(".", "/")
+            names = [module + ".py", module]
+        for name in names:
+            try:
+                path = (folder / name).resolve()
+                if Path(name).is_absolute() and folder not in path.parents:
+                    continue  # an installed program, not part of the project
+                if path.is_file() and path not in listed:
+                    found.append(name)
+                elif path.is_dir():
+                    found += [str(Path(name) / f.relative_to(path)) for f in sorted(path.rglob("*"))
+                              if f.is_file() and "__pycache__" not in f.parts and f.resolve() not in listed]
+            except (OSError, ValueError):
+                pass
     return found
 
 
@@ -199,10 +215,11 @@ def gate(task, lessons, folder, run=False, timeout=600):
     need(review.get("verdict") == "pass", f"review verdict is {review.get('verdict') or 'missing'}")
     need(review.get("disagreements") == [], "the reviewer has open disagreements, or did not say there are none")
 
-    results = task.get("lesson_results", {})
-    results = results if isinstance(results, dict) else {}
+    results = {norm(k): v for k, v in task.get("lesson_results", {}).items()}
+    for key in sorted(set(results) - {norm(x["id"]) for x in lessons}):
+        need(False, f"lesson_results has {key}, which is not a known lesson")
     entries = [(c["id"], c, c) for c in task["checks"]]
-    entries += [(f"lesson {x['id']}", x, results.get(x["id"]) or {}) for x in due]
+    entries += [(f"lesson {x['id']}", x, results.get(norm(x["id"]), {})) for x in due]
     for label, source, result in entries:
         if "check" not in source:
             confirmed(result, label, revision, need)
@@ -219,8 +236,9 @@ def gate(task, lessons, folder, run=False, timeout=600):
             if "control" in source:
                 code, last, out = execute(source["control"], folder, timeout)
                 ran.append({"id": f"{label} (control)", "exit": code, "output": last})
-                # Exactly 1. Python also exits 1 on an uncaught error, so a traceback is refused as well.
-                need(code == 1 and "Traceback (most recent call last)" not in out, f"{label}: the control should fail with exit 1 and gave {code}, "
+                # Exactly 1, and not because it crashed.
+                need(code == 1 and not any(c in out for c in CRASHES),
+                     f"{label}: the control should fail with exit 1 and gave {code}, "
                                 "so this check does not prove it catches the old mistake")
     if run:
         # A command must not have changed what it was checking.
@@ -275,7 +293,7 @@ def main(argv=None):
             print(revision_of(task, applicable(lessons, task["scopes"])))
             return READY
         out = gate(task, lessons, Path(a.task).resolve().parent, a.run, a.timeout)
-    except (BadInput, OSError, UnicodeDecodeError) as err:
+    except (BadInput, OSError, ValueError, OverflowError, RecursionError) as err:
         print(f"bad input: {err}".encode("ascii", "backslashreplace").decode(), file=sys.stderr)
         return BAD
     print(json.dumps(out, indent=2))

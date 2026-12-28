@@ -46,7 +46,7 @@ The first time, create an empty `lessons.jsonl`. Run every command below from th
 | HOLD | 10 | Fix the listed problems, add one to `round`, hash again, review again |
 | STOP | 11 | Rounds are used up or a gap needs a person. Say exactly what is needed and from whom |
 
-A changed file, check or lesson cancels the review, because the reviewer checked something else. Do not edit the record to get past a HOLD.
+A changed file, check, gap or lesson cancels the review, because the reviewer checked something else. Do not edit the record to get past a HOLD.
 
 ## After the work
 
@@ -64,7 +64,7 @@ READY means the checks passed. It does not permit publishing, sending, merging o
 
 - It cannot make an agent run it. Put the gate in CI, a hook or a scheduled job if it must not be skipped.
 - It cannot wake another agent. That needs a schedule or a trigger in the tool you use.
-- It notices a script that a command names but `files` leaves out. It cannot see what that script loads in turn, so list those files yourself.
+- It notices project files, folders and Python modules that a command names but `files` leaves out. It cannot see what those load in turn, so list that yourself.
 - It cannot tell whether written evidence is true, or whether two names are two reviewers. Commands are rerun; judgement is taken on trust.
 
 A full example, including the version that fails, is in `examples/first-try/`. Read it the first time you use this.

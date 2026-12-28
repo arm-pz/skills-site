@@ -180,6 +180,52 @@ class Gate(unittest.TestCase):
         self.review_again()
         self.refuses(g.HOLD, "uses check_first_try.py, which is not listed")
 
+    def test_other_ways_to_name_a_script(self):
+        (self.dir.parent / "outside.py").write_text("")
+        (self.dir / "mychk.py").write_text("")
+        (self.dir / "tests").mkdir()
+        (self.dir / "tests" / "test_a.py").write_text("")
+        for args, name in ((["../outside.py"], "../outside.py"), (["-m", "mychk"], "mychk.py"),
+                           (["-c", "pass", "tests"], "test_a.py")):
+            self.lessons[0]["check"] = ["{python}", "-B"] + args
+            self.review_again()
+            code, out = self.run_gate()
+            self.assertEqual(code, g.HOLD, args)
+            self.assertTrue(any(name in p and "not listed" in p for p in out["problems"]), out)
+
+    def test_gap_switched_off_after_review(self):
+        self.task["gaps"][0]["blocks"] = True
+        self.review_again()
+        self.task["gaps"][0]["blocks"] = False
+        self.refuses(g.HOLD, "the review is not for this version")
+
+    def test_control_with_a_syntax_error(self):
+        (self.dir / "quiz_v1.py").write_text("def (")
+        (self.dir / "bad.py").write_text("def (")
+        self.task["files"].append({"path": "bad.py", "sha256": ""})
+        for control in (["{python}", "bad.py"], ["{python}", "-m", "nosuchmod"]):
+            self.lessons[0]["control"] = control
+            self.review_again()
+            self.refuses(g.HOLD, "does not prove it catches")
+
+    def test_written_fail_is_not_lost(self):
+        fail = {"reviewer": {"result": "fail", "evidence": "still wrong"}}
+        self.task["lesson_results"]["First-Try"] = fail
+        self.review_again()
+        self.refuses(g.HOLD, "lesson first-try: reviewer result is fail")
+        self.task["lesson_results"]["typo"] = self.task["lesson_results"].pop("First-Try")
+        self.refuses(g.HOLD, "typo, which is not a known lesson")
+        self.task["lesson_results"] = {"first-try": "fail"}
+        self.refuses(g.BAD, "lesson_results must map")
+
+    def test_broken_text_is_bad_input(self):
+        self.task["files"][0]["path"] = "\ud800"
+        self.assertIn(self.run_gate()[0], (g.BAD, g.HOLD))
+        (self.dir / "task.json").write_text("[" * 200000)
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(g.main(["gate", str(self.dir / "task.json"), "--lessons",
+                                     str(self.dir / "lessons.jsonl")]), g.BAD)
+
     def test_disagreements_left_out(self):
         del self.task["review"]["disagreements"]
         self.refuses(g.HOLD, "did not say there are none")

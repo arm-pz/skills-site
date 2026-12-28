@@ -28,12 +28,12 @@
       "builder": {
         "result": "pass",
         "evidence": "read both messages aloud",
-        "revision": "2ace2ff6a0df4ac0"
+        "revision": "7ba800cc08a9dd83"
       },
       "reviewer": {
         "result": "pass",
         "evidence": "opened v2 and triggered both messages",
-        "revision": "2ace2ff6a0df4ac0"
+        "revision": "7ba800cc08a9dd83"
       }
     }
   ],
@@ -42,18 +42,18 @@
       "builder": {
         "result": "pass",
         "evidence": "no source checking added to the opening",
-        "revision": "2ace2ff6a0df4ac0"
+        "revision": "7ba800cc08a9dd83"
       },
       "reviewer": {
         "result": "pass",
         "evidence": "played the opening from the start",
-        "revision": "2ace2ff6a0df4ac0"
+        "revision": "7ba800cc08a9dd83"
       }
     }
   },
   "review": {
     "reviewer": "Agent B",
-    "revision": "2ace2ff6a0df4ac0",
+    "revision": "7ba800cc08a9dd83",
     "verdict": "pass",
     "disagreements": []
   },

@@ -25,4 +25,4 @@ Status: **dry run 2026-12-28, by hand.** Each message was routed from the descri
 
 - `check-skill-overlap`, all 8 sources ok: `new` for this SKILL.md, closest 0.19 (skill-eval-suite). A wider first wording scored 0.22 against skill-eval-suite and 0.21 against agent-rule-eval, so both have a "Not for" line.
 - tune-skill `check_skill.py` (pinned afef3e4): 0 fail, 0 warn.
-- `python -m unittest evals/test_feedback_gate.py`: 33 pass.
+- `python -m unittest evals/test_feedback_gate.py`: 38 pass.
