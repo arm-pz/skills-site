@@ -6,14 +6,14 @@
       "description": "Agent skill: fix the CRITICAL and HIGH findings from a code review on one PR, inside the PR's own files, and report each as fixed, won't fix or escalate.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/address-findings.tar.gz",
-      "digest": "sha256:aefe7b17b0e1e01bb5de4856ce2378cd78eb2fe9ca5467fbbc322a12e8926bc1"
+      "digest": "sha256:cf79b38386184acbdeef1ea314ad3ad6439067a1a25fd3249eb161c507cb5169"
     },
     {
       "name": "aeo-loss-diagnosis",
       "description": "Agent skill that explains why ChatGPT, Claude and Gemini recommend your competitors instead of you. Opens every cited URL, classifies each lost buying question into one of six causes, and writes a ranked, evidence-backed AEO fix list. Works with Claude Code, Cursor and other agents.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/aeo-loss-diagnosis.tar.gz",
-      "digest": "sha256:5755e3638ab63aadb5995308084aa0f02af012e5037dfb8ee8b0ed311cb7fabd"
+      "digest": "sha256:e580c77acbc3451f23e0797e229acedc926e68aa2f1b9ea43ab689a1d84b4246"
     },
     {
       "name": "agent-attack-preflight",
@@ -70,6 +70,13 @@
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/ai-team-blueprint.tar.gz",
       "digest": "sha256:99197678c19687fe7a75ee18c884a11983cbc26e264122bf3b790bb9ffeee850"
+    },
+    {
+      "name": "ai-visibility-tracker",
+      "description": "Agent skill that tracks whether ChatGPT, Claude, Gemini and Perplexity name your brand for 25-50 buyer questions, who wins instead, and which sites they cite. Scores logged runs into a tracker log, share of voice, a cited-domain outreach to-do list and monthly trends.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/ai-visibility-tracker.tar.gz",
+      "digest": "sha256:14dd518c4007a9c073ae0c8812e646d0d9a08fcdbea7249b7042c8fae9165e95"
     },
     {
       "name": "anthropic-claude-code-playbook",
@@ -146,7 +153,7 @@
       "description": "Agent skill for repeatable code review. Same findings on unchanged code, each with file, line and snippet, and every re-run reconciled against a hashed baseline report. Hands fixes to production-code. Works with Claude Code, Codex and Cursor.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/consistent-code-review.tar.gz",
-      "digest": "sha256:45eeb13f024ea74189d450cb142d3a68b54f7368ea80c0631723851064bd12aa"
+      "digest": "sha256:cbd6a45838b3872759bd0db41ca29703bd87a1272165b5cd446724e000a80a1d"
     },
     {
       "name": "course-builder",
@@ -160,7 +167,7 @@
       "description": "Agent skill that crash-tests a decision before you build it. Four fixed roles (Pragmatist, Skeptic, Specialist, Contrarian) draft alone, review each other anonymously, then a chair merges what survives and grounds its claims against your source before adopting. Dissent log included. Optional Operator seat. Zero setup: no server, no keys.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/crash-test.tar.gz",
-      "digest": "sha256:ab569772a6bf39fbb14baff39153a6b38f1a671b8d4407920c4bdb120a33deb1"
+      "digest": "sha256:5dcca2b8164910c5bcb62f85d556ddca6a96ead60441e13a39cd0721432f8855"
     },
     {
       "name": "customer-sentence-miner",
@@ -552,7 +559,7 @@
       "description": "Agent skill for deterministic, read-only technical SEO crawls: HTTP status and redirects, indexability, canonicals, titles, metas, H1s, internal links, sitemap coverage and static JSON-LD. Findings carry evidence; blocked or unrun checks stay INCONCLUSIVE. Zero-dependency, bounded. Works with Claude Code, Cursor and Qoder.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/seo-crawl.tar.gz",
-      "digest": "sha256:3aead46f426b138af3c0072a2d77f3d11404a91b809bd8da656705cd1e090781"
+      "digest": "sha256:df61b4360f086f4a262bb02eb896005e1797c9ff17dbc8870df9bbf6567d65a8"
     },
     {
       "name": "seo-polish",

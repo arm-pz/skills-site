@@ -1,0 +1,44 @@
+# ai-visibility-tracker: run it with no install
+
+Use when someone wants to track whether AI assistants (ChatGPT, Claude, Gemini, Perplexity) name their brand when buyers ask 25-50 real buyer questions, who gets named instead, and which sites the answers cite, then turn those cited domains into a partnership, press and content to-do list and follow monthly trends: "set up an AI visibility tracker", "are we the answer or a footnote in ChatGPT", "track our share of voice in AI answers every month", "which cited sites should we get mentioned on", "who wins instead of us in Perplexity". A stdlib script scores only logged runs, never inventing answers, ranks or citations. Not for explaining why specific questions were lost (use aeo-loss-diagnosis), a technical site crawl (use seo-crawl), checking a fix after it shipped (use verify-search-visibility), or keyword research.
+
+Page: https://skillsmith.tech/ai-visibility-tracker/
+Source: https://github.com/arm-pz/ai-visibility-tracker (version 0.1.0, commit bb69f17)
+
+## How to run it
+
+When someone says "Run ai-visibility-tracker from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/ai-visibility-tracker/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/ai-visibility-tracker/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run ai-visibility-tracker from skillsmith.tech and set up an AI visibility tracker.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/ai-visibility-tracker/.about.txt
+- https://skillsmith.tech/raw/ai-visibility-tracker/.github-meta.md
+- https://skillsmith.tech/raw/ai-visibility-tracker/references/schema.md
+- https://skillsmith.tech/raw/ai-visibility-tracker/scripts/visibility_tracker.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/ai-visibility-tracker/.gitignore
+- https://skillsmith.tech/raw/ai-visibility-tracker/evals/trigger-cases.md
+- https://skillsmith.tech/raw/ai-visibility-tracker/scripts/test_visibility_tracker.py
+
+## Not for
+
+- explaining why specific questions were lost (use aeo-loss-diagnosis)
+- a technical site crawl (use seo-crawl)
+- checking a fix after it shipped (use verify-search-visibility)
+- keyword research
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add arm-pz/ai-visibility-tracker`

@@ -2199,7 +2199,7 @@
       "title": "SEO Crawl",
       "pageTitle": "SEO Crawl — AI Agent Skill for Claude Code and Codex",
       "blurb": "Crawls a site you own and returns deterministic, evidence-backed technical SEO findings, with blocked or unrun checks reported INCONCLUSIVE rather than a pass.",
-      "stats": "14 files · 1,886 lines · 19 KB",
+      "stats": "15 files · 2,243 lines · 23 KB",
       "install": "npx skills add arm-pz/seo-crawl",
       "page": "generated",
       "order": 501,
@@ -2207,14 +2207,19 @@
         "description": "Use when you need evidence about the technical SEO state of a site you own or are authorized to crawl, covering HTTP statuses and redirects, indexability (meta and header robots), robots.txt, canonical tags, titles, meta descriptions, H1s, internal links, sitemap coverage, and static JSON-LD. Runs a bounded, read-only crawl and returns deterministic findings JSON with stable IDs and explicit INCONCLUSIVE checks, so an SEO audit or content change starts from measured evidence instead of guesses. Trigger phrases include \"crawl the site for SEO\", \"check sitemap coverage\", \"find broken internal links\", \"why is this page not indexed\", \"check titles and metas\", \"canonical audit\", and \"pre-audit crawl\". Not for Search Console clicks, impressions, rankings or keyword volumes; Core Web Vitals, Lighthouse or bundle performance; release security and exposed files; content rewriting or keyword strategy.",
         "files": [
           {
+            "path": ".clawhubignore",
+            "lines": 2,
+            "bytes": 97
+          },
+          {
             "path": ".gitignore",
             "lines": 5,
             "bytes": 49
           },
           {
             "path": "SKILL.md",
-            "lines": 89,
-            "bytes": 5961
+            "lines": 91,
+            "bytes": 6766
           },
           {
             "path": "examples/sample-report.md",
@@ -2243,13 +2248,13 @@
           },
           {
             "path": "scripts/lib/crawl.mjs",
-            "lines": 298,
-            "bytes": 8893
+            "lines": 310,
+            "bytes": 9283
           },
           {
             "path": "scripts/lib/fetch.mjs",
-            "lines": 158,
-            "bytes": 4728
+            "lines": 491,
+            "bytes": 18724
           },
           {
             "path": "scripts/lib/parse.mjs",
@@ -2273,26 +2278,43 @@
           },
           {
             "path": "scripts/seo-crawl.mjs",
-            "lines": 143,
-            "bytes": 3925
+            "lines": 151,
+            "bytes": 4348
           }
         ],
-        "fileCount": 14,
-        "lines": 1886,
-        "bytes": 19138,
+        "fileCount": 15,
+        "lines": 2243,
+        "bytes": 23850,
         "license": "MIT",
-        "commit": "19faeee66ed6a054f09b5969a8214e9c6c1a3e08",
-        "sha256": "3aead46f426b138af3c0072a2d77f3d11404a91b809bd8da656705cd1e090781"
+        "commit": "b8a7ffab4bd166d762e30f7ab3abeb48f99150bb",
+        "sha256": "3cfaad5ba2ad57e9400c0ec9e12601161e774b03433b38f5fc7bddbc74f6795d"
       },
       "quality": {
-        "version": "1.0.0",
-        "commit": "19faeee",
-        "updated": "2026-12-13",
+        "version": "1.0.2",
+        "commit": "b8a7ffa",
+        "updated": "2026-12-28",
         "notFor": [
           "Search Console clicks, impressions, rankings or keyword volumes",
           "Core Web Vitals, Lighthouse or bundle performance",
           "release security and exposed files",
           "content rewriting or keyword strategy"
+        ],
+        "files": [
+          ".clawhubignore",
+          ".gitignore",
+          "SKILL.md",
+          "examples/sample-report.md",
+          "package.json",
+          "references/checks.md",
+          "references/findings-schema.md",
+          "scripts/lib/checks.mjs",
+          "scripts/lib/crawl.mjs",
+          "scripts/lib/fetch.mjs",
+          "scripts/lib/parse.mjs",
+          "scripts/lib/report.mjs",
+          "scripts/lib/robots.mjs",
+          "scripts/lib/sitemap.mjs",
+          "scripts/seo-crawl.mjs"
         ]
       },
       "tested": {
@@ -3039,14 +3061,17 @@
       "stats": "4 roles · ~9 calls · 1 opt-in Operator seat · 2 modes · 0 API keys",
       "install": "npx skills add arm-pz/crash-test --skill crash-test",
       "quality": {
-        "version": "1.0.0",
-        "commit": "c52bd4e",
-        "updated": "2026-12-13",
+        "version": "1.1.0",
+        "commit": "6d50a18",
+        "updated": "2026-12-28",
         "notFor": [
           "factual lookups, small edits, debugging an actual crash, or reviewing code for defects: it examines a decision, not a diff"
         ],
         "files": [
-          "SKILL.md"
+          "SKILL.md",
+          "references/boardroom-prompt.md",
+          "references/boardroom.md",
+          "references/strategic-lenses.md"
         ]
       },
       "latestRun": {
@@ -3702,34 +3727,37 @@
       "title": "Consistent Code Review",
       "pageTitle": "Consistent Code Review — AI Agent Skill for Claude Code",
       "blurb": "Perform a deterministic, evidence-backed code review that produces the same findings on re-runs of unchanged code, reconciled against a previous report when one is supplied.",
-      "stats": "1 file · 153 lines · 4 KB",
+      "stats": "1 file · 172 lines · 5 KB",
       "install": "npx skills add arm-pz/consistent-code-review",
       "page": "generated",
       "order": 915,
       "pageSource": {
-        "description": "Perform a deterministic, evidence-backed code review that produces the same findings on re-runs of unchanged code, reconciled against a previous report when one is supplied. Use whenever the user asks to review code, a diff, a PR or a file, says \"check for bugs\" or \"find bugs\", complains that earlier reviews invented different bugs on the same code, or wants a review they can compare across runs, even if they never say \"consistent\" or \"deterministic\". Not for architectural redesign, live security red-teaming (use pre-ship-security-red-team), live performance scoring (use pre-ship-performance-audit), or writing code and applying fixes (use production-code).",
+        "description": "Perform a deterministic, evidence-backed code review that produces the same findings on re-runs of unchanged code, reconciled against a previous report when one is supplied, as a markdown report and, for a pull request, a review-report.json that address-findings and the pr-graph merge gate read. Use whenever the user asks to review code, a diff, a PR or a file, says \"check for bugs\" or \"find bugs\", complains that earlier reviews invented different bugs on the same code, or wants a review they can compare across runs, even if they never say \"consistent\" or \"deterministic\". Not for architectural redesign, live security red-teaming (use pre-ship-security-red-team), live performance scoring (use pre-ship-performance-audit), or writing code and applying fixes (use production-code).",
         "files": [
           {
             "path": "SKILL.md",
-            "lines": 153,
-            "bytes": 8995
+            "lines": 172,
+            "bytes": 12934
           }
         ],
         "fileCount": 1,
-        "lines": 153,
-        "bytes": 4047,
+        "lines": 172,
+        "bytes": 5557,
         "license": "MIT",
-        "commit": "7aaf61d8e943c81aa14970b198b92378ea22824f",
-        "sha256": "45eeb13f024ea74189d450cb142d3a68b54f7368ea80c0631723851064bd12aa"
+        "commit": "a59a9ad393a28daedb3dff47f6c215c03ee3d529",
+        "sha256": "cbd6a45838b3872759bd0db41ca29703bd87a1272165b5cd446724e000a80a1d"
       },
       "quality": {
-        "version": "1.0.0",
-        "commit": "7aaf61d",
-        "updated": "2026-12-13",
+        "version": "1.1.0",
+        "commit": "a59a9ad",
+        "updated": "2026-12-28",
         "notFor": [
           "architectural redesign, live security red-teaming (use pre-ship-security-red-team)",
           "live performance scoring (use pre-ship-performance-audit)",
           "writing code and applying fixes (use production-code)"
+        ],
+        "files": [
+          "SKILL.md"
         ]
       },
       "tested": {
@@ -4974,7 +5002,7 @@
       "title": "Address Findings",
       "pageTitle": "Address Findings — AI Agent Skill for Claude Code and Codex",
       "blurb": "Fixes the CRITICAL and HIGH findings in a consistent-code-review report for one pull request, staying inside the files that PR already changes, then reports each finding as fixed, won't fix (with evidence) or escalate.",
-      "stats": "1 file · 60 lines · 3 KB",
+      "stats": "1 file · 65 lines · 3 KB",
       "install": "npx skills add arm-pz/address-findings",
       "page": "generated",
       "order": 934,
@@ -4983,24 +5011,27 @@
         "files": [
           {
             "path": "SKILL.md",
-            "lines": 60,
-            "bytes": 5752
+            "lines": 65,
+            "bytes": 6948
           }
         ],
         "fileCount": 1,
-        "lines": 60,
-        "bytes": 2626,
+        "lines": 65,
+        "bytes": 3022,
         "license": "MIT",
-        "commit": "1f6ce5b909303fd420d0ba33c9477af4037feb19",
-        "sha256": "aefe7b17b0e1e01bb5de4856ce2378cd78eb2fe9ca5467fbbc322a12e8926bc1"
+        "commit": "a53a68821b1dbabd09bcad29624dd364d72f8c9f",
+        "sha256": "cf79b38386184acbdeef1ea314ad3ad6439067a1a25fd3249eb161c507cb5169"
       },
       "quality": {
-        "version": "0.2.0",
-        "commit": "1f6ce5b",
-        "updated": "2026-11-24",
+        "version": "0.3.0",
+        "commit": "a53a688",
+        "updated": "2026-12-28",
         "notFor": [
           "writing a review (use consistent-code-review)",
           "adding features, rebasing for conflicts, or merging (merge_gate.py decides that)"
+        ],
+        "files": [
+          "SKILL.md"
         ]
       },
       "runExample": "fix the CRITICAL and HIGH findings on this PR: <PR link>"
@@ -5636,12 +5667,12 @@
       "title": "Aeo Loss Diagnosis",
       "pageTitle": "Aeo Loss Diagnosis — AI Agent Skill for Claude Code",
       "blurb": "Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list.",
-      "stats": "11 files · 721 lines · 14 KB",
+      "stats": "15 files · 1,294 lines · 22 KB",
       "install": "npx skills add arm-pz/aeo-loss-diagnosis",
       "page": "generated",
       "order": 945,
       "pageSource": {
-        "description": "Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list. For each lost question it opens every cited URL, records who owns the page, classifies the loss as one of six causes (missing information, weak positioning, missing third-party coverage, wrong facts, technical access, not a fit), and proposes one fix naming the exact page, source or fact. A script validates the evidence ledger, renders aeo/losses.md, and for Claude Code captures the searches Claude runs before it recommends anyone. Use when someone says \"why does ChatGPT recommend my competitor\", \"why am I not recommended by AI\", \"diagnose my AEO losses\", \"what does Claude search before recommending us\", or hands over saved AI answers. Not for the first audit that builds the question set (use OpenAEO), Google ranking or indexing (use diagnose-search-visibility), a site crawl (use seo-crawl), or writing the fixed pages.",
+        "description": "Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list. For each lost question it opens every cited URL, classifies the loss as one of six causes (missing information, weak positioning, missing third-party coverage, wrong facts, technical access, not a fit), and proposes one fix naming the exact page, source or fact. Scripts validate the evidence, capture the searches Claude Code runs, rank the pages AI cites most, and draft an outreach sheet it never sends. Use when someone says \"why does ChatGPT recommend my competitor\", \"why am I not recommended by AI\", \"diagnose my AEO losses\", \"what does Claude search before recommending us\", \"which cited pages should we pitch\", or hands over saved AI answers. Not for the first audit that builds the question set (use OpenAEO), Google ranking or indexing (use diagnose-search-visibility), a site crawl (use seo-crawl), or writing the fixed pages.",
         "files": [
           {
             "path": ".about.txt",
@@ -5655,23 +5686,33 @@
           },
           {
             "path": "SKILL.md",
-            "lines": 55,
-            "bytes": 6164
+            "lines": 57,
+            "bytes": 6904
           },
           {
             "path": "evals/evals.json",
-            "lines": 12,
-            "bytes": 1875
+            "lines": 15,
+            "bytes": 2695
           },
           {
             "path": "evals/trigger-cases.md",
-            "lines": 21,
-            "bytes": 2630
+            "lines": 23,
+            "bytes": 2916
+          },
+          {
+            "path": "examples/citations.example.json",
+            "lines": 29,
+            "bytes": 2417
           },
           {
             "path": "examples/ledger.example.json",
             "lines": 48,
             "bytes": 2546
+          },
+          {
+            "path": "references/citation-outreach.md",
+            "lines": 60,
+            "bytes": 3990
           },
           {
             "path": "references/ledger.md",
@@ -5689,9 +5730,19 @@
             "bytes": 2497
           },
           {
+            "path": "scripts/citations.py",
+            "lines": 329,
+            "bytes": 14840
+          },
+          {
             "path": "scripts/loss_ledger.py",
             "lines": 345,
             "bytes": 15534
+          },
+          {
+            "path": "scripts/test_citations.py",
+            "lines": 148,
+            "bytes": 7301
           },
           {
             "path": "scripts/test_loss_ledger.py",
@@ -5699,22 +5750,39 @@
             "bytes": 6874
           }
         ],
-        "fileCount": 11,
-        "lines": 721,
-        "bytes": 14146,
+        "fileCount": 15,
+        "lines": 1294,
+        "bytes": 22228,
         "license": "MIT",
-        "commit": "8140e2ee44adaad5a21e78f7ef87175543246be6",
-        "sha256": "5755e3638ab63aadb5995308084aa0f02af012e5037dfb8ee8b0ed311cb7fabd"
+        "commit": "a3f8734df7043f500c8dc9216fc4d7c88a81e4eb",
+        "sha256": "e580c77acbc3451f23e0797e229acedc926e68aa2f1b9ea43ab689a1d84b4246"
       },
       "quality": {
-        "version": "0.1.0",
-        "commit": "8140e2e",
-        "updated": "2026-12-13",
+        "version": "0.2.0",
+        "commit": "a3f8734",
+        "updated": "2026-12-28",
         "notFor": [
           "the first audit that builds the question set (use OpenAEO)",
           "Google ranking or indexing (use diagnose-search-visibility)",
           "a site crawl (use seo-crawl)",
           "writing the fixed pages"
+        ],
+        "files": [
+          ".about.txt",
+          ".gitignore",
+          "SKILL.md",
+          "evals/evals.json",
+          "evals/trigger-cases.md",
+          "examples/citations.example.json",
+          "examples/ledger.example.json",
+          "references/citation-outreach.md",
+          "references/ledger.md",
+          "references/loss-classes.md",
+          "references/search-capture.md",
+          "scripts/citations.py",
+          "scripts/loss_ledger.py",
+          "scripts/test_citations.py",
+          "scripts/test_loss_ledger.py"
         ]
       },
       "runExample": "find out why ChatGPT recommends my competitor instead of me: <your product>"
@@ -7854,6 +7922,93 @@
           "references/schema.md",
           "scripts/quote_miner.py",
           "scripts/test_quote_miner.py"
+        ]
+      }
+    },
+    {
+      "name": "ai-visibility-tracker",
+      "repo": "arm-pz/ai-visibility-tracker",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Ai Visibility Tracker",
+      "pageTitle": "Ai Visibility Tracker — AI Agent Skill for Claude Code",
+      "blurb": "Use when someone wants to track whether AI assistants (ChatGPT, Claude, Gemini, Perplexity) name their brand when buyers ask 25-50 real buyer questions, who gets named instead, and which sites the answers cite, then turn those cited…",
+      "stats": "8 files · 1,421 lines · 17 KB",
+      "install": "npx skills add arm-pz/ai-visibility-tracker",
+      "page": "generated",
+      "order": 972,
+      "pageSource": {
+        "description": "Use when someone wants to track whether AI assistants (ChatGPT, Claude, Gemini, Perplexity) name their brand when buyers ask 25-50 real buyer questions, who gets named instead, and which sites the answers cite, then turn those cited domains into a partnership, press and content to-do list and follow monthly trends: \"set up an AI visibility tracker\", \"are we the answer or a footnote in ChatGPT\", \"track our share of voice in AI answers every month\", \"which cited sites should we get mentioned on\", \"who wins instead of us in Perplexity\". A stdlib script scores only logged runs, never inventing answers, ranks or citations. Not for explaining why specific questions were lost (use aeo-loss-diagnosis), a technical site crawl (use seo-crawl), checking a fix after it shipped (use verify-search-visibility), or keyword research.",
+        "files": [
+          {
+            "path": ".about.txt",
+            "lines": 1,
+            "bytes": 269
+          },
+          {
+            "path": ".github-meta.md",
+            "lines": 13,
+            "bytes": 672
+          },
+          {
+            "path": ".gitignore",
+            "lines": 3,
+            "bytes": 29
+          },
+          {
+            "path": "SKILL.md",
+            "lines": 125,
+            "bytes": 6799
+          },
+          {
+            "path": "evals/trigger-cases.md",
+            "lines": 22,
+            "bytes": 2664
+          },
+          {
+            "path": "references/schema.md",
+            "lines": 61,
+            "bytes": 2768
+          },
+          {
+            "path": "scripts/test_visibility_tracker.py",
+            "lines": 358,
+            "bytes": 16530
+          },
+          {
+            "path": "scripts/visibility_tracker.py",
+            "lines": 838,
+            "bytes": 31917
+          }
+        ],
+        "fileCount": 8,
+        "lines": 1421,
+        "bytes": 17663,
+        "license": "MIT",
+        "commit": "bb69f1717ad318106864d37ec65b2a7f671d20fa",
+        "sha256": "14dd518c4007a9c073ae0c8812e646d0d9a08fcdbea7249b7042c8fae9165e95"
+      },
+      "runExample": "set up an AI visibility tracker",
+      "quality": {
+        "version": "0.1.0",
+        "commit": "bb69f17",
+        "updated": "2026-12-28",
+        "notFor": [
+          "explaining why specific questions were lost (use aeo-loss-diagnosis)",
+          "a technical site crawl (use seo-crawl)",
+          "checking a fix after it shipped (use verify-search-visibility)",
+          "keyword research"
+        ],
+        "files": [
+          ".about.txt",
+          ".github-meta.md",
+          ".gitignore",
+          "SKILL.md",
+          "evals/trigger-cases.md",
+          "references/schema.md",
+          "scripts/test_visibility_tracker.py",
+          "scripts/visibility_tracker.py"
         ]
       }
     }

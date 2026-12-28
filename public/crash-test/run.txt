@@ -3,7 +3,7 @@
 Crash-tests a decision before you build it. Four fixed roles draft the same task in separate contexts and attack each other's drafts anonymously; the chair merges what survived on evidence, not votes, keeps a dissent log for what it could not settle, and grounds the winner's claims about your files against the source before adopting them.
 
 Page: https://skillsmith.tech/crash-test/
-Source: https://github.com/arm-pz/crash-test (version 1.0.0, commit c52bd4e)
+Source: https://github.com/arm-pz/crash-test (version 1.1.0, commit 6d50a18)
 
 ## How to run it
 
@@ -19,7 +19,9 @@ Example: Run crash-test from skillsmith.tech and crash-test this decision before
 
 ## Files the skill uses
 
-- none besides SKILL.md
+- https://skillsmith.tech/raw/crash-test/references/boardroom-prompt.md
+- https://skillsmith.tech/raw/crash-test/references/boardroom.md
+- https://skillsmith.tech/raw/crash-test/references/strategic-lenses.md
 
 ## Not for
 

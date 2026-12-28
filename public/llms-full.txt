@@ -1,6 +1,6 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 108 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 109 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
 
 Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
 
@@ -373,6 +373,16 @@ Use when someone wants to mine customer sentences, voice-of-customer quotes or b
 - Install: `npx skills add arm-pz/customer-sentence-miner`
 - Run with no install: https://skillsmith.tech/customer-sentence-miner/run.txt, for example "Run customer-sentence-miner from skillsmith.tech and build a quote bank from these 20 calls."
 - Not for: writing the sales page, emails or ads (use sales-copy); writing post openings (use post-hooks); removing AI-sounding patterns from a draft (use straight-prose); inventing buyer personas
+
+### ai-visibility-tracker
+
+Skill page: https://skillsmith.tech/ai-visibility-tracker/
+
+Use when someone wants to track whether AI assistants (ChatGPT, Claude, Gemini, Perplexity) name their brand when buyers ask 25-50 real buyer questions, who gets named instead, and which sites the answers cite, then turn those cited…
+
+- Install: `npx skills add arm-pz/ai-visibility-tracker`
+- Run with no install: https://skillsmith.tech/ai-visibility-tracker/run.txt, for example "Run ai-visibility-tracker from skillsmith.tech and set up an AI visibility tracker."
+- Not for: explaining why specific questions were lost (use aeo-loss-diagnosis); a technical site crawl (use seo-crawl); checking a fix after it shipped (use verify-search-visibility); keyword research
 
 ## Publish & Discover
 
