@@ -255,7 +255,8 @@ project: the redirects only fire on hostnames Cloudflare serves.
 Nothing in the build can see what Cloudflare does after deploy, so the nightly `edge` job in
 `health.yml` runs `tools/agent-skills/check_edge.mjs` against the live site: no page may carry
 links rewritten by Email Address Obfuscation (`href="/cdn-cgi/l/email-protection…"` or
-`data-cfemail`; wrap addresses in `<!--email_off-->`), both hostnames above must answer **301**
+`data-cfemail`; `make_dist.sh` wraps address-like page text in `<!--email_off-->`, but a `mailto:` link
+needs the wrapper by hand), both hostnames above must answer **301**
 (not 302) to the same path, and `/llms.txt` must state the same "N skills and M mods" as the
 homepage. It keeps one "Edge drift" issue open until clean. It was first written on 2026-11-04,
 when the rule served 302 and `/work/` served obfuscated links while every build gate passed; on
