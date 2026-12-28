@@ -51,6 +51,18 @@
       "name": "safe-retry",
       "about": "Agent skill that tests whether a recurring job can rerun without sending, charging or posting twice. Runs it against a local mock, loses the confirmation on purpose, and checks duplicates, retry limits, spend caps and receipts.",
       "topics": ["idempotency", "retry", "automation", "cron", "fault-injection"]
+    },
+    {
+      "name": "character-locomotion-setup",
+      "about": "Agent skill that sets up natural walk, jog, sprint, sneak and turn cycles for a rigged 3D character: gait numbers, joint limits, IK foot planting, counter-rotation and arm follow-through. A stdlib script checks exported clips for joint-limit breaks, foot sliding, joint snapping, loop seam jumps and duplicate end frames.",
+      "topics": [
+        "animation",
+        "locomotion",
+        "3d",
+        "character-animation",
+        "rigging",
+        "game-development"
+      ]
     }
   ]
 }
