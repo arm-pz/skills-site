@@ -25,6 +25,11 @@
       "name": "invariant-graph",
       "about": "Agent skill for auditing declared architecture invariants across a full post-merge tree, with deterministic evidence, immutable scorecards and commit attribution. Reports PASS, FAIL or UNKNOWN; never treats an unrun check as passing.",
       "topics": ["architecture", "static-analysis", "invariants", "regression-testing"]
+    },
+    {
+      "name": "stop-repeat-feedback",
+      "about": "Agent skill for when you keep giving your AI agent the same feedback. Turns each correction into a lesson the next task must pass, has a different agent check the exact files, and uses a script to answer READY, HOLD or STOP.",
+      "topics": ["ai-agents", "feedback", "quality-gate", "regression-testing", "multi-agent"]
     }
   ]
 }
