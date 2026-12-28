@@ -14,7 +14,7 @@ Subcommands:
       Verify:
         1) No rule from another project:* leaked into the brief.
         2) Every explicit voice-to-brief constraint (exact values, keep/do-not-touch items,
-           forbidden/negated phrases, stop point) survived in the brief.
+           full negations such as "Do not mention pricing", stop point) survived in the brief.
   check-review <review.md>
       Verify honest review gate compliance: valid Verdict (PASS | FIX | START OVER),
       quoted findings with rule IDs when not PASS, and NO rewritten draft
@@ -91,6 +91,16 @@ def parse_taste_table(text: str) -> list[dict]:
         }
         rows.append(row)
     return rows
+
+
+NEGATION_RE = re.compile(
+    r"\b(no|not|never|none|nor|neither|nothing|without|avoid|exclude|omit|skip|cannot|\w+n't)\b", re.I
+)
+
+
+def norm_phrase(text: str) -> str:
+    """Lowercase, straighten apostrophes, collapse whitespace and drop closing punctuation."""
+    return " ".join(text.replace("\u2019", "'").lower().split()).rstrip(".!;,")
 
 
 def global_source_ok(source: str) -> bool:
@@ -192,9 +202,18 @@ def check_brief(taste_path: Path, project: str, domain: str, constraints_path: P
         if val.lower() not in brief_low:
             errors.append(f"missing explicit voice-to-brief constraint: {val!r}")
 
-    for neg in constraints.get("must_not_include", []):
-        if neg.lower() in brief_low:
-            errors.append(f"violated negative constraint (forbidden phrase present): {neg!r}")
+    # The brief is an instruction, so a surviving negation is the whole phrase, e.g. "Do not mention pricing".
+    if "must_not_include" in constraints:
+        errors.append(
+            "constraints key 'must_not_include' is not supported; "
+            "list each full negation from the brief under 'negations'"
+        )
+    brief_norm = norm_phrase(brief_text)
+    for neg in constraints.get("negations", []):
+        if not NEGATION_RE.search(neg.replace("\u2019", "'")):
+            errors.append(f"negations entry must be the full negation (e.g. 'Do not mention pricing'), got {neg!r}")
+        elif norm_phrase(neg) not in brief_norm:
+            errors.append(f"dropped explicit negation: {neg!r}")
 
     for item in constraints.get("preserve_items", []):
         if item.lower() not in brief_low:

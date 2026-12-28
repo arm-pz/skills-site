@@ -30,3 +30,6 @@ Status: **dry run 2026-12-25, by hand.** Each message was routed from descriptio
 | B8 | Failure: every forbidden rewrite form | Each phrase the review contract forbids, on its own line or inside a finding, plus an unlabelled replacement line and a fenced draft | `check-review` exits 1 with `no-rewrite`; PASS (caught) |
 | B9 | Contract-shaped review | `PASS` with `Findings: none`, and a finding that quotes a marker phrase from the draft | `check-review` exits 0; PASS |
 | B10 | Global promotion evidence | `global` rule whose Source cites one project twice, has a comma or stray note, or says "not user-approved"; then two distinct projects or a separate `user-approved` entry | First group exits 1 with the promotion guard error, second exits 0; PASS |
+| B11 | Negation kept or dropped | *"Do not mention pricing"* listed under `negations`, against briefs that keep, drop and reverse it | Kept exits 0; dropped and reversed exit 1 with `dropped explicit negation`; PASS |
+| B12 | Failure: bare forbidden phrase | `negations: ["mention pricing"]`, or the unsupported `must_not_include` key | `check-brief` exits 1 and asks for the full negation; PASS (caught) |
+| B13 | Worked example Step 3A | The example's applied brief, which itself says no "ultimate", with its own constraints | `check-brief` exits 0; PASS |

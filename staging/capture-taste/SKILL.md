@@ -81,6 +81,8 @@ python3 scripts/taste_check.py check-brief --taste taste.md --project saas-launc
 python3 scripts/taste_check.py check-review review.md
 ```
 
+In `constraints.json`, list each negation from the brief in full under `negations` (for example, `"negations": ["Do not mention pricing"]`, not `"mention pricing"`). `check-brief` fails when the brief no longer contains that wording.
+
 The script checks structure, scope hygiene, cross-project isolation, explicit constraint preservation, and no-rewrite compliance. It does not judge aesthetic quality — reread the output against the user's actual rejections.
 
 ## Examples and tests

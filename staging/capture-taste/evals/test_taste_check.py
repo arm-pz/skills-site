@@ -115,7 +115,7 @@ class CaptureTasteTests(unittest.TestCase):
         constraints.write_text(
             json.dumps({
                 "must_include": ["SyncPulse", "14-day trial"],
-                "must_not_include": ["ultimate"],
+                "negations": ["Do not touch the pricing table"],
                 "preserve_items": ["pricing table"],
                 "stop_point": "Stop after the headline and subhead",
             }),
@@ -185,6 +185,58 @@ class CaptureTasteTests(unittest.TestCase):
         self.assertEqual(res.returncode, 1)
         self.assertIn("14-day trial", res.stdout)
         self.assertIn("pricing table", res.stdout)
+
+    def check_negations(self, constraints: dict, brief_text: str) -> subprocess.CompletedProcess:
+        constraints_path = self.dir / "constraints.json"
+        constraints_path.write_text(json.dumps(constraints), encoding="utf-8")
+        brief = self.dir / "brief.txt"
+        brief.write_text(brief_text, encoding="utf-8")
+        return run_cli(
+            "check-brief",
+            "--taste", str(self.taste),
+            "--project", "saas-launch",
+            "--domain", "landing-copy",
+            "--constraints", str(constraints_path),
+            "--brief", str(brief),
+        )
+
+    # A brief that keeps a negation passes; one that drops or reverses it fails
+    def test_negation_kept_passes_and_dropped_fails(self):
+        constraints = {"negations": ["Do not mention pricing.", "Don't add a second button"]}
+        kept = self.check_negations(
+            constraints, "Write the SyncPulse hero. Do not mention\npricing. Don\u2019t add a second button."
+        )
+        self.assertEqual(kept.returncode, 0, kept.stdout)
+        for text in ("Write the SyncPulse hero.", "Mention pricing and add a second button."):
+            with self.subTest(brief=text):
+                dropped = self.check_negations(constraints, text)
+                self.assertEqual(dropped.returncode, 1)
+                self.assertIn("dropped explicit negation: 'Do not mention pricing.'", dropped.stdout)
+                self.assertIn("Don't add a second button", dropped.stdout)
+
+    # A bare forbidden phrase cannot show that the negation survived, so it is refused
+    def test_bare_forbidden_phrase_is_refused(self):
+        bare = self.check_negations({"negations": ["mention pricing"]}, "Mention pricing.")
+        self.assertEqual(bare.returncode, 1)
+        self.assertIn("must be the full negation", bare.stdout)
+        old_key = self.check_negations({"must_not_include": ["mention pricing"]}, "Do not mention pricing.")
+        self.assertEqual(old_key.returncode, 1)
+        self.assertIn("under 'negations'", old_key.stdout)
+
+    # The worked example's own Step 3A brief passes with its own constraints
+    def test_worked_example_step_3a_brief_passes(self):
+        text = (SCRIPT.parents[1] / "examples" / "coffee-mockups-worked-example.md").read_text(encoding="utf-8")
+        brief = text.split("## Step 3A", 1)[1].split("```text\n", 1)[1].split("```", 1)[0]
+        self.assertIn('"ultimate"', brief)
+        res = self.check_negations(
+            {
+                "must_include": ["SyncPulse", "14-day trial"],
+                "negations": ["Do not touch the pricing table"],
+                "stop_point": "Stop after the headline and subhead",
+            },
+            brief,
+        )
+        self.assertEqual(res.returncode, 0, res.stdout)
 
     # Test 6: Honest review gate passes valid FIX output and fails smuggled rewrite
     def test_honest_review_gate_pass_and_fail_on_rewrite(self):
