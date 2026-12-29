@@ -74,7 +74,9 @@
     select.onchange = () => {
       if (!select.value) return;
       clear();
-      location.hash = select.value;
+      const target = select.value;
+      if (location.hash === target) document.querySelector(target).scrollIntoView();
+      else location.hash = target;
       select.selectedIndex = 0;
     };
     jump.addEventListener('click', event => {

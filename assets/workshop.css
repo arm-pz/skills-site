@@ -1,5 +1,6 @@
 /* Workshop — shared surface, with local palettes for each task. */
-:root {
+:root:root {
+  color-scheme:light;--cmd-bg:#191916;--roast-sunk:#2b2c28;
   --bg:#faf8f1; --surface:#fffdf7; --sunk:#f0ede4; --ink:#171613;
   --muted:#544f48; --accent:#ff5a22; --roast:#151513;
   --roast-surface:#232421; --roast-ink:#faf8f1; --roast-muted:#d1d0c9;
