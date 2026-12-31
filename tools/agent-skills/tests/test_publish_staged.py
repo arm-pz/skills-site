@@ -129,6 +129,12 @@ class HardeningTest(unittest.TestCase):
         push.assert_not_called()
         self.assertIn("metadata refreshed", result)
         self.assertIn("repos/skill-smith/x/topics", [c[3] for c in calls if len(c) > 3])
+        self.assertTrue(any("homepage=https://skillsmith.tech/x/" in c for c in calls))
+
+    def test_unlisted_owner_gets_no_homepage(self):
+        with mock.patch.object(publish_staged, "gh", return_value="{}") as gh:
+            publish_staged.set_metadata({"name": "x", "about": "a"}, "someone", "someone/x", "x")
+        self.assertFalse(any("homepage" in str(c) for c in gh.call_args_list))
 
 
 if __name__ == "__main__":

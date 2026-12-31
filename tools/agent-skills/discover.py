@@ -116,8 +116,13 @@ def proposal_open():
     return any(line.startswith("proposal/") for line in out.split())
 
 
+def slug(repo):
+    """owner/name; a bare name means OWNER's repo."""
+    return repo if "/" in repo else f"{OWNER}/{repo}"
+
+
 def fetch_files(repo):
-    return skilllib.expand_tarball(gh_bytes(["api", f"repos/{OWNER}/{repo}/tarball"]))
+    return skilllib.expand_tarball(gh_bytes(["api", f"repos/{slug(repo)}/tarball"]))
 
 
 def gh_bytes(args):
@@ -150,7 +155,7 @@ def measure(repo, files, path):
         raise skilllib.ManifestError(f"{point} has no description")
     selected = skilllib.select_skill_files(files, path)
     blob = skilllib.pack(selected)
-    commit = json.loads(gh("api", f"repos/{OWNER}/{repo}/commits/HEAD"))["sha"]
+    commit = json.loads(gh("api", f"repos/{slug(repo)}/commits/HEAD"))["sha"]
     # No LICENSE no longer keeps a skill off the site; its page says no license file yet.
     license_text = next((files[n] for n in ("LICENSE", "LICENSE.md", "LICENSE.txt") if n in files), None)
     license_id = (gen_page.detect_license(license_text.decode("utf-8", "replace"))
@@ -213,11 +218,11 @@ def stats_line(source):
             f'{max(1, round(source["bytes"] / 1024))} KB')
 
 
-def candidate_entry(name, path, group, tag, source, order):
+def candidate_entry(name, path, group, tag, source, order, owner=OWNER):
     title = skilllib.title_case(name)
     return {
         "name": name,
-        "repo": f"{OWNER}/{name}",
+        "repo": f"{owner}/{name}",
         "path": path,
         "group": group,
         "tag": tag,
@@ -225,7 +230,7 @@ def candidate_entry(name, path, group, tag, source, order):
         "pageTitle": skilllib.skill_page_title(title),
         "blurb": draft_blurb(source["description"]),
         "stats": stats_line(source),
-        "install": f"npx skills add {OWNER}/{name}",
+        "install": f"npx skills add {owner}/{name}",
         "page": "generated",
         "order": order,
         "pageSource": source,

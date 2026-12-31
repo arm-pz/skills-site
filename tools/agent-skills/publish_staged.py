@@ -131,8 +131,8 @@ def push_folder(folder, repo, name, token):
 
 def set_metadata(e, owner, repo, name):
     patch = ["-f", f"description={e['about']}"]
-    if owner.lower() == skilllib.OWNER.lower():
-        # skills-site's sync lists OWNER's repos only; another owner's page would be a 404.
+    if skilllib.listed_owner(f"{owner}/{name}"):
+        # skills-site's sync lists OWNERS' repos only; another owner's page would be a 404.
         patch += ["-f", f"homepage={skilllib.SITE}/{name}/"]
     gh("api", "-X", "PATCH", f"repos/{repo}", *patch)
     gh("api", "-X", "PUT", f"repos/{repo}/topics", "--input", "-", data=json.dumps({"names": topics_for(e)}))
