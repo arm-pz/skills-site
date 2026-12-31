@@ -35,6 +35,7 @@ class SitemapTest(unittest.TestCase):
                           "https://skillsmith.tech/map/",
                           "https://skillsmith.tech/seo-check/",
                           "https://skillsmith.tech/resume/",
+                          "https://skillsmith.tech/roast/",
                           "https://skillsmith.tech/list/",
                           "https://skillsmith.tech/runs/",
                           "https://skillsmith.tech/make/",
@@ -54,7 +55,7 @@ class SitemapTest(unittest.TestCase):
         root = ET.fromstring(xml)
         locs = [el.text for el in root.iter(
             "{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-        self.assertEqual(len(locs), 26)
+        self.assertEqual(len(locs), 27)
 
 
 if __name__ == "__main__":

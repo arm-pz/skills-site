@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What CTC does your resume deserve? | Skillsmith by Caffeinity</title>
+<meta name="description" content="Paste a resume and get a goofy CTC card: a cited India pay band, a roast from real checks, and three fixes. It runs in your browser. Nothing is uploaded.">
+<link rel="canonical" href="https://skillsmith.tech/roast/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skillsmith by Caffeinity">
+<meta property="og:title" content="What CTC does your resume deserve?">
+<meta property="og:description" content="A goofy, good-natured resume roaster. Cited pay bands, a spirit animal, and three fixes. Your resume never leaves your browser.">
+<meta property="og:url" content="https://skillsmith.tech/roast/">
+<meta property="og:image" content="https://skillsmith.tech/roast/og.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="A tilted card asking what CTC your resume deserves, with a nervous calculator and a golden retriever holding a spreadsheet.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What CTC does your resume deserve?">
+<meta name="twitter:description" content="A goofy, good-natured resume roaster. Cited pay bands, a spirit animal, and three fixes. Your resume never leaves your browser.">
+<meta name="twitter:image" content="https://skillsmith.tech/roast/og.jpg">
+<meta name="twitter:image:alt" content="A tilted card asking what CTC your resume deserves, with a nervous calculator and a golden retriever holding a spreadsheet.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="preload" href="/fonts/files/cY9AfjOCX1hbuyalUrK4397yjA.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/files/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/tool.css">
+<link rel="stylesheet" href="/roast/roast.css">
+</head>
+<body data-skill="recruiter-lens">
+
+<nav class="nav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="/"><b>/</b>skillsmith <span class="brand-by">by caffeinity</span></a>
+    <div class="nav-links">
+      <a href="/skills/">Skills</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/checks/">Free tools</a>
+      <a href="/story/">Story</a>
+      <a href="/notes/">Notes</a>
+      <a href="/work/">Work with us</a>
+    </div>
+    <div class="nav-cta">
+      <a class="gh" href="https://github.com/arm-pz/caffeinity-skills" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-accent btn-sm" href="/workflows/land-a-job/">Land a job</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero roast roast-hero">
+  <div class="wrap">
+    <h1>What CTC does your resume <em>deserve?</em></h1>
+    <p class="lead">A goofy pay card for a serious question. Paste a resume. Get a cited India band, a roast written from what the checks actually found, a salary spirit animal, and the three fixes that would help you argue for the top of that band.</p>
+    <p class="privacy">Your resume never leaves your browser. The pay table is a file already on this site. Nothing is uploaded. The shorter path /ctc/ redirects here.</p>
+  </div>
+</header>
+
+<section class="tone" id="roast" aria-labelledby="roast-title">
+  <div class="wrap">
+    <h2 id="roast-title">Hand it over.</h2>
+    <form class="checker" id="form" novalidate>
+      <div>
+        <label for="resume">Your resume, as text</label>
+        <textarea id="resume" name="resume" placeholder="Open the file, select all, copy, and paste here. Or drop a PDF below."></textarea>
+      </div>
+      <div class="drop" id="drop">
+        <label for="pdf" class="sr-only">PDF of your resume</label>
+        <input id="pdf" type="file" accept="application/pdf,.pdf">
+        <span>or drop a PDF here. Text is extracted on this device with pdf.js. Scans of paper will not work.</span>
+      </div>
+      <div class="fields">
+        <div>
+          <label for="role">Role family</label>
+          <select id="role" name="role"></select>
+        </div>
+        <div>
+          <label for="years">Years of experience</label>
+          <select id="years" name="years"></select>
+        </div>
+        <div>
+          <label for="location">Location</label>
+          <select id="location" name="location"></select>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn btn-accent" id="go" type="submit">Roast my resume</button>
+        <button type="button" class="link" id="sample">try the demo resume</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <div id="judging" class="judging" hidden aria-live="polite"></div>
+    </form>
+    <div id="result" hidden></div>
+    <noscript><p class="sub">This page needs JavaScript, because the roast runs in your browser instead of on a server. The <a href="/recruiter-lens/">recruiter-lens</a> skill does the full review in your own agent.</p></noscript>
+  </div>
+</section>
+
+<section aria-labelledby="skills-title">
+  <div class="wrap">
+    <h2 id="skills-title">Three skills, one card.</h2>
+    <p class="sub">The jokes are templated. The findings are not. Each line is chosen from what these skills already check, and every rupee on the card is an estimate with a source, a date, a region and a role.</p>
+    <div class="skills">
+      <a href="/resume/"><b>Resume Check</b><span>The scriptable part of recruiter-lens, already on this site. Bullets that carry a number, duty wording, stock phrases, first person, headings, contact, length.</span></a>
+      <a href="/recruiter-lens/"><b>Recruiter Lens</b><span>The first-impression scan and the deep-review filters (speed, relevance, evidence, clarity) drive the roast and the top fixes. Risk still needs a reader.</span></a>
+      <a href="/career-track/"><b>Career Track</b><span>Any pay range names its source, date, region and role, and is labelled an estimate. No source, no number. This page keeps that rule.</span></a>
+      <a href="/workflows/land-a-job/"><b>Land a job</b><span>The workflow these skills belong to: recruiter-lens, then applicant-kit, then application-pilot, with career-track when you are ready to ask.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="tone" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 id="faq-title">Before you paste.</h2>
+    <div class="faq">
+      <details>
+        <summary>Where does my resume go?</summary>
+        <p>Nowhere. The checks, the PDF text extraction and the PNG are scripts in this page. You can read them at <a href="/roast/roast-core.js">/roast/roast-core.js</a> and <a href="/resume/resume-core.js">/resume/resume-core.js</a>. The pay table is <a href="/roast/pay-bands.json">/roast/pay-bands.json</a>, which your browser fetches from this site. The resume is not in that request.</p>
+      </details>
+      <details>
+        <summary>Is the number what I will be offered?</summary>
+        <p>No. It is an estimate for a market, from a named public source, for a role and a region, read on a date printed on the card. It is not your employer's band, not in-hand pay, and not a promise. Where the dataset is thin, the card says so and does not fill the gap.</p>
+      </details>
+      <details>
+        <summary>Why do two India figures disagree?</summary>
+        <p>AmbitionBox's bands, as quoted by Masai, are annual pay with stock excluded. Levels.fyi's medians are total compensation, stock included, from a sample that leans toward product companies. They are different spreadsheets. The card shows both when both exist, and never averages them.</p>
+      </details>
+      <details>
+        <summary>Will the fixes raise the number?</summary>
+        <p>They help the resume argue for the top of the cited band. They do not create a higher figure. Moving to a different employer type is a different cited row, not a bonus this page invents. The full rewrite is <a href="/applicant-kit/">applicant-kit</a>, and it will not invent a metric either.</p>
+      </details>
+      <details>
+        <summary>Is the roast mean?</summary>
+        <p>It teases the document, not you. It does not comment on age, health, family, religion, nationality or any other protected trait. Gaps and short stints are left to a person. recruiter-lens calls that the risk filter, and a script does not get to run it.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer class="roast">
+  <div class="wrap">
+    <div class="meta">
+      <span>Skillsmith by <a href="https://caffeinity.com/">Caffeinity</a>: open agent skills by Abdul Rahman P Z, and custom skills built to order.</span>
+      <a href="/checks/">All free tools</a>
+      <a href="https://github.com/arm-pz" target="_blank" rel="noopener">github.com/arm-pz</a>
+    </div>
+    <p class="kural"><span lang="ta">யாம் பெற்ற இன்பம் பெறுக இவ்வையகம்</span><span>“May this world attain the same bliss that I have attained.”</span></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/star.js" defer></script>
+<script src="/resume/resume-core.js" defer></script>
+<script src="/roast/roast-core.js" defer></script>
+<script src="/roast/vendor/html-to-image.js" defer></script>
+<script type="module" src="/roast/roast.js"></script>
+</body>
+</html>

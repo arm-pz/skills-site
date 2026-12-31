@@ -14,10 +14,12 @@ OWNER = "arm-pz"
 # Hand-written pages served at /<name>/, beside the hub and the skill pages. /workflows/ also
 # holds one generated page per workflow, and /runs/ one per skill with a test run (gen_runs.py). RESERVED are section names kept for what comes next.
 STATIC_PAGES = ["pr-graph", "work", "story", "notes", "notes/web-preflight", "notes/skill-test-results", "skills", "mods", "workflows", "seo", "check", "prose",
-                "checks", "map", "seo-check", "resume", "list", "runs", "make",
+                "checks", "map", "seo-check", "resume", "roast", "list", "runs", "make",
                 "privacy", "terms", "support", "mcp"]
+# ctc is the short alias for /roast/. It is not a page of its own.
 # /raw/<skill>/ serves each skill's files as plain text for agents that run a skill without installing it.
-RESERVED = STATIC_PAGES + ["agents", "subagents", "harnesses", "schemas", "raw"]
+RESERVED = STATIC_PAGES + ["agents", "subagents", "harnesses", "schemas", "raw", "ctc"]
+STATIC_ALIASES = (("ctc", "roast"),)
 INDEX_SCHEMA = "https://schemas.agentskills.io/discovery/0.2.0/schema.json"
 NAME_RE = re.compile(r"^[a-z0-9-]{1,64}$")
 GROUP_IDS = ("start-here", "writing-growth", "career", "thinking-learning", "skill-authoring",
@@ -248,6 +250,7 @@ def validate_manifest(data):
              f"{s['name']}: aliases must be a list of skill names")
         for alias in aliases:
             _req(alias not in names, f"{s['name']}: alias {alias!r} is also a live skill name")
+            _req(alias not in RESERVED, f"{s['name']}: alias {alias!r} is a reserved site path")
 
     spots = [s["featured"] for s in skills if s.get("featured") is not None]
     _req(len(spots) == len(set(spots)), "two skills share a featured spot")
@@ -495,6 +498,9 @@ def pack(files):
 def redirects(manifest):
     """Cloudflare Pages _redirects lines sending a renamed skill's or workflow's old URLs to the new ones."""
     lines = []
+    for old, new in STATIC_ALIASES:
+        lines.append(f"/{old}/ /{new}/ 301")
+        lines.append(f"/{old} /{new}/ 301")
     for s in sorted(manifest["skills"], key=lambda s: s["name"]):
         if s.get("pageRedirect"):  # a page-less archive whose URL people still visit
             lines.append(f"/{s['name']}/ {s['pageRedirect']} 301")
@@ -543,7 +549,7 @@ LLMS_KEY_PAGES = [
     ("runs", "Test runs", "each skill given a real task in Claude Code and graded against a rubric: "
                           "verdict, what it missed and what it cost"),
     ("map", "Workflow Map", "describe a goal and see the matching workflow as a graph with install commands"),
-    ("checks", "Free checks", "validate a SKILL.md, page HTML, prose, a resume or a lead list in the browser, no sign-up"),
+    ("checks", "Free checks", "validate a SKILL.md, page HTML, prose, a resume or a lead list, or roast a resume against a cited pay band, in the browser, no sign-up"),
     ("work", "Custom work", "custom agent skills for teams, built by Caffeinity"),
     ("mcp", "MCP connector", "public read-only remote MCP server for the catalog, with no authentication"),
     ("privacy", "Privacy", "what skillsmith.tech and the MCP connector collect, and what they do not"),
