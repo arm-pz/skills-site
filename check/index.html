@@ -98,11 +98,12 @@
 <section class="tone" id="check" aria-labelledby="check-title">
   <div class="wrap">
     <h2 id="check-title">Check a skill.</h2>
+    <p class="boundary" id="fetch-note">Pasted files stay in your browser. Public links request files from GitHub and may use jsDelivr as a fallback.</p>
     <form class="checker" id="form" novalidate>
       <div>
         <label for="src">A public GitHub repo, folder or SKILL.md link</label>
         <div class="row">
-          <input type="text" id="src" name="src" placeholder="github.com/owner/repo" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <input aria-describedby="fetch-note" type="text" id="src" name="src" placeholder="github.com/owner/repo" autocomplete="off" autocapitalize="off" spellcheck="false">
           <button class="btn btn-accent" type="submit" id="go">Check it</button>
         </div>
       </div>

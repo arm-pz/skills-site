@@ -62,17 +62,22 @@
       <p>Skillsmith by Caffeinity is not affiliated with other products named SkillSmith. Privacy, terms, and support for this connector are on <a href="/privacy/">/privacy/</a>, <a href="/terms/">/terms/</a>, and <a href="/support/">/support/</a>.</p>
 
       <h2 id="connect">How to connect</h2>
+      <nav class="clients" aria-label="Client instructions">
+        <a href="#claude">Claude</a>
+        <a href="#chatgpt-codex">ChatGPT and Codex</a>
+        <a href="#clients">Local clients</a>
+      </nav>
 
-      <h3>Claude</h3>
+      <h3 id="claude">Claude</h3>
       <p>On a plan that allows custom connectors, open Claude’s connectors page, choose Add, then Add custom connector. Enter <code>https://mcp.skillsmith.tech/mcp</code>. Set sign-in to No sign-in. After it is listed in the Claude Connectors Directory, you can also add it from that directory listing.</p>
       <p>Claude reaches a remote connector from Anthropic’s cloud, so the URL must stay publicly reachable over HTTPS on port 443.</p>
 
-      <h3>ChatGPT and Codex</h3>
+      <h3 id="chatgpt-codex">ChatGPT and Codex</h3>
       <p>In ChatGPT, open Plugins, choose the plus button, then Add custom MCP server. Enter a name and the same URL, <code>https://mcp.skillsmith.tech/mcp</code>. Choose no authentication, accept the risk warning, and create the plugin. After the listing is published, it appears in the Plugins directory shared by ChatGPT and Codex.</p>
       <p>In Codex you can also add the remote server from the CLI:</p>
       <button class="cmd" type="button" data-copy="codex mcp add skillsmith --url https://mcp.skillsmith.tech/mcp" aria-label="Copy the Codex MCP add command"><span>codex mcp add skillsmith --url https://mcp.skillsmith.tech/mcp</span><span class="copy" aria-hidden="true">Copy</span></button>
 
-      <h3>Local MCP clients</h3>
+      <h3 id="clients">Local MCP clients</h3>
       <p>Any client that can add a remote Streamable HTTP server can use the same URL. For Claude Code:</p>
       <button class="cmd" type="button" data-copy="claude mcp add --transport http skillsmith https://mcp.skillsmith.tech/mcp" aria-label="Copy the Claude Code MCP add command"><span>claude mcp add --transport http skillsmith https://mcp.skillsmith.tech/mcp</span><span class="copy" aria-hidden="true">Copy</span></button>
       <p>A separate local server already exists for people who want MCP on their own machine: <a href="https://github.com/arm-pz/caffeinity-skills/tree/main/mcp">skillsmith-mcp in arm-pz/caffeinity-skills</a>. That local server speaks stdio, with optional streamable HTTP, and implements the MCP Skills extension. The hosted connector is the remote, no-auth catalog described on this page. The local server’s <code>harness_inventory</code> tool reads the machine it runs on and is not part of this remote v1 surface.</p>

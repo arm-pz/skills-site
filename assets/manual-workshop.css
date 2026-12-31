@@ -1,0 +1,15 @@
+/* Bespoke pages use ink for background, paper for text. Keep their local navigation. */
+:root{--ember:#ff6029;--brass:#914418}
+@media(prefers-color-scheme:light){
+  :root{--ink:#faf8f1;--paper:#171613;--surface:#fffdf7;--raised:#ece9e2}
+}
+@media(prefers-color-scheme:dark){:root{--brass:#efad73}}
+.nav .brand{font:700 28px/1 "Instrument Sans",sans-serif;letter-spacing:-.065em}
+.hero .hero-h{font:700 clamp(40px,5vw,84px)/1 "Instrument Sans",sans-serif;letter-spacing:-.05em;overflow-wrap:anywhere}
+.hero .hero-sub{font:italic clamp(21px,2vw,30px)/1.28 Newsreader,Georgia,serif}
+.hero .runp-say{border-radius:2px;border-left:4px solid var(--ember);padding:15px}
+.hero :is(.big-btn,.cmd-card,.hero-card){border-radius:4px}
+body[data-workshop=manual]:has(>header.hero)>section{border-radius:4px}
+body[data-workshop=manual]:has(>header.hero)>section:nth-of-type(even){--ink:#16261f;--surface:#20332b}
+:focus-visible{outline:3px solid #1755d0;outline-offset:4px;box-shadow:0 0 0 4px white}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}

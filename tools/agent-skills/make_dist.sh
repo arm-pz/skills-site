@@ -60,6 +60,8 @@ python tools/agent-skills/gen_page.py --list | tr -d '\r' | while read -r name; 
   fi
 done
 
+python tools/agent-skills/workshop.py
+
 # Cloudflare rewrites address-like text into "[email protected]" links after deploy; mark it here so
 # every page is covered, the hand-written and the generated ones.
 python - <<'PY'

@@ -79,6 +79,8 @@
     });
   }
 
+  // The workshop has its own motion and never needs a second injected hero.
+  if(document.body.dataset.workshop && document.body.dataset.workshop !== "manual")return;
   var me=document.currentScript,motion=document.createElement('script');
   var ver=me&&me.src&&me.src.indexOf('?')>-1?me.src.slice(me.src.indexOf('?')):'';
   motion.type='module';motion.src=(me&&me.src?me.src.replace(/site\.js.*$/,''):'/assets/')+'motion.js'+ver;
