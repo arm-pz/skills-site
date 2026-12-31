@@ -63,6 +63,68 @@
         "rigging",
         "game-development"
       ]
+    },
+    {
+      "name": "five-line-prompt",
+      "about": "Beginner skill that turns a rough request like 'write something about our sale' into one prompt you can paste, using the five lines from learn.caffeinity.com Lesson 2: job, material, reader, shape with a number, and don'ts. Asks only for missing lines, one at a time.",
+      "topics": [
+        "prompt-writing",
+        "prompt-engineering",
+        "beginners",
+        "chatgpt",
+        "claude",
+        "gemini",
+        "ai-basics"
+      ]
+    },
+    {
+      "name": "made-up-line-spotter",
+      "about": "Beginner agent skill that checks an AI answer against the notes or sources you pasted. It marks each claim in the notes, not in the notes, or contradicts the notes, quotes the matching note line, lists what to check by hand, and gives a tally. Your notes are the only yardstick.",
+      "topics": [
+        "beginners",
+        "ai-basics",
+        "fact-checking",
+        "hallucination",
+        "note-checking",
+        "prompting"
+      ]
+    },
+    {
+      "name": "paste-safety-check",
+      "about": "Beginner agent skill that checks text before you paste it into ChatGPT, Claude or Gemini. Flags personal details, passwords, keys, customer records and hidden instructions, sorts them into Accept / Check / Keep out, and returns a cleaned copy with placeholders and a one-line verdict.",
+      "topics": [
+        "privacy",
+        "chatgpt",
+        "beginners",
+        "prompt-safety",
+        "redaction",
+        "ai-safety"
+      ]
+    },
+    {
+      "name": "weekly-update-coach",
+      "about": "Coaches a beginner, one question at a time, to turn their own messy weekly notes into a short update they can send. Asks who will read it and how long it should be, keeps every number, date and name exactly as written, flags anything not in the notes, and leaves a 5-line prompt to reuse next week.",
+      "topics": [
+        "weekly-update",
+        "status-update",
+        "beginners",
+        "prompting",
+        "learn-ai",
+        "productivity"
+      ]
+    },
+    {
+      "name": "rag-plain-english",
+      "about": "Explains RAG in plain English for beginners, one question at a time. Uses the closed-book quiz (the chat app answers from memory) vs the open-book binder (it looks up your pages first, then points to the page), with a small try using your own notes.",
+      "topics": [
+        "rag",
+        "plain-english",
+        "beginners",
+        "ai-basics",
+        "retrieval",
+        "learn-ai",
+        "non-technical"
+      ]
     }
   ]
 }
