@@ -16,7 +16,7 @@ OWNER = "arm-pz"
 OWNERS = (OWNER, "skill-smith")
 # Hand-written pages served at /<name>/, beside the hub and the skill pages. /workflows/ also
 # holds one generated page per workflow, and /runs/ one per skill with a test run (gen_runs.py). RESERVED are section names kept for what comes next.
-STATIC_PAGES = ["pr-graph", "work", "story", "notes", "notes/web-preflight", "notes/skill-test-results", "skills", "mods", "workflows", "seo", "check", "prose",
+STATIC_PAGES = ["pr-graph", "work", "story", "notes", "notes/web-preflight", "notes/skill-test-results", "notes/ai-skill-static-checks", "skills", "mods", "workflows", "seo", "check", "prose",
                 "checks", "map", "seo-check", "resume", "list", "runs", "make",
                 "privacy", "terms", "support", "mcp"]
 # /raw/<skill>/ serves each skill's files as plain text for agents that run a skill without installing it.
