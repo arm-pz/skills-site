@@ -11,6 +11,9 @@ from pathlib import Path
 SCHEMA = 1
 SITE = "https://skillsmith.tech"
 OWNER = "arm-pz"
+# Accounts whose public skill repos the site lists. publish_staged.py creates new ones under skill-smith.
+# On a name clash the earlier owner here wins.
+OWNERS = (OWNER, "skill-smith")
 # Hand-written pages served at /<name>/, beside the hub and the skill pages. /workflows/ also
 # holds one generated page per workflow, and /runs/ one per skill with a test run (gen_runs.py). RESERVED are section names kept for what comes next.
 STATIC_PAGES = ["pr-graph", "work", "story", "notes", "notes/web-preflight", "notes/skill-test-results", "skills", "mods", "workflows", "seo", "check", "prose",
@@ -52,6 +55,11 @@ def valid_date(value):
     except ValueError:
         return False
     return len(value) == 10
+
+
+def listed_owner(repo):
+    """Whether an owner/name repo belongs to an account the site publishes from."""
+    return str(repo).split("/", 1)[0].lower() in {o.lower() for o in OWNERS}
 
 
 def valid_name(name):
@@ -162,13 +170,13 @@ def validate_manifest(data):
             _req(isinstance(legacy.get("description"), str) and legacy["description"].strip(),
                  f"{name}: legacy.description required")
             _req(s.get("path") is None, f"{name}: legacy entries must have path null")
-        elif repo == f"arm-pz/{name}":
+        elif repo in {f"{o}/{name}" for o in OWNERS}:
             _req(s.get("path") in (".", name, f"skills/{name}"),
                  f"{name}: path must be '.', '{name}' or 'skills/{name}'")
         else:
             # A skill or mod bundled inside another repo, such as a marketplace plugin.
-            _req(re.fullmatch(r"arm-pz/[A-Za-z0-9._-]+", str(repo)),
-                 f"{name}: repo must be arm-pz/{name} or another arm-pz repo")
+            _req(re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", str(repo)) and listed_owner(repo),
+                 f"{name}: repo must belong to {' or '.join(OWNERS)}")
             if kind == "mod":
                 _req(str(s.get("path", "")).rstrip("/").split("/")[-1] == name,
                      f"{name}: a mod in another repo needs a path ending in '/{name}'")
@@ -385,7 +393,7 @@ def shape_warnings(files):
     return [] if has_license(files) else ["no LICENSE at root; the page says no license file yet"]
 
 
-def shape_failures(repo, files, denied=frozenset(), is_fork=False):
+def shape_failures(repo, files, denied=frozenset(), is_fork=False, owner=OWNER):
     fails = []
     paths = set(files)
     layouts = (f"{repo}/SKILL.md", "SKILL.md", f"skills/{repo}/SKILL.md")
@@ -443,7 +451,7 @@ def shape_failures(repo, files, denied=frozenset(), is_fork=False):
 
     if is_fork:
         fails.append("clause 7: repository is a fork")
-    if repo in denied or f"{OWNER}/{repo}" in denied:
+    if repo in denied or f"{owner}/{repo}" in denied:
         fails.append("clause 8: repository is denied")
     return fails
 
@@ -565,7 +573,7 @@ def _llms_header(manifest, pages, full=False):
            "github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named "
            "SkillSmith. Skillsmith by Caffeinity "
            "lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> "
-           "for one skill.", ""]
+           "for one skill (newer skills live under skill-smith/<skill>; each page shows its command).", ""]
     out += [f"Every section and skill in detail: {SITE}/llms-full.txt" if not full
             else f"Short version: {SITE}/llms.txt", ""]
     out += ["## Install", "",
@@ -585,7 +593,8 @@ def _llms_header(manifest, pages, full=False):
             f"It picks a workflow and names the skills in order. Or describe the goal at {SITE}/map/",
             "- Install everything in Claude Code: " + " then ".join(f"`{c}`" for c in INSTALL["claude"]),
             "- Install one skill in any agent: `npx skills add arm-pz/<skill>`, "
-            "for example `npx skills add arm-pz/tune-skill`",
+            "for example `npx skills add arm-pz/tune-skill`. Newer skills install from skill-smith/<skill>; "
+            "the skill's page shows the exact command",
             "- Check a SKILL.md before you publish it. Ask your assistant: \"Run tune-skill on this skill.\" "
             f"Or paste it at {SITE}/check/",
             f"- See how a skill did on a real task: {SITE}/runs/<skill>/", "",
@@ -600,7 +609,8 @@ def _llms_header(manifest, pages, full=False):
             "A: A folder with a SKILL.md: markdown instructions with a YAML frontmatter name and description "
             "that tell the agent when to load it, plus any scripts or references it needs.", "",
             "Q: How do I install one skill?",
-            "A: Run `npx skills add arm-pz/<skill>`, or install the caffeinity plugin to get all of them.", "",
+            "A: Copy the `npx skills add` command from the skill's page (arm-pz/<skill>, or skill-smith/<skill> for newer "
+            "ones), or install the caffeinity plugin.", "",
             "Q: How is this different from an MCP skill registry?",
             "A: The skills install as files your agent reads directly. There is no server to run, "
             "no sign-in and no call limit.", "",

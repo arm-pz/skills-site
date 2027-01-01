@@ -2,7 +2,7 @@
 
 Skills drafted here before they get their own repo. Nothing in this folder is deployed: `make_dist.sh`
 copies only the static pages and generated skill pages, and `sync.py` reads skills from `arm-pz/<name>`
-repos, not from here.
+and `skill-smith/<name>` repos, not from here.
 
 To publish one, add it to `staging/publish.json` (name, About text, extra topics) and merge to main.
 The `publish staged skills` workflow runs tune-skill's validator, creates the public repo `skill-smith/<name>`,

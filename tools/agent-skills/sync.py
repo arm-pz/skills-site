@@ -3,8 +3,8 @@
     python tools/agent-skills/sync.py            # report what would change
     python tools/agent-skills/sync.py --write    # apply it, then regenerate the hub and pages
 
-Ground truth is every public, non-fork arm-pz repo that ships one SKILL.md and passes the shape
-test. For each manifest entry and each such repo, sync decides one of:
+Ground truth is every public, non-fork repo of skilllib.OWNERS (arm-pz and skill-smith) that ships
+one SKILL.md and passes the shape test. For each manifest entry and each such repo, sync decides one of:
 
   add       an eligible repo with no entry gets a generated page
   refresh   a generated page whose repo HEAD moved is re-measured; hand-written copy is kept
@@ -47,11 +47,16 @@ def gh_json(*args):
 
 
 def live_repos():
-    data, err = gh_json("repo", "list", OWNER, "--limit", "1000", "--json",
-                        "name,isFork,visibility,isArchived,description")
-    if data is None:
-        raise SystemExit(f"cannot list {OWNER} repos: {err}")
-    return {r["name"]: r for r in data if r["visibility"].lower() == "public" and not r["isFork"]}
+    """{owner/name: repo} for every public, non-fork repo of the accounts the site lists."""
+    repos = {}
+    for owner in skilllib.OWNERS:
+        data, err = gh_json("repo", "list", owner, "--limit", "1000", "--json",
+                            "name,isFork,visibility,isArchived,description")
+        if data is None:
+            raise SystemExit(f"cannot list {owner} repos: {err}")
+        repos.update({f"{owner}/{r['name']}": r for r in data
+                      if r["visibility"].lower() == "public" and not r["isFork"]})
+    return repos
 
 
 def resolve(repo):
@@ -67,13 +72,13 @@ def resolve(repo):
     return ("same" if full.lower() == repo.lower() else "renamed"), full
 
 
-def has_skill_md(name):
+def has_skill_md(repo):
     """Cheap pre-check from the git tree, so non-skill repos are never downloaded."""
-    data, err = gh_json("api", f"repos/{OWNER}/{name}/git/trees/HEAD?recursive=1")
+    data, err = gh_json("api", f"repos/{repo}/git/trees/HEAD?recursive=1")
     if data is None:
         if "Git Repository is empty" in err or "Not Found" in err:
             return False
-        raise SystemExit(f"cannot read the tree of {OWNER}/{name}: {err}")
+        raise SystemExit(f"cannot read the tree of {repo}: {err}")
     return any(i["path"] == "SKILL.md" or i["path"].endswith("/SKILL.md") for i in data.get("tree", []))
 
 
@@ -114,31 +119,33 @@ def plan(root, manifest, deny):
     repos = live_repos()
     denied = {d["repo"] for d in deny}
     actions = []
-    known = set()
+    known = set()  # repos (lowercase) that already back an entry
+    taken = {}     # names an entry or alias holds: {name: who holds it}; None means skip silently
     heads = {}
     for entry in manifest["skills"]:
         repo = entry.get("repo")
         if repo is None:
-            known.add(entry["name"])  # a pinned legacy archive owns its name
+            taken[entry["name"]] = None  # a pinned legacy archive owns its name
             continue
-        short = repo.split("/", 1)[1]
-        known.add(short)
-        if short not in repos:
+        known.add(repo.lower())
+        if repo not in repos:
             state, full = resolve(repo)
             if state == "gone":
                 actions.append(("remove", entry["name"], f"{repo} is gone or private"))
                 continue
+            taken.update({n: repo for n in [entry["name"], *entry.get("aliases", [])]})
             if state == "renamed":
-                known.add(full.split("/", 1)[1])
-                # The site publishes OWNER's repos only (skilllib.validate_manifest).
+                known.add(full.lower())
+                # The site publishes OWNERS' repos only (skilllib.validate_manifest).
                 # A move to another account is the owner's call, so hold the entry
                 # as it is instead of failing the whole sync on it.
-                if full.split("/", 1)[0].lower() != OWNER.lower():
-                    actions.append(("hold", entry["name"], f"moved to {full}, outside {OWNER}; "
+                if not skilllib.listed_owner(full):
+                    actions.append(("hold", entry["name"], f"moved to {full}, outside {' and '.join(skilllib.OWNERS)}; "
                                     "the entry is kept as it was until the site decides to list it"))
                     continue
                 actions.append(("rename", entry["name"], full))
                 continue
+        taken.update({n: repo for n in [entry["name"], *entry.get("aliases", [])]})
         if repo not in heads:
             heads[repo] = head(repo)
         sha, date = heads[repo]
@@ -146,16 +153,24 @@ def plan(root, manifest, deny):
             actions.append(("refresh", entry["name"], sha))
         if entry["page"] != "none" and sha[:7] != (entry.get("quality") or {}).get("commit"):
             actions.append(("quality", entry["name"], (sha, date)))
-    for name, r in sorted(repos.items()):
-        if name in known or f"{OWNER}/{name}" in denied:
+    # OWNERS order first, so on a name clash between two new repos the earlier owner is listed.
+    rank = {owner: i for i, owner in enumerate(skilllib.OWNERS)}
+    for full, r in sorted(repos.items(), key=lambda kv: (rank[kv[0].split("/", 1)[0]], kv[0])):
+        owner, name = full.split("/", 1)
+        if full.lower() in known or full in denied or (name in taken and taken[name] is None):
             continue
-        if not has_skill_md(name):
+        if not has_skill_md(full):
             continue
-        files = discover.fetch_files(name)
-        fails = skilllib.shape_failures(name, files, denied=frozenset(denied), is_fork=r["isFork"])
+        label = name if owner == OWNER else full
+        if name in taken:
+            actions.append(("hold", label, f"the name {name} is already used by {taken[name]}; "
+                            "rename one of the two repos"))
+            continue
+        files = discover.fetch_files(full)
+        fails = skilllib.shape_failures(name, files, denied=frozenset(denied), is_fork=r["isFork"], owner=owner)
         if fails:
             if any(p.endswith("SKILL.md") for p in files):
-                actions.append(("hold", name, "; ".join(fails)))
+                actions.append(("hold", label, "; ".join(fails)))
             continue
         # An empty About and a missing LICENSE used to hold a new repo back with only a line in the
         # run summary, so a published skill could stay off the site for good. The build now falls
@@ -164,8 +179,9 @@ def plan(root, manifest, deny):
         for warning in skilllib.shape_warnings(files) + (
                 [] if (r.get("description") or "").strip()
                 else ["repository About is empty; the SKILL.md description stands in"]):
-            actions.append(("warn", name, warning))
-        actions.append(("add", name, files))
+            actions.append(("warn", label, warning))
+        taken[name] = full
+        actions.append(("add", name, (full, files)))
     return actions
 
 
@@ -174,10 +190,10 @@ def apply(root, manifest, actions):
     notes = []
     fetched = {}
 
-    def files_of(short):
-        if short not in fetched:
-            fetched[short] = discover.fetch_files(short)
-        return fetched[short]
+    def files_of(repo):
+        if repo not in fetched:
+            fetched[repo] = discover.fetch_files(repo)
+        return fetched[repo]
 
     for kind, name, detail in actions:
         if kind == "remove":
@@ -190,7 +206,7 @@ def apply(root, manifest, actions):
         elif kind == "rename":
             entry = by_name.pop(name)
             new_repo = detail.split("/", 1)[1]
-            files = discover.fetch_files(new_repo)
+            files = discover.fetch_files(detail)
             path = locate(new_repo, files)
             if path is None:
                 by_name[name] = entry
@@ -198,10 +214,10 @@ def apply(root, manifest, actions):
                 continue
             # Keep the old entry name when the skill folder inside the repo kept it.
             new_name = name if path.endswith(f"skills/{name}") or path == name else new_repo
+            if entry.get("install"):
+                entry["install"] = entry["install"].replace(entry["repo"], detail)
             entry["repo"] = detail
             entry["path"] = path
-            if entry.get("install"):
-                entry["install"] = entry["install"].replace(f"{OWNER}/{name}", detail)
             if new_name != name:
                 entry["name"] = new_name
                 entry["aliases"] = sorted(set(entry.get("aliases", [])) | {name})
@@ -212,20 +228,19 @@ def apply(root, manifest, actions):
                     notes.append(f"{new_name}: bespoke page moved from /{name}/; its copy may still say '{name}'")
             if entry["page"] == "generated":
                 try:
-                    entry["pageSource"], _ = discover.measure(new_repo, files, path)
+                    entry["pageSource"], _ = discover.measure(detail, files, path)
                 except skilllib.ManifestError as err:
                     notes.append(f"{entry['name']}: renamed, but {err}; page not re-measured")
             by_name[entry["name"]] = entry
         elif kind == "refresh":
             entry = by_name[name]
-            short = entry["repo"].split("/", 1)[1]
-            files = files_of(short)
-            path = (locate(name, files) if short == name else None) or entry["path"]
+            files = files_of(entry["repo"])
+            path = (locate(name, files) if entry["repo"].split("/", 1)[1] == name else None) or entry["path"]
             if discover.entry_point(files, path) is None:
                 notes.append(f"{name}: no SKILL.md or plugin.json at {path} any more; page not refreshed")
                 continue
             try:
-                source, _ = discover.measure(short, files, path)
+                source, _ = discover.measure(entry["repo"], files, path)
             except skilllib.ManifestError as err:
                 notes.append(f"{name}: {err}; page not refreshed")
                 continue
@@ -235,20 +250,21 @@ def apply(root, manifest, actions):
         elif kind == "quality":
             entry = by_name[name]
             sha, date = detail
-            files = files_of(entry["repo"].split("/", 1)[1])
+            files = files_of(entry["repo"])
             entry["quality"] = discover.quality(files, entry["path"], sha, date)
         elif kind == "add":
-            files = detail
+            repo, files = detail
             path = locate(name, files)
             try:
-                source, _ = discover.measure(name, files, path)
+                source, _ = discover.measure(repo, files, path)
             except skilllib.ManifestError as err:
                 notes.append(f"{name}: {err}; not added")
                 continue
             group = discover.assign_group(name, source["description"])
             tag = discover.assign_tag(group, name, source["description"])
             order = max([s["order"] for s in by_name.values()] + [0]) + 1
-            entry = discover.candidate_entry(name, path, group, tag, source, order)
+            entry = discover.candidate_entry(name, path, group, tag, source, order,
+                                             owner=repo.split("/", 1)[0])
             # Read the quality record now, so the first deploy already shows version and limits.
             sha, date = head(entry["repo"])
             entry["quality"] = discover.quality(files, path, sha, date)
@@ -277,7 +293,7 @@ def attention_md(actions):
     lines = ["Skill repos the sync found that it keeps off skillsmith.tech until a person fixes them. "
              "Warnings about repos that did publish (no LICENSE, empty About) are in each run's summary.", "",
              "| Repo | What to fix |", "|---|---|"]
-    lines += [f"| [{name}](https://github.com/{OWNER}/{name}) | {detail} |" for kind, name, detail in rows]
+    lines += [f"| [{name}](https://github.com/{discover.slug(name)}) | {detail} |" for kind, name, detail in rows]
     lines += ["", "This issue is rewritten on every sync and closes itself when the list is empty."]
     return "\n".join(lines) + "\n"
 

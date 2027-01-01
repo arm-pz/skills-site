@@ -10,5 +10,9 @@
   {
     "repo": "arm-pz/prompts-to-skill-agent",
     "reason": "Qoder agent bundle of prompts-to-skill and prompts-to-skill-release, which are listed from their own repos; this copy still drafts with skill-creator."
+  },
+  {
+    "repo": "skill-smith/eval-agent-docs",
+    "reason": "Kept off the site by the owner's choice; it did not come through staging/publish.json."
   }
 ]

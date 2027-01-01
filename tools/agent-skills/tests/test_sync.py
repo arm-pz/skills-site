@@ -29,7 +29,9 @@ def entry(name, page="bespoke", order=1, **extra):
 
 
 class FakeGitHub:
-    """Stands in for gh: public repos, renames, HEAD shas and tarballs."""
+    """Stands in for gh: public repos, renames, HEAD shas and tarballs.
+
+    A bare name is an arm-pz repo; write skill-smith/<name> for the other owner."""
 
     def __init__(self, repos, files, renamed=None, heads=None):
         self.repos, self.files = repos, files
@@ -37,27 +39,32 @@ class FakeGitHub:
 
     def gh_json(self, *args):
         if args[:2] == ("repo", "list"):
-            return [{"name": n, "isFork": False, "visibility": "PUBLIC", "isArchived": False,
-                     "description": d} for n, d in self.repos.items()], None
+            return [{"name": n.split("/")[-1], "isFork": False, "visibility": "PUBLIC", "isArchived": False,
+                     "description": d} for n, d in self.repos.items()
+                    if discover.slug(n).split("/")[0] == args[2]], None
         path = args[1]
-        repo = path.split("/")[2]
+        repo = self.key(path)
         if path.endswith("/commits/HEAD"):
             return {"sha": self.heads.get(repo, "a" * 40),
                     "commit": {"committer": {"date": "2026-10-24T09:00:00Z"}}}, None
         if "/git/trees/" in path:
             return {"tree": [{"path": p} for p in self.files.get(repo, {})]}, None
         if repo in self.repos:
-            return {"full_name": f"arm-pz/{repo}", "private": False}, None
+            return {"full_name": discover.slug(repo), "private": False}, None
         if repo in self.renamed:
             new = self.renamed[repo]
             return {"full_name": new if "/" in new else f"arm-pz/{new}", "private": False}, None
         return None, "gh: Not Found (HTTP 404)"
 
+    @staticmethod
+    def key(path):
+        return "/".join(path.split("/")[1:3]).removeprefix("arm-pz/")
+
     def install(self, test):
         originals = (sync.gh_json, discover.fetch_files, discover.gh)
         sync.gh_json = self.gh_json
-        discover.fetch_files = lambda name: self.files[name]
-        discover.gh = lambda *a, **k: json.dumps({"sha": self.heads.get(a[1].split("/")[2], "a" * 40)})
+        discover.fetch_files = lambda repo: self.files[repo.removeprefix("arm-pz/")]
+        discover.gh = lambda *a, **k: json.dumps({"sha": self.heads.get(self.key(a[1]), "a" * 40)})
         test.addCleanup(lambda: setattr(sync, "gh_json", originals[0]))
         test.addCleanup(lambda: setattr(discover, "fetch_files", originals[1]))
         test.addCleanup(lambda: setattr(discover, "gh", originals[2]))
@@ -162,6 +169,48 @@ class SyncTest(unittest.TestCase):
         keeper = next(s for s in self.manifest["skills"] if s["name"] == "keeper")
         self.assertEqual(keeper["repo"], "arm-pz/keeper")
         self.assertTrue(any("moved to someone-else/keeper" in n for n in notes))
+
+    def test_skill_smith_repo_is_added_then_refreshed_from_its_own_owner(self):
+        repos = {"keeper": "About.", "skill-smith/fresh": "About."}
+        files = {"keeper": skill_files("keeper"), "skill-smith/fresh": skill_files("fresh")}
+        self.assertEqual(self.run_sync(FakeGitHub(repos, files))[0], {("add", "fresh")})
+        fresh = self.manifest["skills"][-1]
+        self.assertEqual((fresh["repo"], fresh["install"]),
+                         ("skill-smith/fresh", "npx skills add skill-smith/fresh"))
+        self.assertIn("https://github.com/skill-smith/fresh", gen_page.render_page(fresh, self.manifest))
+        moved = FakeGitHub(repos, files, heads={"skill-smith/fresh": "b" * 40})
+        self.assertEqual(self.run_sync(moved)[0], {("refresh", "fresh"), ("quality", "fresh")})
+        self.assertEqual(fresh["pageSource"]["commit"], "b" * 40)
+        self.assertEqual(self.run_sync(moved)[0], set())
+
+    def test_same_name_under_both_owners_is_held_not_duplicated(self):
+        gh = FakeGitHub({"keeper": "About.", "skill-smith/keeper": "About.",
+                         "twin": "About.", "skill-smith/twin": "About."},
+                        {n: skill_files(n.split("/")[-1])
+                         for n in ("keeper", "skill-smith/keeper", "twin", "skill-smith/twin")})
+        actions, _ = self.run_sync(gh)
+        self.assertEqual(actions, {("hold", "skill-smith/keeper"), ("add", "twin"), ("hold", "skill-smith/twin")})
+        self.assertEqual([s["repo"] for s in self.manifest["skills"]], ["arm-pz/keeper", "arm-pz/twin"])
+        md = sync.attention_md([("hold", "skill-smith/keeper", "the name keeper is already used")])
+        self.assertIn("(https://github.com/skill-smith/keeper)", md)
+
+    def test_deny_matches_the_owner_it_names(self):
+        gh = FakeGitHub({"keeper": "About.", "skill-smith/a": "About.", "skill-smith/b": "About."},
+                        {"keeper": skill_files("keeper"), "skill-smith/a": skill_files("a"),
+                         "skill-smith/b": skill_files("b")})
+        actions, _ = self.run_sync(gh, deny=[{"repo": "skill-smith/a", "reason": "x"},
+                                             {"repo": "arm-pz/b", "reason": "x"}])
+        self.assertEqual(actions, {("add", "b")})
+
+    def test_move_to_skill_smith_is_followed(self):
+        gh = FakeGitHub({"skill-smith/keeper": "About."}, {"skill-smith/keeper": skill_files("keeper")},
+                        renamed={"keeper": "skill-smith/keeper"})
+        actions, _ = self.run_sync(gh)
+        self.assertEqual(actions, {("rename", "keeper")})
+        e = self.manifest["skills"][0]
+        self.assertEqual((e["name"], e["repo"], e["install"]),
+                         ("keeper", "skill-smith/keeper", "npx skills add skill-smith/keeper"))
+        self.assertNotIn("aliases", e)
 
     def test_rename_keeps_entry_name_when_skill_folder_kept_it(self):
         self.manifest["skills"][0]["path"] = "skills/keeper"

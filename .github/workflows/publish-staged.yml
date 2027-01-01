@@ -2,8 +2,8 @@ name: publish staged skills
 
 # A skill drafted in staging/<name>/ and listed in staging/publish.json becomes its own public
 # repo skill-smith/<name> (SKILL_REPO_OWNER below) as soon as that lands on main: tune-skill's validator must pass, then the repo
-# is created, pushed, given its About and topics, and the site sync is dispatched. (The sync
-# lists arm-pz repos only today, so skill-smith repos get no skillsmith.tech page or homepage yet.)
+# is created, pushed, given its About and topics, and the site sync is dispatched, which
+# gives it a skillsmith.tech page (the sync lists every owner in skilllib.OWNERS).
 # No human step. An already-published repo is skipped, so re-runs are safe.
 #
 # One-time setup: a fine-grained token whose resource owner is the skill-smith organization, with

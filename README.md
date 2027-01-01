@@ -84,16 +84,16 @@ Git-connected project a manual upload is overwritten by the next `deploy` push.
 
 ## The skills it hosts
 
-`site/skills.json` is the single publication decision. Every public arm-pz repo
-with one SKILL.md and an About is added to it by the hourly sync; `site/deny.json`
+`site/skills.json` is the single publication decision. Every public `arm-pz` or
+`skill-smith` repo with one SKILL.md is added to it by the hourly sync; `site/deny.json`
 keeps out third-party-origin repos and bundles that would publish a skill twice.
 Each entry has a hand-written page under `<name>/index.html` or a generated page
 built from its repo, and every page links to its source repo under
-[arm-pz](https://github.com/arm-pz).
+[arm-pz](https://github.com/arm-pz) or [skill-smith](https://github.com/skill-smith).
 
 ## Related
 
-The skills themselves install with `npx skills add arm-pz/<repo>`; most of
+The skills themselves install with `npx skills add <owner>/<repo>`, as each page shows; most of
 them are bundled as Claude Code plugins in the
 [caffeinity-skills marketplace](https://github.com/arm-pz/caffeinity-skills).
 
