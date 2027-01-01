@@ -21,6 +21,7 @@
 <body class="journal-page journal-article">
 
 <div class="reading-progress" aria-hidden="true"><i></i></div>
+<a class="journal-skip" href="#journal-main">Skip to main content</a>
 <nav class="nav" aria-label="Site">
   <div class="wrap">
     <a class="brand" href="/"><b>/</b>skillsmith <span class="brand-by">by caffeinity</span></a>
@@ -37,10 +38,22 @@
       <a class="gh" href="https://github.com/arm-pz/caffeinity-skills" target="_blank" rel="noopener">GitHub</a>
       <a class="btn btn-accent btn-sm" href="/workflow-router/">Start here</a>
     </div>
+    <details class="journal-menu"><summary><span>Menu</span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 7h12M4 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><div class="journal-menu-panel" aria-label="Site links">
+      <a href="/skills/">Skills</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/mods/">Mods</a>
+      <a href="/story/">Story</a>
+      <a href="/notes/" aria-current="page">Notes</a>
+      <a href="/mcp/">MCP</a>
+      <a href="/work/">Work with us</a>
+    
+      <a class="gh" href="https://github.com/arm-pz/caffeinity-skills" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-accent btn-sm" href="/workflow-router/">Start here</a>
+    </div></details>
   </div>
 </nav>
 
-<main>
+<main id="journal-main" tabindex="-1">
   <header class="journal-article-hero">
   <div class="wrap">
     <div class="journal-breadcrumb"><a href="/notes/">All notes</a><span>STATIC EVALUATION</span></div>
@@ -55,11 +68,14 @@
 </header>
 <section class="journal-reading" aria-label="The note">
   <div class="wrap journal-reading-grid">
+    <aside class="journal-rail" aria-label="Article navigation"><details class="journal-toc" open><summary>On this page</summary><nav aria-label="Article contents"><a href="#where-the-findings-were">Where the findings were</a><a href="#what-a-static-pass-actually-means">What a static pass actually means</a><a href="#what-we-built-to-handle-the-failures">What we built to handle the failures</a><a href="#what-the-evidence-does-and-does-not-prove">What the evidence does and does not prove</a><a href="#try-it-on-your-own-skill">Try it on your own skill</a></nav></details>
+      <div class="rail-related"><span>KEEP READING</span><a href="/notes/skill-test-results/">What happened when we tested 59 skills and mods</a></div>
+    </aside>
     <article class="story-body">
         <p>On 1 January 2027, our Skillsmith by Caffeinity catalog benchmark recorded 69 passes, 42 failures and one incomplete scan using NVIDIA SkillEvaluator Tier 1. A reader asked whether the 42 failures mostly came from skill instructions or from broken scripts and dependencies. <a href="https://github.com/skill-smith/fix-skill-checks/blob/0f4d9113cd10ad9b51f3782d4d712febfd749a55/tests/fixtures/jan01-benchmark-sanitized.json">View the public benchmark-derived data.</a></p>
 
         <p>The short answer: most reported findings were in documentation. Of the 253 non-harness findings recorded for the 42 failed skills, 167 were in documentation, 81 were in scripts and five were in other files or assets. This tells us where the scanner found something. It does not tell us that 167 instructions were wrong or 81 scripts were broken.</p>
-        <h2 id="where-the-findings-were">Where the findings were</h2>
+        <h2 id="where-the-findings-were" tabindex="-1">Where the findings were</h2>
         <p>The unit in the first count is a skill. The unit in the second is an individual recorded finding. A skill can have several findings, and the same rule can appear at multiple locations.</p>
         <figure class="evidence-chart" aria-labelledby="finding-chart-title">
   <figcaption id="finding-chart-title">Cited locations of 253 findings in the 42 failed skills</figcaption>
@@ -72,29 +88,27 @@
         <p>Security scan accounted for 219 of the 253 findings. Code risk analysis accounted for 11, personal information scanning for 12, quality for eight and schema or repository governance for three.</p>
         <p>The file counts come from each record's cited file location. Some documentation findings concern something the document points to. For example, 36 AE1 (artifact coverage) records identify a separate target: 19 scripts, 11 documentation files and six assets. These target counts are a different view of the same findings, not additional findings. The fixture does not give a separate count of confirmed broken dependencies.</p>
         <p>That distinction matters. A scanner might flag an instruction that tells the agent to do something unsafe, a legitimate security example, a Python operation or sample personal information. It may also find a real compatibility problem. We have to read the actual source before deciding which it is.</p>
-        <h2 id="what-a-static-pass-actually-means">What a static pass actually means</h2>
+        <h2 id="what-a-static-pass-actually-means" tabindex="-1">What a static pass actually means</h2>
         <p>Tier 1 checks skill files, including structure, security, quality, code and dependencies. <a href="https://github.com/NVIDIA/SkillEvaluator/blob/main/docs/tier1-reference.mdx">NVIDIA's Tier 1 reference</a> describes those checks. NVIDIA supplies a separate evaluation tier for testing agent behaviour. With <code>--no-llm</code>, Tier 1 runs static checks; it cannot establish whether an agent reads the skill at the right time, follows its instructions or completes the task correctly.</p>
         <p>A skill can pass a static scan and still produce a bad answer. A failure is a reason to investigate. It is not, by itself, proof that the skill is malicious or that its code cannot run.</p>
         <p>There was also an incomplete result in our benchmark. We keep that separate from the passes. Missing scanner evidence cannot be counted as a clean bill of health.</p>
-        <h2 id="what-we-built-to-handle-the-failures">What we built to handle the failures</h2>
+        <h2 id="what-we-built-to-handle-the-failures" tabindex="-1">What we built to handle the failures</h2>
         <p>We created <a href="/fix-skill-checks/"><code>fix-skill-checks</code></a>, a free, open-source skill that reads Tier 1 JSON reports. It starts in audit mode. The agent maps each finding back to its rule and source location, explains what it means and proposes the smallest appropriate repair. Edits require approval.</p>
         <p>Some findings need code changes. Some call for a clarification that preserves the original meaning. A suspected exposed secret needs escalation, and an unresolved finding stays open. The skill cannot decide that every alert is wrong or turn a reviewed exception into a pass.</p>
         <p>Once a repair is approved, rerun the same checks with comparable versions and coverage. The helper reports findings that remain, new findings and findings that are absent from the new report. Absence is not enough to call something fixed.</p>
         <p>For example, if a skill description exceeds a harness length limit, the repair is to shorten redundant text while keeping the supported and excluded intents. Verify the revised description against the harness and test a prompt that should trigger the skill and one that should not. If a required security scan is missing from the rerun, the scorecard stays on hold.</p>
-        <h2 id="what-the-evidence-does-and-does-not-prove">What the evidence does and does not prove</h2>
+        <h2 id="what-the-evidence-does-and-does-not-prove" tabindex="-1">What the evidence does and does not prove</h2>
         <p>We reconstructed 43 anonymised test inputs from the January 1 benchmark summary: all 42 failed cases and the one incomplete case. The public fixtures preserve 257 finding records, including three harness effects, and two additional incomplete-scanner markers. One failed case also had incomplete coverage.</p>
         <p>The report-derived regression tests check that all 43 cases remain on hold, the findings retain their identities and locations, incomplete coverage stays visible, and a missing finding is not classified as a confirmed fix. These tests passed. <a href="https://github.com/skill-smith/fix-skill-checks/blob/0f4d9113cd10ad9b51f3782d4d712febfd749a55/tests/test_triage.py">Read the test assertions.</a></p>
         <p>The public fixture is a reconstruction from a Markdown report, not the original evaluator JSON. The counts above are a breakdown of the preserved finding records. We have not independently rerun the original 112-skill scan from those fixtures, and we have not established that every flagged occurrence is a true defect. The counts describe the first benchmark, not today's live catalog status. <a href="https://github.com/skill-smith/fix-skill-checks/blob/0f4d9113cd10ad9b51f3782d4d712febfd749a55/tests/fixtures/README.md">Read the methodology and exclusions.</a></p>
-        <h2 id="try-it-on-your-own-skill">Try it on your own skill</h2>
+        <h2 id="try-it-on-your-own-skill" tabindex="-1">Try it on your own skill</h2>
         <p>Install the skill in the agent you already use:</p>
-        <pre><code>npx skills add skill-smith/fix-skill-checks</code></pre>
+        <div class="journal-copy-wrap"><div class="journal-copy-toolbar"><span>Install command</span><button class="journal-copy-btn" type="button" hidden aria-label="Copy install command"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Copy</span></button></div><pre><code>npx skills add skill-smith/fix-skill-checks</code></pre><span class="sr-only" role="status" aria-live="polite"></span></div>
         <p>Give your agent a skill folder and a local Tier 1 JSON report. Ask it to use <code>fix-skill-checks</code> in audit mode: identify the rule, inspect the source, propose a repair and wait for approval. After changes are authorised, compare a new report with the baseline.</p>
         <p>Keep raw reports private. The reports may contain file excerpts or sensitive data. The <a href="https://github.com/skill-smith/fix-skill-checks">public repository</a> has the sanitised regression fixtures and the dependency-free comparison helper.</p>
         <p>The goal is to know what was checked, what changed and what still needs verification. A score alone cannot tell us that.</p>
       </article>
-    <aside class="journal-rail" aria-label="Article navigation"><details class="journal-toc" open><summary>On this page</summary><nav aria-label="Article contents"><a href="#where-the-findings-were">Where the findings were</a><a href="#what-a-static-pass-actually-means">What a static pass actually means</a><a href="#what-we-built-to-handle-the-failures">What we built to handle the failures</a><a href="#what-the-evidence-does-and-does-not-prove">What the evidence does and does not prove</a><a href="#try-it-on-your-own-skill">Try it on your own skill</a></nav></details>
-      <div class="rail-related"><span>KEEP READING</span><a href="/notes/skill-test-results/">What happened when we tested 59 skills and mods</a></div>
-    </aside>
+    
   </div>
 </section>
 <section class="journal-end"><div class="wrap"><p>More notes from the forge.</p><a class="btn btn-accent" href="/notes/">Browse the journal</a></div></section>
@@ -115,7 +129,6 @@
     <p class="kural"><span lang="ta">யாம் பெற்ற இன்பம் பெறுக இவ்வையகம்</span><span>“May this world attain the same bliss that I have attained.”</span></p>
   </div>
 </footer>
-<script src="/assets/site.js" defer></script>
 <script src="/assets/notes.js" defer></script>
 </body>
 </html>
