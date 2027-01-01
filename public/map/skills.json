@@ -2504,8 +2504,8 @@
       "install": "npx skills add skill-smith/wordsmith",
       "quality": {
         "version": "1.0.0",
-        "commit": "7f7f4c7",
-        "updated": "2026-10-12",
+        "commit": "37f0783",
+        "updated": "2026-12-13",
         "notFor": [
           "resumes, CVs or LinkedIn profiles (use recruiter-lens if installed)",
           "not for code or code comments, and not for building .docx or .pdf files (write the text here, then use the file skill)"

@@ -3,7 +3,7 @@
 Teaches your agent to edit, not just generate: 44 commands across 5 disciplines that tighten, rewrite, critique and proofread while keeping the author's meaning, hedges and voice intact.
 
 Page: https://skillsmith.tech/wordsmith/
-Source: https://github.com/skill-smith/wordsmith (version 1.0.0, commit 7f7f4c7)
+Source: https://github.com/skill-smith/wordsmith (version 1.0.0, commit 37f0783)
 
 ## How to run it
 
