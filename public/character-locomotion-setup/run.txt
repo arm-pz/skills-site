@@ -1,0 +1,40 @@
+# character-locomotion-setup: run it with no install
+
+Sets up believable walk, jog, sprint, sneak and turn cycles for a rigged 3D character, and checks an exported clip for the faults that make motion look like a puppet. Starts from gait numbers (cadence, stride length, torso lean) and anatomical joint limits, plants feet with IK while the swing leg is driven from the hip, adds pelvis and torso counter-rotation, a steady head and delayed arm follow-through, then runs a script over the keyframes for joint-limit breaks, foot sliding, joint snapping, a loop seam that jumps, and a last frame that repeats the first. Use when an AI video or 3D tool gives a walk that looks stiff, puppet-like, sliding or twitchy, when hands or wrists twist, when a loop hitches or freezes for a moment, or when someone asks how to prompt or rig a natural walk cycle. Not for 2D sprite sheets, for game movement code such as speed, acceleration or jump timing, or for facial animation and lip sync.
+
+Page: https://skillsmith.tech/character-locomotion-setup/
+Source: https://github.com/skill-smith/character-locomotion-setup (commit 9c04302)
+
+## How to run it
+
+When someone says "Run character-locomotion-setup from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/character-locomotion-setup/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/character-locomotion-setup/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run character-locomotion-setup from skillsmith.tech and help me with <your task>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/character-locomotion-setup/examples/walk-clean.json
+- https://skillsmith.tech/raw/character-locomotion-setup/examples/walk-hitch-and-slide.json
+- https://skillsmith.tech/raw/character-locomotion-setup/references/biomechanics-defaults.md
+- https://skillsmith.tech/raw/character-locomotion-setup/scripts/check_locomotion.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/character-locomotion-setup/evals/test-cases.md
+- https://skillsmith.tech/raw/character-locomotion-setup/evals/trigger_cases.json
+
+## Not for
+
+- 2D sprite sheets, for game movement code such as speed, acceleration or jump timing, or for facial animation and lip sync
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add skill-smith/character-locomotion-setup`

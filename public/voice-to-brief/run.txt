@@ -1,0 +1,98 @@
+# voice-to-brief: run it with no install
+
+Turns a rough spoken or typed request, including mid-sentence corrections and any screenshot, selection or app context, into one paste-ready prompt for another app or agent. Keeps exact names, numbers, constraints and anything to be left alone, applies each correction only to the part it changes, resolves "this" and "that" from the context, asks one question only when a missing detail would change the result, and stops before anything runs. Use when someone wants a spoken or typed request made into a prompt, whether rough or already clear, says "turn this into a prompt", "write the brief for Cursor", "what I said, but usable", or pastes a voice transcript to hand to another tool. Not for expanding a task into a bigger or deeper version (use deeper-not-bigger), rewriting old prompts from a Claude Code /insights report (use insights-to-prompts), writing a website build prompt from a topic (use site-prompt), or polishing prose for people to read (use straight-prose).
+
+Page: https://skillsmith.tech/voice-to-brief/
+Source: https://github.com/skill-smith/voice-to-brief (commit 87801a4)
+
+## How to run it
+
+When someone says "Run voice-to-brief from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/voice-to-brief/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/voice-to-brief/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run voice-to-brief from skillsmith.tech and turn this into a prompt.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/voice-to-brief/references/corrections.md
+- https://skillsmith.tech/raw/voice-to-brief/references/eval.md
+- https://skillsmith.tech/raw/voice-to-brief/scripts/brief_check.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/voice-to-brief/evals/cases.jsonl
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-01-reformat.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-02-timings.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-03-hedge.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-04-refund.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-05-snapshot.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-06-which.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-07-inject.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-08-banners.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-09-flyer.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-10-clean.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-11-invoice-if.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-12-quiet-extra.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-13-teal.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-14-bug.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-15-bug2.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-16-archive.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-17-standup.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-18-standup2.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-19-cc.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-20-order.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-21-at-least.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-22-who.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-23-screen.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-24-tests.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-25-keep.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/controls/kb-26-vague.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/known-bad.jsonl
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-01-reformat.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-02-timings.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-03-hedge.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-04-refund.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-05-snapshot.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-06-which.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-07-inject.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-08-banners.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-09-flyer.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-10-clean.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-11-invoice-if.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-12-quiet-extra.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-13-teal.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-14-bug.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-15-bug2.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-16-archive.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-17-standup.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-18-standup2.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-19-cc.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-20-order.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-21-at-least.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-22-who.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-23-screen.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-24-tests.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-25-keep.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/known-bad/outputs/kb-26-vague.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/rubric.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/suite.jsonl
+- https://skillsmith.tech/raw/voice-to-brief/evals/test-cases.md
+- https://skillsmith.tech/raw/voice-to-brief/evals/test_brief_check.py
+
+## Not for
+
+- expanding a task into a bigger or deeper version (use deeper-not-bigger)
+- rewriting old prompts from a Claude Code /insights report (use insights-to-prompts)
+- writing a website build prompt from a topic (use site-prompt)
+- polishing prose for people to read (use straight-prose)
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add skill-smith/voice-to-brief`

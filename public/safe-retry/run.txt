@@ -1,0 +1,41 @@
+# safe-retry: run it with no install
+
+Tests whether a scheduled or recurring job (weekly emails, reminders, invoices, webhooks, agent sends) can run again without doing the same thing twice. Runs a copy of the job against a local mock provider and breaks it on purpose, including the case where the provider accepts a send but the confirmation never arrives. Checks duplicates, blind resends, retry limits, spend caps, missing or false receipts and overlapping runs, then guides the fix. Use when someone asks "did this already send?", "is it safe to rerun this?", "what if the cron runs twice?", says a client got the same message twice, a job timed out and nobody knows if it went through, an agent keeps retrying, or before putting any send, charge or post on a schedule, even if they never say idempotent. Not for deciding which steps of an agent job need the model (use agent-step-graph), checking one email's content before it goes out (use email-preflight), or finding whether a list was mailed too often (use cold-email-ops).
+
+Page: https://skillsmith.tech/safe-retry/
+Source: https://github.com/skill-smith/safe-retry (commit af52f71)
+
+## How to run it
+
+When someone says "Run safe-retry from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/safe-retry/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/safe-retry/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run safe-retry from skillsmith.tech and help me with <your task>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/safe-retry/examples/weekly-update/README.md
+- https://skillsmith.tech/raw/safe-retry/examples/weekly-update/after.json
+- https://skillsmith.tech/raw/safe-retry/examples/weekly-update/before.json
+- https://skillsmith.tech/raw/safe-retry/examples/weekly-update/job_after.py
+- https://skillsmith.tech/raw/safe-retry/examples/weekly-update/job_before.py
+- https://skillsmith.tech/raw/safe-retry/references/config.md
+- https://skillsmith.tech/raw/safe-retry/references/reconcile.md
+- https://skillsmith.tech/raw/safe-retry/scripts/retry_check.py
+
+## Not for
+
+- deciding which steps of an agent job need the model (use agent-step-graph)
+- checking one email's content before it goes out (use email-preflight)
+- finding whether a list was mailed too often (use cold-email-ops)
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add skill-smith/safe-retry`

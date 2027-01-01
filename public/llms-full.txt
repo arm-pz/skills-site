@@ -1,8 +1,8 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 109 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 123 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
 
-Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
+Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill (newer skills live under skill-smith/<skill>; each page shows its command).
 
 Short version: https://skillsmith.tech/llms.txt
 
@@ -34,7 +34,7 @@ Short version: https://skillsmith.tech/llms.txt
 - "Run <skill> from skillsmith.tech and <task>": fetch https://skillsmith.tech/<skill>/run.txt (the skill name in lowercase with hyphens, for example https://skillsmith.tech/straight-prose/run.txt) and follow it. It links SKILL.md and every reference and script the skill uses as plain text, so nothing is installed or cloned. Then do the task.
 - Find the skills for a goal. Ask your assistant: "Use workflow-router: I want to <outcome>." It picks a workflow and names the skills in order. Or describe the goal at https://skillsmith.tech/map/
 - Install everything in Claude Code: `/plugin marketplace add arm-pz/caffeinity-skills` then `/plugin install caffeinity@caffeinity-skills`
-- Install one skill in any agent: `npx skills add arm-pz/<skill>`, for example `npx skills add arm-pz/tune-skill`
+- Install one skill in any agent: `npx skills add arm-pz/<skill>`, for example `npx skills add arm-pz/tune-skill`. Newer skills install from skill-smith/<skill>; the skill's page shows the exact command
 - Check a SKILL.md before you publish it. Ask your assistant: "Run tune-skill on this skill." Or paste it at https://skillsmith.tech/check/
 - See how a skill did on a real task: https://skillsmith.tech/runs/<skill>/
 
@@ -50,7 +50,7 @@ Q: What is an agent skill?
 A: A folder with a SKILL.md: markdown instructions with a YAML frontmatter name and description that tell the agent when to load it, plus any scripts or references it needs.
 
 Q: How do I install one skill?
-A: Run `npx skills add arm-pz/<skill>`, or install the caffeinity plugin to get all of them.
+A: Copy the `npx skills add` command from the skill's page (arm-pz/<skill>, or skill-smith/<skill> for newer ones), or install the caffeinity plugin.
 
 Q: How is this different from an MCP skill registry?
 A: The skills install as files your agent reads directly. There is no server to run, no sign-in and no call limit.
@@ -383,6 +383,86 @@ Use when someone wants to track whether AI assistants (ChatGPT, Claude, Gemini, 
 - Install: `npx skills add arm-pz/ai-visibility-tracker`
 - Run with no install: https://skillsmith.tech/ai-visibility-tracker/run.txt, for example "Run ai-visibility-tracker from skillsmith.tech and set up an AI visibility tracker."
 - Not for: explaining why specific questions were lost (use aeo-loss-diagnosis); a technical site crawl (use seo-crawl); checking a fix after it shipped (use verify-search-visibility); keyword research
+
+### capture-taste
+
+Skill page: https://skillsmith.tech/capture-taste/
+
+Captures design and writing taste from accepted versus rejected examples, records a one-sentence reason and explicit scope (project, domain or global) in taste.md, surfaces unwritten patterns, applies matching preferences to a fresh brief…
+
+- Install: `npx skills add skill-smith/capture-taste`
+- Run with no install: https://skillsmith.tech/capture-taste/run.txt, for example "Run capture-taste from skillsmith.tech and help me with <your task>."
+- Not for: turning a single rough spoken or typed request into a prompt (use voice-to-brief); polishing prose without a taste log (use straight-prose); generating codebase Figma rules (use figma-create-design-system-rules); numeric LLM prompt hill-climbing (use eval-hillclimb)
+
+### character-locomotion-setup
+
+Skill page: https://skillsmith.tech/character-locomotion-setup/
+
+Sets up believable walk, jog, sprint, sneak and turn cycles for a rigged 3D character, and checks an exported clip for the faults that make motion look like a puppet.
+
+- Install: `npx skills add skill-smith/character-locomotion-setup`
+- Run with no install: https://skillsmith.tech/character-locomotion-setup/run.txt, for example "Run character-locomotion-setup from skillsmith.tech and help me with <your task>."
+- Not for: 2D sprite sheets, for game movement code such as speed, acceleration or jump timing, or for facial animation and lip sync
+
+### fix-skill-checks
+
+Skill page: https://skillsmith.tech/fix-skill-checks/
+
+Triages static SkillEvaluator Tier 1 JSON findings for an agent skill, audits the cited file and rule, plans minimal authorized repairs, and reruns comparable scans with a before and after scorecard.
+
+- Install: `npx skills add skill-smith/fix-skill-checks`
+- Run with no install: https://skillsmith.tech/fix-skill-checks/run.txt, for example "Run fix-skill-checks from skillsmith.tech and help me with <your task>."
+- Not for: routing and description-trigger design (use tune-skill); portal submission requirements (use plugin-directory-gate); live agent quality trials (use skill-eval-suite); release and publishing
+
+### made-up-line-spotter
+
+Skill page: https://skillsmith.tech/made-up-line-spotter/
+
+Checks an AI answer against the notes or sources the user pasted, one line at a time.
+
+- Install: `npx skills add skill-smith/made-up-line-spotter`
+- Run with no install: https://skillsmith.tech/made-up-line-spotter/run.txt, for example "Run made-up-line-spotter from skillsmith.tech and help me with <your task>."
+- Not for: checking if a claim is true in the world or researching public sources (use research-brief); writing the weekly update (use weekly-update-coach); writing the prompt first (use five-line-prompt); checking text for private details before pasting (use paste-safety-check); explaining retrieval (use rag-plain-english)
+
+### rag-plain-english
+
+Skill page: https://skillsmith.tech/rag-plain-english/
+
+Teaches retrieval [RAG] to non-engineers, one question at a time, with the closed-book quiz (the chat app answers from memory) vs the open-book binder (it looks up your pages first, then answers and points to the page).
+
+- Install: `npx skills add skill-smith/rag-plain-english`
+- Run with no install: https://skillsmith.tech/rag-plain-english/run.txt, for example "Run rag-plain-english from skillsmith.tech and help me with <your task>."
+- Not for: checking an answer already received against notes (use made-up-line-spotter); teaching another topic or a full curriculum (use topic-primer); building a RAG system or choosing embeddings, vector stores or chunk sizes
+
+### stop-repeat-feedback
+
+Skill page: https://skillsmith.tech/stop-repeat-feedback/
+
+Turns feedback someone has had to give twice into lessons that the next task must pass, so the same correction is not needed a third time.
+
+- Install: `npx skills add skill-smith/stop-repeat-feedback`
+- Run with no install: https://skillsmith.tech/stop-repeat-feedback/run.txt, for example "Run stop-repeat-feedback from skillsmith.tech and make the learning stick."
+- Not for: reviewing a pull request (use consistent-code-review); testing whether one written rule changes an agent's behavior (use agent-rule-eval); scoring a skill or loop over repeated trials (use skill-eval-suite); a pre-launch website check (use release-gate-chair)
+
+### voice-to-brief
+
+Skill page: https://skillsmith.tech/voice-to-brief/
+
+Turns a rough spoken or typed request, including mid-sentence corrections and any screenshot, selection or app context, into one paste-ready prompt for another app or agent.
+
+- Install: `npx skills add skill-smith/voice-to-brief`
+- Run with no install: https://skillsmith.tech/voice-to-brief/run.txt, for example "Run voice-to-brief from skillsmith.tech and turn this into a prompt."
+- Not for: expanding a task into a bigger or deeper version (use deeper-not-bigger); rewriting old prompts from a Claude Code /insights report (use insights-to-prompts); writing a website build prompt from a topic (use site-prompt); polishing prose for people to read (use straight-prose)
+
+### weekly-update-coach
+
+Skill page: https://skillsmith.tech/weekly-update-coach/
+
+Coaches a beginner, one question at a time, through turning their own messy weekly work notes into a short update they can send.
+
+- Install: `npx skills add skill-smith/weekly-update-coach`
+- Run with no install: https://skillsmith.tech/weekly-update-coach/run.txt, for example "Run weekly-update-coach from skillsmith.tech and help me with <your task>."
+- Not for: turning any rough request into a 5-line prompt (use five-line-prompt); checking an AI answer already written against notes (use made-up-line-spotter); rewriting text to sound less like AI (use straight-prose); cleaning private details out of text before pasting (use paste-safety-check)
 
 ## Publish & Discover
 
@@ -794,6 +874,15 @@ Use when someone wants to audit their own Google Account: run a Google Security 
 - Run with no install: https://skillsmith.tech/google-security-checkup/run.txt, for example "Run google-security-checkup from skillsmith.tech and help me move my Google Account to passkeys."
 - Not for: pre-launch website or app security (use web-preflight or pre-ship-security-red-team); Google Ads or Analytics audits, Workspace admin security for an organization, or building passkey sign-in into an app
 
+### invariant-graph
+
+Skill page: https://skillsmith.tech/invariant-graph/
+
+Audit architecture invariants across the full default-branch tree after merge and trace regressions to commits using persisted scorecards.
+
+- Install: `npx skills add skill-smith/invariant-graph`
+- Run with no install: https://skillsmith.tech/invariant-graph/run.txt, for example "Run invariant-graph from skillsmith.tech and help me with <your task>."
+
 ## SEO & Search
 
 ### seo-crawl
@@ -887,7 +976,7 @@ Skill page: https://skillsmith.tech/wordsmith/
 
 Teaches your agent to edit, not just generate: 44 commands across 5 disciplines that tighten, rewrite, critique and proofread while keeping the author's meaning, hedges and voice intact.
 
-- Install: `npx skills add arm-pz/wordsmith`
+- Install: `npx skills add skill-smith/wordsmith`
 - Run with no install: https://skillsmith.tech/wordsmith/run.txt, for example "Run wordsmith from skillsmith.tech and tighten this draft without changing my voice: <paste your text>."
 - Not for: resumes, CVs or LinkedIn profiles (use recruiter-lens if installed); not for code or code comments, and not for building .docx or .pdf files (write the text here, then use the file skill)
 - Latest graded run (PARTIAL, 2026-11-13): a 200-word product blog post draft with clichés, hedges and real numbers. The run wrote draft-tight.md, kept 40,000, triples, up to six hours, 38 min vs 5h50 and the unmeasured-benefit hedge, and cut most fluff, but left 'Experts agree' in the file and the summary says the cut list is mostly complete. https://skillsmith.tech/runs/wordsmith/#run-2026-11-13
@@ -1035,6 +1124,16 @@ Use when someone sends large PDFs, Word, PowerPoint or OpenDocument files, sprea
 - Run with no install: https://skillsmith.tech/gemini-file-slicing/run.txt, for example "Run gemini-file-slicing from skillsmith.tech and help me with <your task>."
 - Not for: editing or converting files, interpreting a spreadsheet's numbers (use data-readout); cutting multi-agent or harness costs (use economize-swarm or trim-agent-harness)
 
+### paste-safety-check
+
+Skill page: https://skillsmith.tech/paste-safety-check/
+
+Checks text a beginner is about to paste into ChatGPT, Claude or Gemini and flags personal details (emails, phone numbers, addresses, ID, bank and card numbers, dates of birth), passwords, API keys, login links with tokens, customer or…
+
+- Install: `npx skills add skill-smith/paste-safety-check`
+- Run with no install: https://skillsmith.tech/paste-safety-check/run.txt, for example "Run paste-safety-check from skillsmith.tech and help me with <your task>."
+- Not for: exposed secrets on websites or in code (use web-preflight or agent-attack-preflight); security testing an app (use pre-ship-security-red-team); checking if an AI answer is true (use made-up-line-spotter)
+
 ## Outbound
 
 ### cold-email-list-gate
@@ -1175,6 +1274,46 @@ Use when a repeatable agent job burns tokens because the model is asked what to 
 - Install: `npx skills add arm-pz/agent-step-graph`
 - Run with no install: https://skillsmith.tech/agent-step-graph/run.txt, for example "Run agent-step-graph from skillsmith.tech and turn this repeatable agent job into a step graph: <the job>."
 - Not for: choosing models or effort for spawned subagents (use economize-swarm); pruning CLAUDE.md or AGENTS.md (use harness-audit); writing a skill (use draft-skill); a one-off task, or CI pipeline design
+
+### five-line-prompt
+
+Skill page: https://skillsmith.tech/five-line-prompt/
+
+Turns a beginner's rough typed request like \"write something about our sale\" into one ready-to-paste prompt using the five lines from learn.caffeinity.com Lesson 2: Job (what to make), Material (what to work from), Reader (who it is…
+
+- Install: `npx skills add skill-smith/five-line-prompt`
+- Run with no install: https://skillsmith.tech/five-line-prompt/run.txt, for example "Run five-line-prompt from skillsmith.tech and write something about our sale\."
+- Not for: a spoken ramble or voice transcript with corrections (use voice-to-brief); checking an answer against notes (use made-up-line-spotter); checking text before pasting (use paste-safety-check); coaching a weekly update (use weekly-update-coach); writing skill files (use draft-skill)
+
+### job-feed
+
+Skill page: https://skillsmith.tech/job-feed/
+
+Pulls live job postings from the Firecrawl job feed, keeps the ones that fit the user's lanes and location rules and that an agent can actually read, and hands the shortlist to the land-a-job workflow (recruiter-lens, then applicant-kit).
+
+- Install: `npx skills add skill-smith/job-feed`
+- Run with no install: https://skillsmith.tech/job-feed/run.txt, for example "Run job-feed from skillsmith.tech and find jobs."
+- Not for: tracking applications, follow-ups or interview briefings (use application-pilot); choosing which job boards to search or checking a listing for scams (use remote-job-boards); judging or rewriting a resume on its own (use recruiter-lens or applicant-kit)
+
+### project-memory
+
+Skill page: https://skillsmith.tech/project-memory/
+
+Turn messy project handoffs into a short project index and dated, source-linked decisions, verified status, blockers and next steps that a fresh agent can safely resume.
+
+- Install: `npx skills add skill-smith/project-memory`
+- Run with no install: https://skillsmith.tech/project-memory/run.txt, for example "Run project-memory from skillsmith.tech and help me with <your task>."
+- Not for: building a whole knowledge vault (use ship-second-brain); locating old chat transcripts (use session-retrace); auditing agent config, or executing retries
+
+### safe-retry
+
+Skill page: https://skillsmith.tech/safe-retry/
+
+Tests whether a scheduled or recurring job (weekly emails, reminders, invoices, webhooks, agent sends) can run again without doing the same thing twice.
+
+- Install: `npx skills add skill-smith/safe-retry`
+- Run with no install: https://skillsmith.tech/safe-retry/run.txt, for example "Run safe-retry from skillsmith.tech and help me with <your task>."
+- Not for: deciding which steps of an agent job need the model (use agent-step-graph); checking one email's content before it goes out (use email-preflight); finding whether a list was mailed too often (use cold-email-ops)
 
 ## Thinking & Learning
 

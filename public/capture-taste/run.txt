@@ -1,0 +1,42 @@
+# capture-taste: run it with no install
+
+Captures design and writing taste from accepted versus rejected examples, records a one-sentence reason and explicit scope (project, domain or global) in taste.md, surfaces unwritten patterns, applies matching preferences to a fresh brief without overriding explicit voice-to-brief constraints, and runs a no-rewrite honest review gate. Use when comparing versions to pin down what you like or hate, building or updating a taste.md or swipe file, applying standing taste to a new brief, or auditing a draft against recorded taste rules. Not for turning a single rough spoken or typed request into a prompt (use voice-to-brief), polishing prose without a taste log (use straight-prose), generating codebase Figma rules (use figma-create-design-system-rules), or numeric LLM prompt hill-climbing (use eval-hillclimb).
+
+Page: https://skillsmith.tech/capture-taste/
+Source: https://github.com/skill-smith/capture-taste (commit dc1af2d)
+
+## How to run it
+
+When someone says "Run capture-taste from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/capture-taste/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/capture-taste/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run capture-taste from skillsmith.tech and help me with <your task>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/capture-taste/examples/coffee-mockups-worked-example.md
+- https://skillsmith.tech/raw/capture-taste/references/taste-schema.md
+- https://skillsmith.tech/raw/capture-taste/scripts/taste_check.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/capture-taste/evals/test-cases.md
+- https://skillsmith.tech/raw/capture-taste/evals/test_taste_check.py
+
+## Not for
+
+- turning a single rough spoken or typed request into a prompt (use voice-to-brief)
+- polishing prose without a taste log (use straight-prose)
+- generating codebase Figma rules (use figma-create-design-system-rules)
+- numeric LLM prompt hill-climbing (use eval-hillclimb)
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add skill-smith/capture-taste`

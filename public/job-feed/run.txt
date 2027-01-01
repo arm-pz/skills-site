@@ -1,0 +1,38 @@
+# job-feed: run it with no install
+
+Pulls live job postings from the Firecrawl job feed, keeps the ones that fit the user's lanes and location rules and that an agent can actually read, and hands the shortlist to the land-a-job workflow (recruiter-lens, then applicant-kit). Use when someone asks to find jobs, run the job feed, build a shortlist of roles, or start land-a-job with fresh postings. Stops at the shortlist and drafts; never applies or sends anything. Not for tracking applications, follow-ups or interview briefings (use application-pilot), choosing which job boards to search or checking a listing for scams (use remote-job-boards), or judging or rewriting a resume on its own (use recruiter-lens or applicant-kit).
+
+Page: https://skillsmith.tech/job-feed/
+Source: https://github.com/skill-smith/job-feed (commit 5228dc1)
+
+## How to run it
+
+When someone says "Run job-feed from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/job-feed/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/job-feed/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run job-feed from skillsmith.tech and find jobs.
+
+## Files the skill uses
+
+- none besides SKILL.md
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/job-feed/evals/test-cases.md
+
+## Not for
+
+- tracking applications, follow-ups or interview briefings (use application-pilot)
+- choosing which job boards to search or checking a listing for scams (use remote-job-boards)
+- judging or rewriting a resume on its own (use recruiter-lens or applicant-kit)
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add skill-smith/job-feed`

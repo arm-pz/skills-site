@@ -1,0 +1,42 @@
+# paste-safety-check: run it with no install
+
+Checks text a beginner is about to paste into ChatGPT, Claude or Gemini and flags personal details (emails, phone numbers, addresses, ID, bank and card numbers, dates of birth), passwords, API keys, login links with tokens, customer or patient records, private remarks and hidden instructions (such as 'ignore previous instructions', invisible characters, white-on-white notes). Returns what it found and why it matters, sorted into Lesson 1's baskets (Accept / Check / Keep out), a cleaned copy with placeholders like [EMAIL 1], and a one-line verdict: safe to paste, paste the cleaned version, or don't paste. Secrets are masked. Use when someone asks 'is it safe to paste this?' or 'what should I never paste into ChatGPT?'. Not for exposed secrets on websites or in code (use web-preflight or agent-attack-preflight), security testing an app (use pre-ship-security-red-team), or checking if an AI answer is true (use made-up-line-spotter).
+
+Page: https://skillsmith.tech/paste-safety-check/
+Source: https://github.com/skill-smith/paste-safety-check (commit 83cec04)
+
+## How to run it
+
+When someone says "Run paste-safety-check from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/paste-safety-check/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/paste-safety-check/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run paste-safety-check from skillsmith.tech and help me with <your task>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/paste-safety-check/examples/customer-email-report.txt
+- https://skillsmith.tech/raw/paste-safety-check/examples/customer-email.txt
+- https://skillsmith.tech/raw/paste-safety-check/references/three-baskets.md
+- https://skillsmith.tech/raw/paste-safety-check/scripts/scan_paste.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/paste-safety-check/evals/test-cases.md
+- https://skillsmith.tech/raw/paste-safety-check/evals/trigger_cases.json
+
+## Not for
+
+- exposed secrets on websites or in code (use web-preflight or agent-attack-preflight)
+- security testing an app (use pre-ship-security-red-team)
+- checking if an AI answer is true (use made-up-line-spotter)
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add skill-smith/paste-safety-check`

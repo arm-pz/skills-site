@@ -1,0 +1,45 @@
+# made-up-line-spotter: run it with no install
+
+Checks an AI answer against the notes or sources the user pasted, one line at a time. Splits the answer into single claims and marks each one "in the notes" (quoting the matching note line), "not in the notes", or "contradicts the notes" (quoting both), then lists what to check by hand, most important first, with a short tally. Uses only the user's own material as the yardstick, never outside knowledge. Use when someone pastes an AI answer next to their notes and asks if the AI made something up, whether a line is in the notes, or which lines to double-check before sending an update to their boss. Not for checking if a claim is true in the world or researching public sources (use research-brief), writing the weekly update (use weekly-update-coach), writing the prompt first (use five-line-prompt), checking text for private details before pasting (use paste-safety-check), or explaining retrieval (use rag-plain-english).
+
+Page: https://skillsmith.tech/made-up-line-spotter/
+Source: https://github.com/skill-smith/made-up-line-spotter (commit 3df81f3)
+
+## How to run it
+
+When someone says "Run made-up-line-spotter from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/made-up-line-spotter/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/made-up-line-spotter/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run made-up-line-spotter from skillsmith.tech and help me with <your task>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/made-up-line-spotter/examples/answer.txt
+- https://skillsmith.tech/raw/made-up-line-spotter/examples/before-after.md
+- https://skillsmith.tech/raw/made-up-line-spotter/examples/notes.txt
+- https://skillsmith.tech/raw/made-up-line-spotter/references/marking-guide.md
+- https://skillsmith.tech/raw/made-up-line-spotter/scripts/spot_lines.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/made-up-line-spotter/evals/test-cases.md
+- https://skillsmith.tech/raw/made-up-line-spotter/evals/trigger_cases.json
+
+## Not for
+
+- checking if a claim is true in the world or researching public sources (use research-brief)
+- writing the weekly update (use weekly-update-coach)
+- writing the prompt first (use five-line-prompt)
+- checking text for private details before pasting (use paste-safety-check)
+- explaining retrieval (use rag-plain-english)
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add skill-smith/made-up-line-spotter`

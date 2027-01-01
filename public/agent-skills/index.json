@@ -114,11 +114,25 @@
       "digest": "sha256:e4fd5e96ed8ae00520f6a2a350d7eef88e464ffbfcc263d80426060670a9cc15"
     },
     {
+      "name": "capture-taste",
+      "description": "Agent skill that builds a scoped taste.md from accepted vs. rejected examples (1-sentence rejection reasons, strict project/domain/global isolation), surfaces unwritten patterns, applies taste to fresh briefs while preserving voice-to-brief constraints, and runs a no-rewrite honest review gate.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/capture-taste.tar.gz",
+      "digest": "sha256:e74ea0366a681f90f89ce6e733085c0f21dc7c324b3c35df468b0e8ea33b45fb"
+    },
+    {
       "name": "career-track",
       "description": "Agent skill for the moves around a career: a positioning line, the promotion case, review self-assessments, salary scripts, a pivot path, executive presence, a dated network map and ninety-day milestones. Missing numbers stay labelled gaps, never invented.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/career-track.tar.gz",
       "digest": "sha256:00709a334919880880352d33332c1560d973e03dd45a87f7be8a3ebd05234d00"
+    },
+    {
+      "name": "character-locomotion-setup",
+      "description": "Agent skill that sets up natural walk, jog, sprint, sneak and turn cycles for a rigged 3D character: gait numbers, joint limits, IK foot planting, counter-rotation and arm follow-through. A stdlib script checks exported clips for joint-limit breaks, foot sliding, joint snapping, loop seam jumps and duplicate end frames.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/character-locomotion-setup.tar.gz",
+      "digest": "sha256:299ec04e3d8fa2c5d20cdb5cb3a0444ecf9f389356260a4d10408266aa1916e6"
     },
     {
       "name": "check-skill-visibility",
@@ -275,6 +289,20 @@
       "digest": "sha256:c6d9a3f648f5822a7b273d8568b52b03cb1ec7e7d4555afbc964bf4dfc5e1627"
     },
     {
+      "name": "five-line-prompt",
+      "description": "Beginner skill that turns a rough request like 'write something about our sale' into one prompt you can paste, using the five lines from learn.caffeinity.com Lesson 2: job, material, reader, shape with a number, and don'ts. Asks only for missing lines, one at a time.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/five-line-prompt.tar.gz",
+      "digest": "sha256:7abdfc1d32ba15f2d87b4ec25e1f9ba6d71afb058862a4ec0a3e3f01172ef9d2"
+    },
+    {
+      "name": "fix-skill-checks",
+      "description": "Review NVIDIA SkillEvaluator Tier 1 reports for AI agent skills, trace findings to source files, make targeted repairs and compare reruns without hiding incomplete checks.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/fix-skill-checks.tar.gz",
+      "digest": "sha256:0b5fb36e2e1972c02c87fcb2c1c17c09ef029d7d7034e68a7da0d5de422dfc94"
+    },
+    {
       "name": "fix-skill-visibility",
       "description": "Fix evidence-backed Google visibility gaps for agent skill pages. Apply and verify changes to discovery links, canonicals, task-focused copy, and public listings. Part of Skillsmith by Caffeinity.",
       "type": "archive",
@@ -338,6 +366,20 @@
       "digest": "sha256:5fa13a45a0887b5bd6fea5049eee84b9acc608d08aa119c174619e7bf7616e56"
     },
     {
+      "name": "invariant-graph",
+      "description": "Agent skill for auditing declared architecture invariants across a full post-merge tree, with deterministic evidence, immutable scorecards and commit attribution. Reports PASS, FAIL or UNKNOWN; never treats an unrun check as passing.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/invariant-graph.tar.gz",
+      "digest": "sha256:4c86c0f1c3c7978bbe03da740b3d38799a1eff5948c5b76ce2ec54f4009395a0"
+    },
+    {
+      "name": "job-feed",
+      "description": "Agent skill that pulls live job postings from the Firecrawl feed, dedupes them, filters by your lanes, location and readability, drops ones you've seen, then hands the shortlist to recruiter-lens and applicant-kit for tailored drafts. Stops before anything is applied or sent.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/job-feed.tar.gz",
+      "digest": "sha256:51a8675739910e6aadd3d295f0d2dbf7f4285fa958665171dc0b00988fe1ea83"
+    },
+    {
       "name": "keyword-guard",
       "description": "Agent skill that plans SEO topic clusters and ends keyword cannibalization, so one page wins each query. It maps query ownership before any title, H1 or content change, from Search Console or a sitemap when you lack GSC access. Covers on-page, link-authority and hreflang checks. White-hat, no API keys. Runs in Claude Code, Cursor, Qoder.",
       "type": "archive",
@@ -366,6 +408,13 @@
       "digest": "sha256:5e617e0b2f0babb03ed5bdca47671b49f50bf2ada154b8e33d124726df19474d"
     },
     {
+      "name": "made-up-line-spotter",
+      "description": "Beginner agent skill that checks an AI answer against the notes or sources you pasted. It marks each claim in the notes, not in the notes, or contradicts the notes, quotes the matching note line, lists what to check by hand, and gives a tally. Your notes are the only yardstick.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/made-up-line-spotter.tar.gz",
+      "digest": "sha256:f0a0d6faf59e2626bfb4d41057a9fe32e6c93db63c2c8296eded64ee7e56f8a2"
+    },
+    {
       "name": "opus-playbook",
       "description": "Verify what a subagent says it did before you relay or ship it. Agent skill for a lead model (Fable leading Opus, or any orchestrator and worker): checkable brief, enforcement rules, a nine-step check ladder, a diff inventory script and an explicit go/no-go. For Claude Code and any agent that loads a SKILL.md. Not an Opus prompting guide.",
       "type": "archive",
@@ -378,6 +427,13 @@
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/paper-trail.tar.gz",
       "digest": "sha256:aa899229f4acf3958153101b486761c1a158737941d2a0cbfb143ff18ebb0572"
+    },
+    {
+      "name": "paste-safety-check",
+      "description": "Beginner agent skill that checks text before you paste it into ChatGPT, Claude or Gemini. Flags personal details, passwords, keys, customer records and hidden instructions, sorts them into Accept / Check / Keep out, and returns a cleaned copy with placeholders and a one-line verdict.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/paste-safety-check.tar.gz",
+      "digest": "sha256:4d1c3918d27b46fe8d62c92d9a32bd6b3288520f28c6c25ce4809e151881a58e"
     },
     {
       "name": "pitch-deck-from-notes",
@@ -436,6 +492,13 @@
       "digest": "sha256:36f0b266e8f2f276cfc908e3898e8e2e6ea81b7076bb2c8509fd514f63d5c026"
     },
     {
+      "name": "project-memory",
+      "description": "Agent skill for compact, dated, source-linked project handoffs. Separates verified status, decisions, proposals and expired instructions; offline replay flags conflicts without authorizing actions.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/project-memory.tar.gz",
+      "digest": "sha256:80191a25f0c3a4990689ebf4153585815e6b6ba13322c1d10cc644f5e9f25b5d"
+    },
+    {
       "name": "prompts-to-skill",
       "description": "Agent skill that turns a list of your own prompts into a finished, tested skill. Intent interview, overlap check against installed skills, draft with draft-skill, trigger test cases, tune-skill gates. Qoder, Claude Code.",
       "type": "archive",
@@ -476,6 +539,13 @@
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/publish-release-gate.tar.gz",
       "digest": "sha256:e59de0f296ca432a63929f92cdc55f2db0fde0d22594d2b661466cf4d55ba3a0"
+    },
+    {
+      "name": "rag-plain-english",
+      "description": "Explains RAG in plain English for beginners, one question at a time. Uses the closed-book quiz (the chat app answers from memory) vs the open-book binder (it looks up your pages first, then points to the page), with a small try using your own notes.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/rag-plain-english.tar.gz",
+      "digest": "sha256:52be126dc3b4268c82e285510d8e5dc48963622ea3847708ef2998096d57c476"
     },
     {
       "name": "recruiter-lens",
@@ -546,6 +616,13 @@
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/research-brief.tar.gz",
       "digest": "sha256:ce61c0fb9a7162a678aa00cdb0404e0466cde35cfa4ff46fd1520019429644b1"
+    },
+    {
+      "name": "safe-retry",
+      "description": "Agent skill that tests whether a recurring job can rerun without sending, charging or posting twice. Runs it against a local mock, loses the confirmation on purpose, and checks duplicates, retry limits, spend caps and receipts.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/safe-retry.tar.gz",
+      "digest": "sha256:d030586775322afa72579b1ac8f0b46d121b4319a508b7fd40da5ab7aaf6dc87"
     },
     {
       "name": "sales-copy",
@@ -653,6 +730,13 @@
       "digest": "sha256:e56e75b406a4eb1ca0f14934f6884493a792a388f801fec99d0153dddb5c1b8c"
     },
     {
+      "name": "stop-repeat-feedback",
+      "description": "Agent skill for when you keep giving your AI agent the same feedback. Turns each correction into a lesson the next task must pass, has a different agent check the exact files, and uses a script to answer READY, HOLD or STOP.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/stop-repeat-feedback.tar.gz",
+      "digest": "sha256:48f8d12570e4cd6249389fd137212d741b20b1599142b8aa282e21d09ffb0026"
+    },
+    {
       "name": "straight-prose",
       "description": "Agent skill that audits, edits, and writes prose against rules for common LLM writing patterns: removes inflated significance, buzzwords, and promotional phrasing while preserving your natural voice.",
       "type": "archive",
@@ -751,11 +835,25 @@
       "digest": "sha256:48d1652d3645b49365c71530b7ad3c9115668df56c8fcac37b60a8da4d08d690"
     },
     {
+      "name": "voice-to-brief",
+      "description": "Agent skill that turns a rough spoken or typed request, corrections and screen context included, into one paste-ready prompt for another app or agent. Keeps exact names, numbers and anything to leave alone, checks the result with a script, and stops before anything runs.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/voice-to-brief.tar.gz",
+      "digest": "sha256:2012150b2c90ddca2ef25b08c9797febab2e043e11823635767b23d2b17c537a"
+    },
+    {
       "name": "web-preflight",
       "description": "Agent skill for a pre-launch website check on a site you own: before you deploy, it looks for exposed .env, .git, config and debug files. Status codes are signals, not findings: it tells a real /.env leak from an SPA catch-all 200 or a blanket WAF 403, and marks unrun checks INCONCLUSIVE, never a false pass. No exploitation or port scanning.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/web-preflight.tar.gz",
       "digest": "sha256:525a7b814bfaee848e5632ea81fa22f7100a144446c12195c0f74fedb64801e5"
+    },
+    {
+      "name": "weekly-update-coach",
+      "description": "Coaches a beginner, one question at a time, to turn their own messy weekly notes into a short update they can send. Asks who will read it and how long it should be, keeps every number, date and name exactly as written, flags anything not in the notes, and leaves a 5-line prompt to reuse next week.",
+      "type": "archive",
+      "url": "https://skillsmith.tech/agent-skills/weekly-update-coach.tar.gz",
+      "digest": "sha256:a72c1d0ea09d3d709aa233eccaa2d0cecba33b35afdac5d05144c919cb9b6dc7"
     },
     {
       "name": "wordsmith",

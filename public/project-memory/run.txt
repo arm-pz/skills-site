@@ -1,0 +1,41 @@
+# project-memory: run it with no install
+
+Turn messy project handoffs into a short project index and dated, source-linked decisions, verified status, blockers and next steps that a fresh agent can safely resume. Use when handing off unfinished work, reconstructing the current state from conflicting updates, or checking what a new session must remember without repeating completed actions. Not for building a whole knowledge vault (use ship-second-brain), locating old chat transcripts (use session-retrace), auditing agent config, or executing retries.
+
+Page: https://skillsmith.tech/project-memory/
+Source: https://github.com/skill-smith/project-memory (version 0.1.0, commit 70851fe)
+
+## How to run it
+
+When someone says "Run project-memory from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/project-memory/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/project-memory/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run project-memory from skillsmith.tech and help me with <your task>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/project-memory/examples/ledger.json
+- https://skillsmith.tech/raw/project-memory/examples/raw-notes.md
+- https://skillsmith.tech/raw/project-memory/examples/worked-example.md
+- https://skillsmith.tech/raw/project-memory/references/overlap-receipt.json
+- https://skillsmith.tech/raw/project-memory/references/record-contract.md
+- https://skillsmith.tech/raw/project-memory/references/trigger-cases.md
+- https://skillsmith.tech/raw/project-memory/references/validation.md
+- https://skillsmith.tech/raw/project-memory/scripts/resume.py
+
+## Not for
+
+- building a whole knowledge vault (use ship-second-brain)
+- locating old chat transcripts (use session-retrace)
+- auditing agent config, or executing retries
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add skill-smith/project-memory`

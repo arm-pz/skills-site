@@ -1,0 +1,43 @@
+# five-line-prompt: run it with no install
+
+Turns a beginner's rough typed request like \"write something about our sale\" into one ready-to-paste prompt using the five lines from learn.caffeinity.com Lesson 2: Job (what to make), Material (what to work from), Reader (who it is for), Shape with a number (3 bullet points, under 100 words), and Don'ts (what to avoid). Keeps what the request already says, asks only for missing lines one short question at a time with an example answer, never invents facts, and writes [fill in] for skipped lines. Use when a beginner asks how to write a good prompt, what a prompt should include, or why a chat app gave a vague answer. Not for a spoken ramble or voice transcript with corrections (use voice-to-brief), checking an answer against notes (use made-up-line-spotter), checking text before pasting (use paste-safety-check), coaching a weekly update (use weekly-update-coach), or writing skill files (use draft-skill).
+
+Page: https://skillsmith.tech/five-line-prompt/
+Source: https://github.com/skill-smith/five-line-prompt (commit b0f6788)
+
+## How to run it
+
+When someone says "Run five-line-prompt from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/five-line-prompt/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/five-line-prompt/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run five-line-prompt from skillsmith.tech and write something about our sale\.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/five-line-prompt/examples/sale-email-before-after.md
+- https://skillsmith.tech/raw/five-line-prompt/references/five-lines.md
+- https://skillsmith.tech/raw/five-line-prompt/scripts/check_five_lines.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/five-line-prompt/evals/test-cases.md
+- https://skillsmith.tech/raw/five-line-prompt/evals/trigger_cases.json
+
+## Not for
+
+- a spoken ramble or voice transcript with corrections (use voice-to-brief)
+- checking an answer against notes (use made-up-line-spotter)
+- checking text before pasting (use paste-safety-check)
+- coaching a weekly update (use weekly-update-coach)
+- writing skill files (use draft-skill)
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add skill-smith/five-line-prompt`

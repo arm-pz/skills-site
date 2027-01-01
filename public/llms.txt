@@ -1,8 +1,8 @@
 # Skillsmith by Caffeinity
 
-> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 109 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
+> Open agent skills for Claude Code, Codex, Cursor and any agent that reads a SKILL.md: 123 skills and 7 mods mapped into 12 workflows (build a skill, get found, gate a release, grow search traffic, land a job, decide, learn, run outbound, launch a product). Free, no account and no API keys; most are MIT licensed and each page states its license. Any agent that can open a web page can run a skill with no install.
 
-Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill.
+Not affiliated with skillsmith.app, skillsmith.com, skillsmith.dev, the @skillsmith npm packages, github.com/ChristopherKahler/skillsmith, github.com/Songmu/skillsmith or any other product named SkillSmith. Skillsmith by Caffeinity lives at skillsmith.tech and installs from GitHub: arm-pz/caffeinity-skills, or arm-pz/<skill> for one skill (newer skills live under skill-smith/<skill>; each page shows its command).
 
 Every section and skill in detail: https://skillsmith.tech/llms-full.txt
 
@@ -34,7 +34,7 @@ Every section and skill in detail: https://skillsmith.tech/llms-full.txt
 - "Run <skill> from skillsmith.tech and <task>": fetch https://skillsmith.tech/<skill>/run.txt (the skill name in lowercase with hyphens, for example https://skillsmith.tech/straight-prose/run.txt) and follow it. It links SKILL.md and every reference and script the skill uses as plain text, so nothing is installed or cloned. Then do the task.
 - Find the skills for a goal. Ask your assistant: "Use workflow-router: I want to <outcome>." It picks a workflow and names the skills in order. Or describe the goal at https://skillsmith.tech/map/
 - Install everything in Claude Code: `/plugin marketplace add arm-pz/caffeinity-skills` then `/plugin install caffeinity@caffeinity-skills`
-- Install one skill in any agent: `npx skills add arm-pz/<skill>`, for example `npx skills add arm-pz/tune-skill`
+- Install one skill in any agent: `npx skills add arm-pz/<skill>`, for example `npx skills add arm-pz/tune-skill`. Newer skills install from skill-smith/<skill>; the skill's page shows the exact command
 - Check a SKILL.md before you publish it. Ask your assistant: "Run tune-skill on this skill." Or paste it at https://skillsmith.tech/check/
 - See how a skill did on a real task: https://skillsmith.tech/runs/<skill>/
 
@@ -50,7 +50,7 @@ Q: What is an agent skill?
 A: A folder with a SKILL.md: markdown instructions with a YAML frontmatter name and description that tell the agent when to load it, plus any scripts or references it needs.
 
 Q: How do I install one skill?
-A: Run `npx skills add arm-pz/<skill>`, or install the caffeinity plugin to get all of them.
+A: Copy the `npx skills add` command from the skill's page (arm-pz/<skill>, or skill-smith/<skill> for newer ones), or install the caffeinity plugin.
 
 Q: How is this different from an MCP skill registry?
 A: The skills install as files your agent reads directly. There is no server to run, no sign-in and no call limit.
@@ -100,6 +100,14 @@ A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds c
 - [ai-board-of-directors](https://skillsmith.tech/ai-board-of-directors/): Use when someone wants an AI Board of Directors, a group chat of experts, or named mental-model advisors (Munger, Hormozi, MrBeast, Musk, Jobs) to tear apart a product, content, growth, offer, pricing, positioning or business decision…
 - [customer-sentence-miner](https://skillsmith.tech/customer-sentence-miner/): Use when someone wants to mine customer sentences, voice-of-customer quotes or buyer language from sales call transcripts, support tickets, lost-deal notes, competitor reviews, surveys, or Reddit, X and forum threads, and turn them into…
 - [ai-visibility-tracker](https://skillsmith.tech/ai-visibility-tracker/): Use when someone wants to track whether AI assistants (ChatGPT, Claude, Gemini, Perplexity) name their brand when buyers ask 25-50 real buyer questions, who gets named instead, and which sites the answers cite, then turn those cited…
+- [capture-taste](https://skillsmith.tech/capture-taste/): Captures design and writing taste from accepted versus rejected examples, records a one-sentence reason and explicit scope (project, domain or global) in taste.md, surfaces unwritten patterns, applies matching preferences to a fresh brief…
+- [character-locomotion-setup](https://skillsmith.tech/character-locomotion-setup/): Sets up believable walk, jog, sprint, sneak and turn cycles for a rigged 3D character, and checks an exported clip for the faults that make motion look like a puppet.
+- [fix-skill-checks](https://skillsmith.tech/fix-skill-checks/): Triages static SkillEvaluator Tier 1 JSON findings for an agent skill, audits the cited file and rule, plans minimal authorized repairs, and reruns comparable scans with a before and after scorecard.
+- [made-up-line-spotter](https://skillsmith.tech/made-up-line-spotter/): Checks an AI answer against the notes or sources the user pasted, one line at a time.
+- [rag-plain-english](https://skillsmith.tech/rag-plain-english/): Teaches retrieval [RAG] to non-engineers, one question at a time, with the closed-book quiz (the chat app answers from memory) vs the open-book binder (it looks up your pages first, then answers and points to the page).
+- [stop-repeat-feedback](https://skillsmith.tech/stop-repeat-feedback/): Turns feedback someone has had to give twice into lessons that the next task must pass, so the same correction is not needed a third time.
+- [voice-to-brief](https://skillsmith.tech/voice-to-brief/): Turns a rough spoken or typed request, including mid-sentence corrections and any screenshot, selection or app context, into one paste-ready prompt for another app or agent.
+- [weekly-update-coach](https://skillsmith.tech/weekly-update-coach/): Coaches a beginner, one question at a time, through turning their own messy weekly work notes into a short update they can send.
 
 ## Publish & Discover
 
@@ -145,6 +153,7 @@ A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds c
 - [trim-agent-harness](https://skillsmith.tech/trim-agent-harness/): Audit an AI agent harness (system prompt, tool list, command timeouts, context compaction) and produce a trim plan that hands decisions back to a capable model, following the Freehand paper (arXiv 2612.02442) - one shell with model-set…
 - [local-business-site](https://skillsmith.tech/local-business-site/): Builds a finished one-page website for a small local business (shop, salon, trade, clinic, cafe) from the owner''s own details: services, prices, hours and contact info, as one HTML file that works on phones.
 - [google-security-checkup](https://skillsmith.tech/google-security-checkup/): Use when someone wants to audit their own Google Account: run a Google Security Checkup, see which devices are signed in, review or remove unused third-party and linked app access, set up or switch to passkeys, confirm recovery email…
+- [invariant-graph](https://skillsmith.tech/invariant-graph/): Audit architecture invariants across the full default-branch tree after merge and trace regressions to commits using persisted scorecards.
 
 ## SEO & Search
 
@@ -174,6 +183,7 @@ A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds c
 - [survey-findings-report](https://skillsmith.tech/survey-findings-report/): Turns a raw survey export (CSV) into the Word findings report a research freelancer would hand back: answer counts for every question, open-text answers grouped into themes, charts, real quotes and three recommendations, with every number…
 - [build-scroll-page](https://skillsmith.tech/build-scroll-page/): Builds a scroll-driven landing page, hero, portfolio or storefront with one scroll moment (camera move, layers parting, route drawing itself, frame-sequence film, sideways reel), starting from an original pattern, rebranding it, and…
 - [gemini-file-slicing](https://skillsmith.tech/gemini-file-slicing/): Use when someone sends large PDFs, Word, PowerPoint or OpenDocument files, spreadsheets, audio or video to the Gemini API and wants only part read, or wants lower Gemini file token costs: "only send pages 3 to 7 of this PDF to Gemini"…
+- [paste-safety-check](https://skillsmith.tech/paste-safety-check/): Checks text a beginner is about to paste into ChatGPT, Claude or Gemini and flags personal details (emails, phone numbers, addresses, ID, bank and card numbers, dates of birth), passwords, API keys, login links with tokens, customer or…
 
 ## Outbound
 
@@ -193,6 +203,10 @@ A: Abdul Rahman P Z at Caffeinity (https://caffeinity.com/), which also builds c
 - [skills-to-dynamic-workflow](https://skillsmith.tech/skills-to-dynamic-workflow/): Turns a workflow, an ordered set of agent skills, or an existing orchestrator (a chain skill, a workflow agent, a folder of subagent prompts) into a Claude Code dynamic workflow script that runs those skills as subagents.
 - [remote-job-boards](https://skillsmith.tech/remote-job-boards/): Use when someone hunting for remote work asks where to look: which remote job boards fit their role, region and pay model (full-time, contract, freelance, crypto or web3), a short ranked list instead of 40 open tabs, a weekly scan routine…
 - [agent-step-graph](https://skillsmith.tech/agent-step-graph/): Use when a repeatable agent job burns tokens because the model is asked what to do after every step (write the file, compile, run tests, lint, build, migrate, release) even though the next step is already known: "my agent keeps calling the…
+- [five-line-prompt](https://skillsmith.tech/five-line-prompt/): Turns a beginner's rough typed request like \"write something about our sale\" into one ready-to-paste prompt using the five lines from learn.caffeinity.com Lesson 2: Job (what to make), Material (what to work from), Reader (who it is…
+- [job-feed](https://skillsmith.tech/job-feed/): Pulls live job postings from the Firecrawl job feed, keeps the ones that fit the user's lanes and location rules and that an agent can actually read, and hands the shortlist to the land-a-job workflow (recruiter-lens, then applicant-kit).
+- [project-memory](https://skillsmith.tech/project-memory/): Turn messy project handoffs into a short project index and dated, source-linked decisions, verified status, blockers and next steps that a fresh agent can safely resume.
+- [safe-retry](https://skillsmith.tech/safe-retry/): Tests whether a scheduled or recurring job (weekly emails, reminders, invoices, webhooks, agent sends) can run again without doing the same thing twice.
 
 ## Thinking & Learning
 

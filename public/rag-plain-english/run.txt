@@ -1,0 +1,42 @@
+# rag-plain-english: run it with no install
+
+Teaches retrieval [RAG] to non-engineers, one question at a time, with the closed-book quiz (the chat app answers from memory) vs the open-book binder (it looks up your pages first, then answers and points to the page). Checks what the learner knows, explains the picture in 3-4 short lines, runs a small exercise with their own notes in a normal chat app (ask a question with and without "answer only from these notes and say which note"), compares the answers, and ends with a 3-question self-check. Use when a beginner asks "what is RAG?", "what is retrieval?", "why does AI need my documents?", or wants RAG in plain English. Not for checking an answer already received against notes (use made-up-line-spotter), teaching another topic or a full curriculum (use topic-primer), or building a RAG system or choosing embeddings, vector stores or chunk sizes.
+
+Page: https://skillsmith.tech/rag-plain-english/
+Source: https://github.com/skill-smith/rag-plain-english (commit fdd2e9d)
+
+## How to run it
+
+When someone says "Run rag-plain-english from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/rag-plain-english/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/rag-plain-english/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run rag-plain-english from skillsmith.tech and help me with <your task>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/rag-plain-english/examples/worked-lesson.md
+- https://skillsmith.tech/raw/rag-plain-english/references/exercise-sheet.md
+- https://skillsmith.tech/raw/rag-plain-english/references/lesson-script.md
+- https://skillsmith.tech/raw/rag-plain-english/references/self-check-answers.md
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/rag-plain-english/evals/test-cases.md
+- https://skillsmith.tech/raw/rag-plain-english/evals/trigger_cases.json
+
+## Not for
+
+- checking an answer already received against notes (use made-up-line-spotter)
+- teaching another topic or a full curriculum (use topic-primer)
+- building a RAG system or choosing embeddings, vector stores or chunk sizes
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add skill-smith/rag-plain-english`

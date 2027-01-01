@@ -1,0 +1,45 @@
+# weekly-update-coach: run it with no install
+
+Coaches a beginner, one question at a time, through turning their own messy weekly work notes into a short update they can send. Asks who will read it (boss, team or client) and how long it should be, drafts it under Done / Next / Blocked or need help, keeps every number, date and name exactly as written in the notes, marks anything not in the notes with [not in your notes — check] instead of inventing it, and ends with a tiny 5-line prompt to reuse next week. Use when someone pastes rough weekly notes and wants help writing their weekly update, status update or Friday update, or wants to practise with AI without the numbers changing. Not for turning any rough request into a 5-line prompt (use five-line-prompt), checking an AI answer already written against notes (use made-up-line-spotter), rewriting text to sound less like AI (use straight-prose), or cleaning private details out of text before pasting (use paste-safety-check).
+
+Page: https://skillsmith.tech/weekly-update-coach/
+Source: https://github.com/skill-smith/weekly-update-coach (commit 62395ee)
+
+## How to run it
+
+When someone says "Run weekly-update-coach from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/weekly-update-coach/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/weekly-update-coach/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run weekly-update-coach from skillsmith.tech and help me with <your task>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/weekly-update-coach/examples/update-changed-numbers.txt
+- https://skillsmith.tech/raw/weekly-update-coach/examples/update-good.txt
+- https://skillsmith.tech/raw/weekly-update-coach/examples/weekly-notes.txt
+- https://skillsmith.tech/raw/weekly-update-coach/examples/worked-example.md
+- https://skillsmith.tech/raw/weekly-update-coach/references/templates.md
+- https://skillsmith.tech/raw/weekly-update-coach/scripts/check_update.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/weekly-update-coach/evals/test-cases.md
+- https://skillsmith.tech/raw/weekly-update-coach/evals/trigger_cases.json
+
+## Not for
+
+- turning any rough request into a 5-line prompt (use five-line-prompt)
+- checking an AI answer already written against notes (use made-up-line-spotter)
+- rewriting text to sound less like AI (use straight-prose)
+- cleaning private details out of text before pasting (use paste-safety-check)
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add skill-smith/weekly-update-coach`

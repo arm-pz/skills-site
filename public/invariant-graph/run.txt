@@ -1,0 +1,30 @@
+# invariant-graph: run it with no install
+
+Audit architecture invariants across the full default-branch tree after merge and trace regressions to commits using persisted scorecards. Use when asked to declare or verify dependency direction, module ownership, public contracts, or undeclared external dependencies on main, or to identify when a checked invariant first broke. Do not use for PR-only review, feature implementation, or architecture redesign.
+
+Page: https://skillsmith.tech/invariant-graph/
+Source: https://github.com/skill-smith/invariant-graph (commit 5537de6)
+
+## How to run it
+
+When someone says "Run invariant-graph from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/invariant-graph/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/invariant-graph/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run invariant-graph from skillsmith.tech and help me with <your task>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/invariant-graph/examples/pr-graph.invariants.json
+- https://skillsmith.tech/raw/invariant-graph/references/pilot.md
+- https://skillsmith.tech/raw/invariant-graph/scripts/audit.py
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add skill-smith/invariant-graph`

@@ -1,0 +1,35 @@
+# fix-skill-checks: run it with no install
+
+Triages static SkillEvaluator Tier 1 JSON findings for an agent skill, audits the cited file and rule, plans minimal authorized repairs, and reruns comparable scans with a before and after scorecard. Use when Tier 1, SkillSpector, Bandit, Gitleaks, PII, schema or harness compatibility checks report failures, warnings or missing coverage in a skill folder. Not for routing and description-trigger design (use tune-skill), portal submission requirements (use plugin-directory-gate), live agent quality trials (use skill-eval-suite), or release and publishing.
+
+Page: https://skillsmith.tech/fix-skill-checks/
+Source: https://github.com/skill-smith/fix-skill-checks (version 0.1.0, commit 0f4d911)
+
+## How to run it
+
+When someone says "Run fix-skill-checks from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/fix-skill-checks/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/fix-skill-checks/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run fix-skill-checks from skillsmith.tech and help me with <your task>.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/fix-skill-checks/scripts/triage.py
+
+## Not for
+
+- routing and description-trigger design (use tune-skill)
+- portal submission requirements (use plugin-directory-gate)
+- live agent quality trials (use skill-eval-suite)
+- release and publishing
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add skill-smith/fix-skill-checks`

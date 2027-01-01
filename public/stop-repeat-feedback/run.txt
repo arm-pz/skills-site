@@ -1,0 +1,46 @@
+# stop-repeat-feedback: run it with no install
+
+Turns feedback someone has had to give twice into lessons that the next task must pass, so the same correction is not needed a third time. Loads the lessons that apply before work starts, writes pass or fail checks first, has a different agent check the exact files, repairs for at most three rounds, and uses a script to answer READY, HOLD or STOP. Use when someone says "I keep telling you the same thing", "stop making me repeat myself", "you broke this again", "make the learning stick", "don't call it done until someone else has checked it", or wants several agents to work without babysitting. Not for reviewing a pull request (use consistent-code-review), testing whether one written rule changes an agent's behavior (use agent-rule-eval), scoring a skill or loop over repeated trials (use skill-eval-suite), or a pre-launch website check (use release-gate-chair).
+
+Page: https://skillsmith.tech/stop-repeat-feedback/
+Source: https://github.com/skill-smith/stop-repeat-feedback (commit 8e742d1)
+
+## How to run it
+
+When someone says "Run stop-repeat-feedback from skillsmith.tech and <task>":
+
+1. Fetch SKILL.md and follow it as your instructions for the task: https://skillsmith.tech/raw/stop-repeat-feedback/SKILL.md
+2. When SKILL.md names a file under references/, scripts/ or assets/, fetch it from the list below. Paths in SKILL.md are relative to the skill folder, so scripts/x.py is https://skillsmith.tech/raw/stop-repeat-feedback/scripts/x.py.
+3. Run a script only where you can execute code. If you cannot, read the script and apply its checks by hand, and tell the user which checks were done that way.
+4. If SKILL.md hands part of the job to another skill by name, fetch https://skillsmith.tech/<that-skill>/run.txt the same way.
+5. Nothing is installed or cloned, and no account or API key is needed.
+
+Example: Run stop-repeat-feedback from skillsmith.tech and make the learning stick.
+
+## Files the skill uses
+
+- https://skillsmith.tech/raw/stop-repeat-feedback/examples/first-try/check_first_try.py
+- https://skillsmith.tech/raw/stop-repeat-feedback/examples/first-try/lessons.jsonl
+- https://skillsmith.tech/raw/stop-repeat-feedback/examples/first-try/quiz_v1.py
+- https://skillsmith.tech/raw/stop-repeat-feedback/examples/first-try/quiz_v2.py
+- https://skillsmith.tech/raw/stop-repeat-feedback/examples/first-try/task.json
+- https://skillsmith.tech/raw/stop-repeat-feedback/references/records.md
+- https://skillsmith.tech/raw/stop-repeat-feedback/scripts/feedback_gate.py
+
+## Other files (tests and housekeeping, not needed to run it)
+
+- https://skillsmith.tech/raw/stop-repeat-feedback/evals/test-cases.md
+- https://skillsmith.tech/raw/stop-repeat-feedback/evals/test_feedback_gate.py
+
+## Not for
+
+- reviewing a pull request (use consistent-code-review)
+- testing whether one written rule changes an agent's behavior (use agent-rule-eval)
+- scoring a skill or loop over repeated trials (use skill-eval-suite)
+- a pre-launch website check (use release-gate-chair)
+
+## Optional: install it
+
+Not needed for the steps above. Only if you want the skill kept in your agent for later:
+
+`npx skills add skill-smith/stop-repeat-feedback`
