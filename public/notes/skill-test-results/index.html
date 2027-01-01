@@ -16,18 +16,11 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
-<style>
-.story{padding-top:clamp(8px,2vw,24px)}
-.story-body{max-width:66ch}
-.story-body h2{font-size:clamp(28px,3vw,40px);line-height:1.08;margin:clamp(48px,6vw,80px) 0 18px}
-.story-body p{font-size:clamp(17px,1.3vw,19px);line-height:1.65}
-.story-body p+p{margin-top:1.05em}
-.story-body a{font-weight:600}
-.story-by{margin-top:22px;color:var(--muted);font-size:15px}
-</style>
+<link rel="stylesheet" href="/assets/notes.css">
 </head>
-<body>
+<body class="journal-page journal-article">
 
+<div class="reading-progress" aria-hidden="true"><i></i></div>
 <nav class="nav" aria-label="Site">
   <div class="wrap">
     <a class="brand" href="/"><b>/</b>skillsmith <span class="brand-by">by caffeinity</span></a>
@@ -48,30 +41,32 @@
 </nav>
 
 <main>
-  <header class="page-hero">
-    <div class="wrap">
-      <h1>What happened when we tested 59 skills and mods</h1>
-      <p class="lead">15 PASS, 44 PARTIAL, 0 FAIL in the November Claude Code batch.</p>
-      <p class="story-by">Skillsmith by Caffeinity · <time datetime="2026-11-20">20 November 2026</time> · <a href="/notes/">Notes</a></p>
-    </div>
-  </header>
-
-  <section class="story" aria-label="The note">
-    <div class="wrap">
-      <article class="story-body">
+  <header class="journal-article-hero">
+  <div class="wrap">
+    <div class="journal-breadcrumb"><a href="/notes/">All notes</a><span>BEHAVIOURAL EVALUATION</span></div>
+    <div class="article-hero-grid"><div class="article-hero-copy"><h1>What happened when we tested 59 skills and mods</h1><p class="lead">15 PASS, 44 PARTIAL, 0 FAIL in the November Claude Code batch.</p><p class="journal-byline">Skillsmith by Caffeinity · <time datetime="2026-11-20">20 November 2026</time></p></div><figure class="journal-proof compact-proof" aria-label="November Claude Code results: 59 runs, 15 pass, 44 partial, zero fail"><div class="proof-top"><span>BEHAVIOURAL RUNS</span><time datetime="2026-11-20">20.11.2026</time></div><div class="proof-total"><strong>59</strong><span>Agent runs</span></div><div class="proof-strip" aria-hidden="true"><i style="flex:15" class="is-pass"></i><i style="flex:44" class="is-partial"></i></div><div class="proof-legend"><div><i class="is-pass"></i><b>15</b><span>Pass</span></div><div><i class="is-partial"></i><b>44</b><span>Partial</span></div><div><b>0</b><span>Fail</span></div></div><figcaption>November batch of Claude Code task reports.</figcaption></figure></div>
+  </div>
+</header>
+<section class="journal-reading" aria-label="The note">
+  <div class="wrap journal-reading-grid">
+    <article class="story-body">
         <p>We gave each skill or mod a task in Claude Code and kept a report of what happened. Some tasks used prepared examples. Others worked against the live site. The reports show what the agent got right, what it missed and how the run was graded. <a href="/runs/">Read all 59 results</a>.</p>
 
-        <h2>What a partial run looks like</h2>
+        <h2 id="what-a-partial-run-looks-like">What a partial run looks like</h2>
         <p>We asked <a href="/seo-sweep/">SEO Sweep</a> to crawl skillsmith.tech, fix what it found in the source and verify the changes locally. It found 12 titles over 60 characters and eight descriptions over 160. After its edits, the local crawl found zero long titles and two long descriptions.</p>
         <p>The agent skipped parts of the workflow, including checking which page should rank for each search query. It left a long description on a generated workflow page untouched. The changes stayed local, and the run got PARTIAL. <a href="/runs/seo-sweep/">Read the SEO Sweep report</a>.</p>
 
-        <h2>How to read the verdicts</h2>
+        <h2 id="how-to-read-the-verdicts">How to read the verdicts</h2>
         <p>A verdict belongs to the task in the report. For example, <a href="/get-indexed/">Get Indexed</a> passed a planning run by counting the 92 URLs in the sitemap and listing what submission would require. That task stopped at the plan. <a href="/runs/get-indexed/">Read the Get Indexed report</a>.</p>
         <p>The nightly check looks for structural problems in the published skill files and broken references to other skills. The behavioral runner gives an agent a task and reviews its actions and output against a rubric. Some scenarios also check files or compare the result with a known answer. <a href="https://github.com/arm-pz/skills-site/blob/main/.github/workflows/health.yml">Nightly check</a> · <a href="https://github.com/arm-pz/skills-site/blob/main/tools/skill-runs/run.py">Behavioral runner</a>.</p>
         <p>The November batch gives us examples from Claude Code. We still need matched runs with and without a skill to measure what installing it adds. The first comparison we plan to make is for the <a href="/workflow-router/">catalog router</a>. We'll give it a project with a known set of installed skills and see whether it picks the right workflow and correctly reports what's missing.</p>
       </article>
-    </div>
-  </section>
+    <aside class="journal-rail" aria-label="Article navigation"><details class="journal-toc" open><summary>On this page</summary><nav aria-label="Article contents"><a href="#what-a-partial-run-looks-like">What a partial run looks like</a><a href="#how-to-read-the-verdicts">How to read the verdicts</a></nav></details>
+      <div class="rail-related"><span>KEEP READING</span><a href="/notes/ai-skill-static-checks/">We scanned 112 AI skills. 42 failed static checks.</a></div>
+    </aside>
+  </div>
+</section>
+<section class="journal-end"><div class="wrap"><p>More notes from the forge.</p><a class="btn btn-accent" href="/notes/">Browse the journal</a></div></section>
 </main>
 
 <footer class="roast">
@@ -90,5 +85,6 @@
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/notes.js" defer></script>
 </body>
 </html>
