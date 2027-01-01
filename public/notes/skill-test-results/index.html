@@ -21,6 +21,7 @@
 <body class="journal-page journal-article">
 
 <div class="reading-progress" aria-hidden="true"><i></i></div>
+<a class="journal-skip" href="#journal-main">Skip to main content</a>
 <nav class="nav" aria-label="Site">
   <div class="wrap">
     <a class="brand" href="/"><b>/</b>skillsmith <span class="brand-by">by caffeinity</span></a>
@@ -37,10 +38,22 @@
       <a class="gh" href="https://github.com/arm-pz/caffeinity-skills" target="_blank" rel="noopener">GitHub</a>
       <a class="btn btn-accent btn-sm" href="/workflow-router/">Start here</a>
     </div>
+    <details class="journal-menu"><summary><span>Menu</span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 7h12M4 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><div class="journal-menu-panel" aria-label="Site links">
+      <a href="/skills/">Skills</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/mods/">Mods</a>
+      <a href="/story/">Story</a>
+      <a href="/notes/">Notes</a>
+      <a href="/mcp/">MCP</a>
+      <a href="/work/">Work with us</a>
+    
+      <a class="gh" href="https://github.com/arm-pz/caffeinity-skills" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-accent btn-sm" href="/workflow-router/">Start here</a>
+    </div></details>
   </div>
 </nav>
 
-<main>
+<main id="journal-main" tabindex="-1">
   <header class="journal-article-hero">
   <div class="wrap">
     <div class="journal-breadcrumb"><a href="/notes/">All notes</a><span>BEHAVIOURAL EVALUATION</span></div>
@@ -49,21 +62,22 @@
 </header>
 <section class="journal-reading" aria-label="The note">
   <div class="wrap journal-reading-grid">
+    <aside class="journal-rail" aria-label="Article navigation"><details class="journal-toc" open><summary>On this page</summary><nav aria-label="Article contents"><a href="#what-a-partial-run-looks-like">What a partial run looks like</a><a href="#how-to-read-the-verdicts">How to read the verdicts</a></nav></details>
+      <div class="rail-related"><span>KEEP READING</span><a href="/notes/ai-skill-static-checks/">We scanned 112 AI skills. 42 failed static checks.</a></div>
+    </aside>
     <article class="story-body">
         <p>We gave each skill or mod a task in Claude Code and kept a report of what happened. Some tasks used prepared examples. Others worked against the live site. The reports show what the agent got right, what it missed and how the run was graded. <a href="/runs/">Read all 59 results</a>.</p>
 
-        <h2 id="what-a-partial-run-looks-like">What a partial run looks like</h2>
+        <h2 id="what-a-partial-run-looks-like" tabindex="-1">What a partial run looks like</h2>
         <p>We asked <a href="/seo-sweep/">SEO Sweep</a> to crawl skillsmith.tech, fix what it found in the source and verify the changes locally. It found 12 titles over 60 characters and eight descriptions over 160. After its edits, the local crawl found zero long titles and two long descriptions.</p>
         <p>The agent skipped parts of the workflow, including checking which page should rank for each search query. It left a long description on a generated workflow page untouched. The changes stayed local, and the run got PARTIAL. <a href="/runs/seo-sweep/">Read the SEO Sweep report</a>.</p>
 
-        <h2 id="how-to-read-the-verdicts">How to read the verdicts</h2>
+        <h2 id="how-to-read-the-verdicts" tabindex="-1">How to read the verdicts</h2>
         <p>A verdict belongs to the task in the report. For example, <a href="/get-indexed/">Get Indexed</a> passed a planning run by counting the 92 URLs in the sitemap and listing what submission would require. That task stopped at the plan. <a href="/runs/get-indexed/">Read the Get Indexed report</a>.</p>
         <p>The nightly check looks for structural problems in the published skill files and broken references to other skills. The behavioral runner gives an agent a task and reviews its actions and output against a rubric. Some scenarios also check files or compare the result with a known answer. <a href="https://github.com/arm-pz/skills-site/blob/main/.github/workflows/health.yml">Nightly check</a> · <a href="https://github.com/arm-pz/skills-site/blob/main/tools/skill-runs/run.py">Behavioral runner</a>.</p>
         <p>The November batch gives us examples from Claude Code. We still need matched runs with and without a skill to measure what installing it adds. The first comparison we plan to make is for the <a href="/workflow-router/">catalog router</a>. We'll give it a project with a known set of installed skills and see whether it picks the right workflow and correctly reports what's missing.</p>
       </article>
-    <aside class="journal-rail" aria-label="Article navigation"><details class="journal-toc" open><summary>On this page</summary><nav aria-label="Article contents"><a href="#what-a-partial-run-looks-like">What a partial run looks like</a><a href="#how-to-read-the-verdicts">How to read the verdicts</a></nav></details>
-      <div class="rail-related"><span>KEEP READING</span><a href="/notes/ai-skill-static-checks/">We scanned 112 AI skills. 42 failed static checks.</a></div>
-    </aside>
+    
   </div>
 </section>
 <section class="journal-end"><div class="wrap"><p>More notes from the forge.</p><a class="btn btn-accent" href="/notes/">Browse the journal</a></div></section>
@@ -84,7 +98,6 @@
     <p class="kural"><span lang="ta">யாம் பெற்ற இன்பம் பெறுக இவ்வையகம்</span><span>“May this world attain the same bliss that I have attained.”</span></p>
   </div>
 </footer>
-<script src="/assets/site.js" defer></script>
 <script src="/assets/notes.js" defer></script>
 </body>
 </html>
