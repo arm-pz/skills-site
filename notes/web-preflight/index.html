@@ -23,6 +23,7 @@
 <body class="journal-page journal-article">
 
 <div class="reading-progress" aria-hidden="true"><i></i></div>
+<a class="journal-skip" href="#journal-main">Skip to main content</a>
 <nav class="nav" aria-label="Site">
   <div class="wrap">
     <a class="brand" href="/"><b>/</b>skillsmith <span class="brand-by">by caffeinity</span></a>
@@ -39,10 +40,22 @@
       <a class="gh" href="https://github.com/arm-pz/caffeinity-skills" target="_blank" rel="noopener">GitHub</a>
       <a class="btn btn-accent btn-sm" href="/workflow-router/">Start here</a>
     </div>
+    <details class="journal-menu"><summary><span>Menu</span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 7h12M4 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><div class="journal-menu-panel" aria-label="Site links">
+      <a href="/skills/">Skills</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/mods/">Mods</a>
+      <a href="/story/">Story</a>
+      <a href="/notes/" aria-current="page">Notes</a>
+      <a href="/mcp/">MCP</a>
+      <a href="/work/">Work with us</a>
+    
+      <a class="gh" href="https://github.com/arm-pz/caffeinity-skills" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-accent btn-sm" href="/workflow-router/">Start here</a>
+    </div></details>
   </div>
 </nav>
 
-<main>
+<main id="journal-main" tabindex="-1">
 <header class="journal-article-hero">
   <div class="wrap">
     <div class="journal-breadcrumb"><a href="/notes/">All notes</a><span>FIELD NOTE / WEB SECURITY</span></div>
@@ -51,32 +64,35 @@
 </header>
 <section class="journal-reading" aria-label="The note">
   <div class="wrap journal-reading-grid">
+    <aside class="journal-rail" aria-label="Article navigation"><details class="journal-toc" open><summary>On this page</summary><nav aria-label="Article contents"><a href="#the-launch">The launch</a><a href="#the-numbers">The numbers</a><a href="#the-status-codes">The status codes</a><a href="#why-it-didn-t-hurt-this-time">Why it didn't hurt, this time</a><a href="#how-most-people-ship">How most people ship</a><a href="#so-it-became-a-skill">So it became a skill</a><a href="#the-fans-in-japan">The fans in Japan</a></nav></details>
+      <div class="rail-related"><span>KEEP READING</span><a href="/notes/skill-test-results/">What happened when we tested 59 skills and mods</a></div>
+    </aside>
     <article class="story-body">
 
-      <h2 id="the-launch">The launch</h2>
+      <h2 id="the-launch" tabindex="-1">The launch</h2>
       <p>I already owned caffeinity.com, and for a while all it had was a coming-soon page. I also had a landing page I'd built and then parked. So I thought, why not get it back up and deploy it? I put it on Cloudflare. It was a static site: no server code, no database, no login.</p>
 
-      <h2 id="the-numbers">The numbers</h2>
+      <h2 id="the-numbers" tabindex="-1">The numbers</h2>
       <p>The next day I opened Cloudflare Web Analytics. Launch day had brought 3.02k visitors. Most of them from Japan and South Korea, some from the United States, and a scattering from elsewhere.</p>
       <p>I was thrilled. In my head there was already a market for Caffeinity in Japan. I was planning an anime-themed post, and a Q&amp;A on Japan and coffee.</p>
 
-      <h2 id="the-status-codes">The status codes</h2>
+      <h2 id="the-status-codes" tabindex="-1">The status codes</h2>
       <p>Being a pessimist, I kept looking. Some requests were 200s. Many were 404s and 403s. A one-page landing site doesn't get a pile of 404s from real visitors, so I opened up the paths. They were asking for <code>/.env</code>, <code>/.git/config</code>, <code>/wp-login.php</code>, <code>/phpinfo.php</code>, <code>.ini</code> config files. None of those had ever existed on my site.</p>
       <p>I took a screenshot and pasted it into Claude, ChatGPT, Duck.ai and Gemini. What came back was a shock. They were crawlers, bots that go through every new site looking for whatever a deploy left behind: environment files with API keys in them, Git metadata, PHP config, admin and debug pages. They don't care what the site is. A new domain coming online is enough.</p>
 
-      <h2 id="why-it-didn-t-hurt-this-time">Why it didn't hurt, this time</h2>
+      <h2 id="why-it-didn-t-hurt-this-time" tabindex="-1">Why it didn't hurt, this time</h2>
       <p>The 200s were my real pages. Everything the bots asked for came back 404 or 403. Claude, ChatGPT and Duck.ai all said the same thing: for a static landing page, this wasn't serious. If it had been a server-rendered app with a <code>.env</code> sitting in the deploy folder, it would have been a catastrophe.</p>
       <p>So I was safe because there was nothing to find, not because I had checked.</p>
 
-      <h2 id="how-most-people-ship">How most people ship</h2>
+      <h2 id="how-most-people-ship" tabindex="-1">How most people ship</h2>
       <p>Think about how most people deploy a website now, especially vibe coders and anyone who doesn't come from IT. It runs fine locally, so it goes to production. Nobody checks what else went up with it. The bots do, and they get there within a day.</p>
 
-      <h2 id="so-it-became-a-skill">So it became a skill</h2>
+      <h2 id="so-it-became-a-skill" tabindex="-1">So it became a skill</h2>
       <p>That's <a href="/web-preflight/">web-preflight</a>. Before you call a release done, your agent asks your site for the same things the bots ask for: a fixed list of 19 paths, including the <code>.env</code> variants, <code>.git/HEAD</code> and <code>.git/config</code>, package and composer files, <code>wp-admin</code>, <code>phpinfo</code> and <code>server-status</code>. Then it tells you what actually came back.</p>
       <p>It's bounded on purpose. Requests and bytes have hard limits, nothing sensitive is written to disk, and it's only for a site you own. It isn't a scanner or a penetration test.</p>
       <p>It also reads the answer, not just the status code, which is the lesson from my own logs. A 200 on <code>/.env</code> from a single-page app is usually the homepage served for every path, not your secrets. A firewall blocking everything doesn't prove the site behind it is clean. When it can't tell, it says INCONCLUSIVE. It never calls that a pass.</p>
 
-      <h2 id="the-fans-in-japan">The fans in Japan</h2>
+      <h2 id="the-fans-in-japan" tabindex="-1">The fans in Japan</h2>
       <p>They were my own projection. The anime post and the Japan coffee Q&amp;A went up in steam. What I got instead was a check I now run before every deploy. I'd like you to run it before the bots get to your site.</p>
       <div class="story-act">
         <a class="btn btn-accent" href="/web-preflight/">Install web-preflight</a>
@@ -84,9 +100,7 @@
       </div>
 
     </article>
-    <aside class="journal-rail" aria-label="Article navigation"><details class="journal-toc" open><summary>On this page</summary><nav aria-label="Article contents"><a href="#the-launch">The launch</a><a href="#the-numbers">The numbers</a><a href="#the-status-codes">The status codes</a><a href="#why-it-didn-t-hurt-this-time">Why it didn't hurt, this time</a><a href="#how-most-people-ship">How most people ship</a><a href="#so-it-became-a-skill">So it became a skill</a><a href="#the-fans-in-japan">The fans in Japan</a></nav></details>
-      <div class="rail-related"><span>KEEP READING</span><a href="/notes/skill-test-results/">What happened when we tested 59 skills and mods</a></div>
-    </aside>
+    
   </div>
 </section>
 <section class="journal-end"><div class="wrap"><p>More notes from the forge.</p><a class="btn btn-accent" href="/notes/">Browse the journal</a></div></section>
@@ -107,7 +121,6 @@
     <p class="kural"><span lang="ta">யாம் பெற்ற இன்பம் பெறுக இவ்வையகம்</span><span>“May this world attain the same bliss that I have attained.”</span></p>
   </div>
 </footer>
-<script src="/assets/site.js" defer></script>
 <script src="/assets/notes.js" defer></script>
 </body>
 </html>
