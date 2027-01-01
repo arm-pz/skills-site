@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We scanned 112 AI skills. 42 failed static checks.</title>
+<meta name="description" content="A breakdown of 42 failed AI skill static checks: 167 documentation findings, 81 script findings, and how fix-skill-checks verifies repairs.">
+<link rel="canonical" href="https://skillsmith.tech/notes/ai-skill-static-checks/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Skillsmith by Caffeinity">
+<meta property="og:title" content="We scanned 112 AI skills. 42 failed static checks.">
+<meta property="og:description" content="A breakdown of 42 failed AI skill static checks: 167 documentation findings, 81 script findings, and how fix-skill-checks verifies repairs.">
+<meta property="og:url" content="https://skillsmith.tech/notes/ai-skill-static-checks/">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.story{padding-top:clamp(8px,2vw,24px)}
+.story-body{max-width:66ch}
+.story-body h2{font-size:clamp(28px,3vw,40px);line-height:1.08;margin:clamp(48px,6vw,80px) 0 18px}
+.story-body p{font-size:clamp(17px,1.3vw,19px);line-height:1.65}
+.story-body p+p{margin-top:1.05em}
+.story-body a{font-weight:600}
+.story-by{margin-top:22px;color:var(--muted);font-size:15px}
+.baseline-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line,rgba(127,127,127,.25));gap:0;margin:2rem 0}
+.baseline-summary>div{padding:20px 10px 20px 0}
+.baseline-summary>div+div{padding-left:14px;border-left:1px solid var(--line,rgba(127,127,127,.25))}
+.baseline-summary strong{font-size:clamp(32px,5vw,54px);line-height:1.1;display:block;font-variant-numeric:tabular-nums}
+.baseline-summary span{color:var(--muted);font-size:15px}
+.evidence-chart{margin:32px 0;padding:20px 0 12px;border-block:1px solid var(--line,rgba(127,127,127,.25))}
+.evidence-chart figcaption{font-size:16px;font-weight:600;margin-bottom:18px}
+.chart-row{display:grid;grid-template-columns:minmax(0,10em) minmax(25px,1fr) auto;align-items:center;gap:10px;margin:12px 0;font-size:14px}
+.chart-row b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.chart-row b small{font-size:12px;color:var(--muted);font-weight:400;display:block}
+.chart-track{height:12px;border-radius:2px;background:rgba(127,127,127,.18);overflow:hidden}
+.chart-track>span{display:block;width:var(--share);height:100%;background:var(--accent,#ad5d33)}
+.story-body .chart-note{font-size:13px;color:var(--muted);margin:16px 0 0}
+.story-body pre{max-width:100%;overflow:auto;border:1px solid var(--line,rgba(127,127,127,.25));border-radius:8px;padding:16px}
+.story-body pre code{overflow-wrap:normal}
+@media(max-width:560px){.chart-row{grid-template-columns:minmax(0,1fr) auto;gap:3px 8px}.chart-row .chart-track{grid-row:2;grid-column:1/-1}.chart-row b small{display:inline}.baseline-summary>div+div{padding-left:9px}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="/"><b>/</b>skillsmith <span class="brand-by">by caffeinity</span></a>
+    <div class="nav-links">
+      <a href="/skills/">Skills</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/mods/">Mods</a>
+      <a href="/story/">Story</a>
+      <a href="/notes/" aria-current="page">Notes</a>
+      <a href="/mcp/">MCP</a>
+      <a href="/work/">Work with us</a>
+    </div>
+    <div class="nav-cta">
+      <a class="gh" href="https://github.com/arm-pz/caffeinity-skills" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-accent btn-sm" href="/workflow-router/">Start here</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <header class="page-hero">
+    <div class="wrap">
+      <h1>We scanned 112 AI skills. 42 failed static checks.</h1>
+      <p class="lead">A breakdown of the January 1 benchmark and the difference between a finding and a verified fix.</p>
+      <p class="story-by">Skillsmith by Caffeinity · <time datetime="2027-01-01">1 January 2027</time> · <a href="/notes/">Notes</a></p>
+    </div>
+  </header>
+
+  <section class="story" aria-label="The note">
+    <div class="wrap">
+      <article class="story-body">
+        <p>On 1 January 2027, our Skillsmith catalog benchmark recorded 69 passes, 42 failures and one incomplete scan using NVIDIA SkillEvaluator Tier 1. A reader asked whether the 42 failures mostly came from skill instructions or from broken scripts and dependencies. <a href="https://github.com/skill-smith/fix-skill-checks/blob/0f4d9113cd10ad9b51f3782d4d712febfd749a55/tests/fixtures/jan01-benchmark-sanitized.json">View the public benchmark-derived data.</a></p>
+<div class="baseline-summary" aria-label="January 1 baseline, 112 skills">
+  <div><strong>69</strong><span>Pass</span></div><div><strong>42</strong><span>Fail</span></div><div><strong>1</strong><span>Incomplete</span></div>
+</div>
+        <p>The short answer: most reported findings were in documentation. Of the 253 non-harness findings recorded for the 42 failed skills, 167 were in documentation, 81 were in scripts and five were in other files or assets. This tells us where the scanner found something. It does not tell us that 167 instructions were wrong or 81 scripts were broken.</p>
+        <h2>Where the findings were</h2>
+        <p>The unit in the first count is a skill. The unit in the second is an individual recorded finding. A skill can have several findings, and the same rule can appear at multiple locations.</p>
+        <figure class="evidence-chart" aria-labelledby="finding-chart-title">
+  <figcaption id="finding-chart-title">Cited locations of 253 findings in the 42 failed skills</figcaption>
+  <div class="chart-row"><span>Documentation</span><div class="chart-track" aria-hidden="true"><span style="--share:66.0079%"></span></div><b>167 <small>66.0%</small></b></div>
+  <div class="chart-row"><span>Scripts</span><div class="chart-track" aria-hidden="true"><span style="--share:32.0158%"></span></div><b>81 <small>32.0%</small></b></div>
+  <div class="chart-row"><span>Other files / assets</span><div class="chart-track" aria-hidden="true"><span style="--share:1.9763%"></span></div><b>5 <small>2.0%</small></b></div>
+  <p class="chart-note">Counts of non-harness finding records; the bar scale is 0–100% of the 253 records.</p>
+</figure>
+        <p>Of the 42 failed skills, 39 had at least one documentation finding and 22 had at least one script finding. Nineteen had both. Those groups overlap.</p>
+        <p>Security scan accounted for 219 of the 253 findings. Code risk analysis accounted for 11, personal information scanning for 12, quality for eight and schema or repository governance for three.</p>
+        <p>The file counts come from each record's cited file location. Some documentation findings concern something the document points to. For example, 36 AE1 (artifact coverage) records identify a separate target: 19 scripts, 11 documentation files and six assets. These target counts are a different view of the same findings, not additional findings. The fixture does not give a separate count of confirmed broken dependencies.</p>
+        <p>That distinction matters. A scanner might flag an instruction that tells the agent to do something unsafe, a legitimate security example, a Python operation or sample personal information. It may also find a real compatibility problem. We have to read the actual source before deciding which it is.</p>
+        <h2>What a static pass actually means</h2>
+        <p>Tier 1 checks skill files, including structure, security, quality, code and dependencies. <a href="https://github.com/NVIDIA/SkillEvaluator/blob/main/docs/tier1-reference.mdx">NVIDIA's Tier 1 reference</a> describes those checks. NVIDIA supplies a separate evaluation tier for testing agent behaviour. With <code>--no-llm</code>, Tier 1 runs static checks; it cannot establish whether an agent reads the skill at the right time, follows its instructions or completes the task correctly.</p>
+        <p>A skill can pass a static scan and still produce a bad answer. A failure is a reason to investigate. It is not, by itself, proof that the skill is malicious or that its code cannot run.</p>
+        <p>There was also an incomplete result in our benchmark. We keep that separate from the passes. Missing scanner evidence cannot be counted as a clean bill of health.</p>
+        <h2>What we built to handle the failures</h2>
+        <p>We created <a href="/fix-skill-checks/"><code>fix-skill-checks</code></a>, a free, open-source skill that reads Tier 1 JSON reports. It starts in audit mode. The agent maps each finding back to its rule and source location, explains what it means and proposes the smallest appropriate repair. Edits require approval.</p>
+        <p>Some findings need code changes. Some call for a clarification that preserves the original meaning. A suspected exposed secret needs escalation, and an unresolved finding stays open. The skill cannot decide that every alert is wrong or turn a reviewed exception into a pass.</p>
+        <p>Once a repair is approved, rerun the same checks with comparable versions and coverage. The helper reports findings that remain, new findings and findings that are absent from the new report. Absence is not enough to call something fixed.</p>
+        <p>For example, if a skill description exceeds a harness length limit, the repair is to shorten redundant text while keeping the supported and excluded intents. Verify the revised description against the harness and test a prompt that should trigger the skill and one that should not. If a required security scan is missing from the rerun, the scorecard stays on hold.</p>
+        <h2>What the evidence does and does not prove</h2>
+        <p>We reconstructed 43 anonymised test inputs from the January 1 benchmark summary: all 42 failed cases and the one incomplete case. The public fixtures preserve 257 finding records, including three harness effects, and two additional incomplete-scanner markers. One failed case also had incomplete coverage.</p>
+        <p>The report-derived regression tests check that all 43 cases remain on hold, the findings retain their identities and locations, incomplete coverage stays visible, and a missing finding is not classified as a confirmed fix. These tests passed. <a href="https://github.com/skill-smith/fix-skill-checks/blob/0f4d9113cd10ad9b51f3782d4d712febfd749a55/tests/test_triage.py">Read the test assertions.</a></p>
+        <p>The public fixture is a reconstruction from a Markdown report, not the original evaluator JSON. The counts above are a breakdown of the preserved finding records. We have not independently rerun the original 112-skill scan from those fixtures, and we have not established that every flagged occurrence is a true defect. The counts describe the first benchmark, not today's live catalog status. <a href="https://github.com/skill-smith/fix-skill-checks/blob/0f4d9113cd10ad9b51f3782d4d712febfd749a55/tests/fixtures/README.md">Read the methodology and exclusions.</a></p>
+        <h2>Try it on your own skill</h2>
+        <p>Install the skill in the agent you already use:</p>
+        <pre><code>npx skills add skill-smith/fix-skill-checks</code></pre>
+        <p>Give your agent a skill folder and a local Tier 1 JSON report. Ask it to use <code>fix-skill-checks</code> in audit mode: identify the rule, inspect the source, propose a repair and wait for approval. After changes are authorised, compare a new report with the baseline.</p>
+        <p>Keep raw reports private. The reports may contain file excerpts or sensitive data. The <a href="https://github.com/skill-smith/fix-skill-checks">public repository</a> has the sanitised regression fixtures and the dependency-free comparison helper.</p>
+        <p>The goal is to know what was checked, what changed and what still needs verification. A score alone cannot tell us that.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="roast">
+  <div class="wrap">
+    <div class="meta">
+      <span>Skillsmith by <a href="https://caffeinity.com/">Caffeinity</a>: open agent skills by Abdul Rahman P Z.</span>
+      <a href="/checks/">Free tools</a>
+      <a href="/work/">Custom skills for your team</a>
+      <a href="/mcp/">MCP connector</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/support/">Support</a>
+      <a href="https://github.com/arm-pz" target="_blank" rel="noopener">github.com/arm-pz</a>
+    </div>
+    <p class="kural"><span lang="ta">யாம் பெற்ற இன்பம் பெறுக இவ்வையகம்</span><span>“May this world attain the same bliss that I have attained.”</span></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
