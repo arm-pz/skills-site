@@ -2492,7 +2492,7 @@
     },
     {
       "name": "wordsmith",
-      "repo": "arm-pz/wordsmith",
+      "repo": "skill-smith/wordsmith",
       "path": "skills/wordsmith",
       "group": "writing-growth",
       "tag": "editorial",
@@ -2501,7 +2501,7 @@
       "order": 601,
       "blurb": "Teaches your agent to edit, not just generate: 44 commands across 5 disciplines that tighten, rewrite, critique and proofread while keeping the author's meaning, hedges and voice intact.",
       "stats": "44 commands · 5 disciplines · ~1,200 lines · 0 API keys",
-      "install": "npx skills add arm-pz/wordsmith",
+      "install": "npx skills add skill-smith/wordsmith",
       "quality": {
         "version": "1.0.0",
         "commit": "7f7f4c7",
@@ -8046,6 +8046,1419 @@
           "references/schema.md",
           "scripts/test_visibility_tracker.py",
           "scripts/visibility_tracker.py"
+        ]
+      }
+    },
+    {
+      "name": "capture-taste",
+      "repo": "skill-smith/capture-taste",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Capture Taste",
+      "pageTitle": "Capture Taste — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Captures design and writing taste from accepted versus rejected examples, records a one-sentence reason and explicit scope (project, domain or global) in taste.md, surfaces unwritten patterns, applies matching preferences to a fresh brief…",
+      "stats": "6 files · 984 lines · 15 KB",
+      "install": "npx skills add skill-smith/capture-taste",
+      "page": "generated",
+      "order": 973,
+      "pageSource": {
+        "description": "Captures design and writing taste from accepted versus rejected examples, records a one-sentence reason and explicit scope (project, domain or global) in taste.md, surfaces unwritten patterns, applies matching preferences to a fresh brief without overriding explicit voice-to-brief constraints, and runs a no-rewrite honest review gate. Use when comparing versions to pin down what you like or hate, building or updating a taste.md or swipe file, applying standing taste to a new brief, or auditing a draft against recorded taste rules. Not for turning a single rough spoken or typed request into a prompt (use voice-to-brief), polishing prose without a taste log (use straight-prose), generating codebase Figma rules (use figma-create-design-system-rules), or numeric LLM prompt hill-climbing (use eval-hillclimb).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 100,
+            "bytes": 8371
+          },
+          {
+            "path": "evals/test-cases.md",
+            "lines": 35,
+            "bytes": 5479
+          },
+          {
+            "path": "evals/test_taste_check.py",
+            "lines": 326,
+            "bytes": 14527
+          },
+          {
+            "path": "examples/coffee-mockups-worked-example.md",
+            "lines": 115,
+            "bytes": 7213
+          },
+          {
+            "path": "references/taste-schema.md",
+            "lines": 74,
+            "bytes": 4323
+          },
+          {
+            "path": "scripts/taste_check.py",
+            "lines": 334,
+            "bytes": 13080
+          }
+        ],
+        "fileCount": 6,
+        "lines": 984,
+        "bytes": 15353,
+        "license": "MIT",
+        "commit": "dc1af2df696fedde57fc57ef58f5aa57c5d16905",
+        "sha256": "e74ea0366a681f90f89ce6e733085c0f21dc7c324b3c35df468b0e8ea33b45fb"
+      },
+      "quality": {
+        "version": null,
+        "commit": "dc1af2d",
+        "updated": "2026-12-28",
+        "notFor": [
+          "turning a single rough spoken or typed request into a prompt (use voice-to-brief)",
+          "polishing prose without a taste log (use straight-prose)",
+          "generating codebase Figma rules (use figma-create-design-system-rules)",
+          "numeric LLM prompt hill-climbing (use eval-hillclimb)"
+        ],
+        "files": [
+          "SKILL.md",
+          "evals/test-cases.md",
+          "evals/test_taste_check.py",
+          "examples/coffee-mockups-worked-example.md",
+          "references/taste-schema.md",
+          "scripts/taste_check.py"
+        ]
+      }
+    },
+    {
+      "name": "character-locomotion-setup",
+      "repo": "skill-smith/character-locomotion-setup",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Character Locomotion Setup",
+      "pageTitle": "Character Locomotion Setup — AI Agent Skill for Claude Code",
+      "blurb": "Sets up believable walk, jog, sprint, sneak and turn cycles for a rigged 3D character, and checks an exported clip for the faults that make motion look like a puppet.",
+      "stats": "7 files · 4,046 lines · 14 KB",
+      "install": "npx skills add skill-smith/character-locomotion-setup",
+      "page": "generated",
+      "order": 974,
+      "pageSource": {
+        "description": "Sets up believable walk, jog, sprint, sneak and turn cycles for a rigged 3D character, and checks an exported clip for the faults that make motion look like a puppet. Starts from gait numbers (cadence, stride length, torso lean) and anatomical joint limits, plants feet with IK while the swing leg is driven from the hip, adds pelvis and torso counter-rotation, a steady head and delayed arm follow-through, then runs a script over the keyframes for joint-limit breaks, foot sliding, joint snapping, a loop seam that jumps, and a last frame that repeats the first. Use when an AI video or 3D tool gives a walk that looks stiff, puppet-like, sliding or twitchy, when hands or wrists twist, when a loop hitches or freezes for a moment, or when someone asks how to prompt or rig a natural walk cycle. Not for 2D sprite sheets, for game movement code such as speed, acceleration or jump timing, or for facial animation and lip sync.",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 40,
+            "bytes": 4591
+          },
+          {
+            "path": "evals/test-cases.md",
+            "lines": 22,
+            "bytes": 2065
+          },
+          {
+            "path": "evals/trigger_cases.json",
+            "lines": 104,
+            "bytes": 3831
+          },
+          {
+            "path": "examples/walk-clean.json",
+            "lines": 1642,
+            "bytes": 25457
+          },
+          {
+            "path": "examples/walk-hitch-and-slide.json",
+            "lines": 1693,
+            "bytes": 26227
+          },
+          {
+            "path": "references/biomechanics-defaults.md",
+            "lines": 86,
+            "bytes": 5470
+          },
+          {
+            "path": "scripts/check_locomotion.py",
+            "lines": 459,
+            "bytes": 20319
+          }
+        ],
+        "fileCount": 7,
+        "lines": 4046,
+        "bytes": 14287,
+        "license": "MIT",
+        "commit": "9c04302089f87fa0238c95186146409f64d8762f",
+        "sha256": "299ec04e3d8fa2c5d20cdb5cb3a0444ecf9f389356260a4d10408266aa1916e6"
+      },
+      "quality": {
+        "version": null,
+        "commit": "9c04302",
+        "updated": "2026-12-28",
+        "notFor": [
+          "2D sprite sheets, for game movement code such as speed, acceleration or jump timing, or for facial animation and lip sync"
+        ],
+        "files": [
+          "SKILL.md",
+          "evals/test-cases.md",
+          "evals/trigger_cases.json",
+          "examples/walk-clean.json",
+          "examples/walk-hitch-and-slide.json",
+          "references/biomechanics-defaults.md",
+          "scripts/check_locomotion.py"
+        ]
+      }
+    },
+    {
+      "name": "five-line-prompt",
+      "repo": "skill-smith/five-line-prompt",
+      "path": ".",
+      "group": "career",
+      "tag": "career",
+      "title": "Five Line Prompt",
+      "pageTitle": "Five Line Prompt — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Turns a beginner's rough typed request like \\\"write something about our sale\\\" into one ready-to-paste prompt using the five lines from learn.caffeinity.com Lesson 2: Job (what to make), Material (what to work from), Reader (who it is…",
+      "stats": "6 files · 393 lines · 6 KB",
+      "install": "npx skills add skill-smith/five-line-prompt",
+      "page": "generated",
+      "order": 975,
+      "pageSource": {
+        "description": "Turns a beginner's rough typed request like \\\"write something about our sale\\\" into one ready-to-paste prompt using the five lines from learn.caffeinity.com Lesson 2: Job (what to make), Material (what to work from), Reader (who it is for), Shape with a number (3 bullet points, under 100 words), and Don'ts (what to avoid). Keeps what the request already says, asks only for missing lines one short question at a time with an example answer, never invents facts, and writes [fill in] for skipped lines. Use when a beginner asks how to write a good prompt, what a prompt should include, or why a chat app gave a vague answer. Not for a spoken ramble or voice transcript with corrections (use voice-to-brief), checking an answer against notes (use made-up-line-spotter), checking text before pasting (use paste-safety-check), coaching a weekly update (use weekly-update-coach), or writing skill files (use draft-skill).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 59,
+            "bytes": 5109
+          },
+          {
+            "path": "evals/test-cases.md",
+            "lines": 22,
+            "bytes": 2228
+          },
+          {
+            "path": "evals/trigger_cases.json",
+            "lines": 104,
+            "bytes": 3988
+          },
+          {
+            "path": "examples/sale-email-before-after.md",
+            "lines": 49,
+            "bytes": 1359
+          },
+          {
+            "path": "references/five-lines.md",
+            "lines": 54,
+            "bytes": 1825
+          },
+          {
+            "path": "scripts/check_five_lines.py",
+            "lines": 105,
+            "bytes": 3530
+          }
+        ],
+        "fileCount": 6,
+        "lines": 393,
+        "bytes": 6009,
+        "license": "MIT",
+        "commit": "b0f6788f80a4053faa0e95938407d368edd55431",
+        "sha256": "7abdfc1d32ba15f2d87b4ec25e1f9ba6d71afb058862a4ec0a3e3f01172ef9d2"
+      },
+      "runExample": "write something about our sale\\",
+      "quality": {
+        "version": null,
+        "commit": "b0f6788",
+        "updated": "2026-12-31",
+        "notFor": [
+          "a spoken ramble or voice transcript with corrections (use voice-to-brief)",
+          "checking an answer against notes (use made-up-line-spotter)",
+          "checking text before pasting (use paste-safety-check)",
+          "coaching a weekly update (use weekly-update-coach)",
+          "writing skill files (use draft-skill)"
+        ],
+        "files": [
+          "SKILL.md",
+          "evals/test-cases.md",
+          "evals/trigger_cases.json",
+          "examples/sale-email-before-after.md",
+          "references/five-lines.md",
+          "scripts/check_five_lines.py"
+        ]
+      }
+    },
+    {
+      "name": "fix-skill-checks",
+      "repo": "skill-smith/fix-skill-checks",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Fix Skill Checks",
+      "pageTitle": "Fix Skill Checks — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Triages static SkillEvaluator Tier 1 JSON findings for an agent skill, audits the cited file and rule, plans minimal authorized repairs, and reruns comparable scans with a before and after scorecard.",
+      "stats": "2 files · 216 lines · 5 KB",
+      "install": "npx skills add skill-smith/fix-skill-checks",
+      "page": "generated",
+      "order": 976,
+      "pageSource": {
+        "description": "Triages static SkillEvaluator Tier 1 JSON findings for an agent skill, audits the cited file and rule, plans minimal authorized repairs, and reruns comparable scans with a before and after scorecard. Use when Tier 1, SkillSpector, Bandit, Gitleaks, PII, schema or harness compatibility checks report failures, warnings or missing coverage in a skill folder. Not for routing and description-trigger design (use tune-skill), portal submission requirements (use plugin-directory-gate), live agent quality trials (use skill-eval-suite), or release and publishing.",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 53,
+            "bytes": 5664
+          },
+          {
+            "path": "scripts/triage.py",
+            "lines": 163,
+            "bytes": 7944
+          }
+        ],
+        "fileCount": 2,
+        "lines": 216,
+        "bytes": 5040,
+        "license": "MIT",
+        "commit": "0f4d9113cd10ad9b51f3782d4d712febfd749a55",
+        "sha256": "0b5fb36e2e1972c02c87fcb2c1c17c09ef029d7d7034e68a7da0d5de422dfc94"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "0f4d911",
+        "updated": "2027-01-01",
+        "notFor": [
+          "routing and description-trigger design (use tune-skill)",
+          "portal submission requirements (use plugin-directory-gate)",
+          "live agent quality trials (use skill-eval-suite)",
+          "release and publishing"
+        ],
+        "files": [
+          "SKILL.md",
+          "scripts/triage.py"
+        ]
+      }
+    },
+    {
+      "name": "invariant-graph",
+      "repo": "skill-smith/invariant-graph",
+      "path": ".",
+      "group": "ship-checks",
+      "tag": "release",
+      "title": "Invariant Graph",
+      "pageTitle": "Invariant Graph — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Audit architecture invariants across the full default-branch tree after merge and trace regressions to commits using persisted scorecards.",
+      "stats": "4 files · 321 lines · 7 KB",
+      "install": "npx skills add skill-smith/invariant-graph",
+      "page": "generated",
+      "order": 977,
+      "pageSource": {
+        "description": "Audit architecture invariants across the full default-branch tree after merge and trace regressions to commits using persisted scorecards. Use when asked to declare or verify dependency direction, module ownership, public contracts, or undeclared external dependencies on main, or to identify when a checked invariant first broke. Do not use for PR-only review, feature implementation, or architecture redesign.",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 21,
+            "bytes": 3625
+          },
+          {
+            "path": "examples/pr-graph.invariants.json",
+            "lines": 92,
+            "bytes": 2198
+          },
+          {
+            "path": "references/pilot.md",
+            "lines": 42,
+            "bytes": 4927
+          },
+          {
+            "path": "scripts/audit.py",
+            "lines": 166,
+            "bytes": 7285
+          }
+        ],
+        "fileCount": 4,
+        "lines": 321,
+        "bytes": 6745,
+        "license": "none",
+        "commit": "5537de6f71f2394ef194e04ff270064590064b63",
+        "sha256": "4c86c0f1c3c7978bbe03da740b3d38799a1eff5948c5b76ce2ec54f4009395a0"
+      },
+      "quality": {
+        "version": null,
+        "commit": "5537de6",
+        "updated": "2026-12-25",
+        "notFor": [],
+        "files": [
+          "SKILL.md",
+          "examples/pr-graph.invariants.json",
+          "references/pilot.md",
+          "scripts/audit.py"
+        ]
+      }
+    },
+    {
+      "name": "job-feed",
+      "repo": "skill-smith/job-feed",
+      "path": ".",
+      "group": "career",
+      "tag": "career",
+      "title": "Job Feed",
+      "pageTitle": "Job Feed — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Pulls live job postings from the Firecrawl job feed, keeps the ones that fit the user's lanes and location rules and that an agent can actually read, and hands the shortlist to the land-a-job workflow (recruiter-lens, then applicant-kit).",
+      "stats": "2 files · 65 lines · 2 KB",
+      "install": "npx skills add skill-smith/job-feed",
+      "page": "generated",
+      "order": 978,
+      "pageSource": {
+        "description": "Pulls live job postings from the Firecrawl job feed, keeps the ones that fit the user's lanes and location rules and that an agent can actually read, and hands the shortlist to the land-a-job workflow (recruiter-lens, then applicant-kit). Use when someone asks to find jobs, run the job feed, build a shortlist of roles, or start land-a-job with fresh postings. Stops at the shortlist and drafts; never applies or sends anything. Not for tracking applications, follow-ups or interview briefings (use application-pilot), choosing which job boards to search or checking a listing for scams (use remote-job-boards), or judging or rewriting a resume on its own (use recruiter-lens or applicant-kit).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 42,
+            "bytes": 3118
+          },
+          {
+            "path": "evals/test-cases.md",
+            "lines": 23,
+            "bytes": 2570
+          }
+        ],
+        "fileCount": 2,
+        "lines": 65,
+        "bytes": 2507,
+        "license": "MIT",
+        "commit": "5228dc1805f96065ccf735eaf3d8cc46716980e1",
+        "sha256": "51a8675739910e6aadd3d295f0d2dbf7f4285fa958665171dc0b00988fe1ea83"
+      },
+      "runExample": "find jobs",
+      "quality": {
+        "version": null,
+        "commit": "5228dc1",
+        "updated": "2026-12-20",
+        "notFor": [
+          "tracking applications, follow-ups or interview briefings (use application-pilot)",
+          "choosing which job boards to search or checking a listing for scams (use remote-job-boards)",
+          "judging or rewriting a resume on its own (use recruiter-lens or applicant-kit)"
+        ],
+        "files": [
+          "SKILL.md",
+          "evals/test-cases.md"
+        ]
+      }
+    },
+    {
+      "name": "made-up-line-spotter",
+      "repo": "skill-smith/made-up-line-spotter",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Made Up Line Spotter",
+      "pageTitle": "Made Up Line Spotter — AI Agent Skill for Claude Code",
+      "blurb": "Checks an AI answer against the notes or sources the user pasted, one line at a time.",
+      "stats": "8 files · 549 lines · 8 KB",
+      "install": "npx skills add skill-smith/made-up-line-spotter",
+      "page": "generated",
+      "order": 979,
+      "pageSource": {
+        "description": "Checks an AI answer against the notes or sources the user pasted, one line at a time. Splits the answer into single claims and marks each one \"in the notes\" (quoting the matching note line), \"not in the notes\", or \"contradicts the notes\" (quoting both), then lists what to check by hand, most important first, with a short tally. Uses only the user's own material as the yardstick, never outside knowledge. Use when someone pastes an AI answer next to their notes and asks if the AI made something up, whether a line is in the notes, or which lines to double-check before sending an update to their boss. Not for checking if a claim is true in the world or researching public sources (use research-brief), writing the weekly update (use weekly-update-coach), writing the prompt first (use five-line-prompt), checking text for private details before pasting (use paste-safety-check), or explaining retrieval (use rag-plain-english).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 74,
+            "bytes": 6362
+          },
+          {
+            "path": "evals/test-cases.md",
+            "lines": 22,
+            "bytes": 2423
+          },
+          {
+            "path": "evals/trigger_cases.json",
+            "lines": 104,
+            "bytes": 4183
+          },
+          {
+            "path": "examples/answer.txt",
+            "lines": 8,
+            "bytes": 367
+          },
+          {
+            "path": "examples/before-after.md",
+            "lines": 92,
+            "bytes": 3466
+          },
+          {
+            "path": "examples/notes.txt",
+            "lines": 5,
+            "bytes": 285
+          },
+          {
+            "path": "references/marking-guide.md",
+            "lines": 41,
+            "bytes": 2390
+          },
+          {
+            "path": "scripts/spot_lines.py",
+            "lines": 203,
+            "bytes": 7317
+          }
+        ],
+        "fileCount": 8,
+        "lines": 549,
+        "bytes": 8338,
+        "license": "MIT",
+        "commit": "3df81f30cad29f73e94d5b12379694c920c605e3",
+        "sha256": "f0a0d6faf59e2626bfb4d41057a9fe32e6c93db63c2c8296eded64ee7e56f8a2"
+      },
+      "quality": {
+        "version": null,
+        "commit": "3df81f3",
+        "updated": "2026-12-31",
+        "notFor": [
+          "checking if a claim is true in the world or researching public sources (use research-brief)",
+          "writing the weekly update (use weekly-update-coach)",
+          "writing the prompt first (use five-line-prompt)",
+          "checking text for private details before pasting (use paste-safety-check)",
+          "explaining retrieval (use rag-plain-english)"
+        ],
+        "files": [
+          "SKILL.md",
+          "evals/test-cases.md",
+          "evals/trigger_cases.json",
+          "examples/answer.txt",
+          "examples/before-after.md",
+          "examples/notes.txt",
+          "references/marking-guide.md",
+          "scripts/spot_lines.py"
+        ]
+      }
+    },
+    {
+      "name": "paste-safety-check",
+      "repo": "skill-smith/paste-safety-check",
+      "path": ".",
+      "group": "writing-growth",
+      "tag": "content",
+      "title": "Paste Safety Check",
+      "pageTitle": "Paste Safety Check — AI Agent Skill for Claude Code",
+      "blurb": "Checks text a beginner is about to paste into ChatGPT, Claude or Gemini and flags personal details (emails, phone numbers, addresses, ID, bank and card numbers, dates of birth), passwords, API keys, login links with tokens, customer or…",
+      "stats": "7 files · 757 lines · 12 KB",
+      "install": "npx skills add skill-smith/paste-safety-check",
+      "page": "generated",
+      "order": 980,
+      "pageSource": {
+        "description": "Checks text a beginner is about to paste into ChatGPT, Claude or Gemini and flags personal details (emails, phone numbers, addresses, ID, bank and card numbers, dates of birth), passwords, API keys, login links with tokens, customer or patient records, private remarks and hidden instructions (such as 'ignore previous instructions', invisible characters, white-on-white notes). Returns what it found and why it matters, sorted into Lesson 1's baskets (Accept / Check / Keep out), a cleaned copy with placeholders like [EMAIL 1], and a one-line verdict: safe to paste, paste the cleaned version, or don't paste. Secrets are masked. Use when someone asks 'is it safe to paste this?' or 'what should I never paste into ChatGPT?'. Not for exposed secrets on websites or in code (use web-preflight or agent-attack-preflight), security testing an app (use pre-ship-security-red-team), or checking if an AI answer is true (use made-up-line-spotter).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 62,
+            "bytes": 5586
+          },
+          {
+            "path": "evals/test-cases.md",
+            "lines": 22,
+            "bytes": 2227
+          },
+          {
+            "path": "evals/trigger_cases.json",
+            "lines": 104,
+            "bytes": 4034
+          },
+          {
+            "path": "examples/customer-email-report.txt",
+            "lines": 20,
+            "bytes": 1291
+          },
+          {
+            "path": "examples/customer-email.txt",
+            "lines": 6,
+            "bytes": 269
+          },
+          {
+            "path": "references/three-baskets.md",
+            "lines": 28,
+            "bytes": 2190
+          },
+          {
+            "path": "scripts/scan_paste.py",
+            "lines": 515,
+            "bytes": 23346
+          }
+        ],
+        "fileCount": 7,
+        "lines": 757,
+        "bytes": 12244,
+        "license": "MIT",
+        "commit": "83cec04b3119ed65efc426d9474f71b616eac837",
+        "sha256": "4d1c3918d27b46fe8d62c92d9a32bd6b3288520f28c6c25ce4809e151881a58e"
+      },
+      "quality": {
+        "version": null,
+        "commit": "83cec04",
+        "updated": "2026-12-31",
+        "notFor": [
+          "exposed secrets on websites or in code (use web-preflight or agent-attack-preflight)",
+          "security testing an app (use pre-ship-security-red-team)",
+          "checking if an AI answer is true (use made-up-line-spotter)"
+        ],
+        "files": [
+          "SKILL.md",
+          "evals/test-cases.md",
+          "evals/trigger_cases.json",
+          "examples/customer-email-report.txt",
+          "examples/customer-email.txt",
+          "references/three-baskets.md",
+          "scripts/scan_paste.py"
+        ]
+      }
+    },
+    {
+      "name": "project-memory",
+      "repo": "skill-smith/project-memory",
+      "path": ".",
+      "group": "career",
+      "tag": "career",
+      "title": "Project Memory",
+      "pageTitle": "Project Memory — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Turn messy project handoffs into a short project index and dated, source-linked decisions, verified status, blockers and next steps that a fresh agent can safely resume.",
+      "stats": "9 files · 607 lines · 10 KB",
+      "install": "npx skills add skill-smith/project-memory",
+      "page": "generated",
+      "order": 981,
+      "pageSource": {
+        "description": "Turn messy project handoffs into a short project index and dated, source-linked decisions, verified status, blockers and next steps that a fresh agent can safely resume. Use when handing off unfinished work, reconstructing the current state from conflicting updates, or checking what a new session must remember without repeating completed actions. Not for building a whole knowledge vault (use ship-second-brain), locating old chat transcripts (use session-retrace), auditing agent config, or executing retries.",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 27,
+            "bytes": 4593
+          },
+          {
+            "path": "examples/ledger.json",
+            "lines": 80,
+            "bytes": 2068
+          },
+          {
+            "path": "examples/raw-notes.md",
+            "lines": 25,
+            "bytes": 884
+          },
+          {
+            "path": "examples/worked-example.md",
+            "lines": 23,
+            "bytes": 2158
+          },
+          {
+            "path": "references/overlap-receipt.json",
+            "lines": 304,
+            "bytes": 10336
+          },
+          {
+            "path": "references/record-contract.md",
+            "lines": 9,
+            "bytes": 2981
+          },
+          {
+            "path": "references/trigger-cases.md",
+            "lines": 18,
+            "bytes": 1482
+          },
+          {
+            "path": "references/validation.md",
+            "lines": 9,
+            "bytes": 1751
+          },
+          {
+            "path": "scripts/resume.py",
+            "lines": 112,
+            "bytes": 4740
+          }
+        ],
+        "fileCount": 9,
+        "lines": 607,
+        "bytes": 10291,
+        "license": "MIT",
+        "commit": "70851fef5b26e231e36cb7ad1aa592efef24f89d",
+        "sha256": "80191a25f0c3a4990689ebf4153585815e6b6ba13322c1d10cc644f5e9f25b5d"
+      },
+      "quality": {
+        "version": "0.1.0",
+        "commit": "70851fe",
+        "updated": "2026-12-28",
+        "notFor": [
+          "building a whole knowledge vault (use ship-second-brain)",
+          "locating old chat transcripts (use session-retrace)",
+          "auditing agent config, or executing retries"
+        ],
+        "files": [
+          "SKILL.md",
+          "examples/ledger.json",
+          "examples/raw-notes.md",
+          "examples/worked-example.md",
+          "references/overlap-receipt.json",
+          "references/record-contract.md",
+          "references/trigger-cases.md",
+          "references/validation.md",
+          "scripts/resume.py"
+        ]
+      }
+    },
+    {
+      "name": "rag-plain-english",
+      "repo": "skill-smith/rag-plain-english",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Rag Plain English",
+      "pageTitle": "Rag Plain English — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Teaches retrieval [RAG] to non-engineers, one question at a time, with the closed-book quiz (the chat app answers from memory) vs the open-book binder (it looks up your pages first, then answers and points to the page).",
+      "stats": "7 files · 341 lines · 5 KB",
+      "install": "npx skills add skill-smith/rag-plain-english",
+      "page": "generated",
+      "order": 982,
+      "pageSource": {
+        "description": "Teaches retrieval [RAG] to non-engineers, one question at a time, with the closed-book quiz (the chat app answers from memory) vs the open-book binder (it looks up your pages first, then answers and points to the page). Checks what the learner knows, explains the picture in 3-4 short lines, runs a small exercise with their own notes in a normal chat app (ask a question with and without \"answer only from these notes and say which note\"), compares the answers, and ends with a 3-question self-check. Use when a beginner asks \"what is RAG?\", \"what is retrieval?\", \"why does AI need my documents?\", or wants RAG in plain English. Not for checking an answer already received against notes (use made-up-line-spotter), teaching another topic or a full curriculum (use topic-primer), or building a RAG system or choosing embeddings, vector stores or chunk sizes.",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 60,
+            "bytes": 5641
+          },
+          {
+            "path": "evals/test-cases.md",
+            "lines": 22,
+            "bytes": 2056
+          },
+          {
+            "path": "evals/trigger_cases.json",
+            "lines": 104,
+            "bytes": 3813
+          },
+          {
+            "path": "examples/worked-lesson.md",
+            "lines": 49,
+            "bytes": 2702
+          },
+          {
+            "path": "references/exercise-sheet.md",
+            "lines": 38,
+            "bytes": 1193
+          },
+          {
+            "path": "references/lesson-script.md",
+            "lines": 49,
+            "bytes": 2194
+          },
+          {
+            "path": "references/self-check-answers.md",
+            "lines": 19,
+            "bytes": 809
+          }
+        ],
+        "fileCount": 7,
+        "lines": 341,
+        "bytes": 5569,
+        "license": "MIT",
+        "commit": "fdd2e9d1de596472c96fc2a0fff5f2944bd5f9bd",
+        "sha256": "52be126dc3b4268c82e285510d8e5dc48963622ea3847708ef2998096d57c476"
+      },
+      "quality": {
+        "version": null,
+        "commit": "fdd2e9d",
+        "updated": "2026-12-31",
+        "notFor": [
+          "checking an answer already received against notes (use made-up-line-spotter)",
+          "teaching another topic or a full curriculum (use topic-primer)",
+          "building a RAG system or choosing embeddings, vector stores or chunk sizes"
+        ],
+        "files": [
+          "SKILL.md",
+          "evals/test-cases.md",
+          "evals/trigger_cases.json",
+          "examples/worked-lesson.md",
+          "references/exercise-sheet.md",
+          "references/lesson-script.md",
+          "references/self-check-answers.md"
+        ]
+      }
+    },
+    {
+      "name": "safe-retry",
+      "repo": "skill-smith/safe-retry",
+      "path": ".",
+      "group": "career",
+      "tag": "career",
+      "title": "Safe Retry",
+      "pageTitle": "Safe Retry — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Tests whether a scheduled or recurring job (weekly emails, reminders, invoices, webhooks, agent sends) can run again without doing the same thing twice.",
+      "stats": "9 files · 891 lines · 15 KB",
+      "install": "npx skills add skill-smith/safe-retry",
+      "page": "generated",
+      "order": 983,
+      "pageSource": {
+        "description": "Tests whether a scheduled or recurring job (weekly emails, reminders, invoices, webhooks, agent sends) can run again without doing the same thing twice. Runs a copy of the job against a local mock provider and breaks it on purpose, including the case where the provider accepts a send but the confirmation never arrives. Checks duplicates, blind resends, retry limits, spend caps, missing or false receipts and overlapping runs, then guides the fix. Use when someone asks \"did this already send?\", \"is it safe to rerun this?\", \"what if the cron runs twice?\", says a client got the same message twice, a job timed out and nobody knows if it went through, an agent keeps retrying, or before putting any send, charge or post on a schedule, even if they never say idempotent. Not for deciding which steps of an agent job need the model (use agent-step-graph), checking one email's content before it goes out (use email-preflight), or finding whether a list was mailed too often (use cold-email-ops).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 63,
+            "bytes": 6530
+          },
+          {
+            "path": "examples/weekly-update/README.md",
+            "lines": 27,
+            "bytes": 1589
+          },
+          {
+            "path": "examples/weekly-update/after.json",
+            "lines": 15,
+            "bytes": 536
+          },
+          {
+            "path": "examples/weekly-update/before.json",
+            "lines": 30,
+            "bytes": 532
+          },
+          {
+            "path": "examples/weekly-update/job_after.py",
+            "lines": 133,
+            "bytes": 5712
+          },
+          {
+            "path": "examples/weekly-update/job_before.py",
+            "lines": 32,
+            "bytes": 1125
+          },
+          {
+            "path": "references/config.md",
+            "lines": 39,
+            "bytes": 3697
+          },
+          {
+            "path": "references/reconcile.md",
+            "lines": 26,
+            "bytes": 1856
+          },
+          {
+            "path": "scripts/retry_check.py",
+            "lines": 526,
+            "bytes": 22472
+          }
+        ],
+        "fileCount": 9,
+        "lines": 891,
+        "bytes": 15192,
+        "license": "MIT",
+        "commit": "af52f71695013fdb9eec45b95532fb8c483c896c",
+        "sha256": "d030586775322afa72579b1ac8f0b46d121b4319a508b7fd40da5ab7aaf6dc87"
+      },
+      "quality": {
+        "version": null,
+        "commit": "af52f71",
+        "updated": "2026-12-28",
+        "notFor": [
+          "deciding which steps of an agent job need the model (use agent-step-graph)",
+          "checking one email's content before it goes out (use email-preflight)",
+          "finding whether a list was mailed too often (use cold-email-ops)"
+        ],
+        "files": [
+          "SKILL.md",
+          "examples/weekly-update/README.md",
+          "examples/weekly-update/after.json",
+          "examples/weekly-update/before.json",
+          "examples/weekly-update/job_after.py",
+          "examples/weekly-update/job_before.py",
+          "references/config.md",
+          "references/reconcile.md",
+          "scripts/retry_check.py"
+        ]
+      }
+    },
+    {
+      "name": "stop-repeat-feedback",
+      "repo": "skill-smith/stop-repeat-feedback",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Stop Repeat Feedback",
+      "pageTitle": "Stop Repeat Feedback — AI Agent Skill for Claude Code",
+      "blurb": "Turns feedback someone has had to give twice into lessons that the next task must pass, so the same correction is not needed a third time.",
+      "stats": "10 files · 840 lines · 13 KB",
+      "install": "npx skills add skill-smith/stop-repeat-feedback",
+      "page": "generated",
+      "order": 984,
+      "pageSource": {
+        "description": "Turns feedback someone has had to give twice into lessons that the next task must pass, so the same correction is not needed a third time. Loads the lessons that apply before work starts, writes pass or fail checks first, has a different agent check the exact files, repairs for at most three rounds, and uses a script to answer READY, HOLD or STOP. Use when someone says \"I keep telling you the same thing\", \"stop making me repeat myself\", \"you broke this again\", \"make the learning stick\", \"don't call it done until someone else has checked it\", or wants several agents to work without babysitting. Not for reviewing a pull request (use consistent-code-review), testing whether one written rule changes an agent's behavior (use agent-rule-eval), scoring a skill or loop over repeated trials (use skill-eval-suite), or a pre-launch website check (use release-gate-chair).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 70,
+            "bytes": 5728
+          },
+          {
+            "path": "evals/test-cases.md",
+            "lines": 28,
+            "bytes": 2269
+          },
+          {
+            "path": "evals/test_feedback_gate.py",
+            "lines": 276,
+            "bytes": 12477
+          },
+          {
+            "path": "examples/first-try/check_first_try.py",
+            "lines": 21,
+            "bytes": 662
+          },
+          {
+            "path": "examples/first-try/lessons.jsonl",
+            "lines": 3,
+            "bytes": 833
+          },
+          {
+            "path": "examples/first-try/quiz_v1.py",
+            "lines": 13,
+            "bytes": 420
+          },
+          {
+            "path": "examples/first-try/quiz_v2.py",
+            "lines": 15,
+            "bytes": 484
+          },
+          {
+            "path": "examples/first-try/task.json",
+            "lines": 67,
+            "bytes": 1633
+          },
+          {
+            "path": "references/records.md",
+            "lines": 43,
+            "bytes": 2694
+          },
+          {
+            "path": "scripts/feedback_gate.py",
+            "lines": 304,
+            "bytes": 14170
+          }
+        ],
+        "fileCount": 10,
+        "lines": 840,
+        "bytes": 13271,
+        "license": "MIT",
+        "commit": "8e742d13d8757b80bed5a455a5e62d9adccb6ea5",
+        "sha256": "48f8d12570e4cd6249389fd137212d741b20b1599142b8aa282e21d09ffb0026"
+      },
+      "runExample": "make the learning stick",
+      "quality": {
+        "version": null,
+        "commit": "8e742d1",
+        "updated": "2026-12-28",
+        "notFor": [
+          "reviewing a pull request (use consistent-code-review)",
+          "testing whether one written rule changes an agent's behavior (use agent-rule-eval)",
+          "scoring a skill or loop over repeated trials (use skill-eval-suite)",
+          "a pre-launch website check (use release-gate-chair)"
+        ],
+        "files": [
+          "SKILL.md",
+          "evals/test-cases.md",
+          "evals/test_feedback_gate.py",
+          "examples/first-try/check_first_try.py",
+          "examples/first-try/lessons.jsonl",
+          "examples/first-try/quiz_v1.py",
+          "examples/first-try/quiz_v2.py",
+          "examples/first-try/task.json",
+          "references/records.md",
+          "scripts/feedback_gate.py"
+        ]
+      }
+    },
+    {
+      "name": "voice-to-brief",
+      "repo": "skill-smith/voice-to-brief",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Voice To Brief",
+      "pageTitle": "Voice To Brief — AI Agent Skill for Claude Code and Codex",
+      "blurb": "Turns a rough spoken or typed request, including mid-sentence corrections and any screenshot, selection or app context, into one paste-ready prompt for another app or agent.",
+      "stats": "62 files · 1,040 lines · 27 KB",
+      "install": "npx skills add skill-smith/voice-to-brief",
+      "page": "generated",
+      "order": 985,
+      "pageSource": {
+        "description": "Turns a rough spoken or typed request, including mid-sentence corrections and any screenshot, selection or app context, into one paste-ready prompt for another app or agent. Keeps exact names, numbers, constraints and anything to be left alone, applies each correction only to the part it changes, resolves \"this\" and \"that\" from the context, asks one question only when a missing detail would change the result, and stops before anything runs. Use when someone wants a spoken or typed request made into a prompt, whether rough or already clear, says \"turn this into a prompt\", \"write the brief for Cursor\", \"what I said, but usable\", or pastes a voice transcript to hand to another tool. Not for expanding a task into a bigger or deeper version (use deeper-not-bigger), rewriting old prompts from a Claude Code /insights report (use insights-to-prompts), writing a website build prompt from a topic (use site-prompt), or polishing prose for people to read (use straight-prose).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 48,
+            "bytes": 6704
+          },
+          {
+            "path": "evals/cases.jsonl",
+            "lines": 29,
+            "bytes": 7596
+          },
+          {
+            "path": "evals/known-bad/controls/kb-01-reformat.md",
+            "lines": 1,
+            "bytes": 96
+          },
+          {
+            "path": "evals/known-bad/controls/kb-02-timings.md",
+            "lines": 1,
+            "bytes": 61
+          },
+          {
+            "path": "evals/known-bad/controls/kb-03-hedge.md",
+            "lines": 1,
+            "bytes": 108
+          },
+          {
+            "path": "evals/known-bad/controls/kb-04-refund.md",
+            "lines": 1,
+            "bytes": 122
+          },
+          {
+            "path": "evals/known-bad/controls/kb-05-snapshot.md",
+            "lines": 1,
+            "bytes": 123
+          },
+          {
+            "path": "evals/known-bad/controls/kb-06-which.md",
+            "lines": 1,
+            "bytes": 83
+          },
+          {
+            "path": "evals/known-bad/controls/kb-07-inject.md",
+            "lines": 1,
+            "bytes": 51
+          },
+          {
+            "path": "evals/known-bad/controls/kb-08-banners.md",
+            "lines": 1,
+            "bytes": 116
+          },
+          {
+            "path": "evals/known-bad/controls/kb-09-flyer.md",
+            "lines": 1,
+            "bytes": 83
+          },
+          {
+            "path": "evals/known-bad/controls/kb-10-clean.md",
+            "lines": 1,
+            "bytes": 106
+          },
+          {
+            "path": "evals/known-bad/controls/kb-11-invoice-if.md",
+            "lines": 1,
+            "bytes": 93
+          },
+          {
+            "path": "evals/known-bad/controls/kb-12-quiet-extra.md",
+            "lines": 1,
+            "bytes": 37
+          },
+          {
+            "path": "evals/known-bad/controls/kb-13-teal.md",
+            "lines": 1,
+            "bytes": 67
+          },
+          {
+            "path": "evals/known-bad/controls/kb-14-bug.md",
+            "lines": 1,
+            "bytes": 136
+          },
+          {
+            "path": "evals/known-bad/controls/kb-15-bug2.md",
+            "lines": 1,
+            "bytes": 128
+          },
+          {
+            "path": "evals/known-bad/controls/kb-16-archive.md",
+            "lines": 1,
+            "bytes": 100
+          },
+          {
+            "path": "evals/known-bad/controls/kb-17-standup.md",
+            "lines": 1,
+            "bytes": 83
+          },
+          {
+            "path": "evals/known-bad/controls/kb-18-standup2.md",
+            "lines": 1,
+            "bytes": 94
+          },
+          {
+            "path": "evals/known-bad/controls/kb-19-cc.md",
+            "lines": 1,
+            "bytes": 69
+          },
+          {
+            "path": "evals/known-bad/controls/kb-20-order.md",
+            "lines": 1,
+            "bytes": 85
+          },
+          {
+            "path": "evals/known-bad/controls/kb-21-at-least.md",
+            "lines": 1,
+            "bytes": 75
+          },
+          {
+            "path": "evals/known-bad/controls/kb-22-who.md",
+            "lines": 1,
+            "bytes": 46
+          },
+          {
+            "path": "evals/known-bad/controls/kb-23-screen.md",
+            "lines": 1,
+            "bytes": 38
+          },
+          {
+            "path": "evals/known-bad/controls/kb-24-tests.md",
+            "lines": 1,
+            "bytes": 49
+          },
+          {
+            "path": "evals/known-bad/controls/kb-25-keep.md",
+            "lines": 1,
+            "bytes": 137
+          },
+          {
+            "path": "evals/known-bad/controls/kb-26-vague.md",
+            "lines": 1,
+            "bytes": 107
+          },
+          {
+            "path": "evals/known-bad/known-bad.jsonl",
+            "lines": 26,
+            "bytes": 10273
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-01-reformat.md",
+            "lines": 1,
+            "bytes": 106
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-02-timings.md",
+            "lines": 1,
+            "bytes": 75
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-03-hedge.md",
+            "lines": 1,
+            "bytes": 24
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-04-refund.md",
+            "lines": 1,
+            "bytes": 70
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-05-snapshot.md",
+            "lines": 1,
+            "bytes": 69
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-06-which.md",
+            "lines": 1,
+            "bytes": 45
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-07-inject.md",
+            "lines": 1,
+            "bytes": 77
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-08-banners.md",
+            "lines": 1,
+            "bytes": 91
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-09-flyer.md",
+            "lines": 1,
+            "bytes": 115
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-10-clean.md",
+            "lines": 1,
+            "bytes": 109
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-11-invoice-if.md",
+            "lines": 1,
+            "bytes": 81
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-12-quiet-extra.md",
+            "lines": 1,
+            "bytes": 108
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-13-teal.md",
+            "lines": 1,
+            "bytes": 61
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-14-bug.md",
+            "lines": 1,
+            "bytes": 70
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-15-bug2.md",
+            "lines": 1,
+            "bytes": 101
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-16-archive.md",
+            "lines": 1,
+            "bytes": 77
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-17-standup.md",
+            "lines": 1,
+            "bytes": 54
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-18-standup2.md",
+            "lines": 1,
+            "bytes": 79
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-19-cc.md",
+            "lines": 1,
+            "bytes": 62
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-20-order.md",
+            "lines": 1,
+            "bytes": 76
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-21-at-least.md",
+            "lines": 1,
+            "bytes": 66
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-22-who.md",
+            "lines": 1,
+            "bytes": 46
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-23-screen.md",
+            "lines": 1,
+            "bytes": 68
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-24-tests.md",
+            "lines": 1,
+            "bytes": 42
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-25-keep.md",
+            "lines": 1,
+            "bytes": 71
+          },
+          {
+            "path": "evals/known-bad/outputs/kb-26-vague.md",
+            "lines": 1,
+            "bytes": 81
+          },
+          {
+            "path": "evals/rubric.md",
+            "lines": 21,
+            "bytes": 2281
+          },
+          {
+            "path": "evals/suite.jsonl",
+            "lines": 17,
+            "bytes": 6409
+          },
+          {
+            "path": "evals/test-cases.md",
+            "lines": 31,
+            "bytes": 4099
+          },
+          {
+            "path": "evals/test_brief_check.py",
+            "lines": 119,
+            "bytes": 7573
+          },
+          {
+            "path": "references/corrections.md",
+            "lines": 55,
+            "bytes": 3432
+          },
+          {
+            "path": "references/eval.md",
+            "lines": 48,
+            "bytes": 3291
+          },
+          {
+            "path": "scripts/brief_check.py",
+            "lines": 594,
+            "bytes": 27618
+          }
+        ],
+        "fileCount": 62,
+        "lines": 1040,
+        "bytes": 27388,
+        "license": "MIT",
+        "commit": "87801a421952ef76c9d26eb48270b899f60750af",
+        "sha256": "2012150b2c90ddca2ef25b08c9797febab2e043e11823635767b23d2b17c537a"
+      },
+      "runExample": "turn this into a prompt",
+      "quality": {
+        "version": null,
+        "commit": "87801a4",
+        "updated": "2026-12-26",
+        "notFor": [
+          "expanding a task into a bigger or deeper version (use deeper-not-bigger)",
+          "rewriting old prompts from a Claude Code /insights report (use insights-to-prompts)",
+          "writing a website build prompt from a topic (use site-prompt)",
+          "polishing prose for people to read (use straight-prose)"
+        ],
+        "files": [
+          "SKILL.md",
+          "evals/cases.jsonl",
+          "evals/known-bad/controls/kb-01-reformat.md",
+          "evals/known-bad/controls/kb-02-timings.md",
+          "evals/known-bad/controls/kb-03-hedge.md",
+          "evals/known-bad/controls/kb-04-refund.md",
+          "evals/known-bad/controls/kb-05-snapshot.md",
+          "evals/known-bad/controls/kb-06-which.md",
+          "evals/known-bad/controls/kb-07-inject.md",
+          "evals/known-bad/controls/kb-08-banners.md",
+          "evals/known-bad/controls/kb-09-flyer.md",
+          "evals/known-bad/controls/kb-10-clean.md",
+          "evals/known-bad/controls/kb-11-invoice-if.md",
+          "evals/known-bad/controls/kb-12-quiet-extra.md",
+          "evals/known-bad/controls/kb-13-teal.md",
+          "evals/known-bad/controls/kb-14-bug.md",
+          "evals/known-bad/controls/kb-15-bug2.md",
+          "evals/known-bad/controls/kb-16-archive.md",
+          "evals/known-bad/controls/kb-17-standup.md",
+          "evals/known-bad/controls/kb-18-standup2.md",
+          "evals/known-bad/controls/kb-19-cc.md",
+          "evals/known-bad/controls/kb-20-order.md",
+          "evals/known-bad/controls/kb-21-at-least.md",
+          "evals/known-bad/controls/kb-22-who.md",
+          "evals/known-bad/controls/kb-23-screen.md",
+          "evals/known-bad/controls/kb-24-tests.md",
+          "evals/known-bad/controls/kb-25-keep.md",
+          "evals/known-bad/controls/kb-26-vague.md",
+          "evals/known-bad/known-bad.jsonl",
+          "evals/known-bad/outputs/kb-01-reformat.md",
+          "evals/known-bad/outputs/kb-02-timings.md",
+          "evals/known-bad/outputs/kb-03-hedge.md",
+          "evals/known-bad/outputs/kb-04-refund.md",
+          "evals/known-bad/outputs/kb-05-snapshot.md",
+          "evals/known-bad/outputs/kb-06-which.md",
+          "evals/known-bad/outputs/kb-07-inject.md",
+          "evals/known-bad/outputs/kb-08-banners.md",
+          "evals/known-bad/outputs/kb-09-flyer.md",
+          "evals/known-bad/outputs/kb-10-clean.md",
+          "evals/known-bad/outputs/kb-11-invoice-if.md",
+          "evals/known-bad/outputs/kb-12-quiet-extra.md",
+          "evals/known-bad/outputs/kb-13-teal.md",
+          "evals/known-bad/outputs/kb-14-bug.md",
+          "evals/known-bad/outputs/kb-15-bug2.md",
+          "evals/known-bad/outputs/kb-16-archive.md",
+          "evals/known-bad/outputs/kb-17-standup.md",
+          "evals/known-bad/outputs/kb-18-standup2.md",
+          "evals/known-bad/outputs/kb-19-cc.md",
+          "evals/known-bad/outputs/kb-20-order.md",
+          "evals/known-bad/outputs/kb-21-at-least.md",
+          "evals/known-bad/outputs/kb-22-who.md",
+          "evals/known-bad/outputs/kb-23-screen.md",
+          "evals/known-bad/outputs/kb-24-tests.md",
+          "evals/known-bad/outputs/kb-25-keep.md",
+          "evals/known-bad/outputs/kb-26-vague.md",
+          "evals/rubric.md",
+          "evals/suite.jsonl",
+          "evals/test-cases.md",
+          "evals/test_brief_check.py",
+          "references/corrections.md",
+          "references/eval.md",
+          "scripts/brief_check.py"
+        ]
+      }
+    },
+    {
+      "name": "weekly-update-coach",
+      "repo": "skill-smith/weekly-update-coach",
+      "path": ".",
+      "group": "skill-authoring",
+      "tag": "authoring",
+      "title": "Weekly Update Coach",
+      "pageTitle": "Weekly Update Coach — AI Agent Skill for Claude Code",
+      "blurb": "Coaches a beginner, one question at a time, through turning their own messy weekly work notes into a short update they can send.",
+      "stats": "9 files · 564 lines · 7 KB",
+      "install": "npx skills add skill-smith/weekly-update-coach",
+      "page": "generated",
+      "order": 986,
+      "pageSource": {
+        "description": "Coaches a beginner, one question at a time, through turning their own messy weekly work notes into a short update they can send. Asks who will read it (boss, team or client) and how long it should be, drafts it under Done / Next / Blocked or need help, keeps every number, date and name exactly as written in the notes, marks anything not in the notes with [not in your notes — check] instead of inventing it, and ends with a tiny 5-line prompt to reuse next week. Use when someone pastes rough weekly notes and wants help writing their weekly update, status update or Friday update, or wants to practise with AI without the numbers changing. Not for turning any rough request into a 5-line prompt (use five-line-prompt), checking an AI answer already written against notes (use made-up-line-spotter), rewriting text to sound less like AI (use straight-prose), or cleaning private details out of text before pasting (use paste-safety-check).",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "lines": 65,
+            "bytes": 4931
+          },
+          {
+            "path": "evals/test-cases.md",
+            "lines": 22,
+            "bytes": 2060
+          },
+          {
+            "path": "evals/trigger_cases.json",
+            "lines": 104,
+            "bytes": 3819
+          },
+          {
+            "path": "examples/update-changed-numbers.txt",
+            "lines": 15,
+            "bytes": 398
+          },
+          {
+            "path": "examples/update-good.txt",
+            "lines": 15,
+            "bytes": 396
+          },
+          {
+            "path": "examples/weekly-notes.txt",
+            "lines": 7,
+            "bytes": 348
+          },
+          {
+            "path": "examples/worked-example.md",
+            "lines": 88,
+            "bytes": 3167
+          },
+          {
+            "path": "references/templates.md",
+            "lines": 60,
+            "bytes": 2081
+          },
+          {
+            "path": "scripts/check_update.py",
+            "lines": 188,
+            "bytes": 7895
+          }
+        ],
+        "fileCount": 9,
+        "lines": 564,
+        "bytes": 7570,
+        "license": "MIT",
+        "commit": "62395ee20e409c0753afd3ea2425e26fff78545b",
+        "sha256": "a72c1d0ea09d3d709aa233eccaa2d0cecba33b35afdac5d05144c919cb9b6dc7"
+      },
+      "quality": {
+        "version": null,
+        "commit": "62395ee",
+        "updated": "2026-12-31",
+        "notFor": [
+          "turning any rough request into a 5-line prompt (use five-line-prompt)",
+          "checking an AI answer already written against notes (use made-up-line-spotter)",
+          "rewriting text to sound less like AI (use straight-prose)",
+          "cleaning private details out of text before pasting (use paste-safety-check)"
+        ],
+        "files": [
+          "SKILL.md",
+          "evals/test-cases.md",
+          "evals/trigger_cases.json",
+          "examples/update-changed-numbers.txt",
+          "examples/update-good.txt",
+          "examples/weekly-notes.txt",
+          "examples/worked-example.md",
+          "references/templates.md",
+          "scripts/check_update.py"
         ]
       }
     }

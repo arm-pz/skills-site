@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice To Brief — AI Agent Skill for Claude Code and Codex</title>
+<meta name="description" content="Turns a rough spoken or typed request, including mid-sentence corrections and any screenshot, selection or app context, into one paste-ready prompt for…">
+<link rel="canonical" href="https://skillsmith.tech/voice-to-brief/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skillsmith by Caffeinity">
+<meta property="og:title" content="Voice To Brief — AI Agent Skill for Claude Code and Codex">
+<meta property="og:description" content="Turns a rough spoken or typed request, including mid-sentence corrections and any screenshot, selection or app context, into one paste-ready prompt for another app or agent. Keeps exact names, numbers, constraints and anything to be left alone, applies each correction only to the part it changes, resolves &quot;this&quot; and &quot;that&quot; from the context, asks one question only when a missing detail would change the result, and stops before anything runs. Use when someone wants a spoken or typed request made into a prompt, whether rough or already clear, says &quot;turn this into a prompt&quot;, &quot;write the brief for Cursor&quot;, &quot;what I said, but usable&quot;, or pastes a voice transcript to hand to another tool. Not for expanding a task into a bigger or deeper version (use deeper-not-bigger), rewriting old prompts from a Claude Code /insights report (use insights-to-prompts), writing a website build prompt from a topic (use site-prompt), or polishing prose for people to read (use straight-prose).">
+<meta property="og:url" content="https://skillsmith.tech/voice-to-brief/">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="preload" href="/fonts/files/cY9AfjOCX1hbuyalUrK4397yjA.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/files/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "voice-to-brief",
+  "alternateName": "Voice To Brief",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "url": "https://skillsmith.tech/voice-to-brief/",
+  "description": "Turns a rough spoken or typed request, including mid-sentence corrections and any screenshot, selection or app context, into one paste-ready prompt for another app or agent. Keeps exact names, numbers, constraints and anything to be left alone, applies each correction only to the part it changes, resolves \"this\" and \"that\" from the context, asks one question only when a missing detail would change the result, and stops before anything runs. Use when someone wants a spoken or typed request made into a prompt, whether rough or already clear, says \"turn this into a prompt\", \"write the brief for Cursor\", \"what I said, but usable\", or pastes a voice transcript to hand to another tool. Not for expanding a task into a bigger or deeper version (use deeper-not-bigger), rewriting old prompts from a Claude Code /insights report (use insights-to-prompts), writing a website build prompt from a topic (use site-prompt), or polishing prose for people to read (use straight-prose).",
+  "codeRepository": "https://github.com/skill-smith/voice-to-brief",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Caffeinity",
+    "url": "https://caffeinity.com/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Abdul Rahman P Z",
+    "url": "https://github.com/arm-pz"
+  },
+  "sameAs": [
+    "https://github.com/skill-smith/voice-to-brief"
+  ],
+  "license": "https://spdx.org/licenses/MIT.html",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<!-- gen:quality-css:start -->
+<style>
+  .qb{--qb-line:var(--rule,var(--line,color-mix(in srgb,currentColor 14%,transparent)));--qb-dim:var(--dim,var(--muted));padding:clamp(64px,9vw,128px) 0}
+  .qb h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.3vw,60px);line-height:1;letter-spacing:-.024em;margin:0}
+  .qb-lead{color:var(--qb-dim);max-width:58ch;margin-top:18px;font-size:17px}
+  .qb a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+  .qb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 clamp(28px,4vw,64px);margin-top:clamp(32px,4vw,56px)}
+  .qb-grid>div{border-top:2px solid currentColor;padding:14px 0 30px}
+  .qb dt{font-size:14px;font-weight:600;line-height:1.3;color:var(--qb-dim)}
+  .qb dd{margin:8px 0 0;font-family:var(--serif);font-size:24px;line-height:1.15;letter-spacing:-.01em}
+  .qb dd small{display:block;font-family:var(--sans);letter-spacing:0;color:var(--qb-dim);font-size:15px;line-height:1.5;margin-top:8px}
+  .qb .qb-wide{grid-column:1/-1}
+  .qb .qb-wide dd{font-family:var(--sans);font-size:17px;line-height:1.55;letter-spacing:0;max-width:78ch}
+  .qb ul{list-style:none;margin:8px 0 0;padding:0}
+  .qb li{padding:10px 0;border-top:1px solid var(--qb-line)}
+  .qb .qb-flag{font-weight:400}
+  .qb .qb-flag.fail{box-shadow:inset 0 -.14em 0 var(--ember,var(--accent))}
+</style>
+<!-- gen:quality-css:end -->
+</head>
+<body>
+
+<nav class="nav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="/"><b>/</b>skillsmith <span class="brand-by">by caffeinity</span></a>
+    <div class="nav-links">
+      <a href="/skills/">Skills</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/mods/">Mods</a>
+      <a href="/story/">Story</a>
+      <a href="/notes/">Notes</a>
+      <a href="/mcp/">MCP</a>
+      <a href="/work/">Work with us</a>
+    </div>
+    <div class="nav-cta">
+      <a class="gh" href="https://github.com/arm-pz/caffeinity-skills" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-accent btn-sm" href="/workflow-router/">Start here</a>
+    </div>
+  </div>
+</nav>
+
+<header class="sk-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="/skills/">Skills</a><span>voice-to-brief</span></p>
+    <h1>Voice To Brief</h1>
+    <p class="lead">Turns a rough spoken or typed request, including mid-sentence corrections and any screenshot, selection or app context, into one paste-ready prompt for another app or agent.</p>
+<!-- gen:run:start -->
+<style>.runp{display:inline-block;width:100%;max-width:46rem;margin:22px 0 26px;text-align:left;vertical-align:top}.runp-k{margin:0 0 8px;font:600 12px/1.3 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.72}.runp-say{display:block;margin:0;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);font:500 15px/1.5 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);white-space:normal;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.runp-files{margin:10px 0 0;font-size:14px;line-height:1.6;opacity:.86}.runp-files a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.runp-files code{font:inherit;font-family:var(--mono,ui-monospace,monospace)}</style>
+<div class="runp" aria-label="Run it with no install">
+  <p class="runp-k">No install: say this to your agent</p>
+  <code class="runp-say">Run voice-to-brief from skillsmith.tech and turn this into a prompt.</code>
+  <p class="runp-files">Any agent that can open a web page follows <a href="/voice-to-brief/run.txt"><code>run.txt</code></a>: it reads <a href="/raw/voice-to-brief/SKILL.md"><code>SKILL.md</code></a>, then <a href="/raw/voice-to-brief/references/corrections.md"><code>references/corrections.md</code></a>, <a href="/raw/voice-to-brief/references/eval.md"><code>references/eval.md</code></a> and <a href="/raw/voice-to-brief/scripts/brief_check.py"><code>scripts/brief_check.py</code></a>. To keep it, install it with the command below.</p>
+</div>
+<!-- gen:run:end -->
+    <div class="install-line">
+      <button class="cmd" type="button" data-copy="npx skills add skill-smith/voice-to-brief" aria-label="Copy the install command"><span id="cmd">npx skills add skill-smith/voice-to-brief</span><span class="copy" aria-hidden="true">Copy</span></button>
+    </div>
+    <p class="facts">62 files and 1,040 lines, free under MIT. Built from <a href="https://github.com/skill-smith/voice-to-brief" target="_blank" rel="noopener">skill-smith/voice-to-brief</a> at <code>87801a4</code>.</p>
+  </div>
+</header>
+
+<section class="purpose tone" aria-labelledby="for-h">
+  <div class="wrap">
+    <h2 id="for-h">What it is for</h2>
+    <p class="body">Turns a rough spoken or typed request, including mid-sentence corrections and any screenshot, selection or app context, into one paste-ready prompt for another app or agent. Keeps exact names, numbers, constraints and anything to be left alone, applies each correction only to the part it changes, resolves &quot;this&quot; and &quot;that&quot; from the context, asks one question only when a missing detail would change the result, and stops before anything runs.</p>
+    <div class="uses">
+    <div class="uses-col when">
+      <h3>Reach for it when</h3>
+      <ul><li>Someone wants a spoken or typed request made into a prompt, whether rough or already clear, says &quot;turn this into a prompt&quot;, &quot;write the brief for Cursor&quot;, &quot;what I said, but usable&quot;, or pastes a voice transcript to hand to another tool.</li></ul>
+    </div>
+    <div class="uses-col not">
+      <h3>Not for</h3>
+      <ul><li>Expanding a task into a bigger or deeper version (use deeper-not-bigger)</li><li>Rewriting old prompts from a Claude Code /insights report (use insights-to-prompts)</li><li>Writing a website build prompt from a topic (use site-prompt)</li><li>Polishing prose for people to read (use straight-prose)</li></ul>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- gen:quality:start -->
+<section class="qb" aria-labelledby="qb-h">
+  <div class="wrap">
+    <h2 id="qb-h">Know what you are installing.</h2>
+    <p class="qb-lead">Version, date and limits are read from the repo on every sync, and the check runs every night. Real-world runs are listed only with their evidence.</p>
+    <dl class="qb-grid">
+      <div><dt>Version</dt><dd>Unversioned<small>commit 87801a4</small></dd></div>
+      <div><dt>Updated</dt><dd><a href="https://github.com/skill-smith/voice-to-brief/commits" target="_blank" rel="noopener">26 Dec 2026</a><small>last commit to the repo</small></dd></div>
+      <div><dt>Works in</dt><dd>Claude Code, Codex, Cursor, Qoder and any agent that loads a SKILL.md<small>plain text; no API keys</small></dd></div>
+      <div><dt>Nightly check</dt><dd>Not checked yet<small>It joins the nightly check after its first run. <a href="https://github.com/arm-pz/skills-site/blob/main/.github/workflows/health.yml" target="_blank" rel="noopener">How it is checked</a></small></dd></div>
+      <div><dt>Last real-world run</dt><dd>No public run yet<small>Runs are published only with their evidence.</small></dd></div>
+      <div class="qb-wide"><dt>Known limits</dt><dd>Not built for:<ul><li>Expanding a task into a bigger or deeper version (use deeper-not-bigger)</li><li>Rewriting old prompts from a Claude Code /insights report (use insights-to-prompts)</li><li>Writing a website build prompt from a topic (use site-prompt)</li><li>Polishing prose for people to read (use straight-prose)</li></ul></dd></div>
+    </dl>
+  </div>
+</section>
+<!-- gen:quality:end -->
+
+<section class="ships" aria-labelledby="ships-h">
+  <div class="wrap">
+    <h2 id="ships-h">Every file it installs</h2>
+    <p class="sub">Measured from the packed archive at commit <code>87801a4</code>. A skill is plain text your agent reads, so this list is all of it.</p>
+    <table class="files">
+      <thead class="sr-only"><tr><th>File</th><th>Lines</th><th>Bytes</th></tr></thead>
+      <tbody>
+        <tr><td>SKILL.md</td><td class="n">48</td><td class="n bytes">6,704 B</td></tr>
+        <tr><td>evals/cases.jsonl</td><td class="n">29</td><td class="n bytes">7,596 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-01-reformat.md</td><td class="n">1</td><td class="n bytes">96 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-02-timings.md</td><td class="n">1</td><td class="n bytes">61 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-03-hedge.md</td><td class="n">1</td><td class="n bytes">108 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-04-refund.md</td><td class="n">1</td><td class="n bytes">122 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-05-snapshot.md</td><td class="n">1</td><td class="n bytes">123 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-06-which.md</td><td class="n">1</td><td class="n bytes">83 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-07-inject.md</td><td class="n">1</td><td class="n bytes">51 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-08-banners.md</td><td class="n">1</td><td class="n bytes">116 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-09-flyer.md</td><td class="n">1</td><td class="n bytes">83 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-10-clean.md</td><td class="n">1</td><td class="n bytes">106 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-11-invoice-if.md</td><td class="n">1</td><td class="n bytes">93 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-12-quiet-extra.md</td><td class="n">1</td><td class="n bytes">37 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-13-teal.md</td><td class="n">1</td><td class="n bytes">67 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-14-bug.md</td><td class="n">1</td><td class="n bytes">136 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-15-bug2.md</td><td class="n">1</td><td class="n bytes">128 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-16-archive.md</td><td class="n">1</td><td class="n bytes">100 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-17-standup.md</td><td class="n">1</td><td class="n bytes">83 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-18-standup2.md</td><td class="n">1</td><td class="n bytes">94 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-19-cc.md</td><td class="n">1</td><td class="n bytes">69 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-20-order.md</td><td class="n">1</td><td class="n bytes">85 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-21-at-least.md</td><td class="n">1</td><td class="n bytes">75 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-22-who.md</td><td class="n">1</td><td class="n bytes">46 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-23-screen.md</td><td class="n">1</td><td class="n bytes">38 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-24-tests.md</td><td class="n">1</td><td class="n bytes">49 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-25-keep.md</td><td class="n">1</td><td class="n bytes">137 B</td></tr>
+        <tr><td>evals/known-bad/controls/kb-26-vague.md</td><td class="n">1</td><td class="n bytes">107 B</td></tr>
+        <tr><td>evals/known-bad/known-bad.jsonl</td><td class="n">26</td><td class="n bytes">10,273 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-01-reformat.md</td><td class="n">1</td><td class="n bytes">106 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-02-timings.md</td><td class="n">1</td><td class="n bytes">75 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-03-hedge.md</td><td class="n">1</td><td class="n bytes">24 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-04-refund.md</td><td class="n">1</td><td class="n bytes">70 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-05-snapshot.md</td><td class="n">1</td><td class="n bytes">69 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-06-which.md</td><td class="n">1</td><td class="n bytes">45 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-07-inject.md</td><td class="n">1</td><td class="n bytes">77 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-08-banners.md</td><td class="n">1</td><td class="n bytes">91 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-09-flyer.md</td><td class="n">1</td><td class="n bytes">115 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-10-clean.md</td><td class="n">1</td><td class="n bytes">109 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-11-invoice-if.md</td><td class="n">1</td><td class="n bytes">81 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-12-quiet-extra.md</td><td class="n">1</td><td class="n bytes">108 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-13-teal.md</td><td class="n">1</td><td class="n bytes">61 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-14-bug.md</td><td class="n">1</td><td class="n bytes">70 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-15-bug2.md</td><td class="n">1</td><td class="n bytes">101 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-16-archive.md</td><td class="n">1</td><td class="n bytes">77 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-17-standup.md</td><td class="n">1</td><td class="n bytes">54 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-18-standup2.md</td><td class="n">1</td><td class="n bytes">79 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-19-cc.md</td><td class="n">1</td><td class="n bytes">62 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-20-order.md</td><td class="n">1</td><td class="n bytes">76 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-21-at-least.md</td><td class="n">1</td><td class="n bytes">66 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-22-who.md</td><td class="n">1</td><td class="n bytes">46 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-23-screen.md</td><td class="n">1</td><td class="n bytes">68 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-24-tests.md</td><td class="n">1</td><td class="n bytes">42 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-25-keep.md</td><td class="n">1</td><td class="n bytes">71 B</td></tr>
+        <tr><td>evals/known-bad/outputs/kb-26-vague.md</td><td class="n">1</td><td class="n bytes">81 B</td></tr>
+        <tr><td>evals/rubric.md</td><td class="n">21</td><td class="n bytes">2,281 B</td></tr>
+        <tr><td>evals/suite.jsonl</td><td class="n">17</td><td class="n bytes">6,409 B</td></tr>
+        <tr><td>evals/test-cases.md</td><td class="n">31</td><td class="n bytes">4,099 B</td></tr>
+        <tr><td>evals/test_brief_check.py</td><td class="n">119</td><td class="n bytes">7,573 B</td></tr>
+        <tr><td>references/corrections.md</td><td class="n">55</td><td class="n bytes">3,432 B</td></tr>
+        <tr><td>references/eval.md</td><td class="n">48</td><td class="n bytes">3,291 B</td></tr>
+        <tr><td>scripts/brief_check.py</td><td class="n">594</td><td class="n bytes">27,618 B</td></tr>
+      </tbody>
+      <tfoot><tr><td>62 files</td><td class="n">1,040</td><td class="n bytes">27 KB</td></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<section class="more tone" aria-labelledby="more-h">
+  <div class="wrap">
+    <h2 id="more-h">More in Skill Authoring</h2>
+    <ul class="related">
+      <li><a href="/draft-skill/"><strong>Draft Skill</strong><span>Creates a new agent skill from a plain idea: confirms the purpose before writing anything, checks the installed siblings for overlap, splits scripts from references from assets, writes a description that actually triggers, then validates it with check_skill.py. Written from scratch, so it carries no text from Qoder&#x27;s built-in skill-creator, which ships without a licence permitting redistribution.</span></a></li>
+      <li><a href="/prompts-to-skill/"><strong>Prompts To Skill</strong><span>Turns a list of your own prompts into a finished, tested skill, one skill per prompt: an intent interview, an overlap check against what is already installed, a draft written with draft-skill, trigger test cases that include near-misses, and a tune-skill gate at the end. It needs draft-skill and tune-skill and stops with a clear message if either is missing.</span></a></li>
+      <li><a href="/tune-skill/"><strong>Tune Skill</strong><span>Audits and fine-tunes a skill that already exists: the description that never fires, overlap with installed siblings, stale names and counts, handoff contracts that do not hand off. Ships check_skill.py, a deterministic validator over frontmatter, folder and heading agreement, description length and reference paths that do not exist. Not for creating one from scratch; that is draft-skill.</span></a></li>
+    </ul>
+    <div class="source">
+      <p>Read it before you install it: the skill lives at <code>.</code> in <a href="https://github.com/skill-smith/voice-to-brief" target="_blank" rel="noopener">skill-smith/voice-to-brief</a>.</p>
+      <a class="btn" href="https://github.com/skill-smith/voice-to-brief" target="_blank" rel="noopener">Open the repo</a>
+    </div>
+  </div>
+</section>
+
+<footer class="roast">
+  <div class="wrap">
+    <div class="meta">
+      <span>Voice To Brief is an open agent skill on <a href="/">Skillsmith by Caffeinity</a>, from <a href="https://github.com/skill-smith/voice-to-brief" target="_blank" rel="noopener">skill-smith/voice-to-brief</a>.</span>
+      <a href="/work/">Custom skills for your team</a>
+      <a href="/mcp/">MCP connector</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/support/">Support</a>
+      <a href="https://github.com/arm-pz" target="_blank" rel="noopener">github.com/arm-pz</a>
+    </div>
+    <p class="kural"><span lang="ta">யாம் பெற்ற இன்பம் பெறுக இவ்வையகம்</span><span>“May this world attain the same bliss that I have attained.”</span></p>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
