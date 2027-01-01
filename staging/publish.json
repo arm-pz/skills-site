@@ -125,6 +125,18 @@
         "learn-ai",
         "non-technical"
       ]
+    },
+    {
+      "name": "fix-skill-checks",
+      "about": "Review NVIDIA SkillEvaluator Tier 1 reports for AI agent skills, trace findings to source files, make targeted repairs and compare reruns without hiding incomplete checks.",
+      "topics": [
+        "skillevaluator",
+        "skill-evaluation",
+        "static-analysis",
+        "agent-skills",
+        "quality-assurance",
+        "nvidia"
+      ]
     }
   ]
 }
