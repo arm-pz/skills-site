@@ -769,7 +769,7 @@
       "description": "Picks which caffeinity skills to run, in what order, for a goal that spans more than one of them, and says what each step hands the next: build and publish a skill, get a project found, pass a release gate, grow organic search traffic, run a job search, make a decision, learn a skill, run cold outbound, launch a one-person product, set up a coding agent for a repo, or set up and keep the skills themselves healthy. Checks which of those skills are installed and names the missing ones instead of improvising their work. Use whenever someone asks which skill to use, what to run first, how the skills fit together, or describes a multi-step outcome such as \"take this idea to a published skill\" or \"get my site ready to ship and ranking\", even if they never name a skill. Not for a request one skill already owns (load that skill directly), and not for doing a step's work itself: the named skill does it.",
       "type": "archive",
       "url": "https://skillsmith.tech/agent-skills/workflow-router.tar.gz",
-      "digest": "sha256:997e34e3e75d09fc505b2a973b85420b8d19f4513696a69a482651aa3936d77b"
+      "digest": "sha256:a3863c9169f61c4a91717802fedbdb783bb760a95bec53f650e6f6eb8480102d"
     },
     {
       "name": "x-growth-post",
